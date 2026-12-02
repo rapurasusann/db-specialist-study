@@ -1,4 +1,4 @@
-import {prepareRelatedTermRegion,renderRelatedTermLinks} from './related-term-study-links.js?v=20261202group1';
+import {prepareRelatedTermRegion,renderRelatedTermLinks} from './related-term-study-links.js?v=20261202group2';
 import {BATCH_SIZE,eligibleQuestions,weightedSample,roundSummary} from './am2-25-challenge-engine.mjs?v=20261125q1';
 import {renderChallengeFigure} from './am2-25-standalone-figures.mjs?v=20261127source3';
 
