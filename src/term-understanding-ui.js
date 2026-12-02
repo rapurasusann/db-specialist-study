@@ -1,6 +1,6 @@
 import {termQuestions} from './term-understanding-questions.js?v=20261125reading1';
 // Isolated vocabulary practice: never read or modify legacy question progress.
-import {termGroups} from './term-learning-groups.js?v=20261202group1';
+import {termGroups} from './term-learning-groups.js?v=20261202group2';
 const recordsKey='db-study-terms-v1';
 const button=document.getElementById('viewTerms');
 if(!button)throw Error('TERM_NAVIGATION_MISSING');
