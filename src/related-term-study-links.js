@@ -1,7 +1,7 @@
 import {termQuestions} from './term-understanding-questions.js?v=20261125reading1';
 // Context-aware vocabulary links in the EXISTING past-question study screen.
 // Links use same-origin ?term=<known ID> and open without replacing the exam.
-import {groupRelatedTerms} from './term-learning-groups.js?v=20261202group1';
+import {groupRelatedTerms} from './term-learning-groups.js?v=20261202group2';
 const questionTerms=Object.freeze({
  '2025:am2:6':['nf-1','nf-2','nf-3'],
  '2025:am2:8':['con-immediate','con-deferred','con-deferrable','con-set-constraints','con-unique','con-initially-immediate','con-initially-deferred'],
@@ -14,6 +14,9 @@ const questionTerms=Object.freeze({
  '2025:am2:21':['crypto-forward','crypto-ecdh'],
  '2025:am2:25':['xp-ci','xp-pair','xp-collective']
 });
+// Question-specific exclusions: terms appearing only in unrelated distractors.
+const excludedTerms=Object.freeze({'2017:am2:22':['crypto-rsa'],'2025:am2:11':['ra-intersect']});
+const preferredGroups=Object.freeze({'2025:am2:10':'division-operations'});
 const byId=new Map(termQuestions.map(q=>[q.id,q]));
 export function prepareRelatedTermRegion(region){
  region.setAttribute('aria-label','この問題に関連する単語学習');
@@ -156,7 +159,7 @@ export function relatedTermIds(id,text){
  const explicit=questionTerms[id]||[];
  const normalized=normalizeTermText(text);
  const found=termQuestions.filter(q=> (q.term.length>=4&&includesTerm(normalized,q.term)) || (termAliases[q.id]||[]).some(a=>includesTerm(normalized,a))).map(q=>q.id);
- return [...new Set([...explicit,...found])].filter(x=>byId.has(x));
+ return [...new Set([...explicit,...found])].filter(x=>byId.has(x)&&!(excludedTerms[id]||[]).includes(x));
 }
 export function renderRelatedTermLinks(region,id,text){
  const ids=relatedTermIds(id,text);
@@ -164,7 +167,7 @@ export function renderRelatedTermLinks(region,id,text){
   if(!ids.length){region.style.display='none';return;}
   const heading=document.createElement('strong');heading.textContent='関連する単語を学ぶ：';
   region.append(heading);
-  for(const item of groupRelatedTerms(ids)){
+  for(const item of groupRelatedTerms(ids,preferredGroups[id])){
    const q=item.term?byId.get(item.term):null;
    const link=document.createElement('a');
    const url=new URL(window.location.href);
