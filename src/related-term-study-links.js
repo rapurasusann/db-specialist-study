@@ -20,9 +20,142 @@ export function prepareRelatedTermRegion(region){
  region.style.cssText='display:none;gap:7px;flex-wrap:wrap;align-items:center;padding:10px 12px;margin:8px 0 12px;border:1px solid #d8e4ee;border-radius:10px;background:#f4f9fd';
  return region;
 }
+// Curated aliases; short generic Japanese words are deliberately excluded.
+const termAliases=Object.freeze({
+  "nf-1": [
+    "第一正規形",
+    "1NF"
+  ],
+  "nf-2": [
+    "第二正規形",
+    "2NF"
+  ],
+  "nf-3": [
+    "第三正規形",
+    "3NF"
+  ],
+  "ra-select": [
+    "選択演算",
+    "選択操作"
+  ],
+  "ra-project": [
+    "射影"
+  ],
+  "ra-union": [
+    "和演算",
+    "UNION"
+  ],
+  "ra-intersect": [
+    "共通演算",
+    "INTERSECT",
+    "積集合"
+  ],
+  "ra-difference": [
+    "差演算",
+    "EXCEPT"
+  ],
+  "ra-product": [
+    "直積"
+  ],
+  "ra-join": [
+    "結合演算",
+    "自然結合",
+    "内部結合",
+    "外部結合"
+  ],
+  "ra-division": [
+    "商演算",
+    "除算演算"
+  ],
+  "ra-rename": [
+    "名前変更演算"
+  ],
+  "iso-dirty": [
+    "汚れた読取り",
+    "ダーティーリード"
+  ],
+  "iso-nonrepeat": [
+    "反復不能読取り",
+    "非反復読取り"
+  ],
+  "iso-phantom": [
+    "ファントム読取り"
+  ],
+  "xp-tdd": [
+    "TDD",
+    "テスト駆動開発"
+  ],
+  "xp-ci": [
+    "継続的インテグレーション"
+  ],
+  "xp-collective": [
+    "集団コード所有",
+    "共同コード所有"
+  ],
+  "crypto-hash": [
+    "ハッシュ関数"
+  ],
+  "crypto-ecdh": [
+    "ECDH"
+  ],
+  "crypto-forward": [
+    "Forward Secrecy",
+    "前方秘匿性"
+  ],
+  "crypto-salt": [
+    "salt",
+    "ソルト"
+  ],
+  "crypto-aead": [
+    "AEAD",
+    "認証付き暗号"
+  ],
+  "crypto-rsa": [
+    "RSA"
+  ],
+  "crypto-aes": [
+    "AES"
+  ],
+  "crypto-hmac": [
+    "HMAC"
+  ],
+  "con-unique": [
+    "UNIQUE 制約",
+    "一意性制約",
+    "一意制約"
+  ],
+  "con-transaction": [
+    "COMMIT",
+    "ROLLBACK"
+  ],
+  "lq-rpo": [
+    "RPO",
+    "目標復旧時点"
+  ],
+  "lq-rto": [
+    "RTO",
+    "目標復旧時間"
+  ],
+  "lq-etl": [
+    "ETL"
+  ]
+});
+function normalizeTermText(value){return String(value??'').normalize('NFKC').toUpperCase().replace(/\s+/g,' ');}
+function includesTerm(text,term){
+ const needle=normalizeTermText(term);
+ if(!needle)return false;
+ let pos=text.indexOf(needle);
+ while(pos!==-1){const end=pos+needle.length;
+  const leftOk=!/^[A-Z0-9_]/.test(needle)||pos===0||!/[A-Z0-9_]/.test(text[pos-1]);
+  const rightOk=!/[A-Z0-9_]$/.test(needle)||end===text.length||!/[A-Z0-9_]/.test(text[end]);
+  if(leftOk&&rightOk)return true;
+  pos=text.indexOf(needle,pos+1);
+ }return false;
+}
 export function relatedTermIds(id,text){
  const explicit=questionTerms[id]||[];
- const found=termQuestions.filter(q=>q.term.length>=4&&text.includes(q.term)).map(q=>q.id);
+ const normalized=normalizeTermText(text);
+ const found=termQuestions.filter(q=> (q.term.length>=4&&includesTerm(normalized,q.term)) || (termAliases[q.id]||[]).some(a=>includesTerm(normalized,a))).map(q=>q.id);
  return [...new Set([...explicit,...found])].filter(x=>byId.has(x));
 }
 export function renderRelatedTermLinks(region,id,text){
