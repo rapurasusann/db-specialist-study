@@ -1,6 +1,7 @@
 import {termQuestions} from './term-understanding-questions.js?v=20261125reading1';
 // Context-aware vocabulary links in the EXISTING past-question study screen.
 // Links use same-origin ?term=<known ID> and open without replacing the exam.
+import {groupRelatedTerms} from './term-learning-groups.js?v=20261202group1';
 const questionTerms=Object.freeze({
  '2025:am2:6':['nf-1','nf-2','nf-3'],
  '2025:am2:8':['con-immediate','con-deferred','con-deferrable','con-set-constraints','con-unique','con-initially-immediate','con-initially-deferred'],
@@ -30,16 +31,18 @@ export function renderRelatedTermLinks(region,id,text){
   if(!ids.length){region.style.display='none';return;}
   const heading=document.createElement('strong');heading.textContent='関連する単語を学ぶ：';
   region.append(heading);
-  for(const tid of ids){
-   const q=byId.get(tid);
+  for(const item of groupRelatedTerms(ids)){
+   const q=item.term?byId.get(item.term):null;
    const link=document.createElement('a');
    const url=new URL(window.location.href);
-   url.searchParams.set('term',tid);
+   url.searchParams.delete('term');
+   url.searchParams.delete('termGroup');
+   if(item.group)url.searchParams.set('termGroup',item.group.id);else url.searchParams.set('term',item.term);
    url.hash='';
    link.href=url.href;
    link.target='_blank';
    link.rel='noopener noreferrer';
-   link.textContent=q.term+' の単語学習へ';
+   link.textContent=item.group?item.group.label+'を学ぶ（'+item.group.ids.length+'問）':q.term+' の単語学習へ';
    link.style.cssText='display:inline-block;padding:7px 10px;border:1px solid #90b5d5;border-radius:8px;background:#fff;color:#075d9a;text-decoration:none;font-size:.88rem';
    region.append(link);
   }
