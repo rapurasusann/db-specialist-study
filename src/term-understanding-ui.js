@@ -1,5 +1,6 @@
 import {termQuestions} from './term-understanding-questions.js?v=20261125reading1';
 // Isolated vocabulary practice: never read or modify legacy question progress.
+import {termGroups} from './term-learning-groups.js?v=20261202group2';
 const recordsKey='db-study-terms-v1';
 const button=document.getElementById('viewTerms');
 if(!button)throw Error('TERM_NAVIGATION_MISSING');
@@ -11,9 +12,9 @@ const css=document.createElement('style');
 css.textContent="#termPractice[hidden],.metrics[hidden]{display:none!important}#termPractice .termPracticeLayout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px;margin-top:14px}#termPractice .termSidebar,#termPractice .termPracticeQuestion{min-width:0;border:1px solid #dae4ee;padding:14px;border-radius:12px;background:#fff}#termPractice .termMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}#termPractice .termMetric{padding:12px;border:1px solid #dae4ee;border-radius:10px;background:#fff}#termPractice .termMetric strong{display:block;font-size:1.45rem;margin-top:5px}#termCategories,#termItems{display:grid;align-content:start;gap:6px;margin-bottom:12px}#termCategories button,#termItems button{justify-content:flex-start;text-align:left;white-space:normal}#termCategories button.active{background:#dceefa;border-color:#4a93c5;font-weight:650}#termItems button.active{outline:2px solid #0e6ea9;outline-offset:-2px;font-weight:650}#termItems button.unseen{background:#f2f5f9}#termItems button.review{background:#ffe3df;border-color:#e7a19a}#termItems button.learning{background:#fff2cf;border-color:#e6c77a}#termItems button.mastered{background:#d5f4e6;border-color:#7bbd9b}#termFilter{width:100%;margin-top:5px}#termPractice h3{font-size:1.05rem}#termChoices{display:grid;gap:9px}#termChoices .termChoice{display:flex;align-items:center;gap:10px;line-height:1.5;padding:10px;border:1px solid #aac0d4;border-radius:9px;background:#fbfdff;cursor:pointer}#termChoices .termChoice>button{flex:0 0 auto;min-width:42px}#termChoices .termChoice>div{min-width:0;flex:1}#termChoices .termChoice.correct{background:#d7f3e2;border-color:#3d8f63}#termChoices .termChoice.incorrect{background:#ffe4df;border-color:#be6f68}#termChoices .termChoice[aria-disabled=true]{cursor:default}#termFeedback{margin-top:14px;padding:12px;background:#eef5fc;border-radius:8px;white-space:pre-line;line-height:1.8}#termSummary{margin-top:10px}@media(max-width:700px){#termPractice .termPracticeLayout{grid-template-columns:1fr}#termPractice .termMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}#termCategories,#termItems{display:flex;flex-wrap:wrap}#termCategories button,#termItems button{flex:1 1 115px}}";
 document.head.append(css);
 const $=id=>document.getElementById(id);
-let category='正規形',index=0,answered=false,records={};
+let category='正規形',index=0,answered=false,records={},activeGroup=null;
 try{const saved=JSON.parse(localStorage.getItem(recordsKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))records=saved}catch{}
-const subset=()=>termQuestions.filter(q=>q.category===category);
+const subset=()=>activeGroup?activeGroup.ids.map(id=>termQuestions.find(q=>q.id===id)):termQuestions.filter(q=>q.category===category);
 const current=()=>subset()[index];
 function saveResult(question,correct){
  const previous=records[question.id]||{};
@@ -32,6 +33,8 @@ function updateProgress(){
   const box=document.createElement('div');box.className='termMetric';const label=document.createElement('span');label.className='muted';label.textContent=name;const v=document.createElement('strong');v.textContent=value;box.append(label,v);metrics.append(box)
  }
  $('termCategories').replaceChildren();
+ if(activeGroup){const label=document.createElement('p');label.textContent=activeGroup.label+'（'+activeGroup.ids.length+'問）';$('termCategories').append(label);const exit=document.createElement('button');exit.type='button';exit.textContent='通常の単語学習へ';exit.addEventListener('click',()=>{category=current().category;const id=current().id;activeGroup=null;index=subset().findIndex(q=>q.id===id);$('termFilter').value='all';clearTermRoute();render()});$('termCategories').append(exit);}
+ else 
  for(const name of [...new Set(termQuestions.map(q=>q.category))]){
   const qs=termQuestions.filter(q=>q.category===name),c=counts(qs);
   const b=document.createElement('button');b.type='button';b.textContent=name+'（'+(qs.length-c.unseen)+'/'+qs.length+'問）';b.title='学習済み／全問題数';
@@ -54,7 +57,7 @@ function render(){
  const questions=subset();if(index<0||index>=questions.length)index=0;
  const q=current();answered=false;updateProgress();
  const visible=filtered(),at=visible.indexOf(q);
- $('termPosition').textContent=category+' '+(index+1)+' / '+questions.length+'問'+(at>=0&&$('termFilter').value!=='all'?'（絞り込み '+(at+1)+' / '+visible.length+'）':'');
+ $('termPosition').textContent=(activeGroup?activeGroup.label:category)+' '+(index+1)+' / '+questions.length+'問'+(at>=0&&$('termFilter').value!=='all'?'（絞り込み '+(at+1)+' / '+visible.length+'）':'');
  const used=new Set();renderText($('termPrompt'),q.term+'の説明として正しいのは次のうちどれでしょうか？',used,q.term);
  $('termChoices').replaceChildren();
  q.choices.forEach((choice,i)=>{
@@ -116,15 +119,19 @@ button.addEventListener('click',showTerms);
 $('viewStudy').addEventListener('click',leaveTerms);
 $('viewDashboard').addEventListener('click',leaveTerms);
 // Open a matching vocabulary question when linked from a past-exam question.
-window.DBStudyOpenTerm=id=>{const q=termQuestions.find(x=>x.id===id);if(!q)return false;category=q.category;index=termQuestions.filter(x=>x.category===category).findIndex(x=>x.id===id);$('termFilter').value='all';button.click();return true};
-const targetId = new URLSearchParams(window.location.search).get('term');
-if(targetId){
- const target=termQuestions.find(q=>q.id===targetId);
- if(target){
-  category=target.category;
-  index=termQuestions.filter(q=>q.category===category).findIndex(q=>q.id===targetId);
-  showTerms();
- }
+function clearTermRoute(){const url=new URL(location.href);url.searchParams.delete('term');url.searchParams.delete('termGroup');if(url.href!==location.href)history.replaceState(history.state,'',url.href);}
+window.DBStudyOpenTerm=id=>{const q=termQuestions.find(x=>x.id===id);if(!q)return false;activeGroup=null;category=q.category;index=subset().findIndex(x=>x.id===id);$('termFilter').value='all';clearTermRoute();button.click();return true};
+function openInitialRoute(){
+ const params=new URLSearchParams(location.search);
+ const group=termGroups.find(g=>g.id===params.get('termGroup'));
+ const target=termQuestions.find(q=>q.id===params.get('term'));
+ if(group){activeGroup=group;category=subset()[0].category;index=0;}
+ else if(target){activeGroup=null;category=target.category;index=subset().findIndex(q=>q.id===target.id);}
+ else return;
+ $('termFilter').value='all';button.click();
 }
-
 button.disabled=false;
+// Deferred classic scripts may call renderMode after this module evaluates.
+// Wait for all deferred/module initialization, then activate the requested tab.
+if(document.readyState==='complete')openInitialRoute();
+else document.addEventListener('DOMContentLoaded',openInitialRoute,{once:true});
