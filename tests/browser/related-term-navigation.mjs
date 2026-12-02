@@ -25,6 +25,25 @@ try{
   await page.locator('#viewStudy').click();await page.locator('#year').selectOption('2025');await page.locator('#courses .course').filter({hasText:'午前Ⅱ'}).click();await page.locator('#questions .qbtn').filter({hasText:/^8$/}).click();
   const links=page.locator('#relatedTermStudyLinks a');await links.first().waitFor();assert.equal(await links.count(),2);
   const popupPromise=page.waitForEvent('popup');await links.filter({hasText:'制約の遅延検査'}).click();const popup=await popupPromise;await popup.waitForLoadState('domcontentloaded');await popup.locator('#termPractice').waitFor({state:'visible'});assert.equal(await popup.locator('#dashboard').isVisible(),false);assert.equal(await popup.locator('#termItems button').count(),6);
+  await popup.close();
+  // Deterministically select Q8 in the real challenge without modifying production code.
+  await page.evaluate(()=>{let n=0;Math.random=()=>{const i=n++;return i===232?0.999999:0.5}});
+  await page.locator('#viewQuiz25').click();
+  const target=page.locator('#quiz25Jump button[title="2025年度・問8"]');
+  await target.waitFor({state:'visible'});await target.click();
+  const challengeLinks=page.locator('#quiz25RelatedTerms a');await challengeLinks.first().waitFor();
+  assert.equal(await challengeLinks.count(),2);
+  const challengePopupPromise=page.waitForEvent('popup');
+  await challengeLinks.filter({hasText:'制約の遅延検査'}).click();
+  const challengePopup=await challengePopupPromise;
+  challengePopup.on('pageerror',e=>errors.push(e.message));
+  await challengePopup.waitForLoadState('domcontentloaded');
+  await challengePopup.locator('#termPractice').waitFor({state:'visible'});
+  assert.equal(await challengePopup.locator('#dashboard').isVisible(),false);
+  assert.equal(await challengePopup.locator('#quiz25Screen').isVisible(),false);
+  assert.equal(await challengePopup.locator('#termItems button').count(),6);
+  assert.equal(await page.locator('#quiz25Screen').isVisible(),true);
+  console.log('RELATED_TERM_CHALLENGE_PASS width='+width);
   await ctx.close();console.log('RELATED_TERM_BROWSER_PASS width='+width);
  }
  assert.deepEqual(errors,[]);
