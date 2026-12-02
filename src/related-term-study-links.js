@@ -14,8 +14,8 @@ const questionTerms=Object.freeze({
  '2025:am2:21':['crypto-forward','crypto-ecdh'],
  '2025:am2:25':['xp-ci','xp-pair','xp-collective']
 });
-// Question-specific exclusions: terms appearing only in unrelated distractors.
-const excludedTerms=Object.freeze({'2017:am2:22':['crypto-rsa'],'2025:am2:11':['ra-intersect']});
+// Question-specific exclusions: terms appearing in unrelated distractors or incidental SQL statements.
+const excludedTerms=Object.freeze({'2017:am2:22':['crypto-rsa'],'2025:am2:11':['ra-intersect'],'2025:am2:8':['con-transaction']});
 const preferredGroups=Object.freeze({'2025:am2:10':'division-operations'});
 const byId=new Map(termQuestions.map(q=>[q.id,q]));
 export function prepareRelatedTermRegion(region){
