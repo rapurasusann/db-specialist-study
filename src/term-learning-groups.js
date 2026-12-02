@@ -104,12 +104,36 @@ export const termGroups=Object.freeze([
       "lq-rpo",
       "lq-rto"
     ]
+  },
+  {
+    "id": "division-operations",
+    "label": "商演算と関連する関係演算",
+    "ids": [
+      "ra-division",
+      "ra-product",
+      "ra-project",
+      "ra-difference",
+      "ra-select",
+      "ra-union"
+    ]
+  },
+  {
+    "id": "xp-team-practices",
+    "label": "XPのチーム開発プラクティス",
+    "ids": [
+      "xp-pair",
+      "xp-collective",
+      "xp-ci"
+    ]
   }
 ].map(g=>Object.freeze({...g,ids:Object.freeze(g.ids)})));
-export function groupRelatedTerms(ids){
+export function groupRelatedTerms(ids,preferredGroupId){
  const pending=new Set(ids),result=[];
+ const preferred=termGroups.find(g=>g.id===preferredGroupId);
+ if(preferred&&preferred.ids.filter(x=>pending.has(x)).length>=2){result.push({group:preferred});for(const x of preferred.ids)pending.delete(x);}
+ const standardGroups=termGroups.filter(g=>g.id!=='division-operations');
  for(const id of ids){if(!pending.has(id))continue;
- const group=termGroups.find(g=>g.ids.includes(id));
+ const group=standardGroups.find(g=>g.ids.includes(id));
  if(group&&group.ids.filter(x=>pending.has(x)).length>=2){result.push({group});for(const x of group.ids)pending.delete(x);}
  else{result.push({term:id});pending.delete(id);}
  }return result;
