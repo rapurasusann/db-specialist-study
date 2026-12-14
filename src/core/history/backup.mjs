@@ -33,7 +33,10 @@ export function exportBackup(storage,scope='all'){
 export function planRestore(input){
  if(!isRecord(input))throw Error('形式が不正です');
  const writes=new Map();
- if(input.format==='db-study-backup-v1'){
+ if(input.format==='qualification-study-local-recovery-v1'){
+  if(!isRecord(input.values))throw Error('退避形式が不正です');
+  for(const [key,raw] of Object.entries(input.values)){if((key!==PORTAL_KEY&&!Object.hasOwn(specs,key))||(raw!==null&&typeof raw!=='string'))throw Error('退避対象が不正です');if(raw!==null)decode(key,raw);writes.set(key,raw);}
+ }else if(input.format==='db-study-backup-v1'){
   writes.set('db-study-progress-v1',encode('db-study-progress-v1',input.progress));
   writes.set('db-study-years-v1',encode('db-study-years-v1',input.years??{}));
  }else if(input.format==='qualification-study-backup-v1'){
@@ -52,7 +55,7 @@ export function restoreBackup(storage,input){
  for(const key of writes.keys())before.set(key,storage.getItem(key));
  const changed=[];
  try{
-  for(const [key,raw] of writes){changed.push(key);storage.setItem(key,raw);if(storage.getItem(key)!==raw)throw Error('保存確認失敗');}
+  for(const [key,raw] of writes){changed.push(key);if(raw===null)storage.removeItem(key);else storage.setItem(key,raw);if(storage.getItem(key)!==raw)throw Error('保存確認失敗');}
   return {status:'ok',count:writes.size};
  }catch{
   let restored=true;
