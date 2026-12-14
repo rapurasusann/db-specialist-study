@@ -1,0 +1,18 @@
+name: Report admin
+on:
+  pull_request:
+    paths:
+      - 'report-admin/**'
+      - 'report-worker/schema.sql'
+      - '.github/workflows/report-admin.yml'
+permissions:
+  contents: read
+jobs:
+  admin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test report-admin/admin.test.mjs
