@@ -35,6 +35,11 @@ export async function handle(req,env,{auth=authenticate}={}){
     const result=await stmt(db,"SELECT r.*, (SELECT count(*) FROM reports q WHERE q.qualification_id=r.qualification_id AND q.material_id=r.material_id AND q.question_id=r.question_id) AS question_count, CASE WHEN r.group_id IS NULL THEN 1 ELSE (SELECT count(*) FROM reports g WHERE g.group_id=r.group_id) END AS group_count FROM reports r "+(where.length?'WHERE '+where.join(' AND '):'')+' ORDER BY '+order+' LIMIT 51 OFFSET ?',...args,(page-1)*50).all();
     return reply(200,{reports:result.results.slice(0,50),hasMore:result.results.length>50,page});
    }
+   if(path==='/api/retention'){
+    const cutoff=new Date();cutoff.setUTCFullYear(cutoff.getUTCFullYear()-1);
+    const eligible=await stmt(db,retentionSQL+' LIMIT 101',cutoff.toISOString()).all();
+    return reply(200,{cutoff:cutoff.toISOString(),reports:eligible.results.slice(0,100),hasMore:eligible.results.length>100});
+   }
    if(path==='/api/stats'){
     const totals=await stmt(db,"SELECT count(*) AS total, coalesce(sum(status='new'),0) AS unread, coalesce(sum(status='reviewing'),0) AS reviewing, coalesce(sum(status='fixed'),0) AS fixed, coalesce(sum(status='dismissed'),0) AS dismissed, count(DISTINCT group_id) AS groups FROM reports").first();
     return reply(200,totals);
@@ -64,6 +69,7 @@ export async function handle(req,env,{auth=authenticate}={}){
   if(req.method!=='POST'||path!=='/api/action')return reply(405,{error:'method'});
   if(req.headers.get('Origin')!==env.ADMIN_ORIGIN||!/^application\/json(?:\s*;|$)/i.test(req.headers.get('Content-Type')||''))return reply(403,{error:'csrf'});
   let b;try{b=await body(req);}catch{return reply(400,{error:'body'});}
+  if(b?.action==='purge_expired')return await purgeExpired(db,b,admin);
   if(b?.action==='link_revision')return await linkRevision(db,b,admin);
   if(b&&['group_status','merge_groups'].includes(b.action))return await groupAction(db,b,admin);
   if(!b||!id(b.report_id)||!['status','group','split'].includes(b.action)||typeof b.memo!=='string'||b.memo.length>1000)return reply(400,{error:'validation'});
@@ -98,6 +104,33 @@ export async function handle(req,env,{auth=authenticate}={}){
   try{await db.batch(commands);}catch{return reply(409,{error:'conflict_or_write_failed'});}
   return reply(200,{ok:true});
  }catch{return reply(503,{error:'unavailable'});}
+}
+
+
+// Require explicit closure history. Last audit timestamp is deliberately conservative:
+// subsequent review, grouping or linking extends retention; unresolved reports are excluded.
+const retentionSQL="SELECT r.report_id,r.status,max(a.created_at) AS last_activity FROM reports r JOIN report_actions a ON a.report_id=r.report_id OR (a.report_id IS NULL AND a.group_id=r.group_id) WHERE r.group_id IS NULL AND r.status IN ('fixed','dismissed') AND NOT EXISTS(SELECT 1 FROM report_actions ga WHERE ga.report_id=r.report_id AND ga.group_id IS NOT NULL) GROUP BY r.report_id,r.status HAVING max(a.created_at)<=? AND sum(CASE WHEN a.report_id=r.report_id AND a.action IN ('status','group_status') AND CASE WHEN json_valid(a.after_json) THEN json_extract(a.after_json,'$.status') ELSE NULL END=r.status THEN 1 ELSE 0 END)>0 ORDER BY last_activity,r.report_id";
+async function purgeExpired(db,b,admin){
+ if(!Array.isArray(b.report_ids)||b.report_ids.length<1||b.report_ids.length>100||!b.report_ids.every(id)||new Set(b.report_ids).size!==b.report_ids.length||b.confirm!=='DELETE_EXPIRED')return reply(400,{error:'validation'});
+ const cutoff=new Date();cutoff.setUTCFullYear(cutoff.getUTCFullYear()-1);
+ const rows=(await stmt(db,retentionSQL+' LIMIT 101',cutoff.toISOString()).all()).results;
+ if(!b.report_ids.every(i=>rows.some(r=>r.report_id===i)))return reply(409,{error:'retention_conflict'});
+ const now=new Date().toISOString(),commands=[];
+ // Guard the batch against any eligibility change before deletion.
+ for(const i of b.report_ids){
+  const r=await stmt(db,'SELECT group_id FROM reports WHERE report_id=?',i).first();
+  if(!r)return reply(409,{error:'retention_conflict'});
+  // Do not remove shared group audit evidence while other members remain.
+  // Group-level notes can contain original content; grouped records are deferred
+  // to the separate whole-group retention procedure rather than partially erased.
+  if(r.group_id)return reply(409,{error:'group_retention_required'});
+  commands.push(stmt(db,"INSERT INTO report_actions(action_id,action,after_json,admin_id,created_at) VALUES(?,'retention_purge',?,CASE WHEN EXISTS(SELECT 1 FROM ("+retentionSQL+") eligible JOIN reports rr ON rr.report_id=eligible.report_id WHERE eligible.report_id=? AND rr.group_id IS NULL) THEN ? ELSE NULL END,?)",crypto.randomUUID(),JSON.stringify({count:1}),cutoff.toISOString(),i,admin,now));
+  commands.push(stmt(db,'DELETE FROM report_revision_links WHERE report_id=?',i));
+  commands.push(stmt(db,'DELETE FROM report_actions WHERE report_id=?',i));
+  commands.push(stmt(db,'DELETE FROM reports WHERE report_id=?',i));
+ }
+ try{await db.batch(commands);}catch{return reply(409,{error:'conflict_or_write_failed'});}
+ return reply(200,{ok:true,count:b.report_ids.length});
 }
 
 async function linkRevision(db,b,admin){
