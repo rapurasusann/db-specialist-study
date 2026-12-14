@@ -7,6 +7,7 @@ on:
       - 'tests/qualification-core.test.mjs'
       - 'tests/learning-report.test.mjs'
       - 'src/am2-25-challenge-engine.mjs'
+      - 'docs/REPORT_RECOVERY_RUNBOOK.md'
       - '.github/workflows/qualification-core.yml'
   workflow_dispatch:
 permissions:
