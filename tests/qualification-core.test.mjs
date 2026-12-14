@@ -51,7 +51,7 @@ test('DB reads original key, preserves unknown attributes and never writes',()=>
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {catalog,builtInYears} from '../src/qualifications/db/catalog.mjs';
-import {deriveState,validateResume,buildStates,summarize,candidates,getLearningActions,getDbOverview} from '../src/qualifications/db/learning.mjs';
+import {deriveState,validateResume,buildStates,summarize,candidates,recommendationCandidates,getLearningActions,getDbOverview} from '../src/qualifications/db/learning.mjs';
 const source=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 test('catalog matches actual built-in question sources and term/group IDs',async()=>{
  const html=source('index.html'), start=html.indexOf('const initial='), end=html.indexOf('const AFTERNOON_LEARNING_ENABLED',start);
@@ -158,4 +158,15 @@ test('per-material positions remain independent',()=>{
  const b=exportBackup(m);
  assert.deepEqual(b.qualifications['db-specialist'][RESUME_MAP],{am2:p,term:t});
  assert.throws(()=>planRestore({...b,qualifications:{'db-specialist':{[RESUME_MAP]:{am1:p}}}}));
+});
+
+test('recommendation cards and sessions share disjoint candidate sets',()=>{
+ const row=(id,flags)=>({questionRef:{materialId:'am2',questionId:id},seen:true,mastered:false,wrong:false,due:false,...flags});
+ const rows=[row('revised',{mastered:true,revisionDue:true,due:true}),row('wrong',{wrong:true,due:true}),row('new',{seen:false}),row('learning',{due:true}),row('due',{mastered:true,due:true})];
+ assert.deepEqual(recommendationCandidates(rows,'review').map(x=>x.questionRef.questionId),['revised','wrong']);
+ assert.deepEqual(recommendationCandidates(rows,'unseen').map(x=>x.questionRef.questionId),['new']);
+ assert.deepEqual(recommendationCandidates(rows,'learning').map(x=>x.questionRef.questionId),['learning']);
+ assert.deepEqual(recommendationCandidates(rows,'due').map(x=>x.questionRef.questionId),['due']);
+ for(const action of getLearningActions(rows))assert.equal(action.count,recommendationCandidates(rows,action.action).length);
+ assert.match(getLearningActions(rows)[0].reason,/重要改訂/);
 });
