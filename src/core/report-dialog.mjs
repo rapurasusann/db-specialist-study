@@ -11,6 +11,7 @@ export function createReportDialog({document:doc=globalThis.document,storage,end
  const detail=doc.createElement('textarea');detail.required=true;detail.maxLength=2000;detail.rows=5;
  const label=(name,field)=>{const el=doc.createElement('label');el.append(doc.createTextNode(name+' '),field);return el;};
  const note=doc.createElement('p');note.textContent='個人情報は入力しないでください。匿名利用者IDと問題・報告内容を送信します。';
+ const privacy=doc.createElement('a');privacy.href=new URL('privacy.html',doc.baseURI).href;privacy.target='_blank';privacy.rel='noopener noreferrer';privacy.textContent='プライバシー通知（別タブ）';note.append(doc.createTextNode(' '),privacy);
  const verification=doc.createElement('div');
  const status=doc.createElement('p');status.setAttribute('role','status');
  const submit=doc.createElement('button');submit.type='submit';submit.textContent='送信';
