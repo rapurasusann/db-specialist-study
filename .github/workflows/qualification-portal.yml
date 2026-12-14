@@ -8,6 +8,8 @@ on:
       - 'src/qualifications/**'
       - 'src/learning-coverage-ui.js'
       - 'index.html'
+      - 'sitemap.xml'
+      - 'robots.txt'
       - 'tests/portal-browser.test.mjs'
       - 'tests/learning-report-browser.test.mjs'
       - '.github/workflows/qualification-portal.yml'
