@@ -31,7 +31,7 @@ try{
    await page.locator('#'+id).click();await page.locator(target).waitFor({state:'visible'});
    assert.equal(await year.isVisible(),showYear,id+' year visibility');
    assert.equal(await page.locator('#'+id).evaluate(e=>e.classList.contains('primary')),true,id+' active state');
-   assert.equal(await menu.locator('button.primary:not([hidden])').count(),1);
+   assert.equal(await menu.locator('.studyMenuNav > button.primary:not([hidden])').count(),1);
    for(const other of ['#study','#quiz25Screen','#termPractice','#dashboard'].filter(x=>x!==target))assert.equal(await page.locator(other).isVisible(),false,id+' '+other);
   }
   if(width===1440){
