@@ -16,6 +16,9 @@ try{
    await button.click();
    const dialog=page.locator('dialog[open]');
    await dialog.waitFor();
+   const privacy=dialog.getByRole('link',{name:'プライバシー通知（別タブ）'});
+   assert.equal(await privacy.getAttribute('href'),new URL('privacy.html',root).href);
+   assert.equal(await privacy.getAttribute('target'),'_blank');
    assert.equal(await dialog.getByRole('button',{name:'送信'}).isDisabled(),true);
    await dialog.locator('textarea').fill('試験入力');
    await dialog.getByRole('button',{name:'閉じる'}).click();
@@ -33,6 +36,10 @@ try{
   await page.locator('#randomSession').waitFor({state:'visible'});
   const term=await page.locator('#termPractice').isVisible();
   await check(term?'#termPrompt':'#currentTitle');
+  await page.goto(root+'privacy.html');
+  await page.getByRole('heading',{name:'プライバシー通知',exact:true}).waitFor();
+  assert.match(await page.locator('main').innerText(),/問題報告（任意）/);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   assert.deepEqual(errors,[]);
   console.log('PASS learning report '+width);
   await page.close();
