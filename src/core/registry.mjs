@@ -22,6 +22,6 @@ export function resolveAction(id,action,siteRoot) {
   } catch { return null; }
 }
 export async function loadQualification(id) {
-  if (id==='db-specialist' && getQualification(id).published) return import('../qualifications/db/history.mjs');
+  if (id==='db-specialist' && getQualification(id).published) return import('../qualifications/db/adapter.mjs');
   return null;
 }
