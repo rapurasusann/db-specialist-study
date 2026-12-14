@@ -49,6 +49,7 @@ try {
   await verify(2016,25);assert.equal(await next.isDisabled(),true);
   await prev.click();await verify(2016,24);
   await page.locator('#year').selectOption('2025');
+  await page.locator('#filter').selectOption('all');
   await page.locator('#courses .course').filter({hasText:'午前Ⅰ'}).click();
   await select(30);
   if(width===390)assert.equal(await next.isDisabled(),true);else await next.click();
