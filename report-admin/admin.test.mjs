@@ -130,3 +130,26 @@ test('retention preview excludes unresolved and recent reports; explicit guarded
  assert.equal(sql.prepare('SELECT count(*) n FROM report_actions WHERE report_id=?').get(ids[0]).n,0);
  assert.equal((await send('/api/action',b)).status,409);
 });
+
+test('historical group retention blocks unresolved and stale selections, removes related history only',async()=>{
+ const {sql,send,action}=fixture();
+ assert.equal((await send('/api/action',action('group',{target_id:ids[1]}))).status,200);
+ const g=sql.prepare('SELECT * FROM issue_groups').get();
+ assert.equal((await send('/api/action',{action:'group_status',group_id:g.group_id,expected_revision:g.revision,status:'fixed',memo:'done'})).status,200);
+ assert.equal((await send('/api/action',action('split',{expected_status:'fixed',expected_group:g.group_id}))).status,200);
+ const old='2020-01-01T00:00:00.000Z';
+ sql.prepare('UPDATE reports SET received_at=?').run(old);
+ sql.prepare('UPDATE report_actions SET created_at=?').run(old);
+ sql.prepare('UPDATE issue_groups SET updated_at=?').run(old);
+ let d=await (await send('/api/retention')).json();assert.equal(d.groupUnits.length,1);assert.equal(d.groupUnits[0].report_count,2);
+ const b={action:'purge_group_unit',unit:d.groupUnits[0],expected_count:2,confirm:'DELETE_GROUP_UNIT'};
+ assert.equal((await send('/api/action',{...b,expected_count:1})).status,409);
+ sql.prepare("UPDATE reports SET status='new' WHERE report_id=?").run(ids[0]);
+ assert.equal((await send('/api/action',b)).status,409);
+ sql.prepare("UPDATE reports SET status='fixed' WHERE report_id=?").run(ids[0]);
+ assert.equal((await send('/api/action',b)).status,200);
+ assert.equal(sql.prepare('SELECT count(*) n FROM reports').get().n,1);
+ assert.equal(sql.prepare('SELECT count(*) n FROM issue_groups').get().n,0);
+ assert.equal(sql.prepare('SELECT count(*) n FROM report_actions WHERE report_id IS NOT NULL OR group_id IS NOT NULL').get().n,0);
+ assert.equal(sql.prepare('SELECT report_id FROM reports').get().report_id,ids[2]);
+});
