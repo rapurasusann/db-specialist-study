@@ -10,11 +10,11 @@ select.addEventListener('change',saveSelection);saveSelection();
 const link=(action,label)=>{const a=document.createElement('a');a.href=resolveAction(id,action,root);a.textContent=label;return a};
 for(const [action,label] of [['past','過去問学習'],['challenge','25問チャレンジ'],['term','単語理解'],['progress','学習状況']])$('methods').append(link(action,label));
 async function refresh(){
- $('resume').querySelectorAll('[data-material-resume]').forEach(e=>e.remove());$('recommendations').replaceChildren();$('summary').replaceChildren();$('resume').hidden=true;$('notice').textContent='';
+ $('resume').querySelectorAll('[data-material-resume]').forEach(e=>e.remove());$('recommendations').replaceChildren();$('summary').replaceChildren();$('resume').hidden=true;$('resumeLink').hidden=true;$('resumeDetail').textContent='';$('notice').textContent='';
  try{
   const adapter=await loadQualification(id);
   const overview=adapter.getDbOverview({getItem:k=>window.localStorage.getItem(k)});
-  if(overview.resume){$('resume').hidden=false;$('resumeDetail').textContent=overview.resume.label;$('resumeLink').href=resolveAction(id,'resume',root);}
+  if(overview.resume){$('resume').hidden=false;$('resumeLink').hidden=false;$('resumeDetail').textContent=overview.resume.label;$('resumeLink').href=resolveAction(id,'resume',root);}
   else if(overview.resumeStatus!=='missing')$('notice').textContent='前回の学習位置を復元できません。学習方法を選んでください。';
   const map=readStored({getItem:k=>localStorage.getItem(k)},RESUME_MAP);
   if(map.status==='ok'){
