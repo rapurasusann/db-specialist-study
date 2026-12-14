@@ -5,13 +5,13 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {handle} from './intake.mjs';
 const origin='https://rapurasusann.github.io';
-const body={questionRef:{qualificationId:'db-specialist',materialId:'am2',questionId:'2025:am2:15'},category:'explanation',detail:'解説の確認をお願いします。',request_id:'a0000000-0000-4000-8000-000000000001',token:'test-only'};
+const body={questionRef:{qualificationId:'db-specialist',materialId:'am2',questionId:'2025:am2:15'},category:'explanation',detail:'解説の確認をお願いします。',request_id:'a0000000-0000-4000-8000-000000000001',reporter_id:'b0000000-0000-4000-8000-000000000001',token:'test-only'};
 function fixture(){
  const sql=new DatabaseSync(':memory:');
  sql.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
  sql.exec(execFileSync(process.execPath,[new URL('./generate-allowlist.mjs',import.meta.url).pathname],{encoding:'utf8'}));
  const DB={prepare(query){return {bind(...args){return {first:async()=>sql.prepare(query).get(...args),run:async()=>({meta:{changes:Number(sql.prepare(query).run(...args).changes)}})}}}}};
- const env={DB,LEARNING_ORIGIN:origin,TURNSTILE_SECRET:'test-only',TURNSTILE_HOSTNAME:'rapurasusann.github.io',REPORT_LIMITER:{limit:async()=>({success:true})}};
+ const env={DB,LEARNING_ORIGIN:origin,REPORT_ID_SECRET:'test-secret-not-production-32-characters',TURNSTILE_SECRET:'test-only',TURNSTILE_HOSTNAME:'rapurasusann.github.io',REPORT_LIMITER:{limit:async()=>({success:true})}};
  const send=(b=body,options={},verifyToken=async()=>true)=>handle(new Request('https://example.test/api/reports',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1'},body:JSON.stringify(b),...options}),env,{verifyToken});
  return {sql,env,send};
 }
@@ -42,4 +42,18 @@ test('rate limit and service failure fail closed; read and preflight',async()=>{
  const request=method=>new Request('https://example.test/api/reports',{method,headers:{Origin:origin,'Access-Control-Request-Method':'POST'}});
  assert.equal((await handle(request('GET'),env)).status,405);
  const p=await handle(request('OPTIONS'),env);assert.equal(p.status,204);assert.equal(p.headers.get('Access-Control-Allow-Origin'),origin);
+});
+
+test('anonymous ID pseudonym, stable retries, secret and validation',async()=>{
+ const {sql,env,send}=fixture();
+ assert.equal((await send()).status,201);
+ const a=sql.prepare('SELECT reporter_hash FROM reports').get().reporter_hash;
+ assert.match(a,/^[0-9a-f]{64}$/);assert.notEqual(a,body.reporter_id);
+ assert.equal((await send({...body,reporter_id:crypto.randomUUID()})).status,409);
+ assert.equal((await send({...body,request_id:crypto.randomUUID()})).status,201);
+ assert.equal(sql.prepare('SELECT count(DISTINCT reporter_hash) n FROM reports').get().n,1);
+ assert.equal((await send({...body,request_id:crypto.randomUUID(),reporter_id:crypto.randomUUID()})).status,201);
+ assert.equal(sql.prepare('SELECT count(DISTINCT reporter_hash) n FROM reports').get().n,2);
+ assert.equal((await send({...body,reporter_id:'bad'})).status,400);
+ env.REPORT_ID_SECRET='';assert.equal((await send()).status,503);
 });
