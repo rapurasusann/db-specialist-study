@@ -6,7 +6,7 @@
 - 公式午後Ⅰ・Ⅱと午後ステップアップ Lv.2–5 を停止対象とする。単語理解（Lv.1）、午前Ⅱ、25問チャレンジは維持。教材・既存コード・保存キー・履歴は削除しない。
 - 停止時は科目選択、科目別習熟度と分母、ステップアップメニュー・画面・直接起動、学習網羅率・定着率、ランダム学習対象から除外。午前Ⅰの既存動作は今回変更しない。
 - `index.html` の `AFTERNOON_LEARNING_ENABLED` を false にする。再開時は品質改善・受入を別途承認し、フラグ・案内文・キャッシュ参照・CSPを確認する。公開ファイルのアクセス制限ではない。
-- 実装候補: index.html、src/learning-coverage-ui.js、src/afternoon-step-up-ui.js。インライン2本・対象JS2本の構文確認済み。CSP旧ハッシュ一致・変更後再計算済み。ブラウザ試験・main統合・公開確認は未実施。
+- 実装候補: index.html、src/learning-coverage-ui.js、src/afternoon-step-up-ui.js。インライン2本・対象JS2本の構文確認済み。CSP旧ハッシュ一致・変更後再計算済み。差分ブラウザ試験PASS（1440/390px、Chromium、試験用履歴の保持、外部通信遮断）。対象 12986435207f346785bf3def1fee8a432d8cefef、[実行証拠](https://github.com/rapurasusann/db-specialist-study/actions/runs/49192634887)。一時ワークフロー削除 f37e852654db6fb7bc0d59386c2a422015eb3a33、回帰試験コードは保持。main統合・公開判定は現行状態で管理。
 
 ## 25問チャレンジの現行仕様
 - 登録済み午前Ⅱから重複なし25問を抽選、要復習・未学習優先、習得済みの出題重みを抑える。
