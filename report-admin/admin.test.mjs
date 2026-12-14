@@ -114,3 +114,19 @@ test('effective count per confirmed issue and material version; split and merge 
  assert.equal((await detail()).effectiveCount,4);
  assert.equal(sql.prepare('SELECT count(*) n FROM reports').get().n,6);
 });
+
+test('retention preview excludes unresolved and recent reports; explicit guarded purge',async()=>{
+ const {sql,send,action}=fixture();
+ assert.equal((await send('/api/action',action('status',{status:'fixed'}))).status,200);
+ sql.prepare('UPDATE report_actions SET created_at=? WHERE report_id=?').run('2020-01-01T00:00:00.000Z',ids[0]);
+ assert.equal((await send('/api/action',action('status',{report_id:ids[1],status:'fixed'}))).status,200);
+ const d=await (await send('/api/retention')).json();assert.deepEqual(d.reports.map(r=>r.report_id),[ids[0]]);
+ const b={action:'purge_expired',report_ids:[ids[0]],confirm:'DELETE_EXPIRED'};
+ assert.equal((await send('/api/action',{...b,confirm:''})).status,400);
+ assert.equal((await send('/api/action',{...b,report_ids:[ids[0],ids[1]]})).status,409);
+ assert.equal(sql.prepare('SELECT count(*) n FROM reports').get().n,3);
+ assert.equal((await send('/api/action',b)).status,200);
+ assert.equal(sql.prepare('SELECT count(*) n FROM reports').get().n,2);
+ assert.equal(sql.prepare('SELECT count(*) n FROM report_actions WHERE report_id=?').get(ids[0]).n,0);
+ assert.equal((await send('/api/action',b)).status,409);
+});
