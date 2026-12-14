@@ -1,3 +1,4 @@
+import {learnedVersion,needsRevisionReview} from './qualifications/db/revision-learning.mjs';
 import {attachReportControl} from './qualifications/db/report-ui.mjs';
 import {prepareRelatedTermRegion,renderRelatedTermLinks} from './related-term-study-links.js?v=20261202group2';
 import {BATCH_SIZE,eligibleQuestions,weightedSample,roundSummary} from './am2-25-challenge-engine.mjs?v=20261125q1';
@@ -143,7 +144,7 @@ const show=(id,visible)=>{$(id).hidden=!visible};
 function recordAnswer(item,correct){
  const prev=progress[item.id]||{};
  const streak=correct?(answerSeen.has(item.id)?Number(prev.streak)||0:(Number(prev.streak)||0)+1):0;
- progress[item.id]={...prev,correct,level:correct?'learning':'review',attempts:(Number(prev.attempts)||0)+1,streak,updatedAt:new Date().toISOString()};
+ progress[item.id]={...prev,learnedVersion:learnedVersion('am2',item.id),correct,level:correct?'learning':'review',attempts:(Number(prev.attempts)||0)+1,streak,updatedAt:new Date().toISOString()};
  save();
  renderMetrics();
 }
