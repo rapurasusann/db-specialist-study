@@ -26,6 +26,7 @@
     '.glossary-term{display:inline;color:inherit;background:#e6f3ff;border:0;border-bottom:2px dotted #176b9e;padding:0 1px;min-height:0;min-width:0;vertical-align:baseline;display:inline;border-radius:2px;cursor:help;font:inherit;line-height:inherit;text-align:inherit}',
     '.glossary-term:hover,.glossary-term:focus-visible{background:#cde9ff;outline:2px solid #176b9e;outline-offset:2px}',
     '.glossary-tip{position:fixed;z-index:10000;max-width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:12px 14px;border-radius:9px;background:#172d42;color:#fff;font-size:14px;line-height:1.65;box-shadow:0 8px 26px #0004;pointer-events:none;white-space:normal}',
+    '.learning-assistance-off button.glossary-term{background:transparent;border:0;padding:0;outline:0;color:inherit;opacity:1;cursor:inherit;pointer-events:none;text-decoration:inherit}',
     '.glossary-tip[hidden]{display:none}'
   ].join('\n');
   document.head.append(style);
@@ -37,6 +38,28 @@
   tip.hidden = true;
   document.body.append(tip);
   let active = null;
+  const settingKey='db-study-learning-assistance-v1';
+  let enabled=true;
+  try{enabled=localStorage.getItem(settingKey)!=='off'}catch{}
+  const control=document.createElement('label');
+  control.style.cssText='display:inline-flex;align-items:center;gap:6px;white-space:nowrap';
+  const toggle=document.createElement('input');toggle.type='checkbox';toggle.id='learningAssistance';toggle.checked=enabled;
+  control.append(toggle,document.createTextNode(' 用語解説'));
+  document.getElementById('viewTerms').after(control);
+  function syncTokens(){
+    document.documentElement.classList.toggle('learning-assistance-off',!enabled);
+    for(const token of document.querySelectorAll('button.glossary-term')){
+      token.disabled=!enabled;
+      if(enabled)token.removeAttribute('tabindex');else token.tabIndex=-1;
+    }
+  }
+  toggle.addEventListener('change',()=>{
+    enabled=toggle.checked;close();syncTokens();
+    try{localStorage.setItem(settingKey,enabled?'on':'off')}catch{}
+  });
+  const settingsObserver=new MutationObserver(syncTokens);
+  settingsObserver.observe(document.body,{childList:true,subtree:true});
+  syncTokens();
 
   function close() {
     tip.hidden = true;
@@ -44,7 +67,7 @@
     active = null;
   }
   function show(button) {
-    if (!button || !button.isConnected) return;
+    if (!enabled || !button || !button.isConnected) return;
     if (active && active !== button) active.removeAttribute('aria-describedby');
     active = button;
     tip.textContent = button.dataset.glossaryDefinition;
