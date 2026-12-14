@@ -13,7 +13,7 @@ try{
  for(const [width,height] of [[1440,900],[1024,768],[390,844]]){
   const ctx=await browser.newContext({viewport:{width,height},hasTouch:width===390,serviceWorkers:'block'});
   await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
-  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>{errors.push(e.stack);console.error('PAGE_ERROR',e.stack)});
   await page.goto(origin+'/');try{await page.locator('#coverageRows').waitFor({state:'attached',timeout:10000});await page.locator('#viewDashboard').click();await page.locator('#coverageRows').waitFor({state:'visible',timeout:10000});}catch(e){console.error('INITIALIZATION',errors,await page.locator('body').innerText().then(s=>s.slice(0,1000)));throw e;}
   await page.locator('#viewStudy').click();
   assert.equal(await page.locator('#am2StudyProgress').count(),0);
