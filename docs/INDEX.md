@@ -7,6 +7,7 @@
 | [README](../README.md) | 入口 |
 | [プロジェクト憲章・スコープ](PROJECT_CHARTER.md) | 総合資格化の目的・範囲・工程・管理方針 |
 | [現行状態](CURRENT_STATUS.md) | 全体判定・進捗・再開入口 |
+| [共通・資格別要求仕様](REQUIREMENTS.md) | QS-P04要件・受入条件・段階公開（承認前案） |
 | [共通化分析](COMMONIZATION_ANALYSIS.md) | QS-P03分類・既存コード根拠・リスク |
 | [共通UI設計基準](UI_DESIGN_STANDARD.md) | UI設計原則・デザイントークン・監査・受入方針 |
 | [現行学習機能仕様](LEARNING_FEATURE_SPEC.md) | 学習機能の仕様・実装照合 |
