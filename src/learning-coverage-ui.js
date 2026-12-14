@@ -63,3 +63,14 @@ byId('randomStop').addEventListener('click',()=>{gradeIfCurrent();stop()});
 byId('viewDashboard').addEventListener('click',refresh);window.addEventListener('storage',refresh);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 refresh();
+
+/* Portal start: revalidate against the live legacy pool and current records. */
+window.DBStudyStartRecommendation=function(action){
+ const rows=states().filter(x=>x.group==='am2'||x.group==='term');
+ const rules={start:x=>!x.seen,review:x=>x.wrong,unseen:x=>!x.seen,learning:x=>x.seen&&!x.mastered&&!x.wrong,due:x=>x.due&&!x.wrong&&(x.mastered||!x.seen)};
+ if(!Object.hasOwn(rules,action))return false;
+ const xs=rows.filter(rules[action]);
+ if(!xs.length)return false;
+ for(let i=xs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[xs[i],xs[j]]=[xs[j],xs[i]];}
+ queue=xs.slice(0,action==='start'?10:20);position=0;show();return true;
+};
