@@ -180,7 +180,7 @@ test('R1 integrated intake to admin: retry, independent receipts, dedup, split a
  assert.equal((await action('status',{expected_group:group.group_id,status:'reviewing'})).status,200);
  assert.equal((await action('split',{expected_status:'reviewing',expected_group:group.group_id})).status,200);
  assert.equal(sql.prepare('SELECT count(*) n FROM reports').get().n,3);
- assert.equal(sql.prepare('SELECT count(*) n FROM report_actions').get().n,3);
+ assert.deepEqual(sql.prepare('SELECT action,COUNT(*) n FROM report_actions GROUP BY action ORDER BY action').all().map(x=>[x.action,x.n]),[['group',1],['group_target_guard',1],['split',1],['status',1]]);
  assert.equal((await detail()).report.detail,'fixture report');
  sql.close();
 });
