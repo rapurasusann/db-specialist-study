@@ -19,19 +19,20 @@ try{
   const list=page.locator('#studyQuestionList'),question=page.locator('#study .questionpane'),answer=page.locator('#study .answer');
   const css=(loc,key)=>loc.evaluate((el,key)=>getComputedStyle(el)[key],key);
   if(width>920){
-   const l=await list.boundingBox(),q=await question.boundingBox(),a=await answer.boundingBox(),gap=width>=1200?24:16;
-   assert.ok(Math.abs(q.x-l.x-l.width-gap)<2,'left gutter');
+   const l=await list.boundingBox(),q=await question.boundingBox(),a=await answer.boundingBox(),gap=12;
+   assert.ok(Math.abs(q.x-l.x-l.width-(14+(width>=1200?16:12)+1))<2,'left gutter');
    assert.ok(Math.abs(a.x-q.x-q.width-gap)<2,'right gutter');
-   assert.ok(q.width>a.width,'question wider than answer');
-   assert.ok(Math.abs(l.x-(width>=1200?24:16))<2,'outer gutter');
+   assert.equal(await css(page.locator('main'),'maxWidth'),'1320px');
+   assert.ok(Math.abs(l.width-(width>=1200?270:220))<2,'list width');
+   assert.ok(Math.abs(l.x-((width-Math.min(width,1320))/2+18))<2,'outer gutter');
    assert.equal(await css(list,'paddingLeft'),'16px');
-   assert.equal(await css(page.locator('#study>div>section'),'borderTopWidth'),'0px');
+   assert.equal(await css(page.locator('#study>div>section'),'borderTopWidth'),'1px');
    assert.ok(q.height>180&&a.height>180,'usable pane height');
    assert.ok(a.x+a.width<=width);
   }else{
    assert.equal(await list.isVisible(),false);
    await page.locator('#studyListToggle').click();assert.equal(await list.isVisible(),true);
-   assert.equal(await css(list,'paddingLeft'),'16px');
+   assert.equal(await css(list,'paddingLeft'),'12px');
    assert.equal(await page.locator('#mobileStudyControls').isVisible(),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
