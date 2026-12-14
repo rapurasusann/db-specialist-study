@@ -1,3 +1,4 @@
+import {attachReportControl} from './qualifications/db/report-ui.mjs';
 import {termQuestions} from './term-understanding-questions.js?v=20261125reading1';
 // Isolated vocabulary practice: never read or modify legacy question progress.
 import {termGroups} from './term-learning-groups.js?v=20261202group2';
@@ -56,6 +57,7 @@ function updateProgress(){
 function render(){
  const questions=subset();if(index<0||index>=questions.length)index=0;
  const q=current();answered=false;updateProgress();
+ attachReportControl($('termPrompt'),'term',q.id,q.term);
  const visible=filtered(),at=visible.indexOf(q);
  $('termPosition').textContent=(activeGroup?activeGroup.label:category)+' '+(index+1)+' / '+questions.length+'問'+(at>=0&&$('termFilter').value!=='all'?'（絞り込み '+(at+1)+' / '+visible.length+'）':'');
  const used=new Set();renderText($('termPrompt'),q.term+'の説明として正しいのは次のうちどれでしょうか？',used,q.term);
