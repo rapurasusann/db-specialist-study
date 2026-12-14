@@ -1,10 +1,9 @@
-# セキュリティ方針（v12）
-
-- GitHub Pages は教材と JavaScript を一般公開します。学習記録は現在端末の localStorage にのみ保存されます。
-- `cloud-config.js` の同期先は未設定です。CSP の `connect-src 'self'` により追加の外部 API 通信は禁止しています。将来同期を実装する場合は接続先、トークン保護、RLS を確認して CSP を更新してください。
-- CSP は既存インラインスクリプト2個の SHA-256 を固定し、それ以外のインラインスクリプトの実行を拒否します。ただし、GitHub書込権限を奪われた攻撃者はCSP自体も変更できるため、アカウントのMFA・branch protection が必須です。
-- 年度JSONのURL検証とバックアップ内の年度定義検証を強化しました。インポートデータは信頼できる来源のみ利用してください。
-- GitHubのSettings > Branches/Rulesets でmainへの直接push制限とPR承認を設定してください。個人リポジトリのプランによっては利用できない制約があります。
-- GitHubの2FA/パスキーを有効にし、使用していないトークンの権限を取り消してください。
-- リモート同期を設定するまでは、端末ごとに履歴が分離します。定期的にバックアップしてください。
-- 今回は構文・静的検査のみ。ブラウザE2E、GitHub設定の保護強度、依存先の継続監視は未完了です。
+# セキュリティ方針（R1・2026-12-14）
+- GitHub Pages は教材と JavaScript を一般公開する。学習履歴はブラウザ内に保存し、CS-03同期は停止を維持する。
+- 報告機能のみ Cloudflare Workers / D1 / Access / Turnstile を利用する。学習画面のCSPは受付APIとTurnstileの必要なoriginに限定し、既存インラインSHA-256を維持。通常学習時にTurnstileを読み込まない。
+- 受付APIは対象教材・版・入力・Origin・Turnstile・短期IPレート制限を検証し、再送の二重登録を防止する。Originは認証の代替ではない。報告用IDはHMAC変換値のみD1に保存し、IPは報告DBに保存しない。
+- 管理Workerは別origin、AccessとJWT署名/issuer/audience/期限/許可subjectの検証を併用。更新はOrigin検証、prepared statements、競合検出、監査記録を利用。preview無効、未認証root/APIの302と本人一覧取得は実環境確認済み。管理者MFAは未設定で公開判定の残条件。
+- 秘密鍵・管理者識別子・報告原文は公開リポジトリに置かない。GitHubアカウントのMFA・branch protection、最小権限・不要トークンの失効を維持する（個別設定の確認状況は工程台帳参照）。
+- 年度JSONのURL・バックアップ形式を検証する。信頼できるデータのみインポートする。
+- 利用者向け通知は [プライバシー通知](privacy.html)。報告の保存期間は対応完了後1年を目安とする。非公開問い合わせ窓口・実バックアップ復元・国外処理に関する必要な確認は未完了。
+- 試験は原則自動。実環境と隔離試験の証拠を区別する。正式な進捗・未確認事項は [CURRENT_STATUS](docs/CURRENT_STATUS.md) を正本とする。
