@@ -11,6 +11,9 @@
    line.textContent='学習済み '+n+' / '+ys.length+'問（'+percent(n,ys.length)+'%）';
   }
  }
+ function clearFallback(){const topic=document.getElementById('topic');if(topic?.textContent==='原本の開始ページに自動移動')topic.textContent=''}
+ const oldStudy=renderStudy;renderStudy=function(){const result=oldStudy.apply(this,arguments);clearFallback();return result};
+ clearFallback();
  const old=renderQuestions;renderQuestions=function(){const result=old.apply(this,arguments);refresh();return result};
  document.addEventListener('DOMContentLoaded',refresh,{once:true});
 })();
