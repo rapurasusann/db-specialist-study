@@ -1,0 +1,45 @@
+import {anonymousId,CATEGORIES,reportPayload,sendReport} from './report-client.mjs';
+
+// Verification is supplied by the host only when real configuration is available.
+export function createReportDialog({document:doc=globalThis.document,storage,endpoint,verify,send=sendReport,random=()=>crypto.randomUUID()}={}){
+ const dialog=doc.createElement('dialog');
+ const form=doc.createElement('form');
+ const title=doc.createElement('h2');title.textContent='問題を報告';
+ const target=doc.createElement('p');
+ const category=doc.createElement('select');
+ for(const [value,label] of Object.entries(CATEGORIES)){const option=doc.createElement('option');option.value=value;option.textContent=label;category.append(option);}
+ const detail=doc.createElement('textarea');detail.required=true;detail.maxLength=2000;detail.rows=5;
+ const label=(name,field)=>{const el=doc.createElement('label');el.append(doc.createTextNode(name+' '),field);return el;};
+ const note=doc.createElement('p');note.textContent='個人情報は入力しないでください。匿名利用者IDと問題・報告内容を送信します。';
+ const verification=doc.createElement('div');
+ const status=doc.createElement('p');status.setAttribute('role','status');
+ const submit=doc.createElement('button');submit.type='submit';submit.textContent='送信';
+ const close=doc.createElement('button');close.type='button';close.textContent='閉じる';
+ form.append(title,target,label('分類',category),label('詳細',detail),note,verification,status,submit,close);dialog.append(form);doc.body.append(dialog);
+ let current,pending,busy=false,completed=false,reporter;
+ const configured=()=>{try{const u=new URL(endpoint);return u.protocol==='https:'&&u.pathname==='/api/reports'&&!u.username&&!u.password&&!u.search&&!u.hash&&typeof verify==='function';}catch{return false;}};
+ const refresh=()=>{submit.disabled=busy||completed||!configured();category.disabled=detail.disabled=close.disabled=busy;};
+ close.addEventListener('click',()=>{if(!busy)dialog.close();});
+ dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();if(busy||completed||!current||!configured()||!detail.value.trim())return;
+  busy=true;refresh();status.textContent='送信中…';
+  try{
+   reporter ||= anonymousId(storage,random);
+   const fingerprint=JSON.stringify([current.ref,current.version,category.value,detail.value.trim(),reporter.id]);
+   if(!pending||pending.fingerprint!==fingerprint)pending={fingerprint,id:random()};
+   const token=await verify(verification);
+   const payload=reportPayload(current.ref,current.version,category.value,detail.value,reporter.id,pending.id,token);
+   const id=await send(endpoint,payload);
+   completed=true;status.textContent='受付完了：'+id;detail.value='';pending=undefined;
+  }catch{status.textContent='報告を送信できませんでした。入力内容を保持しています。再度お試しください。';}
+  finally{busy=false;refresh();}
+ });
+ return {dialog,open(ref,version,labelText){
+  if(busy||dialog.open)return false;
+  const same=current&&JSON.stringify([current.ref,current.version])===JSON.stringify([ref,version]);
+  if(!same||completed){detail.value='';category.selectedIndex=0;pending=undefined;}
+  current={ref,version};completed=false;target.textContent=labelText+'（'+version+'）';
+  status.textContent=configured()?'':'現在、問題報告の受付は利用できません。';refresh();dialog.showModal();return true;
+ }};
+}

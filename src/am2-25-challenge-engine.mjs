@@ -1,3 +1,4 @@
+import {needsRevisionReview} from './qualifications/db/revision-learning.mjs';
 /* Weighted draw and results for the 25-question past-exam challenge.
  * Pure functions; never mutate existing progress or question data.
  */
@@ -24,14 +25,15 @@ export function studyWeight(record={}){
  if(record.level==='learning')return 4;
  return 6;
 }
-export function weightedSample(pool,progress,size=BATCH_SIZE,avoid=[],random=Math.random){
+export function weightedSample(pool,progress,size=BATCH_SIZE,avoid=[],random=Math.random,revisionDue=(q,r)=>needsRevisionReview('am2',q.id,r)){
  const excluded=new Set(avoid);
  const distinct=[...new Map(pool.map(q=>[q.id,q])).values()];
  // Prefer unseen questions between batches; relax that constraint only if necessary.
  const fresh=distinct.filter(q=>!excluded.has(q.id));
  const candidates=fresh.length>=size?fresh:distinct;
  const scored=candidates.map(q=>{
-  const w=studyWeight(progress[q.id]||{});
+  const record=progress[q.id]||{};
+  const w=revisionDue(q,record)?28:studyWeight(record);
   const u=Math.max(Number.MIN_VALUE,Math.min(1-Number.EPSILON,random()));
   return {q,key:-Math.log(u)/w};
  });

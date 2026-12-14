@@ -1,3 +1,4 @@
+import {learnedVersion,needsRevisionReview} from './revision-learning.mjs';
 import {catalog,builtInYears} from './catalog.mjs';
 import {dbQuestionRef,readDbSnapshot} from './history.mjs';
 const filters=['all','available','unseen','review','learning','mastered'];
@@ -29,9 +30,9 @@ export function buildStates(snapshot,now=Date.now()){
  const rows=[];
  for(const y of Object.keys(builtInYears))for(let n=1;n<=builtInYears[y].am2;n++){
   const id=y+':am2:'+n;
-  rows.push({questionRef:dbQuestionRef('am2',id),...deriveState('am2',own(snapshot.past.value??{},id),now)});
+  rows.push({questionRef:dbQuestionRef('am2',id),...deriveState('am2',own(snapshot.past.value??{},id),now),revisionDue:needsRevisionReview('am2',id,own(snapshot.past.value??{},id))});
  }
- for(const q of catalog.terms)rows.push({questionRef:dbQuestionRef('term',q.id),...deriveState('term',own(snapshot.term.value??{},q.id),now)});
+ for(const q of catalog.terms)rows.push({questionRef:dbQuestionRef('term',q.id),...deriveState('term',own(snapshot.term.value??{},q.id),now),revisionDue:needsRevisionReview('term',q.id,own(snapshot.term.value??{},q.id))});
  return {status:'ok',rows};
 }
 export function summarize(rows){
@@ -41,7 +42,7 @@ export function summarize(rows){
  });
 }
 export function candidates(rows,action){
- const predicates={start:x=>!x.seen,review:x=>x.wrong,unseen:x=>!x.seen,learning:x=>x.seen&&!x.mastered&&!x.wrong,due:x=>x.due,challenge:x=>x.questionRef.materialId==='am2'};
+ const predicates={start:x=>!x.seen,review:x=>x.wrong||x.revisionDue,unseen:x=>!x.seen,learning:x=>x.seen&&!x.mastered&&!x.wrong,due:x=>x.due,challenge:x=>x.questionRef.materialId==='am2'};
  return Object.hasOwn(predicates,action)?rows.filter(predicates[action]):[];
 }
 export function getLearningActions(rows){
