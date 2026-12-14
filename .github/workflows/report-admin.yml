@@ -4,6 +4,7 @@ on:
     paths:
       - 'report-admin/**'
       - 'report-worker/schema.sql'
+      - 'docs/REPORT_RECOVERY_RUNBOOK.md'
       - '.github/workflows/report-admin.yml'
 permissions:
   contents: read

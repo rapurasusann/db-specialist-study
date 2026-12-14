@@ -4,6 +4,7 @@ on:
     paths:
       - 'report-worker/**'
       - 'src/qualifications/db/catalog.mjs'
+      - 'docs/REPORT_RECOVERY_RUNBOOK.md'
       - '.github/workflows/report-intake.yml'
 permissions:
   contents: read

@@ -132,3 +132,9 @@
 - Google Search ConsoleのURLプレフィックス所有権確認に成功。Google指定HTMLファイル `googlec176d785e3deaa12.html` を公開ルートに配置し、PR #171でmain統合。Pages deployment run 49338076394 SUCCESS。確認ファイルは削除しない。
 - 公開HTMLページ（トップ、資格学習ホーム、プライバシー通知）を対象に `sitemap.xml`、サイトマップURLを記載した `robots.txt` を追加。PR #172でmain統合。Qualification portal run 49339564936 SUCCESS、Pages deployment run 49339918887 SUCCESS。ユーザー提供画面でSearch Consoleの「サイトマップを送信しました」を確認。
 - Googleのページデータ処理・インデックス状況は未確定。Search Consoleの初期設定作業は完了扱いとし、検索表示状況の確認は運営フェーズへ回す。
+
+## R1-F04 復旧・切戻し受入の差分整理（2026-12-15）
+- [復旧運用正本](REPORT_RECOVERY_RUNBOOK.md)に受入マトリクスを追加。P06-05で既に合格している学習履歴バックアップ/復元（新旧形式、許可キー検証、部分書込ロールバック、退避、再開位置保持）は証拠を再利用し、同じ試験を不要に繰り返さない。
+- 報告D1はTime Travelの一般仕様と手順のみ確認済み。対象DBのbookmark/SQL export、隔離D1への復元、復元後のスキーマ・許可リスト・受付/管理整合確認は未実施。定期バックアップ未設定。本番破壊的復元は実施しない。
+- Pages/Worker切戻しは手順整理済みだが、本番切戻し訓練・Worker旧versionとD1スキーマの互換性確認は未実施。R1-F04未完了。
+- 3つの関連CI（Qualification core、Report intake、Report admin）が復旧Runbook変更時にも自動実行されるようpath triggerを追加。PRで既存試験を自動実行する。Cloudflare実機への接続機能はなく、実D1確認は別途必要。
