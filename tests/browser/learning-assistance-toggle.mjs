@@ -1,0 +1,50 @@
+import {chromium} from 'playwright';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import assert from 'node:assert/strict';
+const root=process.cwd();
+const server=createServer(async(req,res)=>{try{const p=resolve(root,decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/+/, '')||'index.html');if(!p.startsWith(root+sep))throw Error('outside root');const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json'};res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream'});res.end(await readFile(p))}catch{res.end()}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const origin='http://127.0.0.1:'+server.address().port;
+let browser;
+try{
+ browser=await chromium.launch({headless:true});
+ for(const width of [1440,390]){
+  const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width===390,serviceWorkers:'block'});
+  await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(origin+'/');await page.locator('#coverageRows').waitFor({state:'visible'});
+  await page.locator('#viewStudy').click();
+  const toggle=page.locator('#learningAssistance'),tip=page.locator('#glossary-tooltip');
+  assert.equal(await toggle.isChecked(),true);
+  const token=page.locator('#questionText .glossary-term').first();
+  await token.waitFor({state:'visible'});
+  if(width===390)await token.tap();else await token.hover();
+  assert.equal(await tip.isVisible(),true);
+  const original=await page.locator('#questionText').innerText();
+  const row=page.locator('#questionText .optionText').first();await row.click({position:{x:3,y:3}});
+  assert.equal(await row.getAttribute('aria-pressed'),'true');
+  if(width===390)await page.locator('[data-mobile-choice="ア"]').click();else await page.locator('#choices input[value="ア"]').check();
+  await toggle.uncheck();
+  assert.equal(await tip.isVisible(),false);assert.equal(await token.isDisabled(),true);
+  assert.equal(await page.locator('#questionText').innerText(),original);
+  assert.equal(await row.getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('#choices input[value="ア"]').isChecked(),true);
+  assert.equal(await token.evaluate(e=>getComputedStyle(e).pointerEvents),'none');
+  await toggle.check();assert.equal(await token.isEnabled(),true);
+  if(width===390)await token.tap();else await token.hover();
+  assert.equal(await tip.isVisible(),true);
+  await toggle.uncheck();
+  await page.locator('#viewQuiz25').click();
+  await page.locator('#quiz25Title').waitFor({state:'visible'});
+  assert.equal(await page.locator('#quiz25Screen .glossary-term:not(:disabled)').count(),0);
+  await page.locator('#viewTerms').click();await page.locator('#termPractice').waitFor({state:'visible'});
+  assert.equal(await page.locator('#termPractice .glossary-term:not(:disabled)').count(),0);
+  await page.reload();await page.locator('#coverageRows').waitFor({state:'visible'});
+  assert.equal(await toggle.isChecked(),false);
+  await page.locator('#viewStudy').click();assert.equal(await page.locator('#questionText .glossary-term:not(:disabled)').count(),0);
+  await toggle.check();assert.equal(await page.evaluate(()=>localStorage.getItem('db-study-learning-assistance-v1')),'on');
+  assert.deepEqual(errors,[]);console.log('LEARNING_ASSISTANCE_PASS width='+width);await ctx.close();
+ }
+}finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
