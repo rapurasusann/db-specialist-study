@@ -18,7 +18,6 @@
  #study>aside>section{padding:16px}
  #study>div>section{padding:16px;background:var(--study-surface);border:1px solid var(--study-border);border-radius:var(--study-radius)}
  #study>div>section>.toolbar{margin-bottom:8px}
- #study #am2StudyProgress{margin:4px 0 12px;padding:10px}
  #study .exam{grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr);gap:12px}
  #study .questionpane>.pdfbar{padding:10px;background:#f1f5f9}
  #study .questionText{padding:18px}
@@ -38,5 +37,4 @@
  body:has(#study:not(.hide))>main>section:first-child{padding-block:8px;margin-bottom:8px}
  body:has(#study:not(.hide))>main>.metrics{margin-bottom:8px}
  body:has(#study:not(.hide))>main>.metrics .metric{padding-block:5px}
- #study #am2StudyProgress{padding:5px;margin-bottom:6px}
 }

@@ -17,7 +17,6 @@
  #study>div>section{height:100%;min-height:0;display:flex;flex-direction:column;margin:0;padding:10px}
  #study>div>section>.toolbar{flex:none}
  #study #currentTitle{margin:0}
- #study #am2StudyProgress{flex:none;margin:4px 0 6px;padding:5px}
  #study .exam{flex:1;min-height:0;grid-template-columns:minmax(0,1.65fr) minmax(245px,1fr);gap:8px;margin:0}
  #study .questionpane,#study .answer{min-height:0;min-width:0;height:100%;overflow:auto;overscroll-behavior:contain}
  #study .questionpane{display:block}

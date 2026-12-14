@@ -13,9 +13,13 @@ try{
  for(const [width,height] of [[1440,900],[1024,768],[390,844]]){
   const ctx=await browser.newContext({viewport:{width,height},hasTouch:width===390,serviceWorkers:'block'});
   await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
-  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(origin+'/');await page.locator('#coverageRows').waitFor({state:'visible'});
+  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>{errors.push(e.stack);console.error('PAGE_ERROR',e.stack)});
+  await page.goto(origin+'/');try{await page.locator('#coverageRows').waitFor({state:'attached',timeout:10000});await page.locator('#viewDashboard').click();await page.locator('#coverageRows').waitFor({state:'visible',timeout:10000});}catch(e){console.error('INITIALIZATION',errors,await page.locator('body').innerText().then(s=>s.slice(0,1000)));throw e;}
   await page.locator('#viewStudy').click();
+  assert.equal(await page.locator('#am2StudyProgress').count(),0);
+  assert.ok(await page.locator('#currentTitle').isVisible());
+  assert.ok(!(await page.locator('#topic').textContent()).includes('原本の開始ページに自動移動'));
+  assert.ok(await page.locator('#questions .am2YearProgress').count()>0);
   const list=page.locator('#studyQuestionList'),question=page.locator('#study .questionpane'),answer=page.locator('#study .answer');
   const css=(loc,key)=>loc.evaluate((el,key)=>getComputedStyle(el)[key],key);
   if(width>920){
@@ -36,6 +40,8 @@ try{
    assert.equal(await page.locator('#mobileStudyControls').isVisible(),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
+  await page.locator('#viewDashboard').click();
+  assert.ok(await page.locator('#coverageRows').isVisible());
   assert.deepEqual(errors,[]);console.log('VISUAL_SPACING_PASS '+width+'x'+height);await ctx.close();
  }
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
