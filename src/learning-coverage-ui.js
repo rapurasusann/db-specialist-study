@@ -1,3 +1,4 @@
+import {learnedVersion,needsRevisionReview} from './qualifications/db/revision-learning.mjs';
 import {termQuestions} from './term-understanding-questions.js?v=20261125reading1';
 import {stepQuestions} from './afternoon-step-up-questions.js?v=20261124ex1';
 import './term-understanding-ui.js?v=20261214resume1';
@@ -23,7 +24,8 @@ function state(item,records){
  // Explicit AM2 self-assessment takes precedence over an older graded answer.
  const wrong=seen&&(am?(r.level==='review'||(r.level!=='mastered'&&r.correct===false)):term?r.correct===false:r.status==='review');
  const stamp=Date.parse(r.updatedAt||'');
- return {...item,seen,mastered,wrong,due:seen&&(!Number.isFinite(stamp)||Date.now()-stamp>=7*day)};
+ const revisionDue=needsRevisionReview(item.group,item.id,r);
+ return {...item,seen,mastered,wrong,revisionDue,due:seen&&(!Number.isFinite(stamp)||Date.now()-stamp>=7*day)};
 }
 function states(){const records={am2:progress,term:readRecords('db-study-terms-v1'),step:readRecords('db-study-step-up-v1')};return items().map(x=>state(x,records));}
 window.DBStudyAM2Coverage=()=>states().filter(x=>x.group==='am2');
@@ -33,7 +35,7 @@ let counted=false,answerSeen=false;
 const oldRenderStudy=renderStudy;
 renderStudy=function(){counted=false;answerSeen=false;return oldRenderStudy.apply(this,arguments)};
 const oldPut=put;
-put=function(update){if(update.seenAnswer===true)answerSeen=true;if(courseId==='am2'&&typeof update.correct==='boolean'&&Object.hasOwn(update,'attempts')){
+put=function(update){if(typeof update.correct==='boolean'&&Object.hasOwn(update,'attempts'))update={...update,learnedVersion:learnedVersion(courseId,year+':'+courseId+':'+number)};if(update.seenAnswer===true)answerSeen=true;if(courseId==='am2'&&typeof update.correct==='boolean'&&Object.hasOwn(update,'attempts')){
  const prev=rec();update={...update,streak:update.correct?(answerSeen?(Number(prev.streak)||0):counted?(prev.correct===true?Number(prev.streak)||0:0):(Number(prev.streak)||0)+1):0};counted=true;
  }return oldPut.call(this,update)};
 const box=document.createElement('div');box.id='learningOverview';box.innerHTML='<h2>学習網羅率・定着率</h2><p class="muted">2016～2025年度の午前Ⅱ・用語理解'+(AFTERNOON_LEARNING_ENABLED?'・ステップアップ':'')+'を集計。網羅率は解答・自己評価済みの割合。定着率は習得済み（午前Ⅱは自己評価または連続2回正解、用語は連続2回正解'+(AFTERNOON_LEARNING_ENABLED?'、記述は自己評価':'')+'）の割合です。旧履歴の連続正解数は不明として扱います。実際の記憶定着を保証する指標ではありません。</p><div id="coverageRows" style="display:grid;gap:12px"></div><h2 style="margin-top:22px">ランダム学習</h2><p class="muted">選んだ範囲から重複なしで出題し、既存の学習画面に移動します。</p><div class="toolbar" id="randomGroups"></div><div class="toolbar separate"><label>出題方法 <select id="randomMode"><option value="weak">学習が必要な問題を優先</option><option value="unseen">未学習のみ</option><option value="wrong">不正解・要復習のみ</option><option value="review">定着確認（7日以上・日付不明）</option><option value="all">完全ランダム</option></select></label><label>問題数 <select id="randomCount"><option>10</option><option selected>20</option><option>50</option></select></label><button type="button" id="randomStart" class="primary">学習開始</button></div><p id="randomMessage" role="status" class="muted"></p>';
@@ -49,11 +51,11 @@ function open(item){if(item.group==='am2'){year=item.y;courseId='am2';number=ite
 function show(){const item=queue[position];if(!item)return;queueBar.hidden=false;byId('randomPosition').textContent='ランダム学習 '+(position+1)+' / '+queue.length;byId('randomTarget').textContent=item.label+'（既存の学習画面で解答してください）';byId('randomBack').disabled=position===0;byId('randomNext').textContent=position===queue.length-1?'学習終了':'次のランダム問題';if(!open(item)){byId('randomTarget').textContent='問題を開けませんでした。次へ進んでください。'}queueBar.scrollIntoView({block:'nearest'});}
 function stop(){queue=[];position=0;queueBar.hidden=true;byId('viewDashboard').click();refresh();}
 byId('randomStart').addEventListener('click',()=>{const selected=new Set([...byId('randomGroups').querySelectorAll('input:checked')].map(x=>x.value));const mode=byId('randomMode').value;let xs=states().filter(x=>selected.has(x.group));
- if(mode==='unseen')xs=xs.filter(x=>!x.seen);if(mode==='wrong')xs=xs.filter(x=>x.wrong);if(mode==='review')xs=xs.filter(x=>x.due);if(mode==='weak')xs=xs.filter(x=>!x.mastered||x.due||x.wrong);
+ if(mode==='unseen')xs=xs.filter(x=>!x.seen);if(mode==='wrong')xs=xs.filter(x=>x.wrong);if(mode==='review')xs=xs.filter(x=>x.due);if(mode==='weak')xs=xs.filter(x=>x.revisionDue||!x.mastered||x.due||x.wrong);
  if(!xs.length){byId('randomMessage').textContent='対象の問題がありません。出題範囲や方法を変更してください。';return}
  // Random order within priority groups, with no repeated item in a session.
  for(let i=xs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[xs[i],xs[j]]=[xs[j],xs[i]]}
- if(mode==='weak'){const priority=x=>x.wrong?0:!x.seen?1:!x.mastered?2:3;xs.sort((a,b)=>priority(a)-priority(b));}
+ if(mode==='weak'){const priority=x=>x.revisionDue?-1:x.wrong?0:!x.seen?1:!x.mastered?2:3;xs.sort((a,b)=>priority(a)-priority(b));}
  queue=xs.slice(0,Number(byId('randomCount').value));position=0;byId('randomMessage').textContent=queue.length+'問を選びました。';show();
 });
 function gradeIfCurrent(){const item=queue[position];if(item?.group==='am2'&&year===item.y&&courseId==='am2'&&number===item.n&&!byId('study').classList.contains('hide'))gradeCurrentAnswer();}
@@ -67,7 +69,7 @@ refresh();
 /* Portal start: revalidate against the live legacy pool and current records. */
 window.DBStudyStartRecommendation=function(action){
  const rows=states().filter(x=>x.group==='am2'||x.group==='term');
- const rules={start:x=>!x.seen,review:x=>x.wrong,unseen:x=>!x.seen,learning:x=>x.seen&&!x.mastered&&!x.wrong,due:x=>x.due&&!x.wrong&&(x.mastered||!x.seen)};
+ const rules={start:x=>!x.seen,review:x=>x.wrong||x.revisionDue,unseen:x=>!x.seen,learning:x=>x.seen&&!x.mastered&&!x.wrong,due:x=>x.due&&!x.wrong&&(x.mastered||!x.seen)};
  if(!Object.hasOwn(rules,action))return false;
  const xs=rows.filter(rules[action]);
  if(!xs.length)return false;
