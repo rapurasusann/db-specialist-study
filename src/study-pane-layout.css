@@ -11,8 +11,9 @@
  body:has(#study:not(.hide))>main>.metrics .metric strong{font-size:1rem;margin-top:0}
  body:has(#study:not(.hide))>main>.foot{display:none}
  #study{flex:1;min-height:0;grid-template-columns:minmax(190px,250px) minmax(0,1fr);gap:8px}
+ #study #courses{min-height:100px}
  #study>aside,#study>div{min-width:0;min-height:0}
- #study>aside>section{height:100%;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:10px}
+ #study>aside>section{height:100%;overflow-anchor:none;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:10px}
  #study>div>section{height:100%;min-height:0;display:flex;flex-direction:column;margin:0;padding:10px}
  #study>div>section>.toolbar{flex:none}
  #study #currentTitle{margin:0}
