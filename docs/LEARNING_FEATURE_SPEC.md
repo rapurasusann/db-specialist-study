@@ -25,6 +25,7 @@
 - PC1440px・スマホ390px ChromiumでUI-05差分・UI-01回帰PASS。第1回は午前Ⅰ未収録年度での試験操作によりFAIL、第2回は試験コードのみ修正して両幅PASS。対象 4e956b6ae03f512a0a2163fd56b67c370547c218、[実行証拠](https://github.com/rapurasusann/db-specialist-study/actions/runs/49200741798)。一時workflow削除 b70eff006acbb546858b734cba9618cb54bb0ba6。公開確認は現行状態で管理。
 
 ## UI-06 午前Ⅱ学習進捗表示（2026-12-14）
+現行仕様の変更（PR #112、main 05a5ec8fcd880a0b6e74ffd01624299a729fb5e1）：ユーザー指示により通常過去問上部の全年度位置・絞り込み内位置・進捗パネル・自動移動補足は削除。年度別一覧進捗、学習状況画面、履歴、集計は維持。以下は変更前の実装・受入履歴。
 - 全年度・絞り込み内の現在位置と学習実績を区別。網羅率・定着率は既存ダッシュボード集計を再利用し、学習状態別件数・割合と年度別学習済み件数を表示。詳細は折りたたみ可能、採点直後に更新する。既存採点・履歴キー・集計定義は変更しない。
 - 第1回試験は単語理解画面の二重生成によりFAIL。HTMLのmodulepreload・script・間接importの参照URLを同一化し、第2回はPC1440px・スマホ390pxでUI-06およびUI-05回帰PASS。対象 9b10b9c2f60065352eac01dcb196a61efcb8a743、[実行証拠](https://github.com/rapurasusann/db-specialist-study/actions/runs/49202165187)。一時workflow削除 deb1a2d9149da43b5d51f54f36d6ecdac9e0869e。公開確認は現行状態で管理。
 
