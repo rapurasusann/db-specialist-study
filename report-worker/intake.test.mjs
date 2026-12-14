@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {handle} from './intake.mjs';
 const origin='https://rapurasusann.github.io';
-const body={questionRef:{qualificationId:'db-specialist',materialId:'am2',questionId:'2025:am2:15'},category:'explanation',detail:'解説の確認をお願いします。',request_id:'a0000000-0000-4000-8000-000000000001',reporter_id:'b0000000-0000-4000-8000-000000000001',token:'test-only'};
+const body={questionRef:{qualificationId:'db-specialist',materialId:'am2',questionId:'2025:am2:15'},material_version:'v1',category:'explanation',detail:'解説の確認をお願いします。',request_id:'a0000000-0000-4000-8000-000000000001',reporter_id:'b0000000-0000-4000-8000-000000000001',token:'test-only'};
 function fixture(){
  const sql=new DatabaseSync(':memory:');
  sql.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
@@ -18,6 +18,7 @@ function fixture(){
 test('allowlist contains 350 public questions, no stopped or imported material',()=>{
  const {sql}=fixture();assert.equal(sql.prepare('SELECT count(*) n FROM reportable_questions WHERE accepting=1').get().n,350);
  assert.equal(sql.prepare("SELECT count(*) n FROM reportable_questions WHERE material_id LIKE 'pm%'").get().n,0);
+ assert.equal(sql.prepare("SELECT count(*) n FROM reportable_questions WHERE accepting=1 AND material_version='v1'").get().n,350);
 });
 test('receipt, retry, conflict, independent receipts, default status',async()=>{
  const {sql,send}=fixture();
