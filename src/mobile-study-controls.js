@@ -23,8 +23,8 @@
     }
     $('mobileStudyGrade').hidden=written;
     $('mobileStudySolution').textContent=showAnswer?'解答を閉じる':'解答を見る';
-    $('mobileStudyPrev').disabled=number===1;
-    $('mobileStudyNext').disabled=number===course().count;
+    $('mobileStudyPrev').disabled=!window.DBStudyCanNavigate(-1);
+    $('mobileStudyNext').disabled=!window.DBStudyCanNavigate(1);
     const previous=$('gradeResult').textContent.trim();
     status.textContent=written?'記述解答・理解度は従来の解答欄から入力できます。':
       (sessionGradedSelection===sessionSelected && sessionSelected
@@ -53,15 +53,16 @@
   }
   $('mobileStudyGrade').addEventListener('click',()=>{$('grade').click();refresh()});
   $('mobileStudyPrev').addEventListener('click',()=>{
-    const before=number;$('previous').click();refresh();if(number!==before)questionTop();
+    const before=year+':'+number;$('previous').click();refresh();if(year+':'+number!==before)questionTop();
   });
   $('mobileStudyNext').addEventListener('click',()=>{
-    const before=number;$('next').click();refresh();if(number!==before)questionTop();
+    const before=year+':'+number;$('next').click();refresh();if(year+':'+number!==before)questionTop();
   });
   $('mobileStudySolution').addEventListener('click',()=>{
     $('reveal').click();refresh();
     if(showAnswer && smallScreen())$('solution').scrollIntoView({behavior:'instant',block:'start'});
   });
+  $('filter').addEventListener('change',refresh);
   window.addEventListener('resize',refresh);
   refresh();
 })();
