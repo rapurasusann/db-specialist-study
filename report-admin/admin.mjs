@@ -35,6 +35,14 @@ export async function handle(req,env,{auth=authenticate}={}){
     const result=await stmt(db,"SELECT r.*, (SELECT count(*) FROM reports q WHERE q.qualification_id=r.qualification_id AND q.material_id=r.material_id AND q.question_id=r.question_id) AS question_count, CASE WHEN r.group_id IS NULL THEN 1 ELSE (SELECT count(*) FROM reports g WHERE g.group_id=r.group_id) END AS group_count FROM reports r "+(where.length?'WHERE '+where.join(' AND '):'')+' ORDER BY '+order+' LIMIT 51 OFFSET ?',...args,(page-1)*50).all();
     return reply(200,{reports:result.results.slice(0,50),hasMore:result.results.length>50,page});
    }
+   if(path==='/api/export'){
+    const result=await stmt(db,'SELECT report_id,qualification_id,material_id,question_id,material_version,category,detail,received_at,status,group_id FROM reports ORDER BY received_at,report_id LIMIT 10001').all();
+    if(result.results.length>10000)return reply(413,{error:'export_limit'});
+    const groups=await stmt(db,'SELECT * FROM issue_groups LIMIT 10001').all();
+    const actions=await stmt(db,'SELECT * FROM report_actions LIMIT 20001').all();
+    if(groups.results.length>10000||actions.results.length>20000)return reply(413,{error:'export_limit'});
+    return reply(200,{format:'report-admin-export-v1',exported_at:new Date().toISOString(),reports:result.results,groups:groups.results,actions:actions.results});
+   }
    if(path==='/api/detail'){
     const reportId=url.searchParams.get('id');if(!id(reportId))return reply(400,{error:'id'});
     const report=await stmt(db,'SELECT * FROM reports WHERE report_id=?',reportId).first();if(!report)return reply(404,{error:'missing'});
@@ -48,6 +56,7 @@ export async function handle(req,env,{auth=authenticate}={}){
   if(req.method!=='POST'||path!=='/api/action')return reply(405,{error:'method'});
   if(req.headers.get('Origin')!==env.ADMIN_ORIGIN||!/^application\/json(?:\s*;|$)/i.test(req.headers.get('Content-Type')||''))return reply(403,{error:'csrf'});
   let b;try{b=await body(req);}catch{return reply(400,{error:'body'});}
+  if(b&&['group_status','merge_groups'].includes(b.action))return await groupAction(db,b,admin);
   if(!b||!id(b.report_id)||!['status','group','split'].includes(b.action)||typeof b.memo!=='string'||b.memo.length>1000)return reply(400,{error:'validation'});
   const old=await stmt(db,'SELECT * FROM reports WHERE report_id=?',b.report_id).first();if(!old)return reply(404,{error:'missing'});
   if(b.expected_status!==old.status||b.expected_group!==old.group_id)return reply(409,{error:'conflict'});
@@ -81,4 +90,33 @@ export async function handle(req,env,{auth=authenticate}={}){
   return reply(200,{ok:true});
  }catch{return reply(503,{error:'unavailable'});}
 }
+
+async function groupAction(db,b,admin){
+ if(!id(b.group_id)||!Number.isInteger(b.expected_revision)||typeof b.memo!=='string'||b.memo.length>1000)return reply(400,{error:'validation'});
+ const g=await stmt(db,'SELECT * FROM issue_groups WHERE group_id=?',b.group_id).first();
+ if(!g)return reply(404,{error:'missing'});
+ if(g.revision!==b.expected_revision)return reply(409,{error:'conflict'});
+ const now=new Date().toISOString(),commands=[];
+ const guard=(group,revision)=>stmt(db,"INSERT INTO report_actions(action_id,group_id,action,before_json,after_json,memo,admin_id,created_at) VALUES(?,?,?,?,?,?,CASE WHEN EXISTS(SELECT 1 FROM issue_groups WHERE group_id=? AND revision=?) THEN ? ELSE NULL END,?)",crypto.randomUUID(),group,b.action,JSON.stringify({revision}),JSON.stringify({status:b.status??null,target_group:b.target_group??null}),b.memo,group,revision,admin,now);
+ commands.push(guard(g.group_id,g.revision));
+ if(b.action==='group_status'){
+  if(!statuses.includes(b.status))return reply(400,{error:'status'});
+  commands.push(stmt(db,"INSERT INTO report_actions(action_id,report_id,group_id,action,before_json,after_json,memo,admin_id,created_at) SELECT lower(hex(randomblob(16))),report_id,group_id,'group_status',json_object('status',status),json_object('status',?),?,?,? FROM reports WHERE group_id=?",b.status,b.memo,admin,now,g.group_id));
+  commands.push(stmt(db,'UPDATE reports SET status=? WHERE group_id=?',b.status,g.group_id));
+  commands.push(stmt(db,'UPDATE issue_groups SET status=?,revision=revision+1,updated_at=? WHERE group_id=?',b.status,now,g.group_id));
+ }else{
+  if(!id(b.target_group)||b.target_group===g.group_id||!Number.isInteger(b.target_revision))return reply(400,{error:'target'});
+  const target=await stmt(db,'SELECT * FROM issue_groups WHERE group_id=?',b.target_group).first();
+  if(!target||!refEqual(g,target))return reply(400,{error:'different_question'});
+  if(target.revision!==b.target_revision)return reply(409,{error:'conflict'});
+  commands.push(guard(target.group_id,target.revision));
+  commands.push(stmt(db,"INSERT INTO report_actions(action_id,report_id,group_id,action,before_json,after_json,memo,admin_id,created_at) SELECT lower(hex(randomblob(16))),report_id,group_id,'merge_groups',json_object('group_id',group_id),json_object('group_id',?),?,?,? FROM reports WHERE group_id=?",target.group_id,b.memo,admin,now,g.group_id));
+  commands.push(stmt(db,'UPDATE reports SET group_id=? WHERE group_id=?',target.group_id,g.group_id));
+  commands.push(stmt(db,"UPDATE issue_groups SET revision=revision+1,updated_at=?,status='dismissed' WHERE group_id=?",now,g.group_id));
+  commands.push(stmt(db,"UPDATE issue_groups SET revision=revision+1,updated_at=?,status=CASE WHEN EXISTS(SELECT 1 FROM reports WHERE group_id=? AND status='new') THEN 'new' WHEN EXISTS(SELECT 1 FROM reports WHERE group_id=? AND status='reviewing') THEN 'reviewing' WHEN EXISTS(SELECT 1 FROM reports WHERE group_id=? AND status='fixed') THEN 'fixed' ELSE 'dismissed' END WHERE group_id=?",now,target.group_id,target.group_id,target.group_id,target.group_id));
+ }
+ try{await db.batch(commands);}catch{return reply(409,{error:'conflict_or_write_failed'});}
+ return reply(200,{ok:true});
+}
+
 export default {fetch:(req,env)=>handle(req,env)};
