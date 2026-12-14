@@ -54,3 +54,16 @@ test('challenge gives revised mastered question priority without mutating progre
  assert.equal(weightedSample(pool,progress,1,[],()=>0.5,q=>q.id==='a')[0].id,'a');
  assert.equal(progress.a.level,'mastered');
 });
+
+import {createTurnstileVerifier} from '../src/core/turnstile-verifier.mjs';
+test('Turnstile fresh challenge per submission and cleanup on success or error',async()=>{
+ const options=[],removed=[];let cleaned=0;
+ const container={replaceChildren(){cleaned++;}};
+ const win={turnstile:{render(el,opt){assert.equal(el,container);options.push(opt);queueMicrotask(()=>options.length===2?opt['error-callback']():opt.callback('token-'+options.length));return 'w'+options.length;},remove(id){removed.push(id);}}};
+ const verify=createTurnstileVerifier('public-test-key',{win,timeout:1000});
+ assert.equal(await verify(container),'token-1');
+ await assert.rejects(verify(container));
+ assert.equal(await verify(container),'token-3');
+ assert.deepEqual(removed,['w1','w2','w3']);assert.equal(cleaned,3);
+ assert.ok(options.every(o=>o.action==='report'&&o.sitekey==='public-test-key'));
+});
