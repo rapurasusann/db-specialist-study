@@ -138,3 +138,7 @@
 - 報告D1はTime Travelの一般仕様と手順のみ確認済み。対象DBのbookmark/SQL export、隔離D1への復元、復元後のスキーマ・許可リスト・受付/管理整合確認は未実施。定期バックアップ未設定。本番破壊的復元は実施しない。
 - Pages/Worker切戻しは手順整理済みだが、本番切戻し訓練・Worker旧versionとD1スキーマの互換性確認は未実施。R1-F04未完了。
 - 3つの関連CI（Qualification core、Report intake、Report admin）が復旧Runbook変更時にも自動実行されるようpath triggerを追加。PRで既存試験を自動実行する。Cloudflare実機への接続機能はなく、実D1確認は別途必要。
+
+### R1-F04 自動確認結果（2026-12-15）
+- PR #174の同一試験対象SHA `de56f60f9b2bcc16d826f828e237afe9d3785662` で関連CIを自動実行し、すべてPASS：Qualification core [run 49342695785](https://github.com/rapurasusann/db-specialist-study/actions/runs/49342695785)、Report intake [run 49342695986](https://github.com/rapurasusann/db-specialist-study/actions/runs/49342695986)、Report admin（単体＋Chromiumブラウザ）[run 49342696083](https://github.com/rapurasusann/db-specialist-study/actions/runs/49342696083)。学習履歴の既存バックアップ復元試験と、報告受付・管理の回帰試験を再確認。ユーザー実データ、本番D1の復元・切戻しは含まない。
+- PR #174はmain統合 `83b0e75bec326eeaa234883f71605578797f1dbf`。Runbook差分とCI連動を反映。R1-F04はD1実機のバックアップ/隔離復元・整合確認、Worker旧version互換性、切戻し運用証拠が未完了のため、引き続き未完了。
