@@ -6,6 +6,7 @@
 |---|---|
 | [README](../README.md) | 入口 |
 | [現行状態](CURRENT_STATUS.md) | 全体判定・進捗・再開入口 |
+| [共通UI設計基準](UI_DESIGN_STANDARD.md) | UI設計原則・デザイントークン・監査・受入方針 |
 | [現行学習機能仕様](LEARNING_FEATURE_SPEC.md) | 学習機能の仕様・実装照合 |
 | [午前Ⅱ図表契約](AM2_FIGURE_RENDERING_CONTRACT_20261126.md) | 隔離候補の現行受入・残課題 |
 | [午前Ⅱ原文工程](AM2_ORIGINAL_SOURCE_PLAN_20261125.md) | 工程ID・原文維持方針。進捗は旧時点 |
