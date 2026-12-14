@@ -21,7 +21,7 @@
   const p=last;
   detail.textContent=(p.kind==='term'?'単語理解 '+p.label:p.year+'年度 '+activeCourses(p.year).find(c=>c.id===p.courseId).name+' 問'+p.number+' ／ '+(p.courseId==='am2'&&p.scope==='all'?'全年度':'選択年度'))+' ／ '+labels[p.filter];
  }
- function store(p){last={...p,qualification,updatedAt:new Date().toISOString()};try{localStorage.setItem(key,JSON.stringify(last))}catch{}refresh()}
+ function store(p){last={...p,qualification,updatedAt:new Date().toISOString()};try{localStorage.setItem(key,JSON.stringify(last))}catch{}try{const k='qualification-study:db-specialist:resume-by-material:v1',raw=localStorage.getItem(k),map=raw===null?{}:JSON.parse(raw);if(map&&typeof map==='object'&&!Array.isArray(map)){const m=last.kind==='term'?'term':last.courseId;localStorage.setItem(k,JSON.stringify({...map,[m]:last}));}}catch{}refresh()}
  function capture(){
   if(mode!=='study'||$('study').classList.contains('hide')||!['am1','am2'].includes(courseId))return;
   store({kind:'past',year,courseId,number,scope:courseId==='am2'?$('am2StudyScope').value:'year',filter:$('filter').value});
@@ -29,12 +29,13 @@
  window.DBStudyRememberTerm=p=>store({kind:'term',...p});
  const old=renderStudy;renderStudy=function(){const result=old.apply(this,arguments);capture();return result};
  $('filter').addEventListener('change',capture);$('am2StudyScope').addEventListener('change',capture);
- button.addEventListener('click',()=>{
-  const p=last;if(!valid(p)){refresh();return}
-  if(p.kind==='term'){window.DBStudyResumeTerm(p);return}
+ function resume(p){if(!valid(p)){refresh();return false}
+  if(p.kind==='term'){return window.DBStudyResumeTerm(p)}
   year=p.year;courseId=p.courseId;number=p.number;showAnswer=false;$('year').value=String(year);
   window.DBStudyRestorePastFilter(p.scope,p.filter,p.courseId);
-  $('viewStudy').click();
- });
+  $('viewStudy').click();return true;
+ }
+ window.DBStudyResumePosition=resume;
+ button.addEventListener('click',()=>resume(last));
  document.addEventListener('DOMContentLoaded',refresh,{once:true});refresh();
 })();

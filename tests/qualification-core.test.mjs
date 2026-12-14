@@ -114,3 +114,48 @@ test('resume validates past ranges, term groups and stopped materials',()=>{
  assert.equal(validateResume(t).questionRef.questionId,'nf-1');
  assert.equal(validateResume({...t,groupId:'isolation'}),null);
 });
+
+import {exportBackup,planRestore,restoreBackup,rawRetreat,PORTAL_KEY,RESUME_MAP} from '../src/core/history/backup.mjs';
+const memory=initial=>{const data=new Map(Object.entries(initial));return {getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k),data};};
+test('backup excludes credentials and preserves other qualifications',()=>{
+ const m=memory({'db-study-progress-v1':'{"2025:am2:1":{"attempts":1,"unknown":2}}','db-study-learning-assistance-v1':'off','db-study-cloud-session-v1':'secret','qualification-study:toeic-lr:progress:v1':'{}',[PORTAL_KEY]:'{"lastQualificationId":"db-specialist"}'});
+ const b=exportBackup(m,'all');
+ assert.equal(b.qualifications['db-specialist']['db-study-learning-assistance-v1'],'off');
+ assert.equal(JSON.stringify(b).includes('secret'),false);
+ assert.equal(Object.hasOwn(exportBackup(m,'qualification'),'portal'),false);
+ const target=memory({'qualification-study:toeic-lr:progress:v1':'untouched'});
+ assert.equal(restoreBackup(target,b).status,'ok');
+ assert.equal(target.getItem('db-study-learning-assistance-v1'),'off');
+ assert.equal(target.getItem('qualification-study:toeic-lr:progress:v1'),'untouched');
+ assert.equal(JSON.parse(target.getItem('db-study-progress-v1'))['2025:am2:1'].unknown,2);
+});
+test('legacy restore affects only progress and years; rejects invalid data before writing',()=>{
+ const m=memory({'db-study-terms-v1':'{"nf-1":{"attempts":2}}','db-study-cloud-user':'private'});
+ const b={format:'db-study-backup-v1',progress:{'2025:am2:2':{correct:true}},years:{}};
+ assert.equal(restoreBackup(m,b).status,'ok');
+ assert.equal(m.getItem('db-study-terms-v1'),'{"nf-1":{"attempts":2}}');
+ assert.equal(m.getItem('db-study-cloud-user'),'private');
+ const before=[...m.data];
+ assert.throws(()=>restoreBackup(m,{...b,years:{2025:{year:2025,courses:[]}}}));
+ assert.throws(()=>planRestore({format:'qualification-study-backup-v1',scope:'all',qualifications:{'db-specialist':{'db-study-cloud-user':'x'}}}));
+ assert.deepEqual([...m.data],before);
+});
+test('restore rolls back partial writes and recovery handles absent keys',()=>{
+ const m=memory({'db-study-progress-v1':'{}'});
+ const b={format:'db-study-backup-v1',progress:{x:{attempts:1}},years:{}};
+ const retreat=rawRetreat(m,b),original=m.setItem;
+ let failed=false;m.setItem=(k,v)=>{if(k==='db-study-years-v1'&&!failed){failed=true;throw Error('quota');}original(k,v);};
+ assert.equal(restoreBackup(m,b).status,'rolled-back');
+ assert.equal(m.getItem('db-study-progress-v1'),'{}');assert.equal(m.getItem('db-study-years-v1'),null);
+ assert.equal(restoreBackup(m,b).status,'ok');
+ assert.equal(restoreBackup(m,retreat).status,'ok');
+ assert.equal(m.getItem('db-study-years-v1'),null);
+});
+test('per-material positions remain independent',()=>{
+ const p={qualification:'db-specialist',kind:'past',year:2025,courseId:'am2',number:15,scope:'all',filter:'all'};
+ const t={qualification:'db-specialist',kind:'term',id:'nf-1',filter:'all'};
+ const m=memory({[RESUME_MAP]:JSON.stringify({am2:p,term:t})});
+ const b=exportBackup(m);
+ assert.deepEqual(b.qualifications['db-specialist'][RESUME_MAP],{am2:p,term:t});
+ assert.throws(()=>planRestore({...b,qualifications:{'db-specialist':{[RESUME_MAP]:{am1:p}}}}));
+});
