@@ -16,6 +16,10 @@ try{
   const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(origin+'/');await page.locator('#coverageRows').waitFor({state:'visible'});
   await page.locator('#viewStudy').click();
+  assert.equal(await page.locator('#am2StudyProgress').count(),0);
+  assert.ok(await page.locator('#currentTitle').isVisible());
+  assert.ok(!(await page.locator('#topic').textContent()).includes('原本の開始ページに自動移動'));
+  assert.ok(await page.locator('#questions .am2YearProgress').count()>0);
   const list=page.locator('#studyQuestionList'),question=page.locator('#study .questionpane'),answer=page.locator('#study .answer');
   const css=(loc,key)=>loc.evaluate((el,key)=>getComputedStyle(el)[key],key);
   if(width>920){
@@ -36,6 +40,8 @@ try{
    assert.equal(await page.locator('#mobileStudyControls').isVisible(),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
+  await page.locator('#viewDashboard').click();
+  assert.ok(await page.locator('#coverageRows').isVisible());
   assert.deepEqual(errors,[]);console.log('VISUAL_SPACING_PASS '+width+'x'+height);await ctx.close();
  }
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
