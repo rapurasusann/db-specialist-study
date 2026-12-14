@@ -55,3 +55,37 @@ test('real JWT signature, issuer, audience, expiry and allowed subject',async()=
  for(const v of [{sub:'other'},{aud:['wrong']},{iss:'https://wrong.cloudflareaccess.com'},{exp:now-1}])assert.equal(await check(await make(v)),null);
  const [h,p,s]=token.split('.');assert.equal(await check(h+'.'+p+'.'+(s[0]==='A'?'B':'A')+s.slice(1)),null);
 });
+
+test('group status, merge, stale revision, independent new receipt',async()=>{
+ const {sql,send,action}=fixture();
+ assert.equal((await send('/api/action',action('group',{target_id:ids[1]}))).status,200);
+ const g=sql.prepare('SELECT * FROM issue_groups').get();
+ const change={action:'group_status',group_id:g.group_id,expected_revision:g.revision,status:'fixed',memo:'verified'};
+ assert.equal((await send('/api/action',change)).status,200);
+ assert.equal((await send('/api/action',change)).status,409);
+ assert.equal(sql.prepare("SELECT count(*) n FROM reports WHERE group_id=? AND status='fixed'").get(g.group_id).n,2);
+ const target=crypto.randomUUID(),fresh=crypto.randomUUID();
+ sql.prepare("INSERT INTO issue_groups(group_id,qualification_id,material_id,question_id,category,title,status,created_at,updated_at) VALUES(?,'db-specialist','am2','2025:am2:1','explanation','test','new','now','now')").run(target);
+ sql.prepare("INSERT INTO reports(report_id,request_id,payload_hash,qualification_id,material_id,question_id,category,detail,received_at,group_id) VALUES(?,?,?,'db-specialist','am2','2025:am2:1','explanation','new original','now',?)").run(fresh,fresh,'hash',target);
+ const merge={action:'merge_groups',group_id:g.group_id,expected_revision:g.revision+1,target_group:target,target_revision:0,memo:'confirmed'};
+ assert.equal((await send('/api/action',merge)).status,200);
+ assert.equal(sql.prepare('SELECT count(*) n FROM reports WHERE group_id=?').get(target).n,3);
+ assert.equal(sql.prepare('SELECT status FROM reports WHERE report_id=?').get(fresh).status,'new');
+ assert.equal(sql.prepare('SELECT status FROM issue_groups WHERE group_id=?').get(target).status,'new');
+ assert.equal((await send('/api/action',merge)).status,409);
+});
+test('private revision link, validation, audit, export and totals',async()=>{
+ const {sql,send,action,env}=fixture();
+ const b=action('link_revision',{version:'v1.1',commit:'a'.repeat(40)});
+ assert.equal((await send('/api/action',{...b,commit:'bad'})).status,400);
+ assert.equal((await send('/api/action',b)).status,200);
+ assert.equal((await send('/api/action',b)).status,409);
+ assert.equal(sql.prepare('SELECT count(*) n FROM report_actions').get().n,1);
+ const d=await (await send('/api/detail?id='+ids[0])).json();
+ assert.equal(d.revisions[0].material_version,'v1.1');
+ assert.equal(d.report.status,'new');
+ const e=await (await send('/api/export')).json();
+ assert.equal(e.revisions.length,1);assert.equal(e.reports.length,3);assert.equal(e.reports[0].payload_hash,'hash');
+ const stats=await (await send('/api/stats')).json();assert.equal(stats.total,3);assert.equal(stats.unread,3);
+ for(const path of ['/api/export','/api/stats'])assert.equal((await handle(new Request(origin+path),env,{auth:async()=>null})).status,403);
+});
