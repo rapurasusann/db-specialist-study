@@ -1,3 +1,4 @@
+import {createTurnstileVerifier} from '../../core/turnstile-verifier.mjs';
 import {renderRevisionHistory} from '../../core/revision-history-ui.mjs';
 import {createReportDialog} from '../../core/report-dialog.mjs';
 import {questionRef} from '../../core/question-ref.mjs';
@@ -6,7 +7,9 @@ import {revisions} from './revisions.mjs';
 
 let reporter;
 const controls=new WeakMap();
-// No live endpoint or verification provider until the separate environment acceptance.
+const live=globalThis.location?.origin==='https://rapurasusann.github.io';
+const endpoint=live?'https://certification-study-report.certification-study.workers.dev/api/reports':undefined;
+const verify=live?createTurnstileVerifier('0x4AAAAAAGu4pCX2HbWaacE5'):undefined;
 export function attachReportControl(anchor,material,id,label){
  if(!anchor)return;
  let pair=controls.get(anchor);
@@ -21,7 +24,7 @@ export function attachReportControl(anchor,material,id,label){
  if(!isReportable(ref))return;
  control.hidden=false;history.hidden=false;renderRevisionHistory(history,ref,revisions);
  control.onclick=()=>{
-  reporter ||= createReportDialog({storage:{getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)}});
+  reporter ||= createReportDialog({endpoint,verify,storage:{getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)}});
   reporter.open(ref,revisions.version(ref),label);
  };
 }
