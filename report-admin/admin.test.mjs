@@ -153,3 +153,34 @@ test('historical group retention blocks unresolved and stale selections, removes
  assert.equal(sql.prepare('SELECT count(*) n FROM report_actions WHERE report_id IS NOT NULL OR group_id IS NOT NULL').get().n,0);
  assert.equal(sql.prepare('SELECT report_id FROM reports').get().report_id,ids[2]);
 });
+
+import {handle as intake} from '../report-worker/intake.mjs';
+import {reportPayload} from '../src/core/report-client.mjs';
+import {execFileSync} from 'node:child_process';
+test('R1 integrated intake to admin: retry, independent receipts, dedup, split and audit',async()=>{
+ const {sql,env,send}=fixture();
+ sql.exec('DELETE FROM reports;');
+ sql.exec(execFileSync(process.execPath,[new URL('../report-worker/generate-allowlist.mjs',import.meta.url).pathname],{encoding:'utf8'}));
+ const publicOrigin='https://rapurasusann.github.io';
+ const intakeEnv={...env,DB:{prepare(q){return {bind(...args){return {first:async()=>sql.prepare(q).get(...args),run:async()=>({meta:{changes:Number(sql.prepare(q).run(...args).changes)}})}}}}},LEARNING_ORIGIN:publicOrigin,TURNSTILE_SECRET:'fixture',TURNSTILE_HOSTNAME:'rapurasusann.github.io',REPORT_ID_SECRET:'fixture-secret-not-production-32-characters',REPORT_LIMITER:{limit:async()=>({success:true})}};
+ const ref={qualificationId:'db-specialist',materialId:'am2',questionId:'2025:am2:1'};
+ const reporter=crypto.randomUUID();
+ const payload=(person=reporter)=>reportPayload(ref,'v1','other','fixture report',person,crypto.randomUUID(),'fixture-token');
+ const submit=b=>intake(new Request('https://receipt.example.test/api/reports',{method:'POST',headers:{Origin:publicOrigin,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1'},body:JSON.stringify(b)}),intakeEnv,{verifyToken:async()=>true});
+ const p=payload(),a=await submit(p);assert.equal(a.status,201);const first=(await a.json()).report_id;
+ const retry=await submit(p);assert.equal(retry.status,200);assert.equal((await retry.json()).report_id,first);
+ const b=await submit(payload());assert.equal(b.status,201);const second=(await b.json()).report_id;
+ const third=await submit(payload(crypto.randomUUID()));assert.equal(third.status,201);
+ assert.equal((await (await send('/api/stats')).json()).total,3);
+ const action=(action,extra)=>send('/api/action',{report_id:first,expected_status:'new',expected_group:null,action,memo:'fixture',...extra});
+ assert.equal((await action('group',{target_id:second})).status,200);
+ const detail=async()=>await (await send('/api/detail?id='+first)).json();
+ let d=await detail();assert.equal(d.groupCount,2);assert.equal(d.effectiveCount,1);
+ const group=sql.prepare('SELECT * FROM issue_groups').get();
+ assert.equal((await action('status',{expected_group:group.group_id,status:'reviewing'})).status,200);
+ assert.equal((await action('split',{expected_status:'reviewing',expected_group:group.group_id})).status,200);
+ assert.equal(sql.prepare('SELECT count(*) n FROM reports').get().n,3);
+ assert.equal(sql.prepare('SELECT count(*) n FROM report_actions').get().n,3);
+ assert.equal((await detail()).report.detail,'fixture report');
+ sql.close();
+});
