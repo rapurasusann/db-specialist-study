@@ -5,7 +5,7 @@
 |---|---|---|
 | QS-P05-01 | 技術選定・システム構成 | 完了。2026-12-14ユーザー承認済み |
 | QS-P05-02 | 共通基盤・資格別モジュール | 完了。2026-12-14ユーザー承認済み |
-| QS-P05-03 | 教材・学習履歴データ | 未着手。ID・保存・互換契約 |
+| QS-P05-03 | 教材・学習履歴データ | 承認前案。ID・保存・互換契約 |
 | QS-P05-04 | 画面構成・遷移 | 未着手。代表画面・遷移 |
 | QS-P05-05 | 開始・再開・推奨 | 未着手。優先順位・例外導線 |
 | QS-P05-06 | 共通学習エンジン | 未着手。出題・採点・集計契約 |
@@ -55,3 +55,36 @@
 index.htmlのclassic/module参照順、CSPハッシュ、既存グローバル関数ラップ・教材参照・旧localStorageを維持する。初期段階は既存画面への遷移と必要な読み取りアダプターを優先し、DBの採点・表示・履歴書込を置き換えない。必要箇所のみ段階抽出。停止中午後・CS-03に変更なし。既存コードの移動・ファイル名変更は必要性と差分確認を条件とする。旧画面がアダプターと二重採点しないこと。
 ### 資格追加手順・完了条件
 新資格の登録情報、資格別モジュール、教材、対応機能、専用受入試験を追加し、registryへ登録する。既存資格モジュールの修正は原則不要。共通契約の変更が必要な場合のみ影響を明示し既存回帰を確認。DB・TOEICの実需要で検証し、将来資格を想定した不要機能は実装しない。2026-12-14ユーザー承認によりP05-02完了。次はP05-03教材・学習履歴データ設計。詳細データ、画面遷移、推奨、学習エンジン、移行は後続。現段階では実装・試験なし。
+
+## QS-P05-03 教材・学習履歴データ設計（承認前案）
+基準 main 04236d3408f829b3e15236e91dd04a2757662084。index.html、term-understanding-ui.js、am2-25-standalone-ui.js、study-resume.js、cross-year-navigation.js、glossary.js、afternoon-step-up-ui.js、term-understanding-questions.js を静的照合。全ファイルのキー棚卸しはP05-07で実施。learning-assistance-toggle.js は取得404、実際の補助設定はglossary.jsで確認。
+### 論理データ契約
+| ID | データ | 必須情報・境界 |
+|---|---|---|
+| DT-01 | 資格 | qualificationId、表示名、公開状態、対応モード。registry正本 |
+| DT-02 | 教材 | qualificationId、materialId、名称、分野、公開状態、教材版、問題参照。教材本体は必要時ロード |
+| DT-03 | 問題 | questionRef、形式、問題文/素材参照、選択肢と安定した選択肢ID、正答規則、解説、出典/権利参照。資格固有属性を許容 |
+| DT-04 | 履歴 | questionRef、attempts、correct（未判定は未設定）、updatedAt、資格固有情報。全回答イベントの新規保存は不要 |
+| DT-05 | 習熟度 | 学習状態、streak、復習候補。DT-04から資格別方針で導出し二重正本にしない |
+| DT-06 | 学習位置 | qualificationId、materialId、questionId、mode、updatedAt、資格固有のフィルタ/グループ等 |
+| DT-07 | 設定 | 共通設定と資格別設定を区別。既存DBの値を維持 |
+| DT-08 | メディア | mediaId、種類、同一origin内参照、必要時の代替テキスト、出典/権利。音声等は履歴に格納しない |
+| DT-09 | 辞書 | 資格別termId、見出し、別表記、説明、関連問題/用語参照。既存DB辞書のIDを無断変更しない |
+questionRefは構造化された組 (qualificationId, materialId, questionId) とし、区切り文字の単純結合で衝突させない。例：db-specialist/am2/2025:am2:15、db-specialist/term/nf-1、toeic-lr/part5/p5-0001（新ID例）。同一問題の通常/チャレンジ履歴は共有し、同じ問題を学習モードの違いで複製しない。選択肢表示順を変えても正答IDを保持。教材修正で意味が変わる問題は旧履歴との対応を明示し、無断流用しない。
+### 既存保存契約・新規保存案
+| キー | 現行内容・方針 |
+|---|---|
+| db-study-progress-v1 | year:courseId:number → attempts/correct/level/streak/seenAnswer/startPage/updatedAt等。通常と25問で共有。欠落属性・未知属性を保持 |
+| db-study-years-v1 | 追加年度定義。既存内容を保持 |
+| db-study-terms-v1 | 用語ID → attempts/correct/streak/updatedAt。既存ID・判定保持 |
+| db-study-resume-v1 | DBの最後のpast/term位置。kind/qualification/year/courseId/number/scope/filterまたはid/groupId/label/filter等。現在はDB内最後の1件。既存画面が書く正本を維持 |
+| db-study-am2-filter-v1 | scope/filter。現行値維持 |
+| db-study-learning-assistance-v1 | on/off。現行値維持 |
+| db-study-step-up-v1 | 停止中記述履歴。削除・変更・通常集計しない |
+| クラウド関連キー | 停止契約に従い変更・共通バックアップ対象にしない |
+新規キー案：qualification-study-portal-v1（最後の資格等）、qualification-study:toeic-lr:progress:v1（教材別/問題別マップ）、qualification-study:toeic-lr:resume:v1（最後の位置）、qualification-study:toeic-lr:settings:v1（資格設定）。新資格追加時は同一規則、登録済みIDのみ使用。DBについては旧キーを正本としてアダプターで共通表現に変換する。全件の破壊的移行・二重書込みを初期段階で行わない。共通ポータルの再開は資格ごとの正本を参照し、DBで教材別再開位置の追加が必要な場合は既存最後位置を損なわない追加契約をP05-05/07で確定。
+### 判定・保存・復元
+DB過去問の手動levelと連続正解、用語の連続2回正解、答え参照、未回答等は別々の意味を保持。欠落streakや時刻を捏造しない。共通ビューで未学習/学習中/要復習/習得済みを導出しても旧値は上書きしない。指標定義はP05-06。保存時は最新の対象キーを再読込し対象レコードのみ更新する新規アダプター方針。複数タブの競合はlocalStorageで完全な原子性を保証できないため、既存同時書込を悪化させないこと、競合時の扱いをP05-07で確認。読込不能・JSON破損・容量超過は空の履歴への無断上書きをせず、保存不可/復旧導線を表示。教材は静的ファイルに置き履歴容量を抑える。端末内保存・ブラウザ消去による消失可能性を明示。
+既存バックアップ db-study-backup-v1 はprogressと追加yearsのみ。旧形式の復元を維持し、用語・設定等を含む新規資格別/全体バックアップ形式はP05-07で設計。復元前検証・確認・退避、未知版/資格の拒否または明示保留、認証情報除外。旧形式にない履歴を復元時に消去しない。
+### 完了条件
+本案の承認でP05-03完了。保存キーの全件監査、実データ移行、競合・容量・復元の試験は未実施。新規キー・論理契約は設計案。次はP05-04画面構成・画面遷移。
