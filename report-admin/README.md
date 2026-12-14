@@ -1,3 +1,4 @@
 # QS-P06-07 管理者Worker（隔離実装）
-公開受付とは別Worker。GitHub Pagesに管理画面や報告データを配置しない。管理画面・JS・CSS・API全経路でAccess JWT署名とissuer/audience/expiry/許可subを検証。ADMIN_ORIGIN、ACCESS_ISSUER、ACCESS_AUD、ADMIN_SUBJECTS（JSON配列）、DBを設定。AccessのMFA・preview無効化・別経路遮断・実アカウントの認可は実環境で確認。秘密や実データをコミットしない。
-一覧・絞込・件数・詳細・候補・個別状態・関連付け/分離・履歴。現段階のグループ操作は個別報告単位。グループ全体の状態更新/統合、管理者エクスポート、保持期間処理、実ブラウザ操作、D1実環境試験は残作業。SQLite試験はD1 batchを模擬する。実環境未デプロイ。公開不可。
+公開受付とは別Worker。ソースはリポジトリに存在するが管理データ・秘密は公開しない。管理画面・JS・CSS・API全経路でAccess JWT署名とissuer/audience/expiry/許可subを検証。ADMIN_ORIGIN、ACCESS_ISSUER、ACCESS_AUD、ADMIN_SUBJECTS（JSON配列）、DBを設定。実環境でAccess MFA・preview無効化・別経路遮断・実アカウント認可を確認。
+一覧・絞込・件数・原文・個別/グループ状態・関連付け/分離/統合・監査履歴、匿名ID/教材版の正確な重複集計、改訂リンク、管理用JSONエクスポート、保存期間整理を実装。エクスポートは仮名値を含まない管理用出力であり復元バックアップではない。改訂SHAの実在・公開確認は管理者が行う。保存期間整理は管理者手動確認、同一問題/分類の共有履歴がある場合は全件対応済みかつ1年以上経過するまで保留。必要な場合の個人情報削除、実ログ/バックアップの保持設定は公開前運用確認。実環境未デプロイ。
+Node22 SQLite模擬D1試験9件、Chromium 1440/390pxの操作試験合格（49243063139）。受付回帰5件合格（49243063380）。実D1/Access試験の代替ではない。main統合3c0c174b8e8a39f3e0b1e90064cc8e37291fdd69。
