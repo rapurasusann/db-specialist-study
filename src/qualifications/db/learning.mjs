@@ -1,4 +1,4 @@
-import {learnedVersion,needsRevisionReview} from './revision-learning.mjs';
+import {needsRevisionReview} from './revision-learning.mjs';
 import {catalog,builtInYears} from './catalog.mjs';
 import {dbQuestionRef,readDbSnapshot} from './history.mjs';
 const filters=['all','available','unseen','review','learning','mastered'];
@@ -45,14 +45,24 @@ export function candidates(rows,action){
  const predicates={start:x=>!x.seen,review:x=>x.wrong||x.revisionDue,unseen:x=>!x.seen,learning:x=>x.seen&&!x.mastered&&!x.wrong,due:x=>x.due,challenge:x=>x.questionRef.materialId==='am2'};
  return Object.hasOwn(predicates,action)?rows.filter(predicates[action]):[];
 }
+export function recommendationCandidates(rows,action){
+ const used=new Set();
+ for(const id of ['review','unseen','learning','due']){
+  const xs=candidates(rows,id).filter(x=>!used.has(questionKeyForRecommendation(x)));
+  if(id===action)return xs;
+  for(const x of xs)used.add(questionKeyForRecommendation(x));
+ }
+ return candidates(rows,action);
+}
+const questionKeyForRecommendation=x=>x.questionRef.questionId+'|'+x.questionRef.materialId;
 export function getLearningActions(rows){
  if(!rows.length)return [];
  const action=(id,label,reason,xs,limit)=>({action:id,label,reason,count:xs.length,sessionSize:Math.min(limit,xs.length)});
  if(rows.every(x=>!x.seen))return [action('start','初回学習を開始','まだ学習履歴がありません',rows,10)];
- const used=new Set(),result=[];
+ const result=[];
  for(const [id,label,reason] of [['review','苦手問題の復習','不正解・要復習'],['unseen','未学習問題に挑戦','未学習'],['learning','習得に向けた再学習','学習中'],['due','定着確認','7日以上経過・日時不明']]){
-  const xs=candidates(rows,id).filter(x=>!used.has(x.questionRef.questionId+'|'+x.questionRef.materialId));
-  if(xs.length){result.push(action(id,label,reason,xs,20));for(const x of xs)used.add(x.questionRef.questionId+'|'+x.questionRef.materialId);}
+  const xs=recommendationCandidates(rows,id);
+  if(xs.length){result.push(action(id,label,id==='review'&&xs.some(x=>x.revisionDue)?'不正解・要復習・重要改訂':reason,xs,20));}
   if(result.length===2)break;
  }
  if(!result.length){const xs=candidates(rows,'challenge');if(xs.length)result.push(action('challenge','総合チャレンジ','習得済みの知識を確認',xs,25));}
