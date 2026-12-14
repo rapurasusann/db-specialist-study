@@ -127,3 +127,7 @@
 ## アプリ名称決定（2026-12-15）
 - ユーザー決定：アプリ名「クオスタディ」、英語表記「QUOSTUDY」。サービス説明「総合資格学習」。リポジトリ名 `db-specialist-study` は当面維持し、アプリ表示名と開発リポジトリ名を分離する。既存アプリ・商標の確認はWeb予備調査のみで、J-PlatPat正式調査・法的使用可否は未確認。ブランド名決定は商標上の安全性を意味しない。
 - 学習トップ/ポータル/プライバシー通知/READMEの表示名称を更新。資格教材ID、URL、Cloudflare Worker、DB、既存学習履歴、GitHubリポジトリ名は変更しない。表示変更の自動回帰結果・Pages本番反映は未確認。
+
+## Search Consoleサイトマップ準備（2026-12-15）
+- 公開HTMLページ（トップ、資格学習ポータル、プライバシー通知）を対象に `sitemap.xml` を追加。`robots.txt` にサイトマップURLを記載。対象URLは `https://rapurasusann.github.io/db-specialist-study/` 配下。トップ以外の公開HTMLページが追加された場合はサイトマップを更新する。
+- Google Search Consoleの所有権確認ファイルは維持。サイトマップ本番配信・Search Console送信は未確認。
