@@ -89,3 +89,28 @@ test('private revision link, validation, audit, export and totals',async()=>{
  const stats=await (await send('/api/stats')).json();assert.equal(stats.total,3);assert.equal(stats.unread,3);
  for(const path of ['/api/export','/api/stats'])assert.equal((await handle(new Request(origin+path),env,{auth:async()=>null})).status,403);
 });
+
+test('effective count per confirmed issue and material version; split and merge recompute; no pseudonym exposure',async()=>{
+ const {sql,send,action}=fixture();
+ const hash='a'.repeat(64);
+ sql.prepare('UPDATE reports SET reporter_hash=?,material_version=? WHERE report_id IN (?,?)').run(hash,'v1',ids[0],ids[1]);
+ assert.equal((await send('/api/action',action('group',{target_id:ids[1]}))).status,200);
+ const g=sql.prepare('SELECT * FROM issue_groups').get();
+ const detail=async()=>await (await send('/api/detail?id='+ids[0])).json();
+ let d=await detail();assert.equal(d.groupCount,2);assert.equal(d.effectiveCount,1);assert.equal(d.unknownCount,0);
+ const extra=[crypto.randomUUID(),crypto.randomUUID(),crypto.randomUUID()];
+ const insert=sql.prepare("INSERT INTO reports(report_id,request_id,payload_hash,qualification_id,material_id,question_id,material_version,category,detail,received_at,group_id,reporter_hash) VALUES(?,?,?,'db-specialist','am2','2025:am2:1',?,'explanation','original','now',?,?)");
+ insert.run(extra[0],extra[0],'hash','v2',g.group_id,hash);
+ insert.run(extra[1],extra[1],'hash','v1',g.group_id,'b'.repeat(64));
+ insert.run(extra[2],extra[2],'hash','v1',g.group_id,null);
+ d=await detail();assert.equal(d.groupCount,5);assert.equal(d.effectiveCount,4);assert.equal(d.unknownCount,1);
+ const list=await (await send('/api/reports?sort=effective')).json();
+ assert.equal(list.reports[0].effective_count,4);assert.equal(list.reports[0].question_unique,3);
+ const exp=await (await send('/api/export')).json();
+ for(const v of [d,list,exp]){assert.equal(JSON.stringify(v).includes(hash),false);assert.equal(JSON.stringify(v).includes('reporter_hash'),false);}
+ assert.equal((await send('/api/action',action('split',{expected_group:g.group_id}))).status,200);
+ const remaining=await (await send('/api/detail?id='+ids[1])).json();assert.equal(remaining.groupCount,4);assert.equal(remaining.effectiveCount,4);
+ assert.equal((await send('/api/action',action('group',{target_id:ids[1]}))).status,200);
+ assert.equal((await detail()).effectiveCount,4);
+ assert.equal(sql.prepare('SELECT count(*) n FROM reports').get().n,6);
+});
