@@ -37,6 +37,7 @@ try {
   assert.match(await page.locator('#am2FilterInfo').innerText(),/該当問題なし/);
   await page.locator('#filter').selectOption('all');await page.locator('#am2StudyScope').selectOption('all');
   await page.locator('#year').selectOption('2023');assert.equal(await open(2023),true);
+  await page.locator('#year').selectOption('2025');
   await page.locator('#courses .course').filter({hasText:'午前Ⅰ'}).click();assert.equal(await page.locator('#questions details').count(),0);
   assert.deepEqual(errors,[]);console.log('YEAR_LIST_COLLAPSE_PASS width='+width);await ctx.close();
  }
