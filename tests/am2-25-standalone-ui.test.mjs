@@ -50,6 +50,7 @@ test('navigation commits a selected answer once, skips unanswered and preserves 
  let active=true,complete=false,position=0,drafts={},answers={},progress={},answerSeen=new Set(),saves=0,renders=0,finished=false;
  const handlers={};
  const $=id=>({addEventListener:(event,fn)=>{handlers[id]=fn}});
+ const learnedVersion=()=> 'v1';
  const save=()=>saves++,renderMetrics=()=>{},renderQuestion=()=>renders++,finish=()=>{finished=true;complete=true};
  `+ui.slice(start,end)+'\n'+nav.join('\n')+`
  return {drafts,answers,progress,handlers,state:()=>({position,saves,renders,finished})};
@@ -58,6 +59,7 @@ test('navigation commits a selected answer once, skips unanswered and preserves 
  h.drafts.a='ア';h.handlers.quiz25Next();
  assert.equal(h.progress.a.correct,true);
  assert.equal(h.progress.a.attempts,1);
+ assert.equal(h.progress.a.learnedVersion,'v1');
  h.handlers.quiz25Back();assert.equal(h.state().position,0);
  h.handlers.quiz25Next();assert.equal(h.progress.a.attempts,1);
  h.handlers.quiz25Next();assert.equal(h.progress.b,undefined);
