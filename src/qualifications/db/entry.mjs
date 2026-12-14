@@ -1,3 +1,4 @@
+import {attachReportControl} from './report-ui.mjs';
 import {RESUME_MAP} from '../../core/history/backup.mjs';
 import {readStored} from '../../core/history/read.mjs';
 import {canStart} from '../../core/registry.mjs';
@@ -28,3 +29,12 @@ function run(){
  finally{url.searchParams.delete('studyAction');url.searchParams.delete('resumeMaterial');history.replaceState(history.state,'',url.href);}
 }
 if(document.readyState==='complete')run();else window.addEventListener('load',run,{once:true});
+
+// Classic study state is shared with existing learning modules. Keep the CSP hashes unchanged.
+function syncPastReport(){
+ const title=$('currentTitle');
+ attachReportControl(title,courseId,year+':'+courseId+':'+number,title?.textContent||'');
+}
+const priorRender=renderStudy;
+renderStudy=function(){const result=priorRender.apply(this,arguments);syncPastReport();return result;};
+syncPastReport();
