@@ -21,7 +21,7 @@ try {
   await page.locator('#year').selectOption('2025');
   await page.locator('#courses .course').filter({hasText:'午前Ⅱ'}).click();
   const prev=page.locator(width===390?'#mobileStudyPrev':'#previous'),next=page.locator(width===390?'#mobileStudyNext':'#next');
-  const select=async n=>page.locator('#questions .qbtn').filter({hasText:new RegExp('^'+n+'$')}).click();
+  const select=async n=>{const y=await page.locator('#year').inputValue();const am=await page.locator('#am2StudyScope').isVisible();await page.locator(am?'#questions .qbtn[data-year="'+y+'"]':'#questions .qbtn').filter({hasText:new RegExp('^'+n+'$')}).click()};
   const verify=async(y,n)=>{
    assert.equal(await page.locator('#year').inputValue(),String(y));
    assert.match(await page.locator('#currentTitle').innerText(),new RegExp(y+'年度 午前Ⅱ・問'+n+'$'));
