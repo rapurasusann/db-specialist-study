@@ -1,0 +1,84 @@
+import {authenticate} from './auth.mjs';
+import {HTML,JS,CSS} from './ui.mjs';
+const statuses=['new','reviewing','fixed','dismissed'];
+const categories=['question','choices','answer','explanation','media','display','operation','other'];
+const id=v=>typeof v==='string'&&/^[0-9a-f-]{36}$/i.test(v);
+const refEqual=(a,b)=>['qualification_id','material_id','question_id','category'].every(k=>a[k]===b[k]);
+const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"};
+const reply=(status,value)=>new Response(JSON.stringify(value),{status,headers:{...headers,'Content-Type':'application/json; charset=utf-8'}});
+const asset=(body,type)=>new Response(body,{headers:{...headers,'Content-Type':type+'; charset=utf-8'}});
+const stmt=(db,q,...args)=>db.prepare(q).bind(...args);
+async function body(req){
+ const reader=req.body?.getReader();if(!reader)throw Error('body');
+ let size=0;const chunks=[];
+ try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>16384){await reader.cancel();throw Error('size');}chunks.push(value);}}finally{reader.releaseLock();}
+ const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length;}
+ return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+}
+export async function handle(req,env,{auth=authenticate}={}){
+ const url=new URL(req.url),path=url.pathname;
+ if(!env.ADMIN_ORIGIN||url.origin!==env.ADMIN_ORIGIN)return reply(403,{error:'origin'});
+ const admin=await auth(req,env);if(!admin)return reply(403,{error:'forbidden'});
+ const db=env.DB;
+ try{
+  if(req.method==='GET'){
+   if(path==='/')return asset(HTML,'text/html');
+   if(path==='/admin.js')return asset(JS,'text/javascript');
+   if(path==='/admin.css')return asset(CSS,'text/css');
+   if(path==='/api/reports'){
+    const p=url.searchParams,where=[],args=[];
+    for(const [key,col,allowed] of [['qualification','qualification_id',null],['status','status',statuses],['category','category',categories]]){
+     const v=p.get(key);if(v){if(v.length>80||(allowed&&!allowed.includes(v)))return reply(400,{error:'filter'});where.push('r.'+col+'=?');args.push(v);}
+    }
+    const page=Number(p.get('page')||1);if(!Number.isInteger(page)||page<1||page>10000)return reply(400,{error:'page'});
+    const order=p.get('sort')==='count'?'question_count DESC, r.received_at DESC, r.report_id':'r.received_at DESC, r.report_id';
+    const result=await stmt(db,"SELECT r.*, (SELECT count(*) FROM reports q WHERE q.qualification_id=r.qualification_id AND q.material_id=r.material_id AND q.question_id=r.question_id) AS question_count, CASE WHEN r.group_id IS NULL THEN 1 ELSE (SELECT count(*) FROM reports g WHERE g.group_id=r.group_id) END AS group_count FROM reports r "+(where.length?'WHERE '+where.join(' AND '):'')+' ORDER BY '+order+' LIMIT 51 OFFSET ?',...args,(page-1)*50).all();
+    return reply(200,{reports:result.results.slice(0,50),hasMore:result.results.length>50,page});
+   }
+   if(path==='/api/detail'){
+    const reportId=url.searchParams.get('id');if(!id(reportId))return reply(400,{error:'id'});
+    const report=await stmt(db,'SELECT * FROM reports WHERE report_id=?',reportId).first();if(!report)return reply(404,{error:'missing'});
+    const group=report.group_id?await stmt(db,'SELECT * FROM issue_groups WHERE group_id=?',report.group_id).first():null;
+    const matches=await stmt(db,'SELECT report_id,group_id,status,detail,received_at FROM reports WHERE qualification_id=? AND material_id=? AND question_id=? AND category=? AND report_id<>? ORDER BY received_at DESC LIMIT 100',report.qualification_id,report.material_id,report.question_id,report.category,reportId).all();
+    const history=await stmt(db,'SELECT * FROM report_actions WHERE report_id=? OR (group_id IS NOT NULL AND group_id=?) ORDER BY created_at DESC LIMIT 100',reportId,report.group_id).all();
+    return reply(200,{report,group,candidates:matches.results,history:history.results});
+   }
+   return reply(404,{error:'not_found'});
+  }
+  if(req.method!=='POST'||path!=='/api/action')return reply(405,{error:'method'});
+  if(req.headers.get('Origin')!==env.ADMIN_ORIGIN||!/^application\/json(?:\s*;|$)/i.test(req.headers.get('Content-Type')||''))return reply(403,{error:'csrf'});
+  let b;try{b=await body(req);}catch{return reply(400,{error:'body'});}
+  if(!b||!id(b.report_id)||!['status','group','split'].includes(b.action)||typeof b.memo!=='string'||b.memo.length>1000)return reply(400,{error:'validation'});
+  const old=await stmt(db,'SELECT * FROM reports WHERE report_id=?',b.report_id).first();if(!old)return reply(404,{error:'missing'});
+  if(b.expected_status!==old.status||b.expected_group!==old.group_id)return reply(409,{error:'conflict'});
+  const now=new Date().toISOString(),aid=crypto.randomUUID(),commands=[];
+  // The audit insert has a NOT NULL guard: a stale comparison aborts the whole D1 batch.
+  const guard='EXISTS(SELECT 1 FROM reports WHERE report_id=? AND status=? AND group_id IS ?)';
+  const guardArgs=[old.report_id,old.status,old.group_id];
+  let next={status:old.status,group_id:old.group_id};
+  if(b.action==='status'){
+   if(!statuses.includes(b.status))return reply(400,{error:'status'});
+   next.status=b.status;
+  }else if(b.action==='split'){
+   if(!old.group_id)return reply(400,{error:'group'});next.group_id=null;
+  }else{
+   if(old.group_id)return reply(409,{error:'split_first'});
+   if(!id(b.target_id)||b.target_id===old.report_id)return reply(400,{error:'target'});
+   const target=await stmt(db,'SELECT * FROM reports WHERE report_id=?',b.target_id).first();
+   if(!target||!refEqual(old,target))return reply(400,{error:'different_question'});
+   const gid=target.group_id||crypto.randomUUID();
+   next.group_id=gid;
+   commands.push(stmt(db,"INSERT INTO report_actions(action_id,report_id,group_id,action,before_json,after_json,memo,admin_id,created_at) VALUES(?,?,?,'group_target_guard',?,?,?,CASE WHEN EXISTS(SELECT 1 FROM reports WHERE report_id=? AND group_id IS ? AND status=?) THEN ? ELSE NULL END,?)",crypto.randomUUID(),target.report_id,gid,JSON.stringify({group_id:target.group_id}),JSON.stringify({group_id:gid}),b.memo,target.report_id,target.group_id,target.status,admin,now));
+   if(!target.group_id){
+    commands.push(stmt(db,"INSERT INTO issue_groups(group_id,qualification_id,material_id,question_id,category,title,status,created_at,updated_at) VALUES(?,?,?,?,?,?,'new',?,?)",gid,old.qualification_id,old.material_id,old.question_id,old.category,old.question_id,now,now));
+    commands.push(stmt(db,'UPDATE reports SET group_id=? WHERE report_id=?',gid,target.report_id));
+   }
+  }
+  commands.unshift(stmt(db,'INSERT INTO report_actions(action_id,report_id,group_id,action,before_json,after_json,memo,admin_id,created_at) VALUES(?,?,?,?,?,?,?,CASE WHEN '+guard+' THEN ? ELSE NULL END,?)',aid,old.report_id,next.group_id??old.group_id,b.action,JSON.stringify({status:old.status,group_id:old.group_id}),JSON.stringify(next),b.memo,...guardArgs,admin,now));
+  commands.push(stmt(db,'UPDATE reports SET status=?,group_id=? WHERE report_id=?',next.status,next.group_id,old.report_id));
+  for(const gid of new Set([old.group_id,next.group_id].filter(Boolean)))commands.push(stmt(db,"UPDATE issue_groups SET revision=revision+1,updated_at=?,status=CASE WHEN EXISTS(SELECT 1 FROM reports WHERE group_id=? AND status='new') THEN 'new' WHEN EXISTS(SELECT 1 FROM reports WHERE group_id=? AND status='reviewing') THEN 'reviewing' WHEN EXISTS(SELECT 1 FROM reports WHERE group_id=? AND status='fixed') THEN 'fixed' ELSE 'dismissed' END WHERE group_id=?",now,gid,gid,gid,gid));
+  try{await db.batch(commands);}catch{return reply(409,{error:'conflict_or_write_failed'});}
+  return reply(200,{ok:true});
+ }catch{return reply(503,{error:'unavailable'});}
+}
+export default {fetch:(req,env)=>handle(req,env)};
