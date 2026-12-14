@@ -35,27 +35,36 @@ export async function handle(req,env,{auth=authenticate}={}){
     const result=await stmt(db,"SELECT r.*, (SELECT count(*) FROM reports q WHERE q.qualification_id=r.qualification_id AND q.material_id=r.material_id AND q.question_id=r.question_id) AS question_count, CASE WHEN r.group_id IS NULL THEN 1 ELSE (SELECT count(*) FROM reports g WHERE g.group_id=r.group_id) END AS group_count FROM reports r "+(where.length?'WHERE '+where.join(' AND '):'')+' ORDER BY '+order+' LIMIT 51 OFFSET ?',...args,(page-1)*50).all();
     return reply(200,{reports:result.results.slice(0,50),hasMore:result.results.length>50,page});
    }
+   if(path==='/api/stats'){
+    const totals=await stmt(db,"SELECT count(*) AS total, coalesce(sum(status='new'),0) AS unread, coalesce(sum(status='reviewing'),0) AS reviewing, coalesce(sum(status='fixed'),0) AS fixed, coalesce(sum(status='dismissed'),0) AS dismissed, count(DISTINCT group_id) AS groups FROM reports").first();
+    return reply(200,totals);
+   }
    if(path==='/api/export'){
-    const result=await stmt(db,'SELECT report_id,qualification_id,material_id,question_id,material_version,category,detail,received_at,status,group_id FROM reports ORDER BY received_at,report_id LIMIT 10001').all();
+    const result=await stmt(db,'SELECT * FROM reports ORDER BY received_at,report_id LIMIT 10001').all();
     if(result.results.length>10000)return reply(413,{error:'export_limit'});
     const groups=await stmt(db,'SELECT * FROM issue_groups LIMIT 10001').all();
     const actions=await stmt(db,'SELECT * FROM report_actions LIMIT 20001').all();
     if(groups.results.length>10000||actions.results.length>20000)return reply(413,{error:'export_limit'});
-    return reply(200,{format:'report-admin-export-v1',exported_at:new Date().toISOString(),reports:result.results,groups:groups.results,actions:actions.results});
+    const revisions=await stmt(db,'SELECT * FROM report_revision_links LIMIT 20001').all();
+    if(revisions.results.length>20000)return reply(413,{error:'export_limit'});
+    return reply(200,{format:'report-admin-export-v1',exported_at:new Date().toISOString(),reports:result.results,groups:groups.results,actions:actions.results,revisions:revisions.results});
    }
    if(path==='/api/detail'){
     const reportId=url.searchParams.get('id');if(!id(reportId))return reply(400,{error:'id'});
     const report=await stmt(db,'SELECT * FROM reports WHERE report_id=?',reportId).first();if(!report)return reply(404,{error:'missing'});
     const group=report.group_id?await stmt(db,'SELECT * FROM issue_groups WHERE group_id=?',report.group_id).first():null;
-    const matches=await stmt(db,'SELECT report_id,group_id,status,detail,received_at FROM reports WHERE qualification_id=? AND material_id=? AND question_id=? AND category=? AND report_id<>? ORDER BY received_at DESC LIMIT 100',report.qualification_id,report.material_id,report.question_id,report.category,reportId).all();
+    const matches=await stmt(db,'SELECT r.report_id,r.group_id,r.status,r.detail,r.received_at,(SELECT revision FROM issue_groups g WHERE g.group_id=r.group_id) AS group_revision,(SELECT count(*) FROM reports x WHERE x.group_id=r.group_id) AS group_count FROM reports r WHERE qualification_id=? AND material_id=? AND question_id=? AND category=? AND report_id<>? ORDER BY received_at DESC LIMIT 100',report.qualification_id,report.material_id,report.question_id,report.category,reportId).all();
     const history=await stmt(db,'SELECT * FROM report_actions WHERE report_id=? OR (group_id IS NOT NULL AND group_id=?) ORDER BY created_at DESC LIMIT 100',reportId,report.group_id).all();
-    return reply(200,{report,group,candidates:matches.results,history:history.results});
+    const revisions=await stmt(db,'SELECT * FROM report_revision_links WHERE report_id=? ORDER BY created_at DESC LIMIT 100',reportId).all();
+    const groupCount=group?(await stmt(db,'SELECT count(*) AS n FROM reports WHERE group_id=?',group.group_id).first()).n:0;
+    return reply(200,{report,group,groupCount,candidates:matches.results,history:history.results,revisions:revisions.results});
    }
    return reply(404,{error:'not_found'});
   }
   if(req.method!=='POST'||path!=='/api/action')return reply(405,{error:'method'});
   if(req.headers.get('Origin')!==env.ADMIN_ORIGIN||!/^application\/json(?:\s*;|$)/i.test(req.headers.get('Content-Type')||''))return reply(403,{error:'csrf'});
   let b;try{b=await body(req);}catch{return reply(400,{error:'body'});}
+  if(b?.action==='link_revision')return await linkRevision(db,b,admin);
   if(b&&['group_status','merge_groups'].includes(b.action))return await groupAction(db,b,admin);
   if(!b||!id(b.report_id)||!['status','group','split'].includes(b.action)||typeof b.memo!=='string'||b.memo.length>1000)return reply(400,{error:'validation'});
   const old=await stmt(db,'SELECT * FROM reports WHERE report_id=?',b.report_id).first();if(!old)return reply(404,{error:'missing'});
@@ -91,6 +100,19 @@ export async function handle(req,env,{auth=authenticate}={}){
  }catch{return reply(503,{error:'unavailable'});}
 }
 
+async function linkRevision(db,b,admin){
+ if(!id(b.report_id)||typeof b.version!=='string'||!/^v?[0-9][0-9A-Za-z.\-]{0,63}$/.test(b.version)||typeof b.commit!=='string'||!/^[0-9a-f]{40}$/.test(b.commit)||typeof b.memo!=='string'||!b.memo.trim()||b.memo.length>1000)return reply(400,{error:'validation'});
+ const old=await stmt(db,'SELECT * FROM reports WHERE report_id=?',b.report_id).first();
+ if(!old)return reply(404,{error:'missing'});
+ if(b.expected_status!==old.status||b.expected_group!==old.group_id)return reply(409,{error:'conflict'});
+ const now=new Date().toISOString(),link=crypto.randomUUID();
+ const actions=[
+  stmt(db,"INSERT INTO report_actions(action_id,report_id,group_id,action,after_json,memo,admin_id,created_at) VALUES(?,?,?,'link_revision',?,?,CASE WHEN EXISTS(SELECT 1 FROM reports WHERE report_id=? AND status=? AND group_id IS ?) THEN ? ELSE NULL END,?)",crypto.randomUUID(),old.report_id,old.group_id,JSON.stringify({version:b.version,commit:b.commit}),b.memo,old.report_id,old.status,old.group_id,admin,now),
+  stmt(db,'INSERT INTO report_revision_links(link_id,report_id,material_version,commit_sha,reason,admin_id,created_at) VALUES(?,?,?,?,?,?,?)',link,old.report_id,b.version,b.commit,b.memo,admin,now)
+ ];
+ try{await db.batch(actions);}catch{return reply(409,{error:'conflict_or_write_failed'});}
+ return reply(200,{ok:true});
+}
 async function groupAction(db,b,admin){
  if(!id(b.group_id)||!Number.isInteger(b.expected_revision)||typeof b.memo!=='string'||b.memo.length>1000)return reply(400,{error:'validation'});
  const g=await stmt(db,'SELECT * FROM issue_groups WHERE group_id=?',b.group_id).first();
