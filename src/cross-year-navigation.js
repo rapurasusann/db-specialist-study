@@ -23,6 +23,7 @@
   if(f==='available')return !!(years[q.y].questions?.['am2:'+q.n]||transcribed[id])?.options;
   return status(progress[id]||{})===f;
  }
+ window.DBStudyAM2FilteredItems=()=>pool().filter(matches);
  function target(delta){
   const all=pool(),start=all.findIndex(q=>q.y===year&&q.n===number);
   if(start<0)return null;
