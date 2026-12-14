@@ -69,6 +69,7 @@ function render(){
   row.append(b,detail);$('termChoices').append(row)
  });
  $('termFeedback').hidden=true;$('termFeedback').textContent='';$('termReveal').disabled=false;
+ if(!panel.hidden)window.DBStudyRememberTerm?.({id:q.id,groupId:activeGroup?.id||null,label:q.term,filter:$('termFilter').value});
 }
 function finish(q,choice,record){
  answered=true;
@@ -121,6 +122,8 @@ $('viewDashboard').addEventListener('click',leaveTerms);
 // Open a matching vocabulary question when linked from a past-exam question.
 function clearTermRoute(){const url=new URL(location.href);url.searchParams.delete('term');url.searchParams.delete('termGroup');if(url.href!==location.href)history.replaceState(history.state,'',url.href);}
 window.DBStudyOpenTerm=id=>{const q=termQuestions.find(x=>x.id===id);if(!q)return false;activeGroup=null;category=q.category;index=subset().findIndex(x=>x.id===id);$('termFilter').value='all';clearTermRoute();button.click();return true};
+window.DBStudyValidateTermPosition=p=>{const q=termQuestions.find(x=>x.id===p.id);if(!q||!['all','unseen','review','learning','mastered'].includes(p.filter))return false;return !p.groupId||termGroups.some(g=>g.id===p.groupId&&g.ids.includes(p.id))};
+window.DBStudyResumeTerm=p=>{if(!window.DBStudyValidateTermPosition(p))return false;const q=termQuestions.find(x=>x.id===p.id);activeGroup=termGroups.find(g=>g.id===p.groupId)||null;category=q.category;index=subset().findIndex(x=>x.id===q.id);$('termFilter').value=p.filter;clearTermRoute();button.click();return true};
 function openInitialRoute(){
  const params=new URLSearchParams(location.search);
  const group=termGroups.find(g=>g.id===params.get('termGroup'));

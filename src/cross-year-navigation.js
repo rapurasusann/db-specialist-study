@@ -33,6 +33,7 @@
  window.DBStudyCanNavigate=delta=>courseId==='am2'?!!target(delta):delta<0?number>1:number<course().count;
  function refresh(){for(const [id,d] of [['previous',-1],['next',1]])$(id).disabled=courseId==='am2'&&!target(d)}
  let lastCourse=courseId;
+ window.DBStudyRestorePastFilter=(savedScope,savedFilter,savedCourse)=>{if(savedCourse==='am2'){scope.value=savedScope;am2Filter=savedFilter;saveSettings()}filter.value=savedFilter;lastCourse=savedCourse};
  renderQuestions=function(){
   const am=courseId==='am2';scope.hidden=scopeLabel.hidden=info.hidden=!am;
   if(lastCourse!==courseId){if(am)filter.value=am2Filter;else filter.value='all';lastCourse=courseId}
