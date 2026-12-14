@@ -10,7 +10,7 @@
 | QS-P05-05 | 開始・再開・推奨 | 完了。2026-12-14ユーザー承認済み |
 | QS-P05-06 | 共通学習エンジン | 完了。2026-12-14ユーザー承認済み |
 | QS-P05-07 | 既存機能・データ移行 | 設計完了。2026-12-14ユーザー承認済み。棚卸し残は実装前条件 |
-| QS-P05-08 | 設計全体整合確認 | 未着手。要求との照合・未決事項整理 |
+| QS-P05-08 | 設計全体整合確認 | 承認前案。全体整合・CM-21専用設計・実装分割 |
 ## 追加要求CM-21の設計上の扱い（2026-12-14）
 問題報告・管理者一覧・同一指摘件数をREQUIREMENTS.mdに追加承認。P05-04に問題報告フォーム・管理者一覧/詳細/統合分離/対応画面の設計を含める。P05-08までに報告専用の受信・保存・管理者認証認可・重複管理のデータ契約、迷惑送信対策、費用、受入を追加設計し承認する。P05-01の外部API・認証・DBを追加しない方針は学習基盤に維持し、報告専用機構のみ例外候補とする。P05-03の学習データ正本は変更しない。現時点で技術選定・契約・実装なし。
 ## QS-P05-01 技術選定（承認済み）
@@ -206,3 +206,53 @@ QS-P06で共通ID/候補/履歴読取/推奨/遷移を優先し、純粋処理�
 5. 重大な既存回帰・履歴破損・認可不備等は新規公開を止め、対象PRをrevertして直前の正常版を再配信。履歴は旧正本で利用、追加キーは無害なまま保持。外部報告受信停止/データ保持は専用設計で扱う。
 ### 完了条件
 2026-12-14ユーザー承認によりP05-07設計完了。未確認の保存キー棚卸しはQS-P06の変更開始前条件として残す。実移行・復元・切戻し・ブラウザ試験は未実施。次はP05-08設計整合確認（CM-21専用設計を含む）。
+
+## QS-P05-08 全体設計整合確認・CM-21専用設計（承認前案）
+基準 main 8d8ad244a8717cb3eaa5ea8bf27e3768db49dbee。憲章・REQUIREMENTS.md・P05-01〜07・CURRENT_STATUS.mdを照合。学習基盤の設計変更は必要最小限。設計完了と実装/受入を区別。
+### DR-01/02 要求対応・整合
+| 要求 | 設計対応 |
+|---|---|
+| CM-01〜04 | SC-01〜03、LJ-01〜10 |
+| CM-05〜07 | DT-01〜07、LE-01/02/04/08、MG-02〜04 |
+| CM-08〜10 | LE-03/07/09、LJ-03〜08 |
+| CM-11〜17 | SC-04〜10、LE-01〜07/10/11、DB保持契約 |
+| CM-18〜20 | SC-01〜10、LE-04/09/10、DT-07、MG-06 |
+| CM-21 | SC-11〜14、以下RP専用設計 |
+| DB-R01/NFR-01〜06 | P05-01〜07、既存UI/保存互換、無料・広告なし、公開判定 |
+| TOEIC-R01〜04 | P05-02/03/04/06、R2〜5。教材量・公式形式/権利・音声・推定根拠は該当段階で確定 |
+整合補足：P05-01の外部APIなしは学習履歴/学習基盤について維持。CM-21に限り外部報告機構を例外採用候補とする。P05-04の既存ルート維持と共通入口portal/を併存。LJの再開と推奨は別。MG-02残確認は実装開始前の範囲限定作業とし、設計の無期限再検討をしない。DB既存保存・採点を維持することと新規アダプターの安全な保存規則を区別。CM-21の未実装状態でR1公開完了とはしない。
+### DR-03/06 技術・費用選定
+候補比較：Googleフォームは受付が容易だが専用管理/統合分離に追加処理が必要。SupabaseはDB/Auth/Functionsを提供するがFree低利用時の休止がある。Cloudflare Workers Free＋D1＋Access＋TurnstileをCM-21限定で採用提案。学習GitHub Pages・localStorageは継続、CS-03再開なし。公開受付WorkerとAccessで保護する管理Workerを分離し、同じ報告専用D1へ必要な処理だけを実装。独自ドメイン購入は必須にしない。workers.devの本番・preview・別経路すべての管理アクセス制限を確認。無料枠は2026-12-14確認：Workers 100000 requests/day、D1 500万read行/day・10万write行/day・アカウント総5GB（個別DB上限等は作成時確認）、Access 50ユーザー枠、Turnstile Free。追加固定費0円を目標、既存アカウント共用枠・利用条件・契約状況は未確認。有料プランへの変更は別承認。枠超過はエラー表示・受付停止で学習継続。公式資料：
+- https://developers.cloudflare.com/workers/platform/limits/
+- https://developers.cloudflare.com/d1/platform/pricing/
+- https://developers.cloudflare.com/workers/configuration/cloudflare-access/
+- https://developers.cloudflare.com/workers/configuration/routing/workers-dev/
+- https://www.cloudflare.com/plans/zero-trust-services/
+- https://developers.cloudflare.com/turnstile/plans/
+- https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
+- https://supabase.com/docs/guides/platform/free-project-pausing
+### DR-04 報告データ・重複管理
+| テーブル案 | 主な列・制約 |
+|---|---|
+| reports | report_id PK、request_id UNIQUE、payload_hash、qualification_id/material_id/question_id、material_version nullable、category、detail、received_at server UTC、status、group_id nullable。元内容不変 |
+| issue_groups | group_id PK、questionRef、category、title、status、created_at、updated_at、revision。分類同一のみで確定しない |
+| report_actions | action_id PK、対象報告/グループID、action、変更前後、対応メモ、管理者識別子、server日時。統合/分離/状態変更を記録 |
+| reportable_questions | questionRef＋版、公開/受付状態。公開教材IDの生成済み許可リスト。DB追加年度等は正式公開対象と区別し範囲を明示 |
+受付はrequest_idを送信試行で固定、同じID/同じpayloadの再送は既存受付として成功、異なるpayloadは409。DBのUNIQUEで競合防止。独立受付は別IDとし報告数に含める。同一questionRef/categoryは候補表示、完全一致も自動確定しない。管理者がグループへ紐付け、統合/分離を実行。元報告は削除せず、件数はCOUNTから導出し二重正本を持たない。問題別総数・グループ数・未確認数を区別、未分類報告は単独表示。グループ内変更はトランザクション相当の原子的D1 batchと競合検証、変更履歴を同時記録。グループ状態更新は対象既存報告に適用、新規受付は未確認のまま。修正済みへの新規報告は再確認候補。統合対象のquestionRef/category整合を検証。管理者一覧はページング・索引・資格/分類/状態フィルタ・件数/日時順。
+### DR-05/06 API・認証・安全・運用
+公開POST /api/reports のみ（読取/更新/一覧なし）。questionRef、版、分類、詳細（1〜2000文字を提案）、request_id、Turnstile token。本文上限16KiBを提案。公開教材許可リスト、列挙値、型・長さ、Content-Type、Originを検証。CORSは実際の学習originに限定（認証の代替ではない）。Turnstileはサーバー検証、hostname/action照合、期限切れ時は再取得。同一受付再試行時も新規有効tokenを用いる。IP等は恒久保存せず必要最小限の短期レート制限、プラットフォームログの実設定を公開前確認。D1 prepared statements、HTML表示はテキストとしてエスケープ、添付/HTML投稿なし。秘密はWorker secretのみ。受付成功後に受付IDを返し、障害/制限は明示しフォーム内容保持。管理APIは管理Workerの同一originのみ、Access許可管理者をサーバーで検証（署名・issuer・audience・期限・許可ID、または公式の検証済みidentity契約）、未認証/非管理者を拒否、更新時はCSRF対策・Origin検証。管理者アカウントのMFA、最小権限、preview/別経路拒否、認証情報を公開リポジトリに入れない。管理画面はno-store。学習側CSPは報告を開く時のみ必要な正確なoriginのconnect/script/frameを許可、既存ハッシュと同期停止を維持しワイルドカード緩和なし。Turnstileを初期学習表示の必須読込にしない。
+保存期間案：未対応は対応まで保持、対応完了後1年を目安に原文と関連履歴を削除/匿名集計化。個人情報入力を求めず注意表示、誤入力時の管理者削除を例外手続として記録。国外処理・プライバシー通知・契約条件は公開前に実際の構成で必要範囲確認。管理者用非公開エクスポートを用意し、定期バックアップ・復元確認・障害時受付停止、既存報告保持。無料枠・エラー・報告滞留を定期運営で確認。管理画面の修正済みは教材の実修正と確認後に設定し自動で教材を書換えない。
+### DR-07 実装工程分割（案）
+| ID | 作業 | 依存・完了条件 |
+|---|---|---|
+| QS-P06-01 | 基準固定・残りの保存キー確認 | P05承認。対象ソース棚卸し、既存公開基準と差分試験範囲 |
+| QS-P06-02 | registry・共通ID・読取契約 | 01。旧キー非変更、資格別識別 |
+| QS-P06-03 | DBアダプター・再開・推奨 | 02。実件数・候補・旧位置互換 |
+| QS-P06-04 | 共通ポータル・開始遷移 | 03。旧URL保持、初回/再訪操作目標 |
+| QS-P06-05 | 共通履歴・設定・バックアップ | 02〜04。旧形式互換、隔離復元 |
+| QS-P06-06 | CM-21報告受付・D1 | 02。独立試験環境、無料枠確認、ID検証・再送・迷惑送信対策 |
+| QS-P06-07 | CM-21管理者画面 | 06。認可・原文・集計・統合分離・状態履歴 |
+| QS-P06-08 | CM-21学習画面接続・統合 | 04/06/07。全公開モード報告、学習状態維持、障害分離 |
+| QS-P07 | 既存DB維持・差分回帰 | P06完了、R1の受入/公開条件確認。既存証拠を再利用 |
+| QS-P08/09 | TOEIC段階追加・公開判定 | 承認済みR2〜5。各公開の必須条件、教材権利、費用・安全・宣伝 |
+DR-08：要件と設計の対応を確認、CM-21専用案を追加。ユーザー承認でP05-08/P05設計完了とする。実装前のMG-02残確認、Cloudflare契約/空き枠・実際の管理者設定・公開条件・DB公開教材の許可リストを各該当工程の完了条件として管理。TOEIC教材量/音声/正式名称等は該当段階で決める。外部サービス作成・契約変更・本番変更・実装・試験なし。未検証事項をPASS扱いしない。
