@@ -1,0 +1,17 @@
+/* UI-07: direct navigation, compact status; existing handlers retained. */
+#studyMenu{padding:8px 12px;margin-bottom:8px}
+#studyMenu .studyMenuNav{display:flex;gap:6px;align-items:center}
+#studyMenu .studyMenuNav>button:not([hidden]){flex:0 1 auto;white-space:nowrap;min-height:40px;padding:7px 12px}
+#studyMenu .studyMenuYear{display:flex;align-items:center;gap:6px;white-space:nowrap;margin-right:4px}
+#studyMenu .studyMenuYear select{padding:6px}
+#studyMenu #syncStatus{margin-top:5px;padding:5px 8px;font-size:.78rem}
+#studyMenu .studyMenuNav>button.primary{font-weight:700}
+body:has(#quiz25Screen:not([hidden])) #studyMenu .studyMenuYear,
+body:has(#termPractice:not([hidden])) #studyMenu .studyMenuYear{display:none}
+@media(max-width:600px){
+ #studyMenu .studyMenuNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #studyMenu .studyMenuNav>button:not([hidden]){width:100%;min-width:0;padding:7px 4px;font-size:.9rem}
+ #studyMenu .studyMenuYear{grid-column:1/-1;margin:0;justify-content:space-between}
+ #studyMenu .studyMenuYear select{flex:1}
+ #studyMenu #syncStatus{font-size:.75rem}
+}
