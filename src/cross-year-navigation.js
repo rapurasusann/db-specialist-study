@@ -33,6 +33,7 @@
  window.DBStudyCanNavigate=delta=>courseId==='am2'?!!target(delta):delta<0?number>1:number<course().count;
  function refresh(){for(const [id,d] of [['previous',-1],['next',1]])$(id).disabled=courseId==='am2'&&!target(d)}
  let lastCourse=courseId;
+ const expandedYears=new Map();let lastListYear=null;
  window.DBStudyRestorePastFilter=(savedScope,savedFilter,savedCourse)=>{if(savedCourse==='am2'){scope.value=savedScope;am2Filter=savedFilter;saveSettings()}filter.value=savedFilter;lastCourse=savedCourse};
  renderQuestions=function(){
   const am=courseId==='am2';scope.hidden=scopeLabel.hidden=info.hidden=!am;
@@ -41,10 +42,13 @@
   if(!am){root.style.display='';return originalQuestions.apply(this,arguments)}
   const all=pool(),items=all.filter(matches);root.replaceChildren();root.style.display='block';
   info.textContent='該当 '+items.length+' / '+all.length+'問'+(items.some(q=>q.y===year&&q.n===number)?'':items.length?'（表示中の問題は条件外）':'（該当問題なし）');
+  if(lastListYear!==year){expandedYears.set(year,true);lastListYear=year}
   if(!items.length){root.textContent='該当問題なし';return}
   for(const y of [...new Set(items.map(q=>q.y))]){
-   const heading=document.createElement('p');heading.className='muted';heading.textContent=y+'年度';heading.style.margin='10px 0 4px';root.append(heading);
-   const grid=document.createElement('div');grid.className='qgrid';root.append(grid);
+   const group=document.createElement('details');group.dataset.year=String(y);group.className='am2YearGroup';group.style.margin='8px 0';group.open=scope.value==='year'||(expandedYears.get(y)??y===year);
+   const heading=document.createElement('summary');heading.textContent=y+'年度（'+items.filter(q=>q.y===y).length+'問）'+(y===year?'・表示中':'');heading.style.cssText='cursor:pointer;font-weight:600;padding:10px 4px;min-height:24px';group.append(heading);
+   heading.addEventListener('click',()=>{expandedYears.set(y,!group.open)});
+   const grid=document.createElement('div');grid.className='qgrid';group.append(grid);root.append(group);
    for(const q of items.filter(q=>q.y===y)){
     const st=status(progress[y+':am2:'+q.n]||{}),b=document.createElement('button');
     b.className='qbtn '+st+(y===year&&q.n===number?' current':'');b.textContent=q.n;b.title=y+'年度 問'+q.n+'：'+st;b.dataset.year=String(y);b.onclick=()=>go(q);grid.append(b);
