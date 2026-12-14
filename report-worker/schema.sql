@@ -24,3 +24,10 @@ CREATE TABLE IF NOT EXISTS report_actions (
  action_id TEXT PRIMARY KEY, report_id TEXT, group_id TEXT, action TEXT NOT NULL,
  before_json TEXT, after_json TEXT, memo TEXT, admin_id TEXT NOT NULL, created_at TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS report_revision_links (
+ link_id TEXT PRIMARY KEY, report_id TEXT NOT NULL REFERENCES reports(report_id) ON DELETE CASCADE,
+ material_version TEXT NOT NULL, commit_sha TEXT NOT NULL, reason TEXT NOT NULL, admin_id TEXT NOT NULL, created_at TEXT NOT NULL,
+ UNIQUE(report_id,material_version,commit_sha)
+);
+CREATE INDEX IF NOT EXISTS report_revision_report ON report_revision_links(report_id);
