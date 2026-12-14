@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {handle} from './admin.mjs';
+import {authenticate} from './auth.mjs';
+const origin='https://admin.example.test';
+const ids=[1,2,3].map(n=>'a0000000-0000-4000-8000-00000000000'+n);
+function fixture(){
+ const sql=new DatabaseSync(':memory:');sql.exec(readFileSync(new URL('../report-worker/schema.sql',import.meta.url),'utf8'));
+ for(let i=0;i<3;i++)sql.prepare("INSERT INTO reports(report_id,request_id,payload_hash,qualification_id,material_id,question_id,category,detail,received_at) VALUES(?,?,?,'db-specialist','am2',?,'explanation',?,?)").run(ids[i],ids[i],'hash',i===2?'2025:am2:2':'2025:am2:1','original '+i,new Date().toISOString());
+ const DB={prepare(q){return {bind(...args){return {first:async()=>sql.prepare(q).get(...args),all:async()=>({results:sql.prepare(q).all(...args)}),runSync:()=>sql.prepare(q).run(...args)}}}},async batch(commands){sql.exec('BEGIN');try{for(const c of commands)c.runSync();sql.exec('COMMIT');}catch(e){sql.exec('ROLLBACK');throw e;}}};
+ const env={DB,ADMIN_ORIGIN:origin};
+ const send=(path,body,opts={})=>handle(new Request(origin+path,body?{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body),...opts}:opts),env,{auth:async()=> 'admin'});
+ const action=(action,extra={})=>({report_id:ids[0],expected_status:'new',expected_group:null,action,memo:'test',...extra});
+ return {sql,env,send,action};
+}
+test('all assets and data require authorization; origin and CSRF checked',async()=>{
+ const {env,send,action}=fixture();
+ for(const path of ['/','/admin.js','/admin.css','/api/reports','/api/detail?id='+ids[0]])assert.equal((await handle(new Request(origin+path),env,{auth:async()=>null})).status,403);
+ assert.equal((await handle(new Request('https://preview.example.test/'),env,{auth:async()=> 'admin'})).status,403);
+ assert.equal((await send('/api/action',action('status',{status:'fixed'}),{headers:{Origin:'https://evil.test','Content-Type':'application/json'}})).status,403);
+ assert.equal((await send('/')).status,200);
+ assert.equal((await send('/')).headers.get('Cache-Control'),'no-store');
+});
+test('list counts, filters, detail and candidate separation',async()=>{
+ const {send}=fixture();
+ const a=await (await send('/api/reports?sort=count')).json();assert.equal(a.reports.length,3);assert.equal(a.reports[0].question_count,2);assert.equal(a.reports[0].group_count,1);
+ const d=await (await send('/api/detail?id='+ids[0])).json();assert.equal(d.report.detail,'original 0');assert.equal(d.candidates.length,1);assert.equal(d.candidates[0].report_id,ids[1]);
+ assert.equal((await (await send('/api/reports?status=fixed')).json()).reports.length,0);
+});
+test('group, status, split and audit preserve originals; stale or unrelated updates rejected',async()=>{
+ const {sql,send,action}=fixture();
+ assert.equal((await send('/api/action',action('group',{target_id:ids[2]}))).status,400);
+ assert.equal((await send('/api/action',action('group',{target_id:ids[1]}))).status,200);
+ const g=sql.prepare('SELECT group_id FROM reports WHERE report_id=?').get(ids[0]).group_id;
+ assert.ok(g);assert.equal(sql.prepare('SELECT count(*) n FROM reports WHERE group_id=?').get(g).n,2);
+ assert.equal((await send('/api/action',action('status',{status:'fixed'}))).status,409);
+ assert.equal((await send('/api/action',action('status',{status:'fixed',expected_group:g}))).status,200);
+ assert.equal((await send('/api/action',action('split',{expected_status:'fixed',expected_group:g}))).status,200);
+ assert.equal(sql.prepare('SELECT group_id FROM reports WHERE report_id=?').get(ids[0]).group_id,null);
+ assert.equal(sql.prepare('SELECT count(*) n FROM reports').get().n,3);
+ assert.equal(sql.prepare('SELECT detail FROM reports WHERE report_id=?').get(ids[0]).detail,'original 0');
+ assert.equal(sql.prepare('SELECT count(*) n FROM report_actions').get().n,4);
+});
+test('real JWT signature, issuer, audience, expiry and allowed subject',async()=>{
+ const keys=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+ const jwk=await crypto.subtle.exportKey('jwk',keys.publicKey);jwk.kid='test';
+ const issuer='https://team.cloudflareaccess.com',env={ACCESS_ISSUER:issuer,ACCESS_AUD:'app',ADMIN_SUBJECTS:'["allowed"]'};
+ const enc=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
+ const now=Math.floor(Date.now()/1000);
+ const make=async overrides=>{const data=enc({alg:'RS256',kid:'test'})+'.'+enc({iss:issuer,aud:['app'],sub:'allowed',iat:now,exp:now+300,...overrides});const sig=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',keys.privateKey,new TextEncoder().encode(data));return data+'.'+Buffer.from(sig).toString('base64url');};
+ const check=token=>authenticate(new Request(origin,{headers:{'Cf-Access-Jwt-Assertion':token}}),env,async()=>new Response(JSON.stringify({keys:[jwk]})));
+ const token=await make({});assert.equal(await check(token),'allowed');
+ for(const v of [{sub:'other'},{aud:['wrong']},{iss:'https://wrong.cloudflareaccess.com'},{exp:now-1}])assert.equal(await check(await make(v)),null);
+ const [h,p,s]=token.split('.');assert.equal(await check(h+'.'+p+'.'+(s[0]==='A'?'B':'A')+s.slice(1)),null);
+});
