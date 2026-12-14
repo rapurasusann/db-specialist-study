@@ -1,0 +1,36 @@
+/* UI-09: independent desktop study panes, responsive mobile list. */
+#studyListToggle{display:none}
+@media(min-width:921px){
+ body:has(#study:not(.hide)){height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+ body:has(#study:not(.hide))>header{flex:none;padding:8px 18px}
+ body:has(#study:not(.hide))>main{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;max-width:none;padding:8px 12px;overflow:hidden}
+ body:has(#study:not(.hide))>main>section:first-child{flex:none;padding:8px;margin-bottom:6px}
+ body:has(#study:not(.hide))>main>section:first-child>.muted.separate{display:none}
+ body:has(#study:not(.hide))>main>.metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px;flex:none}
+ body:has(#study:not(.hide))>main>.metrics .metric{padding:5px 9px}
+ body:has(#study:not(.hide))>main>.metrics .metric strong{font-size:1rem;margin-top:0}
+ body:has(#study:not(.hide))>main>.foot{display:none}
+ #study{flex:1;min-height:0;grid-template-columns:minmax(190px,250px) minmax(0,1fr);gap:8px}
+ #study #courses{min-height:100px}
+ #study>aside,#study>div{min-width:0;min-height:0}
+ #study>aside>section{height:100%;overflow-anchor:none;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:10px}
+ #study>div>section{height:100%;min-height:0;display:flex;flex-direction:column;margin:0;padding:10px}
+ #study>div>section>.toolbar{flex:none}
+ #study #currentTitle{margin:0}
+ #study #am2StudyProgress{flex:none;margin:4px 0 6px;padding:5px}
+ #study .exam{flex:1;min-height:0;grid-template-columns:minmax(0,1.65fr) minmax(245px,1fr);gap:8px;margin:0}
+ #study .questionpane,#study .answer{min-height:0;min-width:0;height:100%;overflow:auto;overscroll-behavior:contain}
+ #study .questionpane{display:block}
+ #study .questionpane>.pdfbar{position:sticky;top:0;z-index:5;background:#f1f5f9;border-bottom:1px solid #d7e2ed}
+ #study .answer{display:flex;flex-direction:column;padding:0}
+ #study .answer>.studyAnswerScroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px}
+ #study .answer>.bottom{flex:none;margin:0;padding:8px;background:#fbfdff;border-top:1px solid #d9e4f0}
+ #study .answer>.bottom button{flex:1;min-width:0}
+ #study #pageImage,#study #ansImage{max-width:100%;height:auto}
+}
+@media(max-width:920px){
+ #studyListToggle{display:inline-flex;width:100%;justify-content:space-between;margin:0 0 6px}
+ #study>aside[data-list-collapsed=true]>section{display:none}
+ #study>aside>section{max-height:45dvh;overflow:auto;overscroll-behavior:contain}
+ #study .questionpane{overflow:visible}
+}
