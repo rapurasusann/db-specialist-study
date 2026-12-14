@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {handle} from './intake.mjs';
+const origin='https://rapurasusann.github.io';
+const body={questionRef:{qualificationId:'db-specialist',materialId:'am2',questionId:'2025:am2:15'},category:'explanation',detail:'解説の確認をお願いします。',request_id:'a0000000-0000-4000-8000-000000000001',token:'test-only'};
+function fixture(){
+ const sql=new DatabaseSync(':memory:');
+ sql.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
+ sql.exec(execFileSync(process.execPath,[new URL('./generate-allowlist.mjs',import.meta.url).pathname],{encoding:'utf8'}));
+ const DB={prepare(query){return {bind(...args){return {first:async()=>sql.prepare(query).get(...args),run:async()=>({meta:{changes:Number(sql.prepare(query).run(...args).changes)}})}}}}};
+ const env={DB,LEARNING_ORIGIN:origin,TURNSTILE_SECRET:'test-only',TURNSTILE_HOSTNAME:'rapurasusann.github.io',REPORT_LIMITER:{limit:async()=>({success:true})}};
+ const send=(b=body,options={},verifyToken=async()=>true)=>handle(new Request('https://example.test/api/reports',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1'},body:JSON.stringify(b),...options}),env,{verifyToken});
+ return {sql,env,send};
+}
+test('allowlist contains 350 public questions, no stopped or imported material',()=>{
+ const {sql}=fixture();assert.equal(sql.prepare('SELECT count(*) n FROM reportable_questions WHERE accepting=1').get().n,350);
+ assert.equal(sql.prepare("SELECT count(*) n FROM reportable_questions WHERE material_id LIKE 'pm%'").get().n,0);
+});
+test('receipt, retry, conflict, independent receipts, default status',async()=>{
+ const {sql,send}=fixture();
+ const a=await send();assert.equal(a.status,201);const receipt=await a.json();
+ const b=await send();assert.equal(b.status,200);assert.deepEqual(await b.json(),receipt);
+ assert.equal((await send({...body,detail:'変更'})).status,409);
+ assert.equal((await send({...body,request_id:'a0000000-0000-4000-8000-000000000002'})).status,201);
+ assert.equal(sql.prepare('SELECT count(*) n FROM reports WHERE status=? AND group_id IS NULL').get('new').n,2);
+});
+test('invalid ID, version, fields, body, origin and token do not save',async()=>{
+ const {sql,send}=fixture();
+ for(const b of [{...body,questionRef:{...body.questionRef,questionId:'2026:am2:1'}},{...body,material_version:'unknown'},{...body,detail:''},{...body,category:'unknown'},{...body,request_id:'bad'}])assert.equal((await send(b)).status,400);
+ assert.equal((await send(body,{headers:{Origin:'https://evil.test','Content-Type':'application/json'}})).status,403);
+ assert.equal((await send(body,{},async()=>false)).status,403);
+ assert.equal((await send({...body,detail:'a'.repeat(17000)})).status,413);
+ assert.equal(sql.prepare('SELECT count(*) n FROM reports').get().n,0);
+});
+test('rate limit and service failure fail closed; read and preflight',async()=>{
+ const {env,send}=fixture();env.REPORT_LIMITER={limit:async()=>({success:false})};
+ assert.equal((await send()).status,429);
+ env.REPORT_LIMITER=null;assert.equal((await send()).status,503);
+ const request=method=>new Request('https://example.test/api/reports',{method,headers:{Origin:origin,'Access-Control-Request-Method':'POST'}});
+ assert.equal((await handle(request('GET'),env)).status,405);
+ const p=await handle(request('OPTIONS'),env);assert.equal(p.status,204);assert.equal(p.headers.get('Access-Control-Allow-Origin'),origin);
+});
