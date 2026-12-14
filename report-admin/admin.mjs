@@ -31,8 +31,8 @@ export async function handle(req,env,{auth=authenticate}={}){
      const v=p.get(key);if(v){if(v.length>80||(allowed&&!allowed.includes(v)))return reply(400,{error:'filter'});where.push('r.'+col+'=?');args.push(v);}
     }
     const page=Number(p.get('page')||1);if(!Number.isInteger(page)||page<1||page>10000)return reply(400,{error:'page'});
-    const order=p.get('sort')==='count'?'question_count DESC, r.received_at DESC, r.report_id':'r.received_at DESC, r.report_id';
-    const result=await stmt(db,"SELECT r.*, (SELECT count(*) FROM reports q WHERE q.qualification_id=r.qualification_id AND q.material_id=r.material_id AND q.question_id=r.question_id) AS question_count, CASE WHEN r.group_id IS NULL THEN 1 ELSE (SELECT count(*) FROM reports g WHERE g.group_id=r.group_id) END AS group_count FROM reports r "+(where.length?'WHERE '+where.join(' AND '):'')+' ORDER BY '+order+' LIMIT 51 OFFSET ?',...args,(page-1)*50).all();
+    const order=p.get('sort')==='effective'?'effective_count DESC, r.received_at DESC, r.report_id':p.get('sort')==='count'?'question_count DESC, r.received_at DESC, r.report_id':'r.received_at DESC, r.report_id';
+    const result=await stmt(db,"SELECT r.report_id,r.qualification_id,r.material_id,r.question_id,r.material_version,r.category,r.detail,r.received_at,r.status,r.group_id, (SELECT count(*) FROM reports q WHERE q.qualification_id=r.qualification_id AND q.material_id=r.material_id AND q.question_id=r.question_id) AS question_count, (SELECT count(DISTINCT CASE WHEN q.reporter_hash IS NULL THEN 'receipt:'||q.report_id ELSE 'reporter:'||q.reporter_hash END) FROM reports q WHERE q.qualification_id=r.qualification_id AND q.material_id=r.material_id AND q.question_id=r.question_id) AS question_unique, CASE WHEN r.group_id IS NULL THEN 1 ELSE (SELECT count(*) FROM reports g WHERE g.group_id=r.group_id) END AS group_count, CASE WHEN r.group_id IS NULL THEN 1 ELSE (SELECT count(DISTINCT json_array(g.material_version,CASE WHEN g.reporter_hash IS NULL THEN 'receipt:'||g.report_id ELSE 'reporter:'||g.reporter_hash END)) FROM reports g WHERE g.group_id=r.group_id) END AS effective_count FROM reports r "+(where.length?'WHERE '+where.join(' AND '):'')+' ORDER BY '+order+' LIMIT 51 OFFSET ?',...args,(page-1)*50).all();
     return reply(200,{reports:result.results.slice(0,50),hasMore:result.results.length>50,page});
    }
    if(path==='/api/retention'){
@@ -45,7 +45,7 @@ export async function handle(req,env,{auth=authenticate}={}){
     return reply(200,totals);
    }
    if(path==='/api/export'){
-    const result=await stmt(db,'SELECT * FROM reports ORDER BY received_at,report_id LIMIT 10001').all();
+    const result=await stmt(db,'SELECT report_id,request_id,payload_hash,qualification_id,material_id,question_id,material_version,category,detail,received_at,status,group_id FROM reports ORDER BY received_at,report_id LIMIT 10001').all();
     if(result.results.length>10000)return reply(413,{error:'export_limit'});
     const groups=await stmt(db,'SELECT * FROM issue_groups LIMIT 10001').all();
     const actions=await stmt(db,'SELECT * FROM report_actions LIMIT 20001').all();
@@ -56,13 +56,15 @@ export async function handle(req,env,{auth=authenticate}={}){
    }
    if(path==='/api/detail'){
     const reportId=url.searchParams.get('id');if(!id(reportId))return reply(400,{error:'id'});
-    const report=await stmt(db,'SELECT * FROM reports WHERE report_id=?',reportId).first();if(!report)return reply(404,{error:'missing'});
+    const report=await stmt(db,'SELECT report_id,qualification_id,material_id,question_id,material_version,category,detail,received_at,status,group_id FROM reports WHERE report_id=?',reportId).first();if(!report)return reply(404,{error:'missing'});
     const group=report.group_id?await stmt(db,'SELECT * FROM issue_groups WHERE group_id=?',report.group_id).first():null;
     const matches=await stmt(db,'SELECT r.report_id,r.group_id,r.status,r.detail,r.received_at,(SELECT revision FROM issue_groups g WHERE g.group_id=r.group_id) AS group_revision,(SELECT count(*) FROM reports x WHERE x.group_id=r.group_id) AS group_count FROM reports r WHERE qualification_id=? AND material_id=? AND question_id=? AND category=? AND report_id<>? ORDER BY received_at DESC LIMIT 100',report.qualification_id,report.material_id,report.question_id,report.category,reportId).all();
     const history=await stmt(db,'SELECT * FROM report_actions WHERE report_id=? OR (group_id IS NOT NULL AND group_id=?) ORDER BY created_at DESC LIMIT 100',reportId,report.group_id).all();
     const revisions=await stmt(db,'SELECT * FROM report_revision_links WHERE report_id=? ORDER BY created_at DESC LIMIT 100',reportId).all();
     const groupCount=group?(await stmt(db,'SELECT count(*) AS n FROM reports WHERE group_id=?',group.group_id).first()).n:0;
-    return reply(200,{report,group,groupCount,candidates:matches.results,history:history.results,revisions:revisions.results});
+    const effectiveCount=group?(await stmt(db,"SELECT count(DISTINCT json_array(material_version,CASE WHEN reporter_hash IS NULL THEN 'receipt:'||report_id ELSE 'reporter:'||reporter_hash END)) AS n FROM reports WHERE group_id=?",group.group_id).first()).n:1;
+    const unknownCount=group?(await stmt(db,'SELECT count(*) AS n FROM reports WHERE group_id=? AND reporter_hash IS NULL',group.group_id).first()).n:(await stmt(db,'SELECT reporter_hash IS NULL AS n FROM reports WHERE report_id=?',reportId).first()).n;
+    return reply(200,{report,group,groupCount,effectiveCount,unknownCount,candidates:matches.results,history:history.results,revisions:revisions.results});
    }
    return reply(404,{error:'not_found'});
   }
