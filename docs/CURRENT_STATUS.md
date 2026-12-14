@@ -74,3 +74,7 @@
 - PR #147、試験対象SHA e55f3ffde3127e646eec133f6e3480ebfee6b4c4、main統合 9b3004359444ff28ac2ad27b2d9750afab39643d。[Report intake run 49235411805](https://github.com/rapurasusann/db-specialist-study/actions/runs/49235411805) SUCCESS。変更6ファイル一致、behind 0確認。
 - report-worker/schema.sql、generate-allowlist.mjs、intake.mjs、intake.test.mjs、README.md、CIを追加。公開教材350問（午前I30、午前II250、単語70）、D1用4テーブル、入力・Origin・容量・ID検証、prepared statements、再送受付ID/競合、Turnstile検証、短期レート制限binding、障害時受付停止。SQLite隔離4試験合格。Turnstileとレート制限は模擬。Cloudflare上のD1実動作、並行実行、実設定は未確認。
 - RP-01実契約/利用枠・binding可否、RP-02実D1環境、RP-07実Turnstile/短期制限、RP-09実環境試験は未完了。Cloudflare連携なし。アカウントの読み取り確認・必要な無料リソース作成は利用者端末での操作が必要。既存環境への変更・有料契約・秘密取得は未実施。実環境確認前にP06-06完了とはしない。次はCloudflare契約/利用状況確認。既存学習画面への接続なし。
+
+## CM-22 教材改訂履歴管理（2026-12-14ユーザー追加承認）
+- REQUIREMENTS.mdへCM-22/RV-01〜08、SYSTEM_DESIGN.mdへ追加設計・工程配置を記録。既存教材を初期版とし、以後の改訂を静的公開履歴で管理。管理者詳細・報告IDは非公開。重要改訂は再学習推奨、既存記録保持。
+- 現在P06-07管理者報告管理の隔離実装PR #149作業中。初回隔離試験4件PASS（run 49236423211）、グループ一括状態/統合/エクスポートAPI追加済み（d0cd01040d82ce49af635ebb6f6b5890d10c9097）、追加UI/試験等は未完了。P06-06のCloudflare実環境作業は開発PC利用不可のため保留。P06-07継続、P06-08に改訂履歴実装を組込み、P07受入、P08以降共通適用。文書追加のみ、CM-22コード未実装。
