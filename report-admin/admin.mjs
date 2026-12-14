@@ -38,7 +38,8 @@ export async function handle(req,env,{auth=authenticate}={}){
    if(path==='/api/retention'){
     const cutoff=new Date();cutoff.setUTCFullYear(cutoff.getUTCFullYear()-1);
     const eligible=await stmt(db,retentionSQL+' LIMIT 101',cutoff.toISOString()).all();
-    return reply(200,{cutoff:cutoff.toISOString(),reports:eligible.results.slice(0,100),hasMore:eligible.results.length>100});
+    const groups=await stmt(db,groupRetentionSQL+' LIMIT 51',cutoff.toISOString(),cutoff.toISOString(),cutoff.toISOString()).all();
+    return reply(200,{cutoff:cutoff.toISOString(),reports:eligible.results.slice(0,100),hasMore:eligible.results.length>100,groupUnits:groups.results.slice(0,50),hasMoreGroups:groups.results.length>50});
    }
    if(path==='/api/stats'){
     const totals=await stmt(db,"SELECT count(*) AS total, coalesce(sum(status='new'),0) AS unread, coalesce(sum(status='reviewing'),0) AS reviewing, coalesce(sum(status='fixed'),0) AS fixed, coalesce(sum(status='dismissed'),0) AS dismissed, count(DISTINCT group_id) AS groups FROM reports").first();
@@ -71,6 +72,7 @@ export async function handle(req,env,{auth=authenticate}={}){
   if(req.method!=='POST'||path!=='/api/action')return reply(405,{error:'method'});
   if(req.headers.get('Origin')!==env.ADMIN_ORIGIN||!/^application\/json(?:\s*;|$)/i.test(req.headers.get('Content-Type')||''))return reply(403,{error:'csrf'});
   let b;try{b=await body(req);}catch{return reply(400,{error:'body'});}
+  if(b?.action==='purge_group_unit')return await purgeGroupUnit(db,b,admin);
   if(b?.action==='purge_expired')return await purgeExpired(db,b,admin);
   if(b?.action==='link_revision')return await linkRevision(db,b,admin);
   if(b&&['group_status','merge_groups'].includes(b.action))return await groupAction(db,b,admin);
@@ -133,6 +135,40 @@ async function purgeExpired(db,b,admin){
  }
  try{await db.batch(commands);}catch{return reply(409,{error:'conflict_or_write_failed'});}
  return reply(200,{ok:true,count:b.report_ids.length});
+}
+
+
+/* All historical group links are constrained to the same question/category.
+ * Use that complete unit, including separated reports and empty groups, to avoid
+ * deleting shared audit notes while a related report is unresolved.
+ */
+const groupRetentionSQL=`
+SELECT r.qualification_id,r.material_id,r.question_id,r.category,count(*) AS report_count
+FROM reports r
+GROUP BY r.qualification_id,r.material_id,r.question_id,r.category
+HAVING sum(CASE WHEN r.group_id IS NOT NULL OR EXISTS(SELECT 1 FROM report_actions a WHERE a.report_id=r.report_id AND a.group_id IS NOT NULL) THEN 1 ELSE 0 END)>0
+AND sum(CASE WHEN r.status NOT IN ('fixed','dismissed') OR r.received_at>?
+ OR NOT EXISTS(SELECT 1 FROM report_actions a WHERE a.report_id=r.report_id AND a.action IN ('status','group_status') AND CASE WHEN json_valid(a.after_json) THEN json_extract(a.after_json,'$.status') ELSE NULL END=r.status)
+ OR EXISTS(SELECT 1 FROM report_actions a WHERE a.report_id=r.report_id AND a.created_at>?)
+ THEN 1 ELSE 0 END)=0
+AND NOT EXISTS(SELECT 1 FROM issue_groups g WHERE g.qualification_id=r.qualification_id AND g.material_id=r.material_id AND g.question_id=r.question_id AND g.category=r.category AND (g.status NOT IN ('fixed','dismissed') OR g.updated_at>?))
+ORDER BY r.qualification_id,r.material_id,r.question_id,r.category`;
+async function purgeGroupUnit(db,b,admin){
+ const keys=['qualification_id','material_id','question_id','category'];
+ if(!b.unit||!keys.every(k=>typeof b.unit[k]==='string'&&b.unit[k].length>0&&b.unit[k].length<=256)||!categories.includes(b.unit.category)||!Number.isInteger(b.expected_count)||b.expected_count<1||b.confirm!=='DELETE_GROUP_UNIT')return reply(400,{error:'validation'});
+ const args=keys.map(k=>b.unit[k]),where=keys.map(k=>k+'=?').join(' AND ');
+ const cutoff=new Date();cutoff.setUTCFullYear(cutoff.getUTCFullYear()-1);
+ const time=cutoff.toISOString(),now=new Date().toISOString();
+ const guard="EXISTS(SELECT 1 FROM ("+groupRetentionSQL+") eligible WHERE "+where+" AND report_count=?)";
+ const commands=[
+ stmt(db,"INSERT INTO report_actions(action_id,action,after_json,admin_id,created_at) VALUES(?,'retention_purge_group',?,CASE WHEN "+guard+" THEN ? ELSE NULL END,?)",crypto.randomUUID(),JSON.stringify({count:b.expected_count}),time,time,time,...args,b.expected_count,admin,now),
+ stmt(db,"DELETE FROM report_revision_links WHERE report_id IN (SELECT report_id FROM reports WHERE "+where+")",...args),
+ stmt(db,"DELETE FROM report_actions WHERE report_id IN (SELECT report_id FROM reports WHERE "+where+") OR group_id IN (SELECT group_id FROM issue_groups WHERE "+where+")",...args,...args),
+ stmt(db,"DELETE FROM reports WHERE "+where,...args),
+ stmt(db,"DELETE FROM issue_groups WHERE "+where,...args)
+ ];
+ try{await db.batch(commands);}catch{return reply(409,{error:'retention_conflict'});}
+ return reply(200,{ok:true,count:b.expected_count});
 }
 
 async function linkRevision(db,b,admin){
