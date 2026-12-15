@@ -142,3 +142,7 @@
 ### R1-F04 自動確認結果（2026-12-15）
 - PR #174の同一試験対象SHA `de56f60f9b2bcc16d826f828e237afe9d3785662` で関連CIを自動実行し、すべてPASS：Qualification core [run 49342695785](https://github.com/rapurasusann/db-specialist-study/actions/runs/49342695785)、Report intake [run 49342695986](https://github.com/rapurasusann/db-specialist-study/actions/runs/49342695986)、Report admin（単体＋Chromiumブラウザ）[run 49342696083](https://github.com/rapurasusann/db-specialist-study/actions/runs/49342696083)。学習履歴の既存バックアップ復元試験と、報告受付・管理の回帰試験を再確認。ユーザー実データ、本番D1の復元・切戻しは含まない。
 - PR #174はmain統合 `83b0e75bec326eeaa234883f71605578797f1dbf`。Runbook差分とCI連動を反映。R1-F04はD1実機のバックアップ/隔離復元・整合確認、Worker旧version互換性、切戻し運用証拠が未完了のため、引き続き未完了。
+
+### R1-F04 実機受入結果（2026-12-15 JST）
+- 本番D1識別・Time Travel bookmark取得、SQL export（61,172 bytes）、AES暗号化（2,097 bytes）、復号SHA-256一致、平文削除 PASS。隔離D1で合成データ5テーブルの誤更新・誤削除を再現しTime Travel復元成功、各1件・結合1件・本文/status/受付許可一致、外部キー違反出力なし、試験DB削除成功。本番復元・実利用者データ試験なし。
+- Pages/Worker切戻し条件を現行ソース・スキーマと照合しRunbookに反映。個別旧version互換性は実行前の必須条件。本番切戻し訓練、SQL再インポート、定期自動バックアップは未実施。既存CI証拠と今回実機証拠を合わせ、R1-F04の受入条件を充足と判定（本PRのmain統合後に完了）。他の公開条件は変更しない。
