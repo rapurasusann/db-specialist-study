@@ -28,6 +28,11 @@ try{
  assert.equal(await page.locator('#stat-total').textContent(),'2');
  assert.equal(await page.locator('#stats .stat-card').count(),6);
  assert.equal(await page.locator('#reports article').count(),2);
+ await page.locator('#search').fill('原文 0');
+ await page.locator('#searchApply').click();
+ await page.waitForFunction(()=>document.querySelectorAll('#reports article').length===1);
+ await page.locator('#searchClear').click();
+ await page.waitForFunction(()=>document.querySelectorAll('#reports article').length===2);
  await page.locator('#sort').selectOption('effective');
  await page.locator('#reports article button').first().click();
  await page.locator('#detail').waitFor({state:'visible'});
