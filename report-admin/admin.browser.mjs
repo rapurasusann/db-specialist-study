@@ -31,6 +31,9 @@ try{
  await page.locator('#sort').selectOption('effective');
  await page.locator('#reports article button').first().click();
  await page.locator('#detail').waitFor({state:'visible'});
+ assert.equal(await page.locator('#detailPlaceholder').isHidden(),true);
+ const layout=await page.locator('.report-workspace').evaluate(e=>getComputedStyle(e).display);
+ assert.equal(layout,width===1440?'grid':'block');
  if(width===1440){
  await page.getByRole('button',{name:'この報告と関連付ける'}).click();
  await page.waitForFunction(()=>document.querySelector('#groupInfo').textContent.includes('重複 1件'));
