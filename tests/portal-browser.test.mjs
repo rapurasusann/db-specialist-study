@@ -6,7 +6,7 @@ try {
  for(const width of [1440,390]){
   const context=await browser.newContext({viewport:{width,height:900}});
   const page=await context.newPage(),errors=[];
-  page.on('pageerror',e=>errors.push(e.message));
+  page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE_ERROR',e.stack||e.message);});
   await page.goto(root+'portal/');
   await page.locator('#recommendations a').first().waitFor();
   assert.match(await page.locator('#summary').innerText(),/250問/);
