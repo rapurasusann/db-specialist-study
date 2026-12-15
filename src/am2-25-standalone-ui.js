@@ -214,7 +214,7 @@ function renderQuestion(){
  const item=round[position],q=getQuestion(item);
  originalPage=Number.isInteger(progress[item.id]?.startPage)&&progress[item.id].startPage>=1&&progress[item.id].startPage<=PAGE_COUNTS.am2_qs?progress[item.id].startPage:QUESTION_START_PAGES.am2[item.n-1]||1;
  renderOriginalPage(item);
- set('quiz25Source',item.year+'年度 午前Ⅱ ／ '+(position+1)+'問目（元の問'+item.n+'）');
+ set('quiz25Source','出典：IPA '+item.year+'年度 データベーススペシャリスト試験 午前Ⅱ 問'+item.n+' ／ '+(position+1)+'問目。テキスト・図表の再構成、選択肢の並べ替えを行う場合があります。公式原本PDFを参照してください。');
  set('quiz25Title','問'+item.n);
  attachReportControl($('quiz25Title'),'am2',item.id,item.year+'年度 午前Ⅱ・問'+item.n);
  const glossaryUsed=new Set();
