@@ -71,6 +71,13 @@ try{
  const download=await downloadPromise;assert.equal(download.suggestedFilename(),'report-admin-export.json');
  }else{
  assert.match(await page.locator('#groupInfo').textContent(),/有効 1件/);
+ assert.equal(await page.locator('#backToReports').isVisible(),true);
+ await page.locator('#backToReports').click();
+ assert.equal(await page.locator('#reportsView').isVisible(),true);
+ assert.equal(await page.locator('#reports article button').first().evaluate(e=>e.getBoundingClientRect().height>=44),true);
+ await page.locator('[data-view=retention]').click();
+ assert.equal(await page.locator('#retention').isVisible(),true);
+ await page.locator('[data-view=reports]').click();
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  }
  assert.deepEqual(errors,[]);
