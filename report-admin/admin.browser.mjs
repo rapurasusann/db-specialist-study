@@ -30,6 +30,9 @@ try{
  assert.equal(await page.locator('#reports tr[data-report-id]').count(),2);
  assert.equal(await page.locator('.report-table th').count(),4);
  assert.equal(await page.locator('#reports .report-status').count(),2);
+ assert.match(await page.locator('#reports').textContent(),/データベーススペシャリスト \/ 午前Ⅱ/);
+ assert.match(await page.locator('#reports time').first().textContent(),/2026\/01\/01 09:00:00 JST/);
+ assert.equal(await page.locator('#reports time').first().getAttribute('datetime'),'2026-01-01T00:00:00.000Z');
  await page.locator('#search').fill('原文 0');
  await page.locator('#searchApply').click();
  await page.waitForFunction(()=>document.querySelectorAll('#reports tr[data-report-id]').length===1);
@@ -48,6 +51,7 @@ try{
  assert.equal(await page.locator('#reports tr.selected').count(),1);
  assert.equal(await page.locator('#reports button[aria-pressed=true]').count(),1);
  assert.equal(await page.locator('#detailPlaceholder').isHidden(),true);
+ assert.match(await page.locator('#original').textContent(),/2026\/01\/01 09:00:00 JST/);
  assert.equal(await page.locator('#changeStatus').isDisabled(),true);
  const initialStatus=await page.locator('#newStatus').inputValue();
  await page.locator('#newStatus').selectOption(initialStatus==='new'?'reviewing':'new');
@@ -70,6 +74,7 @@ try{
  await page.locator('#revisionCommit').fill('b'.repeat(40));
  await page.locator('#linkRevision').click();
  await page.waitForFunction(()=>document.querySelector('#revisions').textContent.includes('v2'));
+ assert.match(await page.locator('#revisions').textContent(),/JST/);
  await page.locator('#newStatus').selectOption('fixed');
  await page.locator('[data-detail-tab=group]').click();
  await page.locator('#groupStatus').click();
