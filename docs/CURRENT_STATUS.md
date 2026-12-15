@@ -175,3 +175,12 @@
 - 以上の既存証拠に基づき、過去の「7/9・実環境待ち」を更新し、QS-P07 9/9受入完了と判定。新たな実装・再試験は実施しない。
 - 限界：重複報告の複数実利用者による本番集計、管理者による統合/分離・状態変更の本番実操作、全画面/全教材の完全回帰は実施していない。重複集計・統合/分離・状態変更は隔離結合試験（PR #164 run 49272265751）を採用。未実施を本番PASSとは扱わない。
 - QS-P06はPR #184 main統合SHA f0bf52d3c7c472b4edb39771e24c32f999c629d8 により8/8完了。QS-P07の受入完了はR1-F05の最終公開GO判定とは別。R1-F05に残る著作権・国外処理等の判定を継続する。
+
+## R1-F05 最終公開判定の残存事項（2026-12-15 JST）
+- QS-P06 8/8（PR #184統合）、QS-P07 9/9（PR #185統合）。これらの工程受入はR1正式公開GOと区別する。
+- IPA公式FAQ（https://www.ipa.go.jp/shiken/faq.html）：公表過去問は試験制度の意義に反しない教育目的利用なら原則許諾・使用料不要。ただし著作権は放棄されず、年度/期/試験区分/時間区分/問番号等の出典明記、改変時の明記が必要。PR #180で通常学習・25問チャレンジに動的出典と再構成等の共通注意を追加。既知の一部補助表記/選択肢順変更はあるが、全250問の個別改変一覧を独立監査したわけではない。全面再監査は行わず、改変箇所を把握できる範囲で必要表示を維持する。
+- 個人情報保護委員会FAQ Q1-54：事業は営利/非営利を問わず反復継続性等で判断。無料であることのみを理由に適用外とは判定しない。
+- PPC Q7-53、Q10-25、Q12-1/外国第三者提供ガイドライン（https://www.ppc.go.jp/personalinfo/faq/APPI_QA/、https://www.ppc.go.jp/personalinfo/legal/guidelines_offshore/）：クラウド事業者が個人データを取り扱うかが判断要素。外国の委託先が取り扱う場合は原則同意または規則16条の相当措置体制等の例外を確認し、例外を使う場合も継続確認・本人求めに応じた情報提供が必要。クラウド事業者が取り扱わない場合も、外的環境の把握・安全管理措置・国/サーバ所在地不明の場合の理由や参考情報が必要。
+- Cloudflare：D1 `certification-study-reports` はowner CLI出力上APAC、jurisdiction=null、read replication disabled。APAC location hintは特定国・法域固定を意味しない。Workers LogsはCustomer Metadata Boundary未設定時にグローバル保存され得る（https://developers.cloudflare.com/workers/observability/logs/workers-logs/）。現アカウントのMetadata Boundary設定は未確認。Cloudflare Global CBPRおよびGlobal PRPは公式ディレクトリで2027-01まで有効（https://www.globalcbpr.org/privacy-certifications/directory/）。PPCガイドライン4-3はGlobal CBPRを含む国際認証を規則16条2号の例として記載。実アカウントのDPA同意状況は未確認。DPA v6.4はSelf-Serve Subscription Agreement等にも適用可能だが、顧客が署名または別途同意した日から有効（https://www.cloudflare.com/cloudflare-customer-dpa/）。したがって、Cloudflare経路は認証根拠がある一方、アカウント設定・契約適用・継続監視の確認を残す。
+- Gmail：運営用`@gmail.com`は個人向けGmailとして使用。Google公式ヘルプは消費者向けGmailにはDPAがなく、Googleはデータ処理者として行動しないと明記（https://support.google.com/policies/answer/9581826）。Google Workspace Personalは事業用途の個人Gmailアカウント向けDPA付き追加規約を定め、日本請求先のGmail/Chat/Meet契約主体はGoogle Connect Asia Pacific Pte. Ltd.（シンガポール）とする（https://workspace.google.com/intl/ja/terms/workspace-personal-terms/）。現アカウントでWorkspace Personal契約・DPAを受け入れた証拠なし。
+- R1-F05判断：現状の問い合わせ窓口が個人情報を含むプライバシー相談・削除依頼を受け付ける運用である一方、消費者向けGmailの役割・契約上の根拠が未確定。従って現時点では正式GOを出さない。Workspace Personal等の有料契約は承認なしに行わない。窓口の扱いを確定した後にのみ最終GO/NO-GOを記録する。新規アプリ機能・有料契約・本番設定変更は行っていない。
