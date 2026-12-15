@@ -184,3 +184,15 @@ test('R1 integrated intake to admin: retry, independent receipts, dedup, split a
  assert.equal((await detail()).report.detail,'fixture report');
  sql.close();
 });
+
+test('literal search across pages preserves counts and filters',async()=>{
+ const {sql,send,env}=fixture();
+ for(let i=0;i<55;i++){const id=crypto.randomUUID();sql.prepare("INSERT INTO reports(report_id,request_id,payload_hash,qualification_id,material_id,question_id,category,detail,received_at) VALUES(?,?,?,'db-specialist','am2','2025:am2:1','explanation',?,?)").run(id,id,'hash','other '+i,'2027-01-01T00:00:00Z');}
+ const query=async(q,extra='')=>(await (await send('/api/reports?q='+encodeURIComponent(q)+extra)).json()).reports;
+ let rows=await query('ORIGINAL 0');assert.equal(rows.length,1);assert.equal(rows[0].report_id,ids[0]);assert.equal(rows[0].question_count,57);
+ assert.equal((await query('original','&status=fixed')).length,0);
+ for(const q of ['%', '_', "' OR 1=1 --"])assert.equal((await query(q)).length,0);
+ assert.equal((await query(ids[2])).length,1);
+ assert.equal((await send('/api/reports?q='+ 'a'.repeat(101))).status,400);
+ assert.equal((await handle(new Request(origin+'/api/reports?q=original'),env,{auth:async()=>null})).status,403);
+});
