@@ -33,8 +33,15 @@ try{
  await page.locator('#search').fill('原文 0');
  await page.locator('#searchApply').click();
  await page.waitForFunction(()=>document.querySelectorAll('#reports tr[data-report-id]').length===1);
+ assert.match(await page.locator('#activeFilters').textContent(),/原文 0/);
+ assert.match(await page.locator('#resultCount').textContent(),/1件/);
  await page.locator('#searchClear').click();
  await page.waitForFunction(()=>document.querySelectorAll('#reports tr[data-report-id]').length===2);
+ await page.locator('#status').selectOption('dismissed');
+ await page.waitForFunction(()=>document.querySelector('#resultCount').textContent.includes('0件'));
+ await page.locator('#resetFilters').click();
+ await page.waitForFunction(()=>document.querySelectorAll('#reports tr[data-report-id]').length===2);
+ assert.equal(await page.locator('#activeFilters').textContent(),'絞り込みなし');
  await page.locator('#sort').selectOption('effective');
  await page.locator('#reports tr[data-report-id] button').first().click();
  await page.locator('#detail').waitFor({state:'visible'});
