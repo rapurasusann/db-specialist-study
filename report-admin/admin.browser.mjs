@@ -49,15 +49,22 @@ try{
  assert.equal(await page.locator('#changeStatus').isDisabled(),true);
  const layout=await page.locator('.report-workspace').evaluate(e=>getComputedStyle(e).display);
  assert.equal(layout,width===1440?'grid':'block');
+ assert.equal(await page.locator('#panel-report').isVisible(),true);
+ assert.equal(await page.locator('#panel-group').isHidden(),true);
+ await page.locator('[data-detail-tab=group]').click();
+ assert.equal(await page.locator('#panel-group').isVisible(),true);
  if(width===1440){
  await page.getByRole('button',{name:'この報告と関連付ける'}).click();
  await page.waitForFunction(()=>document.querySelector('#groupInfo').textContent.includes('重複 1件'));
  await page.locator('#memo').fill('fixture revision');
+ await page.locator('[data-detail-tab=revision]').click();
+ assert.equal(await page.locator('#memo').inputValue(),'fixture revision');
  await page.locator('#revisionVersion').fill('v2');
  await page.locator('#revisionCommit').fill('b'.repeat(40));
  await page.locator('#linkRevision').click();
  await page.waitForFunction(()=>document.querySelector('#revisions').textContent.includes('v2'));
  await page.locator('#newStatus').selectOption('fixed');
+ await page.locator('[data-detail-tab=group]').click();
  await page.locator('#groupStatus').click();
  await page.waitForFunction(()=>document.querySelector('#stat-fixed').textContent==='2');
  await page.locator('[data-view=retention]').click();
@@ -69,6 +76,7 @@ try{
  assert.equal(await page.locator('#retention').isHidden(),true);
  await page.locator('[data-view=revision]').click();
  assert.equal(await page.locator('#revisionGuide').isVisible(),true);
+ assert.equal(await page.locator('#panel-revision').isVisible(),true);
  await page.locator('[data-view=reports]').click();
  const downloadPromise=page.waitForEvent('download');
  await page.locator('#export').click();
