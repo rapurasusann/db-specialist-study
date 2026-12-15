@@ -56,8 +56,16 @@ try{
  await page.locator('#newStatus').selectOption('fixed');
  await page.locator('#groupStatus').click();
  await page.waitForFunction(()=>document.querySelector('#stat-fixed').textContent==='2');
+ await page.locator('[data-view=retention]').click();
+ assert.equal(await page.locator('#reportsView').isHidden(),true);
  await page.locator('#retentionPreview').click();
  await page.waitForFunction(()=>document.querySelector('#retentionMessage').textContent.includes('単独候補 0件'));
+ await page.locator('[data-view=overview]').click();
+ assert.equal(await page.locator('#dashboard').isVisible(),true);
+ assert.equal(await page.locator('#retention').isHidden(),true);
+ await page.locator('[data-view=revision]').click();
+ assert.equal(await page.locator('#revisionGuide').isVisible(),true);
+ await page.locator('[data-view=reports]').click();
  const downloadPromise=page.waitForEvent('download');
  await page.locator('#export').click();
  const download=await downloadPromise;assert.equal(download.suggestedFilename(),'report-admin-export.json');
