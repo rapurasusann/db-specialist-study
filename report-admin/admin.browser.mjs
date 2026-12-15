@@ -20,12 +20,14 @@ origin='http://127.0.0.1:'+server.address().port;
 let browser;
 try{
  browser=await chromium.launch({headless:true});
- for(const width of [1440,390]){
+ for(const width of [1440,1024,768,390,320]){
  const page=await browser.newPage({viewport:{width,height:900}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
  await page.goto(origin);
  await page.locator('#reports tr[data-report-id]').first().waitFor();
  assert.equal(await page.locator('#stat-total').textContent(),'2');
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ assert.equal(await page.locator('.report-table-wrap').evaluate(e=>e.scrollWidth>=e.clientWidth),true);
  assert.equal(await page.locator('#stats .stat-card').count(),6);
  assert.equal(await page.locator('#reports tr[data-report-id]').count(),2);
  assert.equal(await page.locator('.report-table th').count(),4);
@@ -64,6 +66,10 @@ try{
  assert.equal(await page.locator('#panel-group').isHidden(),true);
  await page.locator('[data-detail-tab=group]').click();
  assert.equal(await page.locator('#panel-group').isVisible(),true);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.locator('[data-detail-tab=revision]').click();
+ assert.equal(await page.locator('#revisionCommit').evaluate(e=>e.getBoundingClientRect().right<=innerWidth),true);
+ await page.locator('[data-detail-tab=group]').click();
  if(width===1440){
  await page.getByRole('button',{name:'この報告と関連付ける'}).click();
  await page.waitForFunction(()=>document.querySelector('#groupInfo').textContent.includes('重複 1件'));
@@ -104,6 +110,7 @@ try{
  await page.locator('[data-view=reports]').click();
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  }
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  assert.deepEqual(errors,[]);
  await page.close();
  console.log('PASS browser '+width);
