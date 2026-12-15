@@ -25,6 +25,8 @@ try{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
  await page.goto(origin);
  await page.locator('#reports article').first().waitFor();
+ assert.equal(await page.locator('#stat-total').textContent(),'2');
+ assert.equal(await page.locator('#stats .stat-card').count(),6);
  assert.equal(await page.locator('#reports article').count(),2);
  await page.locator('#sort').selectOption('effective');
  await page.locator('#reports article button').first().click();
@@ -39,7 +41,7 @@ try{
  await page.waitForFunction(()=>document.querySelector('#revisions').textContent.includes('v2'));
  await page.locator('#newStatus').selectOption('fixed');
  await page.locator('#groupStatus').click();
- await page.waitForFunction(()=>document.querySelector('#stats').textContent.includes('修正済み 2件'));
+ await page.waitForFunction(()=>document.querySelector('#stat-fixed').textContent==='2');
  await page.locator('#retentionPreview').click();
  await page.waitForFunction(()=>document.querySelector('#retentionMessage').textContent.includes('単独候補 0件'));
  const downloadPromise=page.waitForEvent('download');
