@@ -37,6 +37,12 @@ try{
  await page.locator('#reports article button').first().click();
  await page.locator('#detail').waitFor({state:'visible'});
  assert.equal(await page.locator('#detailPlaceholder').isHidden(),true);
+ assert.equal(await page.locator('#changeStatus').isDisabled(),true);
+ const initialStatus=await page.locator('#newStatus').inputValue();
+ await page.locator('#newStatus').selectOption(initialStatus==='new'?'reviewing':'new');
+ assert.equal(await page.locator('#changeStatus').isEnabled(),true);
+ await page.locator('#newStatus').selectOption(initialStatus);
+ assert.equal(await page.locator('#changeStatus').isDisabled(),true);
  const layout=await page.locator('.report-workspace').evaluate(e=>getComputedStyle(e).display);
  assert.equal(layout,width===1440?'grid':'block');
  if(width===1440){
