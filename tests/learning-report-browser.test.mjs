@@ -151,4 +151,22 @@ try{
   assert.ok(m.pane/height>=0.80,'question pane below 80%: '+JSON.stringify(m));
   await page.close();
  }
+ // Intermediate and narrow viewport checks: all learning modes remain reachable.
+ for(const [width,height] of [[1280,720],[1024,600],[768,1024],[320,640]]){
+  const page=await browser.newPage({viewport:{width,height}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(root+'index.html?studyAction=past');
+  await page.locator('#currentTitle + .qs-report-button').waitFor({state:'visible'});
+  for(const [nav,pane] of [['#viewStudy','#study .questionpane'],['#viewTerms','#termPractice .termPracticeQuestion'],['#viewQuiz25','#quiz25Screen .questionpane']]){
+   await page.locator(nav).click();
+   await page.locator(pane).waitFor({state:'visible'});
+   const bounds=await page.locator(pane).boundingBox();
+   assert.ok(bounds.width>0&&bounds.height>0);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,nav+' horizontal overflow '+width);
+   if(width>=921){assert.ok(bounds.y+bounds.height<=height+1,nav+' pane outside viewport');assert.ok(bounds.height>=height*.45,nav+' pane too short');}
+   console.log('UX-STU-08 '+width+'x'+height+' '+nav+' '+JSON.stringify(bounds));
+  }
+  assert.deepEqual(errors,[]);
+  await page.close();
+ }
 }finally{await browser.close();}
