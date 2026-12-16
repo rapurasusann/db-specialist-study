@@ -61,6 +61,26 @@ try{
   }
   await page.locator('#viewTerms').click();
   await check('#termPrompt');
+  assert.match(await page.locator('#termMetrics').innerText(),/70問/);
+  assert.equal(await page.locator('#termChoices .termChoice').count(),4);
+  const termRecords=()=>page.evaluate(()=>localStorage.getItem('db-study-terms-v1'));
+  const before=await termRecords();
+  await page.locator('#termReveal').click();
+  assert.equal(await page.locator('#termFeedback').isVisible(),true);
+  assert.equal(await termRecords(),before);
+  await page.locator('#termReset').click();
+  assert.equal(await page.locator('#termFeedback').isHidden(),true);
+  await page.locator('#termChoices .termChoice button').first().click();
+  assert.match(await page.locator('#termFeedback').innerText(),/正解|不正解/);
+  assert.notEqual(await termRecords(),before);
+  assert.equal(await page.locator('#termItems [aria-current=true]').count(),1);
+  if(width===1440){
+   const b=await page.locator('#termPractice .termPracticeQuestion').boundingBox();
+   console.log('UX-STU-06 HEIGHT '+JSON.stringify(b));
+   assert.ok(b.height>=900*.60);
+   assert.ok(b.y+b.height<=901);
+  }
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await page.locator('#viewQuiz25').click();
   await check('#quiz25Title');
   assert.equal(await page.locator('#quiz25Jump button').count(),25);
