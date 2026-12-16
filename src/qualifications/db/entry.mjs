@@ -38,3 +38,54 @@ function syncPastReport(){
 const priorRender=renderStudy;
 renderStudy=function(){const result=priorRender.apply(this,arguments);syncPastReport();return result;};
 syncPastReport();
+
+// MASTERY-05: attach to the existing normal-study grading path, without changing inline CSP.
+import {initializeMasteryLedger,appendMasteryEvent,readMasteryLedger} from './mastery-storage.mjs';
+import {aggregateMastery} from './mastery-engine.mjs';
+const masteryTarget=()=>['am1','am2'].includes(courseId)&&course().type==='choice';
+const listingId=()=>year+':'+courseId+':'+number;
+let presentation=null,graded=false,answerViewed=false;
+function resetPresentation(){
+ presentation=globalThis.crypto?.randomUUID?.()??(Date.now()+'-'+Math.random().toString(36).slice(2));
+ graded=false;answerViewed=!!showAnswer;
+}
+function storageCall(fn){try{return fn(window.localStorage)}catch{return {status:'unavailable'}}}
+let masteryError=false;
+function refreshMastery(){
+ const target=masteryTarget();
+ const levels=document.querySelector('#study .levels');
+ if(levels){levels.hidden=target;levels.style.display=target?'none':'';}
+ let label=$('automaticMastery');
+ if(!label&&levels){label=document.createElement('p');label.id='automaticMastery';label.setAttribute('aria-live','polite');levels.after(label);}
+ if(!label)return;
+ label.hidden=!target;
+ if(!target)return;
+ const ledger=storageCall(readMasteryLedger);
+ if(masteryError||ledger.status!=='ok'){label.textContent='習熟度：保存できません。既存の解答記録は保持されます。';return;}
+ const result=aggregateMastery(ledger.value.events,listingId());
+ label.textContent='習熟度：'+result.score.toFixed(1)+'%（自動判定・有効解答 '+result.attempts+'回）';
+}
+const originalMasteryRender=renderStudy;
+renderStudy=function(){resetPresentation();return originalMasteryRender.apply(this,arguments)};
+const originalMasteryAnswer=renderAnswer;
+renderAnswer=function(){const result=originalMasteryAnswer.apply(this,arguments);refreshMastery();return result;};
+const originalMasteryPut=put;
+put=function(update){
+ if(masteryTarget()){
+  if(update.seenAnswer===true)answerViewed=true;
+  if(typeof update.correct==='boolean'&&Object.hasOwn(update,'attempts')&&!graded){
+   graded=true;
+   if(!presentation)resetPresentation();
+   graded=true;
+   const result=storageCall(s=>appendMasteryEvent(s,{id:'past:'+presentation,questionId:listingId(),presentationId:presentation,at:Date.now(),correct:update.correct,answerSeen:answerViewed}));
+   masteryError=result.status!=='ok';
+  }
+  // Manual assessment is not accepted for morning study. Grading still updates legacy compatibility fields.
+  if(Object.hasOwn(update,'level')&&typeof update.correct!=='boolean'){const {level,...rest}=update;if(!Object.keys(rest).length)return;update=rest;}
+ }
+ return originalMasteryPut.call(this,update);
+};
+for(const id of ['officialAnswer','answerLink'])$(id)?.addEventListener('click',()=>{if(masteryTarget())answerViewed=true;});
+resetPresentation();
+masteryError=storageCall(initializeMasteryLedger).status!=='ok';
+refreshMastery();
