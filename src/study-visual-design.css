@@ -65,3 +65,22 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
  #study .questionpane>.pdfbar{padding:5px 8px}
  #study .answer>.bottom{padding:6px 8px}
 }
+
+/* Reserve vertical space for the question, while keeping metrics in the sidebar. */
+@media(min-width:921px){
+ body:has(#study:not(.hide))>main{position:relative}
+ body:has(#study:not(.hide))>main>.metrics{position:absolute;bottom:6px;left:10px;width:clamp(190px,15vw,250px);height:104px;margin:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;z-index:1}
+ body:has(#study:not(.hide))>main>.metrics .metric{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:3px 5px;min-width:0;overflow-wrap:anywhere}
+ body:has(#study:not(.hide))>main>.metrics .metric .muted{font-size:.65rem;line-height:1.15}
+ body:has(#study:not(.hide))>main>.metrics .metric strong{font-size:.9rem;line-height:1.15}
+ #study>aside>section{height:calc(100% - 110px)}
+ body:has(#study:not(.hide))>header{padding-block:3px}
+ #study>div>section{padding-block:4px}
+ #study>div>section>.toolbar{gap:4px;margin-bottom:3px}
+ #study>div>section>.toolbar button{min-height:30px;padding:3px 8px}
+}
+@media(min-width:1280px){
+ body:has(#study:not(.hide))>main>#studyMenu{display:flex;align-items:center;gap:8px}
+ body:has(#study:not(.hide)) #studyMenu .studyMenuNav{flex:none}
+ body:has(#study:not(.hide)) #studyMenu #syncStatus{margin:0;min-width:0;flex:1;font-size:.72rem}
+}
