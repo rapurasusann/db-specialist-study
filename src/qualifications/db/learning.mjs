@@ -1,3 +1,7 @@
+import {readMasteryLedger} from './mastery-storage.mjs';
+import {legacyMasteryEvents} from './mastery-migration.mjs';
+import {masteryState} from './mastery-summary.mjs';
+import {masteryQuestionId} from './mastery-identity.mjs';
 import {needsRevisionReview} from './revision-learning.mjs';
 import {catalog,builtInYears} from './catalog.mjs';
 import {dbQuestionRef,readDbSnapshot} from './history.mjs';
@@ -25,20 +29,21 @@ export function validateResume(p,extraYears={}){
  if(!Number.isInteger(count)||count<1||count>100||p.number<1||p.number>count)return null;
  return {...p,questionRef:dbQuestionRef(p.courseId,p.year+':'+p.courseId+':'+p.number),label:p.year+'年度 '+(p.courseId==='am1'?'午前Ⅰ':'午前Ⅱ')+' 問'+p.number};
 }
-export function buildStates(snapshot,now=Date.now()){
+export function buildStates(snapshot,now=Date.now(),events=legacyMasteryEvents(snapshot.past.value,snapshot.term.value)){
  if(bad(snapshot.past)||bad(snapshot.term))return {status:'unavailable',reason:'履歴を読み取れません'};
- const rows=[];
- for(const y of Object.keys(builtInYears))for(let n=1;n<=builtInYears[y].am2;n++){
-  const id=y+':am2:'+n;
-  rows.push({questionRef:dbQuestionRef('am2',id),...deriveState('am2',own(snapshot.past.value??{},id),now),revisionDue:needsRevisionReview('am2',id,own(snapshot.past.value??{},id))});
+ const rows=[],unique=new Map();
+ for(const y of Object.keys(builtInYears))for(const material of ['am1','am2'])for(let n=1;n<=(builtInYears[y][material]||0);n++){
+  const id=y+':'+material+':'+n,key=masteryQuestionId(id),revisionDue=needsRevisionReview(material,id,own(snapshot.past.value??{},id));
+  if(unique.has(key)){unique.get(key).revisionDue ||= revisionDue;continue;}
+  const row={questionRef:dbQuestionRef(material,id),...masteryState(events,id,now),revisionDue};unique.set(key,row);rows.push(row);
  }
- for(const q of catalog.terms)rows.push({questionRef:dbQuestionRef('term',q.id),...deriveState('term',own(snapshot.term.value??{},q.id),now),revisionDue:needsRevisionReview('term',q.id,own(snapshot.term.value??{},q.id))});
+ for(const q of catalog.terms)rows.push({questionRef:dbQuestionRef('term',q.id),...masteryState(events,'term:'+q.id,now),revisionDue:needsRevisionReview('term',q.id,own(snapshot.term.value??{},q.id))});
  return {status:'ok',rows};
 }
 export function summarize(rows){
- return ['am2','term'].map(materialId=>{
+ return ['am1','am2','term'].map(materialId=>{
   const xs=rows.filter(x=>x.questionRef.materialId===materialId),total=xs.length,seen=xs.filter(x=>x.seen).length,mastered=xs.filter(x=>x.mastered).length;
-  return {materialId,total,seen,mastered,coverage:total?Math.round(seen/total*1000)/10:null,retention:total?Math.round(mastered/total*1000)/10:null};
+  return {materialId,total,seen,mastered,coverage:total?Math.round(seen/total*1000)/10:null,retention:total?Math.round(xs.reduce((sum,x)=>sum+x.score,0)/total*10)/10:null};
  });
 }
 export function candidates(rows,action){
@@ -69,7 +74,8 @@ export function getLearningActions(rows){
  return result;
 }
 export function getDbOverview(storage,now=Date.now()){
- const snapshot=readDbSnapshot(storage),state=buildStates(snapshot,now);
+ const snapshot=readDbSnapshot(storage),ledger=readMasteryLedger(storage);
+ const state=bad(ledger)?{status:'unavailable',reason:'習熟度履歴を読み取れません'}:buildStates(snapshot,now,ledger.value?.events);
  const resume=snapshot.resume.status==='ok'?validateResume(snapshot.resume.value,snapshot.years.value):null;
  if(state.status!=='ok')return {...state,resume, resumeStatus:snapshot.resume.status};
  return {status:'ok',resume,resumeStatus:snapshot.resume.status,summary:summarize(state.rows),actions:getLearningActions(state.rows)};

@@ -72,7 +72,7 @@ refresh();
 
 /* Portal start: revalidate against the live legacy pool and current records. */
 window.DBStudyStartRecommendation=function(action){
- const rows=[...new Map(states().map(x=>[itemIdentity(x),x])).values()].filter(x=>['am1','am2','term'].includes(x.group));
+ const rows=[...new Map(states().reverse().map(x=>[itemIdentity(x),x])).values()].filter(x=>['am1','am2','term'].includes(x.group));
  if(!['start','review','unseen','learning','due'].includes(action))return false;
  const xs=recommendationCandidates(rows.map(x=>({...x,questionRef:{materialId:x.group,questionId:x.id}})),action);
  if(!xs.length)return false;

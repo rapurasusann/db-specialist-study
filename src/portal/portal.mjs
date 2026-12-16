@@ -27,7 +27,7 @@ async function refresh(){
   }
   if(overview.status!=='ok'){$('notice').textContent='学習履歴を読み取れません。自由選択は利用できます。';return;}
   for(const a of overview.actions)$('recommendations').append(link(a.action,a.label+' — '+a.count+'問中 '+a.sessionSize+'問（'+a.reason+'）'));
-  for(const s of overview.summary){const p=document.createElement('p');p.textContent=(s.materialId==='am2'?'午前Ⅱ':'単語理解')+'：'+s.total+'問／網羅率 '+(s.coverage??'—')+'%／定着率 '+(s.retention??'—')+'%';$('summary').append(p);}
+  for(const s of overview.summary){const p=document.createElement('p');p.textContent=({am1:'午前Ⅰ',am2:'午前Ⅱ',term:'単語理解'}[s.materialId])+'：'+s.total+'問／網羅率 '+(s.coverage??'—')+'%／定着率 '+(s.retention??'—')+'%';$('summary').append(p);}
  }catch{$('notice').textContent='学習情報を取得できません。再読み込みするか既存画面を利用してください。';}
 }
 window.addEventListener('pageshow',refresh);window.addEventListener('qualification-restored',refresh);
