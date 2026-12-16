@@ -18,6 +18,36 @@ try{
   await open(2025,2);await page.evaluate(()=>document.getElementById('reveal').click());await grade(true);await score('51.0');
   await page.reload();await page.locator('#viewStudy').click();await open(2025,2);await score('51.0');await grade(false);await score('25.5');
   assert.equal(await page.locator('#study .levels').isHidden(),true);
+  // Real challenge grading shares the corresponding normal-study question.
+  await page.locator('#viewQuiz25').click();
+  await page.locator('#quiz25History').waitFor({state:'visible'});
+  const source=await page.locator('#quiz25Source').innerText();
+  const match=source.match(/IPA (\d{4})年度 データベーススペシャリスト試験 午前Ⅱ 問(\d+)/);
+  assert.ok(match,source);
+  const y=Number(match[1]),n=Number(match[2]),id=y+':am2:'+n;
+  const info=await page.evaluate(async id=>{const {masteryFor}=await import('./src/qualifications/db/mastery-session.mjs');return masteryFor(localStorage,id)},id);
+  const correct=await page.evaluate(({y,n})=>years[y].courses.find(c=>c.id==='am2').answers[n-1],{y,n});
+  if(width===1440){await page.locator('#quiz25Choices input[value="'+correct+'"]').check();await page.locator('#quiz25Submit').click();}
+  else{await page.locator('#quiz25MobileChoices button').filter({hasText:new RegExp('^'+correct+'await page.close();
+ }
+}finally{await browser.close();}
+)}).click();await page.locator('#quiz25MobileChoices button').filter({hasText:'判定'}).click();}
+  const expected=Math.min(99.9,info.score+(100-info.score)*.3).toFixed(1);
+  assert.ok((await page.locator('#quiz25History').innerText()).includes(expected+'%'));
+  await page.locator('#viewStudy').click();await open(y,n);await score(expected);
+  // Vocabulary uses an independent namespace; reveal alone never creates a record.
+  await page.evaluate(()=>window.DBStudyOpenTerm('nf-1'));
+  await page.locator('#termMastery').waitFor({state:'visible'});
+  assert.match(await page.locator('#termMastery').innerText(),/0\.0%/);
+  await page.locator('#termReveal').click();assert.match(await page.locator('#termMastery').innerText(),/0\.0%/);
+  await page.locator('#termReset').click();
+  const answer=await page.evaluate(async()=>{const {termQuestions}=await import('./src/term-understanding-questions.js?v=20261125reading1');return termQuestions.find(q=>q.id==='nf-1').answer;});
+  await page.locator('#termChoices .termChoice button').nth(answer).click();
+  assert.match(await page.locator('#termMastery').innerText(),/30\.0%/);
+  await page.locator('#viewStudy').click();await open(y,n);await score(expected);
+  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('db-study-mastery-v1')));
+  await page.reload();await page.locator('#viewStudy').click();await open(y,n);await score(expected);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('db-study-mastery-v1'))),before);
   assert.deepEqual(errors,[]);console.log('PASS automatic mastery '+width);await page.close();
  }
 }finally{await browser.close();}
