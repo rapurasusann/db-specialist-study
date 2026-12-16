@@ -278,3 +278,4 @@
 - MASTERY-04基本実装：mastery-migration.mjs と mastery-migration.test.mjs を追加。旧progress/termsの明示的な最終正誤のみ1掲載IDにつき1件のlegacy evidenceとする（旧attempts/streakの全順序や解説参照有無は復元不可）。更新日時は回答日時ではないため暫定順序に使用、欠損は0・timestampKnown=false。自己評価のみは加算しない。元データ非変更、固定legacy IDで再実行重複を防止、既存evidence優先。単体試験5件追加、未実行。永続化、バックアップ/復元接続、同期・画面連携は未実装。main未変更。
 - MASTERY-03/04単体CI：run 49738155760 job 153220159396、38/38 PASS（新規10/10）。旧portal run 49737903122 は25問pane 640px<648pxでFAIL、画面未接続の段階で発生。MASTERY-09までに原因対応、基準維持。
 - MASTERY-04保存・復元：mastery-storage.mjs、db-study-mastery-v1の初回移行・追記・形式検証・保存確認を追加。portalのbackup.mjsに新キーを追加、旧バックアップは新履歴を消さない。保存・復元の6試験をCI対象に追加。実行結果未取得、学習画面からの呼び出し・複数タブ競合・旧形式復元時の履歴整合は未確認。main未変更。
+- MASTERY-04基盤受入：SHA 707979c3958c40bf557a70d3519a059249601188、core run 49738968999/job 153222806587 44/44 PASS（保存・復元6/6）、portal run 49738968958/job 153222806452 14/14 PASS、ブラウザ回帰SUCCESS。25問pane 717px（前回640px、基準648px）で再試験合格、前回の変動原因未特定。学習画面からの初期化・記録接続は05/07、複数タブ競合と旧復元整合の確認は09に残す。次工程05。main未統合。
