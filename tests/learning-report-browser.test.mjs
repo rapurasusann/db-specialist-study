@@ -39,6 +39,26 @@ try{
   assert.equal(await page.locator('#questions .qbtn').count(),25);
   await page.locator('#am2StudyScope').selectOption('all');
   if(width===390&&await page.locator('#studyListToggle').getAttribute('aria-expanded')==='true')await page.locator('#studyListToggle').click();
+  const choices=page.locator('#questionText .optionText[data-choice]');
+  await choices.first().waitFor({state:'visible'});
+  await choices.first().click();
+  assert.equal(await choices.first().getAttribute('aria-pressed'),'true');
+  await choices.first().press('Enter');
+  assert.equal(await choices.first().getAttribute('aria-pressed'),'false');
+  const radio=page.locator('#choices input').first();
+  if(width===1440){
+   await radio.check();
+   assert.equal(await page.locator('#choices input:checked').count(),1);
+   await page.locator('#grade').click();
+   assert.match(await page.locator('#gradeResult').innerText(),/正解|不正解/);
+   await page.locator('#reveal').click();
+   assert.equal(await page.locator('#solution').isVisible(),true);
+   await page.locator('#reveal').click();
+   assert.equal(await page.locator('#solution').isHidden(),true);
+   await page.locator('#study .levels button[data-level=learning]').click();
+   assert.equal(await page.locator('#study .levels button[data-level=learning]').evaluate(e=>e.classList.contains('sel')),true);
+   assert.equal(await page.locator('#study .answer>.bottom').evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight+1),true);
+  }
   await page.locator('#viewTerms').click();
   await check('#termPrompt');
   await page.locator('#viewQuiz25').click();
