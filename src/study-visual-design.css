@@ -214,3 +214,38 @@ dialog.qs-report-dialog::backdrop{background:#0f172a66}
 .qs-report-dialog .qs-report-actions button{min-width:96px;min-height:44px}
 .qs-report-dialog .qs-report-actions button[type=submit]:not(:disabled){background:#3658b7;color:white;border-color:#3658b7}
 @media(max-width:650px){.qs-report-dialog form{padding:14px;gap:10px}.qs-report-dialog select,.qs-report-dialog textarea{font-size:16px}.qs-report-dialog .qs-report-actions button{flex:1}.qs-report-button:not([hidden]){min-height:44px}}
+
+/* UX-STU-08: intermediate and narrow viewport safeguards. */
+#studyMenu .studyMenuNav{min-width:0;flex-wrap:wrap}
+#studyMenu .studyMenuYear select{min-width:0}
+#study .exam>* ,#quiz25Screen .quiz25Columns>*{min-width:0}
+#study .answer a,#quiz25Screen .quiz25AnswerCard a{overflow-wrap:anywhere}
+#quiz25Screen .quiz25Jump{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(min-width:921px) and (max-width:1279px){
+ #studyMenu .studyMenuNav>button:not([hidden]){padding-inline:6px;font-size:.85rem}
+ #study .exam,#quiz25Screen .quiz25Columns{grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr)}
+ #study .answer .choice,#quiz25Screen #quiz25Choices{gap:3px}
+}
+@media(min-width:921px) and (max-height:650px){
+ body:has(#study:not(.hide))>main>.metrics{height:96px}
+ #study>aside>section{height:calc(100% - 102px)}
+}
+@media(min-width:701px) and (max-width:920px){
+ #termPractice:not([hidden]) .termPracticeLayout{grid-template-columns:minmax(180px,30%) minmax(0,1fr)}
+}
+@media(max-width:920px){
+ #study .answer,#quiz25Screen .quiz25AnswerCard{min-width:0}
+ #study .pageNav,#quiz25Screen .pageNav{flex-wrap:wrap}
+ #studyListToggle{min-height:44px}
+}
+@media(max-width:650px){
+ #study .answer .choice label{min-height:44px}
+ #study .answer>.bottom button,#quiz25Screen .quiz25Controls button{min-height:44px}
+ #studyMenu .studyMenuNav>button:not([hidden]){min-height:44px}
+ #study .questionpane,#quiz25Screen .questionpane,#termPractice .termPracticeQuestion{scroll-margin-bottom:165px}
+}
+@media(max-width:360px){
+ #study .questionText,#quiz25Screen .questionText{padding-inline:8px}
+ #study .answer .choice,#quiz25Screen #quiz25Choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .qs-report-dialog .qs-report-actions button{min-width:0}
+}
