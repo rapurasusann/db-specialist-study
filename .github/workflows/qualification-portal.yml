@@ -12,6 +12,7 @@ on:
       - 'robots.txt'
       - 'tests/portal-browser.test.mjs'
       - 'tests/learning-report-browser.test.mjs'
+      - 'tests/mastery-browser.test.mjs'
       - '.github/workflows/qualification-portal.yml'
   workflow_dispatch:
 permissions:
@@ -31,3 +32,11 @@ jobs:
           node --test tests/qualification-core.test.mjs
           node tests/portal-browser.test.mjs
           node tests/learning-report-browser.test.mjs
+      - name: Independent mastery browser test
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -m http.server 8767 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8767/index.html >/dev/null && break; sleep 1; done
+          TEST_ROOT=http://127.0.0.1:8767/ node tests/mastery-browser.test.mjs
