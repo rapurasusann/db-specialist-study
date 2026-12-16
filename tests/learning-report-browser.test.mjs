@@ -16,6 +16,11 @@ try{
    await button.click();
    const dialog=page.locator('dialog[open]');
    await dialog.waitFor();
+   assert.equal(await dialog.getAttribute('aria-labelledby'),'qs-report-title');
+   assert.equal(await dialog.locator('.qs-report-target').isVisible(),true);
+   assert.equal(await dialog.locator('select').isVisible(),true);
+   assert.equal(await dialog.locator('.qs-report-status').getAttribute('data-state'),'unavailable');
+   assert.equal(await dialog.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1&&e.scrollWidth<=e.clientWidth+1}),true);
    const privacy=dialog.getByRole('link',{name:'プライバシー通知（別タブ）'});
    assert.equal(await privacy.getAttribute('href'),new URL('privacy.html',root).href);
    assert.equal(await privacy.getAttribute('target'),'_blank');
