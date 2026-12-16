@@ -1,3 +1,6 @@
+import {newPresentation,recordIndependentAnswer,masteryFor,masteryLabel} from './qualifications/db/mastery-session.mjs';
+import {sampleMastery,itemIdentity} from './qualifications/db/mastery-sampling.mjs';
+import {initializeMasteryLedger} from './qualifications/db/mastery-storage.mjs';
 import {learnedVersion,needsRevisionReview} from './qualifications/db/revision-learning.mjs';
 import {attachReportControl} from './qualifications/db/report-ui.mjs';
 import {prepareRelatedTermRegion,renderRelatedTermLinks} from './related-term-study-links.js?v=20261202group2';
@@ -28,7 +31,6 @@ screen.innerHTML=`
    <p class="muted">灰色：未回答 ／ 青：選択中 ／ 緑：正解 ／ 赤：不正解</p>
   </aside>
   <div class="quiz25Main">
-  <div id="quiz25RelatedTerms"></div>
   <div class="quiz25Columns exam">
   <div class="pdfpane questionpane">
    <div class="pdfbar"><strong>問題文・選択肢</strong><a id="quiz25Original" target="_blank" rel="noopener noreferrer">公式原本PDF</a></div>
@@ -38,6 +40,7 @@ screen.innerHTML=`
     <div id="quiz25Stem" class="quiz25Stem"></div>
     <div id="quiz25Figures"></div>
     <div id="quiz25OptionText"></div>
+    <div id="quiz25RelatedTerms"></div>
    </div>
    <div id="quiz25OriginalViewer" hidden><div class="localNote">IPA公式問題冊子の原本画像です。</div><div class="pageNav"><button type="button" id="quiz25PagePrev">前ページ</button><span id="quiz25PageStatus"></span><button type="button" id="quiz25PageNext">次ページ</button><button type="button" id="quiz25PageMark">開始ページを補正して保存</button></div><img id="quiz25PageImage" alt="IPA公式過去問のページ画像" loading="lazy" style="width:100%;height:auto"></div>
   </div>
@@ -169,7 +172,7 @@ css.textContent=`
  #quiz25Screen .quiz25Layout{flex:1;min-height:0;grid-template-columns:clamp(190px,15vw,250px) minmax(0,1fr);gap:8px;margin-top:6px;align-items:stretch}
  #quiz25Screen .quiz25Sidebar{min-height:0;overflow:auto;margin:0;padding:8px}
  #quiz25Screen .quiz25Main{display:flex;flex-direction:column;min-height:0}
- #quiz25Screen #quiz25RelatedTerms{flex:none;max-height:90px;overflow:auto}
+ #quiz25Screen #quiz25RelatedTerms{white-space:normal;overflow-wrap:anywhere}
  #quiz25Screen .quiz25Columns{flex:1;min-height:0;grid-template-columns:minmax(0,1.8fr) minmax(245px,1fr);align-items:stretch;gap:8px}
  #quiz25Screen .questionpane,#quiz25Screen .quiz25AnswerCard{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain}
  #quiz25Screen .questionpane{display:block}
@@ -199,7 +202,10 @@ prepareRelatedTermRegion($('quiz25RelatedTerms'));
 let active=false,complete=false,round=[],position=0,drafts={},answers={},stage=1,initialResult=null,retry=[],previous=[],used=new Set(),revealed=new Set(),answerSeen=new Set(),orders=new Map(),originalPage=1;
 const set=(id,value)=>{$(id).textContent=value};
 const show=(id,visible)=>{$(id).hidden=!visible};
+const masteryPresentations=new Map();
 function recordAnswer(item,correct){
+ if(!masteryPresentations.has(item.id))masteryPresentations.set(item.id,newPresentation());
+ try{recordIndependentAnswer(localStorage,item.id,masteryPresentations.get(item.id),correct,answerSeen.has(item.id));}catch{/* legacy learning remains available */}
  const prev=progress[item.id]||{};
  const streak=correct?(answerSeen.has(item.id)?Number(prev.streak)||0:(Number(prev.streak)||0)+1):0;
  progress[item.id]={...prev,learnedVersion:learnedVersion('am2',item.id),correct,level:correct?'learning':'review',attempts:(Number(prev.attempts)||0)+1,streak,updatedAt:new Date().toISOString()};
@@ -212,10 +218,10 @@ function commitCurrent(){
  answers[item.id]=selected;recordAnswer(item,selected===item.answer);
 }
 function renderHistory(item){
- const r=progress[item.id]||{};
- set('quiz25History','現在：'+({review:'要復習',learning:'学習中',mastered:'習得済み'}[r.level]||'未学習')+(r.seenAnswer?' ／ 解答参照済み':'')+(r.updatedAt?' ／ 最終記録：'+new Date(r.updatedAt).toLocaleString('ja-JP'):''));
- for(const b of $('quiz25Levels').querySelectorAll('button'))b.classList.toggle('sel',b.dataset.quiz25Level===r.level);
+ $('quiz25Levels').hidden=true;$('quiz25Levels').style.display='none';
+ try{set('quiz25History',masteryLabel(masteryFor(localStorage,item.id)));}catch{set('quiz25History','習熟度：保存データを確認できません');}
 }
+$('quiz25OfficialAnswer').addEventListener('click',()=>{if(active&&!complete&&round[position])answerSeen.add(round[position].id);});
 $('quiz25Reveal').addEventListener('click',()=>{
  if(!active||complete)return;
  const item=round[position];
@@ -223,11 +229,6 @@ $('quiz25Reveal').addEventListener('click',()=>{
  else{revealed.add(item.id);answerSeen.add(item.id);progress[item.id]={...progress[item.id],seenAnswer:true,updatedAt:new Date().toISOString()};save();}
  renderAnswerPanel(item);
  renderMobile();
-});
-$('quiz25Levels').addEventListener('click',e=>{
- const level=e.target.closest('button')?.dataset.quiz25Level;
- if(!active||complete||!['review','learning','mastered'].includes(level))return;
- const item=round[position];progress[item.id]={...progress[item.id],level,updatedAt:new Date().toISOString()};save();renderMetrics();renderHistory(item);
 });
 function getQuestion(item){
  return years[item.year]?.questions?.['am2:'+item.n]||transcribed[item.id]||null;
@@ -382,12 +383,13 @@ $('quiz25MobileReveal').onclick=()=>{$('quiz25Reveal').click();if(revealed.has(r
 function drawBatch(){
  const pool=eligibleQuestions(years,transcribed);
  if(!pool.length){set('quiz25Status','出題可能な問題がありません');return}
- const picked=weightedSample(pool,progress,BATCH_SIZE,[...new Set([...used,...previous])]);
+ const ledger=initializeMasteryLedger(localStorage);
+ const picked=sampleMastery(pool,ledger.value?.events||[],BATCH_SIZE,{avoid:[...used,...previous],revisionDue:q=>needsRevisionReview('am2',q.id,progress[q.id]||{})});
  if(!picked.length)return;
- if(used.size+picked.length>=pool.length)used.clear();
- picked.forEach(q=>used.add(q.id));
+ if(used.size+picked.length>=new Set(pool.map(itemIdentity)).size)used.clear();
+ picked.forEach(q=>used.add(itemIdentity(q)));
  previous=picked.map(q=>q.id);
- round=picked;position=0;answers={};drafts={};revealed.clear();answerSeen.clear();orders.clear();stage=1;initialResult=null;retry=[];complete=false;active=true;
+ round=picked;position=0;answers={};drafts={};revealed.clear();answerSeen.clear();orders.clear();masteryPresentations.clear();stage=1;initialResult=null;retry=[];complete=false;active=true;
  renderQuestion();
 }
 function finish(){
@@ -418,7 +420,7 @@ $('quiz25Back').addEventListener('click',()=>{if(!active||complete||position===0
 $('quiz25Next').addEventListener('click',()=>{if(!active||complete)return;commitCurrent();if(position+1<round.length){position++;renderQuestion()}else finish()});
 $('quiz25Retry').addEventListener('click',()=>{
  if(!active||!complete||!retry.length)return;
- round=retry;position=0;answers={};drafts={};revealed.clear();answerSeen.clear();orders.clear();retry=[];stage++;complete=false;renderQuestion();
+ round=retry;position=0;answers={};drafts={};revealed.clear();answerSeen.clear();orders.clear();masteryPresentations.clear();retry=[];stage++;complete=false;renderQuestion();
 });
 $('quiz25New').addEventListener('click',()=>{if(active&&complete&&!retry.length)drawBatch()});
 $('quiz25Exit').addEventListener('click',()=>{hideScreen();nav.classList.remove('primary');$('viewDashboard').click();const metrics=document.querySelector('.metrics');if(metrics)metrics.hidden=false;});

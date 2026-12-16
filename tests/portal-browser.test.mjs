@@ -9,8 +9,9 @@ try {
   page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE_ERROR',e.stack||e.message);});
   await page.goto(root+'portal/');
   await page.locator('#recommendations a').first().waitFor();
-  assert.match(await page.locator('#summary').innerText(),/250問/);
+  assert.match(await page.locator('#summary').innerText(),/224問/);
   assert.match(await page.locator('#summary').innerText(),/70問/);
+  assert.match(await page.locator('#summary').innerText(),/午前Ⅰ：30問/);
   assert.equal(await page.locator('#qualification option[value="toeic-lr"]').isDisabled(),true);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await page.locator('#recommendations a').first().click();

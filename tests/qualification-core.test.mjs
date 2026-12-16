@@ -93,13 +93,13 @@ test('DB states preserve legacy assessment and due rules',()=>{
 });
 test('overview and recommendations use actual catalog counts and distinguish corrupt history',()=>{
  const empty=getDbOverview(storage({}));
- assert.equal(empty.summary[0].total,250);assert.equal(empty.summary[1].total,70);
+ assert.equal(empty.summary[0].total,30);assert.equal(empty.summary[1].total,224);assert.equal(empty.summary[2].total,70);
  assert.equal(empty.actions[0].action,'start');assert.equal(empty.actions[0].sessionSize,10);
  const vals={'db-study-progress-v1':JSON.stringify({'2025:am2:15':{attempts:1,correct:false,level:'review'}})};
- const o=getDbOverview(storage(vals));assert.equal(o.actions[0].action,'review');assert.equal(o.actions[0].count,1);assert.equal(o.actions[1].count,319);
+ const o=getDbOverview(storage(vals));assert.equal(o.actions[0].action,'review');assert.equal(o.actions[0].count,1);assert.equal(o.actions[1].count,323);
  assert.equal(getDbOverview(storage({'db-study-progress-v1':'broken'})).status,'unavailable');
  const rows=buildStates(readDbSnapshot(storage(vals))).rows;
- assert.equal(candidates(rows,'challenge').length,250);
+ assert.equal(candidates(rows,'challenge').length,224);
  assert.equal(getLearningActions(rows.map(x=>({...x,seen:true,mastered:true,wrong:false,due:false})))[0].action,'challenge');
  assert.equal(getLearningActions([]).length,0);
  assert.equal(summarize([])[0].coverage,null);
