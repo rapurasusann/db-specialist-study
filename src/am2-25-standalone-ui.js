@@ -31,7 +31,6 @@ screen.innerHTML=`
    <p class="muted">灰色：未回答 ／ 青：選択中 ／ 緑：正解 ／ 赤：不正解</p>
   </aside>
   <div class="quiz25Main">
-  <div id="quiz25RelatedTerms"></div>
   <div class="quiz25Columns exam">
   <div class="pdfpane questionpane">
    <div class="pdfbar"><strong>問題文・選択肢</strong><a id="quiz25Original" target="_blank" rel="noopener noreferrer">公式原本PDF</a></div>
@@ -41,6 +40,7 @@ screen.innerHTML=`
     <div id="quiz25Stem" class="quiz25Stem"></div>
     <div id="quiz25Figures"></div>
     <div id="quiz25OptionText"></div>
+    <div id="quiz25RelatedTerms"></div>
    </div>
    <div id="quiz25OriginalViewer" hidden><div class="localNote">IPA公式問題冊子の原本画像です。</div><div class="pageNav"><button type="button" id="quiz25PagePrev">前ページ</button><span id="quiz25PageStatus"></span><button type="button" id="quiz25PageNext">次ページ</button><button type="button" id="quiz25PageMark">開始ページを補正して保存</button></div><img id="quiz25PageImage" alt="IPA公式過去問のページ画像" loading="lazy" style="width:100%;height:auto"></div>
   </div>
@@ -172,7 +172,7 @@ css.textContent=`
  #quiz25Screen .quiz25Layout{flex:1;min-height:0;grid-template-columns:clamp(190px,15vw,250px) minmax(0,1fr);gap:8px;margin-top:6px;align-items:stretch}
  #quiz25Screen .quiz25Sidebar{min-height:0;overflow:auto;margin:0;padding:8px}
  #quiz25Screen .quiz25Main{display:flex;flex-direction:column;min-height:0}
- #quiz25Screen #quiz25RelatedTerms{flex:none;max-height:90px;overflow:auto}
+ #quiz25Screen #quiz25RelatedTerms{white-space:normal;overflow-wrap:anywhere}
  #quiz25Screen .quiz25Columns{flex:1;min-height:0;grid-template-columns:minmax(0,1.8fr) minmax(245px,1fr);align-items:stretch;gap:8px}
  #quiz25Screen .questionpane,#quiz25Screen .quiz25AnswerCard{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain}
  #quiz25Screen .questionpane{display:block}
