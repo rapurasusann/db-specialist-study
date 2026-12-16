@@ -6,6 +6,7 @@ on:
       - 'src/qualifications/**'
       - 'tests/qualification-core.test.mjs'
       - 'tests/learning-report.test.mjs'
+      - 'tests/mastery-*.test.mjs'
       - 'src/am2-25-challenge-engine.mjs'
       - 'docs/REPORT_RECOVERY_RUNBOOK.md'
       - '.github/workflows/qualification-core.yml'
@@ -20,4 +21,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/qualification-core.test.mjs tests/learning-report.test.mjs tests/am2-25-challenge.test.mjs tests/am2-25-challenge-skips.test.mjs
+      - run: node --test tests/qualification-core.test.mjs tests/learning-report.test.mjs tests/am2-25-challenge.test.mjs tests/am2-25-challenge-skips.test.mjs tests/mastery-engine.test.mjs tests/mastery-migration.test.mjs
