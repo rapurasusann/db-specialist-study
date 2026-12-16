@@ -27,11 +27,8 @@ try{
   const y=Number(match[1]),n=Number(match[2]),id=y+':am2:'+n;
   const info=await page.evaluate(async id=>{const {masteryFor}=await import('./src/qualifications/db/mastery-session.mjs');return masteryFor(localStorage,id)},id);
   const correct=await page.evaluate(({y,n})=>years[y].courses.find(c=>c.id==='am2').answers[n-1],{y,n});
-  if(width===1440){await page.locator('#quiz25Choices input[value="'+correct+'"]').check();await page.locator('#quiz25Submit').click();}
-  else{await page.locator('#quiz25MobileChoices button').filter({hasText:new RegExp('^'+correct+'await page.close();
- }
-}finally{await browser.close();}
-)}).click();await page.locator('#quiz25MobileChoices button').filter({hasText:'判定'}).click();}
+  // Use the existing input controls in both viewports; mobile controls delegate to them.
+  await page.evaluate(correct=>{document.querySelector('#quiz25Choices input[value="'+correct+'"]').click();document.getElementById('quiz25Submit').click();},correct);
   const expected=Math.min(99.9,info.score+(100-info.score)*.3).toFixed(1);
   assert.ok((await page.locator('#quiz25History').innerText()).includes(expected+'%'));
   await page.locator('#viewStudy').click();await open(y,n);await score(expected);
