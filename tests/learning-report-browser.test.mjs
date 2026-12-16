@@ -63,6 +63,28 @@ try{
   await check('#termPrompt');
   await page.locator('#viewQuiz25').click();
   await check('#quiz25Title');
+  assert.equal(await page.locator('#quiz25Jump button').count(),25);
+  assert.equal(await page.locator('#quiz25Jump [aria-current=true]').textContent(),'1');
+  assert.equal(await page.locator('.quiz25Meter').getAttribute('aria-valuenow'),'0');
+  if(width===1440){
+   const b=await page.locator('#quiz25Screen .questionpane').boundingBox();
+   console.log('UX-STU-05 HEIGHT '+JSON.stringify(b));
+   assert.ok(b.height>=900*.72);
+   assert.ok(b.y+b.height<=901);
+   assert.ok(await page.locator('#quiz25Next').evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight+1));
+  }
+  const next=width===390?'#quiz25MobileNext':'#quiz25Next';
+  await page.locator(next).click();
+  assert.equal(await page.locator('#quiz25Jump [aria-current=true]').textContent(),'2');
+  assert.equal(await page.locator('.quiz25Meter').getAttribute('aria-valuenow'),'0');
+  if(width===1440){
+   await page.locator('#quiz25Jump button').last().click();
+   await page.locator('#quiz25Next').click();
+   assert.match(await page.locator('#quiz25Score').innerText(),/0%/);
+   assert.match(await page.locator('#quiz25ResultDetail').innerText(),/未回答 25問/);
+   await page.locator('#quiz25Retry').click();
+   assert.equal(await page.locator('#quiz25Jump button').count(),25);
+  }
   await page.locator('#viewDashboard').click();
   await page.locator('#coverageRows .coverage-card').first().waitFor({state:'visible'});
   const coverage=page.locator('#coverageRows .coverage-card');
