@@ -187,3 +187,30 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
  #termPractice #termCategories button,#termPractice #termItems button{min-height:44px}
  #termPractice .termPracticeQuestion>.toolbar button{min-height:44px;flex:1 1 44%}
 }
+
+/* UX-STU-07: report form and revision history, no changes to transport or records. */
+.qs-report-button:not([hidden]){font-size:.78rem;border-color:#cbd5e1;color:#475569;background:#fff;border-radius:6px;padding:4px 8px;min-height:30px}
+.qs-revision-history:not([hidden]){font-size:.78rem;line-height:1.6;color:#475569;max-width:100%;min-width:0}
+.qs-revision-history summary{cursor:pointer;padding:3px 5px;border-radius:5px}
+.qs-revision-history[open] summary{background:#f1f5f9}
+.qs-revision-history ul{margin:5px 0;padding:6px 8px;list-style:none;border:1px solid #e2e8f0;border-radius:6px;background:#f8fafc;max-height:160px;overflow:auto;overflow-wrap:anywhere}
+.qs-revision-history li+li{border-top:1px solid #e2e8f0;margin-top:6px;padding-top:6px}
+.qs-revision-meta{display:block;color:#334155;font-size:.76rem}
+.qs-revision-detail{margin-top:3px}
+dialog.qs-report-dialog{box-sizing:border-box;width:min(560px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#182230;overflow:auto;box-shadow:0 14px 45px #0f172a30}
+dialog.qs-report-dialog::backdrop{background:#0f172a66}
+.qs-report-dialog form{display:flex;flex-direction:column;gap:12px;padding:20px;margin:0;min-width:0}
+.qs-report-dialog h2{margin:0;font-size:1.15rem}
+.qs-report-dialog .qs-report-target{margin:0;padding:8px 10px;background:#f1f5f9;border-radius:6px;overflow-wrap:anywhere}
+.qs-report-dialog label{display:flex;flex-direction:column;gap:5px;font-weight:600;min-width:0}
+.qs-report-dialog select,.qs-report-dialog textarea{box-sizing:border-box;width:100%;min-width:0;max-width:100%;font:inherit;font-weight:400;border:1px solid #cbd5e1;border-radius:6px;padding:8px}
+.qs-report-dialog textarea{resize:vertical;min-height:100px}
+.qs-report-dialog .qs-report-note{font-size:.82rem;line-height:1.6;margin:0;color:#475569;overflow-wrap:anywhere}
+.qs-report-dialog .qs-report-verification:empty,.qs-report-dialog .qs-report-status:empty{display:none}
+.qs-report-dialog .qs-report-status{margin:0;padding:9px;border-radius:6px;background:#f1f5f9;overflow-wrap:anywhere;font-size:.85rem}
+.qs-report-dialog .qs-report-status[data-state=success]{background:#e6f4ea;color:#166534}
+.qs-report-dialog .qs-report-status[data-state=error]{background:#fef2f2;color:#991b1b}
+.qs-report-dialog .qs-report-actions{display:flex;justify-content:flex-end;gap:8px}
+.qs-report-dialog .qs-report-actions button{min-width:96px;min-height:44px}
+.qs-report-dialog .qs-report-actions button[type=submit]:not(:disabled){background:#3658b7;color:white;border-color:#3658b7}
+@media(max-width:650px){.qs-report-dialog form{padding:14px;gap:10px}.qs-report-dialog select,.qs-report-dialog textarea{font-size:16px}.qs-report-dialog .qs-report-actions button{flex:1}.qs-report-button:not([hidden]){min-height:44px}}
