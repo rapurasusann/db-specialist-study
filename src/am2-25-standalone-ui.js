@@ -1,3 +1,4 @@
+import {newPresentation,recordIndependentAnswer,masteryFor,masteryLabel} from './qualifications/db/mastery-session.mjs';
 import {sampleMastery,itemIdentity} from './qualifications/db/mastery-sampling.mjs';
 import {initializeMasteryLedger} from './qualifications/db/mastery-storage.mjs';
 import {learnedVersion,needsRevisionReview} from './qualifications/db/revision-learning.mjs';
@@ -201,7 +202,10 @@ prepareRelatedTermRegion($('quiz25RelatedTerms'));
 let active=false,complete=false,round=[],position=0,drafts={},answers={},stage=1,initialResult=null,retry=[],previous=[],used=new Set(),revealed=new Set(),answerSeen=new Set(),orders=new Map(),originalPage=1;
 const set=(id,value)=>{$(id).textContent=value};
 const show=(id,visible)=>{$(id).hidden=!visible};
+const masteryPresentations=new Map();
 function recordAnswer(item,correct){
+ if(!masteryPresentations.has(item.id))masteryPresentations.set(item.id,newPresentation());
+ try{recordIndependentAnswer(localStorage,item.id,masteryPresentations.get(item.id),correct,answerSeen.has(item.id));}catch{/* legacy learning remains available */}
  const prev=progress[item.id]||{};
  const streak=correct?(answerSeen.has(item.id)?Number(prev.streak)||0:(Number(prev.streak)||0)+1):0;
  progress[item.id]={...prev,learnedVersion:learnedVersion('am2',item.id),correct,level:correct?'learning':'review',attempts:(Number(prev.attempts)||0)+1,streak,updatedAt:new Date().toISOString()};
@@ -214,10 +218,10 @@ function commitCurrent(){
  answers[item.id]=selected;recordAnswer(item,selected===item.answer);
 }
 function renderHistory(item){
- const r=progress[item.id]||{};
- set('quiz25History','現在：'+({review:'要復習',learning:'学習中',mastered:'習得済み'}[r.level]||'未学習')+(r.seenAnswer?' ／ 解答参照済み':'')+(r.updatedAt?' ／ 最終記録：'+new Date(r.updatedAt).toLocaleString('ja-JP'):''));
- for(const b of $('quiz25Levels').querySelectorAll('button'))b.classList.toggle('sel',b.dataset.quiz25Level===r.level);
+ $('quiz25Levels').hidden=true;$('quiz25Levels').style.display='none';
+ try{set('quiz25History',masteryLabel(masteryFor(localStorage,item.id)));}catch{set('quiz25History','習熟度：保存データを確認できません');}
 }
+$('quiz25OfficialAnswer').addEventListener('click',()=>{if(active&&!complete&&round[position])answerSeen.add(round[position].id);});
 $('quiz25Reveal').addEventListener('click',()=>{
  if(!active||complete)return;
  const item=round[position];
@@ -225,11 +229,6 @@ $('quiz25Reveal').addEventListener('click',()=>{
  else{revealed.add(item.id);answerSeen.add(item.id);progress[item.id]={...progress[item.id],seenAnswer:true,updatedAt:new Date().toISOString()};save();}
  renderAnswerPanel(item);
  renderMobile();
-});
-$('quiz25Levels').addEventListener('click',e=>{
- const level=e.target.closest('button')?.dataset.quiz25Level;
- if(!active||complete||!['review','learning','mastered'].includes(level))return;
- const item=round[position];progress[item.id]={...progress[item.id],level,updatedAt:new Date().toISOString()};save();renderMetrics();renderHistory(item);
 });
 function getQuestion(item){
  return years[item.year]?.questions?.['am2:'+item.n]||transcribed[item.id]||null;
@@ -390,7 +389,7 @@ function drawBatch(){
  if(used.size+picked.length>=new Set(pool.map(itemIdentity)).size)used.clear();
  picked.forEach(q=>used.add(itemIdentity(q)));
  previous=picked.map(q=>q.id);
- round=picked;position=0;answers={};drafts={};revealed.clear();answerSeen.clear();orders.clear();stage=1;initialResult=null;retry=[];complete=false;active=true;
+ round=picked;position=0;answers={};drafts={};revealed.clear();answerSeen.clear();orders.clear();masteryPresentations.clear();stage=1;initialResult=null;retry=[];complete=false;active=true;
  renderQuestion();
 }
 function finish(){
@@ -421,7 +420,7 @@ $('quiz25Back').addEventListener('click',()=>{if(!active||complete||position===0
 $('quiz25Next').addEventListener('click',()=>{if(!active||complete)return;commitCurrent();if(position+1<round.length){position++;renderQuestion()}else finish()});
 $('quiz25Retry').addEventListener('click',()=>{
  if(!active||!complete||!retry.length)return;
- round=retry;position=0;answers={};drafts={};revealed.clear();answerSeen.clear();orders.clear();retry=[];stage++;complete=false;renderQuestion();
+ round=retry;position=0;answers={};drafts={};revealed.clear();answerSeen.clear();orders.clear();masteryPresentations.clear();retry=[];stage++;complete=false;renderQuestion();
 });
 $('quiz25New').addEventListener('click',()=>{if(active&&complete&&!retry.length)drawBatch()});
 $('quiz25Exit').addEventListener('click',()=>{hideScreen();nav.classList.remove('primary');$('viewDashboard').click();const metrics=document.querySelector('.metrics');if(metrics)metrics.hidden=false;});
