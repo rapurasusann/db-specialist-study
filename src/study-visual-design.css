@@ -84,3 +84,18 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
  body:has(#study:not(.hide)) #studyMenu .studyMenuNav{flex:none}
  body:has(#study:not(.hide)) #studyMenu #syncStatus{margin:0;min-width:0;flex:1;font-size:.72rem}
 }
+
+/* UX-STU-02: progress hierarchy; preserve the compact study sidebar. */
+.metrics .metric strong{font-variant-numeric:tabular-nums;color:#294ba5}
+.metrics .metric .muted{color:#475569}
+#dashboard #coverageRows{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+#dashboard .coverage-card{min-width:0;padding:16px;border:1px solid var(--study-border);border-radius:10px;background:#f8fafc}
+#dashboard .coverage-title{display:block;font-size:1rem;color:var(--study-text);margin-bottom:12px}
+#dashboard .coverage-line{display:grid;grid-template-columns:88px minmax(0,1fr) 58px;gap:8px;align-items:center;margin-top:8px;font-size:.85rem}
+#dashboard .coverage-value{text-align:right;font-variant-numeric:tabular-nums;color:#182230}
+#dashboard .coverage-counts{margin-top:12px;padding-top:10px;border-top:1px solid var(--study-border);line-height:1.7;overflow-wrap:anywhere}
+#dashboard .progress{height:8px;background:#e2e8f0}
+#dashboard #coursebars{padding:12px;background:#f8fafc;border:1px solid var(--study-border);border-radius:8px}
+#dashboard #coursebars .barline strong{font-variant-numeric:tabular-nums}
+#dashboard #randomGroups label{padding:5px 9px;border:1px solid var(--study-border);border-radius:7px}
+@media(max-width:530px){#dashboard .coverage-card{padding:12px}#dashboard .coverage-line{grid-template-columns:80px minmax(0,1fr) 48px;gap:5px}}
