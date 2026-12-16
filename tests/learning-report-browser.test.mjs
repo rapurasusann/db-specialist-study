@@ -113,9 +113,10 @@ try{
   await page.locator('#viewDashboard').click();
   await page.locator('#coverageRows .coverage-card').first().waitFor({state:'visible'});
   const coverage=page.locator('#coverageRows .coverage-card');
-  assert.equal(await coverage.count(),2);
-  assert.match(await coverage.nth(0).innerText(),/午前Ⅱ\s*全250問/);
-  assert.match(await coverage.nth(1).innerText(),/用語理解\s*全70問/);
+  assert.equal(await coverage.count(),3);
+  assert.match(await coverage.nth(0).innerText(),/午前Ⅰ\s*全30問/);
+  assert.match(await coverage.nth(1).innerText(),/午前Ⅱ\s*全224問/);
+  assert.match(await coverage.nth(2).innerText(),/用語理解\s*全70問/);
   for(const card of await coverage.all()){
    assert.equal(await card.locator('[role=progressbar]').count(),2);
    for(const bar of await card.locator('[role=progressbar]').all()){

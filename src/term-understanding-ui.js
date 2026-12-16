@@ -1,3 +1,5 @@
+import {masteryState} from './qualifications/db/mastery-summary.mjs';
+import {initializeMasteryLedger} from './qualifications/db/mastery-storage.mjs';
 import {newPresentation,recordIndependentAnswer,masteryFor,masteryLabel} from './qualifications/db/mastery-session.mjs';
 import {learnedVersion,needsRevisionReview} from './qualifications/db/revision-learning.mjs';
 import {attachReportControl} from './qualifications/db/report-ui.mjs';
@@ -27,7 +29,7 @@ function saveResult(question,correct){
  try{localStorage.setItem(recordsKey,JSON.stringify(records))}catch{/* questions remain usable without storage */}
 }
 const stateLabels={unseen:'未学習',review:'要復習',learning:'学習中',mastered:'習得済み'};
-function questionState(q){const r=records[q.id];return !r||!(Number(r.attempts)>0)?'unseen':r.correct!==true?'review':Number(r.streak)>=2?'mastered':'learning'}
+function questionState(q){try{const r=initializeMasteryLedger(localStorage);return r.status==='ok'?masteryState(r.value.events,'term:'+q.id).state:'unseen';}catch{return 'unseen'}}
 function counts(qs){const c={unseen:0,review:0,learning:0,mastered:0};for(const q of qs)c[questionState(q)]++;return c}
 function renderText(target,text,used,exclude=''){if(typeof window.DBStudyRenderGlossaryText==='function')window.DBStudyRenderGlossaryText(target,text,{used,exclude});else target.textContent=text}
 function filtered(){const f=$('termFilter').value;return subset().filter(q=>f==='all'||questionState(q)===f)}

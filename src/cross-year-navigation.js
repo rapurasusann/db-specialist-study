@@ -21,7 +21,7 @@
   const f=filter.value,id=q.y+':am2:'+q.n;
   if(f==='all')return true;
   if(f==='available')return !!(years[q.y].questions?.['am2:'+q.n]||transcribed[id])?.options;
-  return status(progress[id]||{})===f;
+  return (window.DBStudyMasteryState?.(id)??status(progress[id]||{}))===f;
  }
  window.DBStudyAM2FilteredItems=()=>pool().filter(matches);
  function target(delta){
@@ -51,7 +51,7 @@
    heading.addEventListener('click',()=>{expandedYears.set(y,!group.open)});
    const grid=document.createElement('div');grid.className='qgrid';group.append(grid);root.append(group);
    for(const q of items.filter(q=>q.y===y)){
-    const st=status(progress[y+':am2:'+q.n]||{}),b=document.createElement('button');
+    const st=(window.DBStudyMasteryState?.(y+':am2:'+q.n)??status(progress[y+':am2:'+q.n]||{})),b=document.createElement('button');
     b.className='qbtn '+st+(y===year&&q.n===number?' current':'');b.textContent=q.n;b.title=y+'年度 問'+q.n+'：'+st;b.dataset.year=String(y);if(y===year&&q.n===number)b.setAttribute('aria-current','true');b.onclick=()=>go(q);grid.append(b);
    }
   }

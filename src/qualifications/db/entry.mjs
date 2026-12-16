@@ -89,3 +89,8 @@ for(const id of ['officialAnswer','answerLink'])$(id)?.addEventListener('click',
 resetPresentation();
 masteryError=storageCall(initializeMasteryLedger).status!=='ok';
 refreshMastery();
+
+import {masteryState} from './mastery-summary.mjs';
+window.DBStudyMasteryState=id=>{const r=storageCall(readMasteryLedger);return r.status==='ok'?masteryState(r.value.events,id).state:undefined;};
+const baseQuestions=renderQuestions;
+renderQuestions=function(){const result=baseQuestions.apply(this,arguments);if(courseId==='am1'){for(const b of $('questions').querySelectorAll('.qbtn')){const id=year+':am1:'+Number(b.textContent),st=window.DBStudyMasteryState(id);if(!st)continue;for(const c of ['unseen','review','learning','mastered'])b.classList.toggle(c,c===st);}}return result;};
