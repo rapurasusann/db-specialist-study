@@ -38,3 +38,30 @@
  body:has(#study:not(.hide))>main>.metrics{margin-bottom:8px}
  body:has(#study:not(.hide))>main>.metrics .metric{padding-block:5px}
 }
+
+/* UX-STU-01: shared visual foundation; prioritize vertical study space. */
+:root{--study-background:#f6f8fb;--study-border:#e2e8f0;--study-text:#182230;--study-muted:#64748b;--study-primary:#3658b7;--study-radius:10px;color:var(--study-text);background:var(--study-background)}
+header{background:#fff;color:var(--study-text);border-bottom:1px solid var(--study-border);padding:8px 18px;gap:6px}
+header small,header .pill{color:#475569}
+section,.panel,.metric{border-color:var(--study-border);border-radius:var(--study-radius)}
+button,.btn{border-color:#cbd5e1;border-radius:7px;color:#334155}
+button.primary{background:var(--study-primary);border-color:var(--study-primary);color:white}
+button.primary:hover{background:#294ba5}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--study-primary);outline-offset:2px}
+@media(min-width:921px){
+ body:has(#study:not(.hide))>header{padding:5px 16px}
+ body:has(#study:not(.hide))>header small{display:none}
+ body:has(#study:not(.hide))>main{max-width:none;padding:6px 10px}
+ body:has(#study:not(.hide))>main>#studyMenu{padding:4px 8px;margin-bottom:5px}
+ #studyMenu .studyMenuNav>button:not([hidden]){min-height:34px;padding:4px 10px}
+ #studyMenu #syncStatus{padding:3px 6px;margin-top:3px}
+ body:has(#study:not(.hide))>main>.metrics{gap:6px;margin-bottom:5px}
+ body:has(#study:not(.hide))>main>.metrics .metric{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding:4px 8px}
+ body:has(#study:not(.hide))>main>.metrics .metric strong{font-size:1rem;margin:0}
+ #study{grid-template-columns:clamp(190px,15vw,250px) minmax(0,1fr);gap:8px}
+ #study>aside>section,#study>div>section{padding:8px}
+ #study>div>section>.toolbar{margin-bottom:4px}
+ #study .exam{grid-template-columns:minmax(0,1.8fr) minmax(245px,1fr);gap:8px}
+ #study .questionpane>.pdfbar{padding:5px 8px}
+ #study .answer>.bottom{padding:6px 8px}
+}
