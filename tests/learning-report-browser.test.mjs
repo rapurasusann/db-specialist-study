@@ -27,6 +27,18 @@ try{
    await dialog.getByRole('button',{name:'閉じる'}).click();
   };
   await check('#currentTitle');
+  if(width===390)await page.locator('#studyListToggle').click();
+  await page.locator('#courses button').filter({hasText:'午前Ⅱ'}).click();
+  await page.locator('#am2StudyScope').selectOption('all');
+  await page.locator('#filter').selectOption('all');
+  assert.equal(await page.locator('#questions details[data-year]').count(),10);
+  assert.equal(await page.locator('#questions .qbtn').count(),250);
+  assert.equal(await page.locator('#questions [aria-current=true]').count(),1);
+  assert.equal(await page.locator('#questions .am2YearProgress .progress').count(),10);
+  await page.locator('#am2StudyScope').selectOption('year');
+  assert.equal(await page.locator('#questions .qbtn').count(),25);
+  await page.locator('#am2StudyScope').selectOption('all');
+  if(width===390&&await page.locator('#studyListToggle').getAttribute('aria-expanded')==='true')await page.locator('#studyListToggle').click();
   await page.locator('#viewTerms').click();
   await check('#termPrompt');
   await page.locator('#viewQuiz25').click();
