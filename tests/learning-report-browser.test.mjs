@@ -32,6 +32,20 @@ try{
   await page.locator('#viewQuiz25').click();
   await check('#quiz25Title');
   await page.locator('#viewDashboard').click();
+  await page.locator('#coverageRows .coverage-card').first().waitFor({state:'visible'});
+  const coverage=page.locator('#coverageRows .coverage-card');
+  assert.equal(await coverage.count(),2);
+  assert.match(await coverage.nth(0).innerText(),/午前Ⅱ\s*全250問/);
+  assert.match(await coverage.nth(1).innerText(),/用語理解\s*全70問/);
+  for(const card of await coverage.all()){
+   assert.equal(await card.locator('[role=progressbar]').count(),2);
+   for(const bar of await card.locator('[role=progressbar]').all()){
+    const value=Number(await bar.getAttribute('aria-valuenow'));
+    assert.ok(value>=0&&value<=100);
+   }
+   assert.equal(await card.evaluate(e=>e.scrollWidth<=e.clientWidth+1),true);
+  }
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await page.locator('#randomStart').click();
   await page.locator('#randomSession').waitFor({state:'visible'});
   const term=await page.locator('#termPractice').isVisible();
