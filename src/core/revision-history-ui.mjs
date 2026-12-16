@@ -9,7 +9,7 @@ export function renderRevisionHistory(root,ref,index){
  const add=text=>{const item=doc.createElement('li');item.textContent=text;list.append(item);};
  if(!rows.length)add('初期版。記録された改訂はありません。');
  else for(const row of [...rows].reverse()){
-  add(row.date+' / '+row.version+' / '+labels[row.category]+' / '+row.summary+(row.important?'（重要改訂）':''));
+  const item=doc.createElement('li');const meta=doc.createElement('strong');meta.className='qs-revision-meta';meta.textContent=row.date+' / '+row.version+' / '+labels[row.category];const detail=doc.createElement('div');detail.className='qs-revision-detail';detail.textContent=row.summary+(row.important?'（重要改訂）':'');item.append(meta,detail);list.append(item);
  }
  root.replaceChildren(summary,list);root.open=expanded;
 }

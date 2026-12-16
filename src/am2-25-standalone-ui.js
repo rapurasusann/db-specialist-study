@@ -20,7 +20,7 @@ screen.innerHTML=`
  <button type="button" id="quiz25Exit">学習メニューに戻る</button>
 </div>
 <div id="quiz25Work">
- <div class="quiz25Meter"><div id="quiz25MeterFill"></div></div>
+ <div class="quiz25Meter" role="progressbar" aria-label="回答済み問題の割合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="quiz25MeterFill"></div></div>
  <div class="quiz25Layout">
   <aside class="quiz25Sidebar panel" aria-label="問題一覧">
    <h3>問題一覧</h3>
@@ -132,9 +132,67 @@ css.textContent=`
 @media(max-width:650px){#quiz25Screen:has(#quiz25Mobile:not([hidden])){padding-bottom:155px}}
 @media(max-width:920px){#quiz25Screen .quiz25Layout{grid-template-columns:1fr}}
 @media(max-width:600px){#quiz25Screen .quiz25Sidebar{padding:12px}}
+
+/* UX-STU-05: dedicated challenge layout with full-height question area. */
+#quiz25Screen .quiz25Top{background:#fff;border-color:#e2e8f0;padding:8px 12px;gap:6px}
+#quiz25Screen .quiz25Top h2{font-size:1rem}
+#quiz25Screen .quiz25Top p{font-size:.82rem;margin:3px 0 0}
+#quiz25Screen .quiz25Meter{height:6px;margin-top:6px}
+#quiz25Screen #quiz25MeterFill{background:#3658b7}
+#quiz25Screen .quiz25Jump button.quiz25Here{outline:2px solid #3658b7;outline-offset:-2px}
+#quiz25Screen .quiz25Jump button{font-variant-numeric:tabular-nums}
+#quiz25Screen .questionText{padding:12px 16px}
+#quiz25Screen .quiz25Source{font-size:.73rem;line-height:1.5}
+#quiz25Screen .quiz25Stem{line-height:1.75}
+#quiz25Screen .quiz25AnswerCard{background:#fff;border-color:#e2e8f0}
+#quiz25Screen #quiz25Choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#quiz25Screen .quiz25Option{min-width:0;justify-content:center;padding:6px 2px;min-height:42px}
+#quiz25Screen .quiz25Option input{margin:0;accent-color:#3658b7}
+#quiz25Screen .quiz25Option:has(input:checked){background:#e5ebfb;border-color:#3658b7}
+#quiz25Screen .quiz25Submit{width:100%}
+#quiz25Screen #quiz25GradeResult:not(:empty){background:#f1f5f9;border-left:3px solid #3658b7;padding:8px}
+#quiz25Screen #quiz25Feedback{background:#f5f8ff;border-color:#d4def8;overflow-wrap:anywhere}
+#quiz25Screen .levels button{min-width:0;padding:6px 4px;font-size:.84rem}
+#quiz25Screen #quiz25Result .quiz25Score{font-size:2rem;color:#294ba5;margin:10px 0}
+#quiz25Screen #quiz25ResultItems{display:grid;gap:5px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+#quiz25Screen #quiz25ResultItems p{margin:0;padding:8px;border:1px solid #e2e8f0;border-radius:6px;background:#f8fafc}
+@media(min-width:921px){
+ body:has(#quiz25Screen:not([hidden]) #quiz25Work:not([hidden])){height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+ body:has(#quiz25Screen:not([hidden]) #quiz25Work:not([hidden]))>header{flex:none;padding:3px 16px}
+ body:has(#quiz25Screen:not([hidden]) #quiz25Work:not([hidden]))>header small{display:none}
+ body:has(#quiz25Screen:not([hidden]) #quiz25Work:not([hidden]))>main{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;max-width:none;padding:6px 10px;overflow:hidden}
+ body:has(#quiz25Screen:not([hidden]) #quiz25Work:not([hidden]))>main>#studyMenu{flex:none;margin-bottom:5px;padding:4px 8px}
+ body:has(#quiz25Screen:not([hidden]) #quiz25Work:not([hidden]))>main>.foot{display:none}
+ #quiz25Screen:not([hidden]):has(#quiz25Work:not([hidden])){display:flex;flex-direction:column;flex:1;min-height:0;padding:4px;margin:0}
+ #quiz25Screen #quiz25Work{display:flex;flex-direction:column;flex:1;min-height:0}
+ #quiz25Screen .quiz25Top,#quiz25Screen .quiz25Meter{flex:none}
+ #quiz25Screen .quiz25Layout{flex:1;min-height:0;grid-template-columns:clamp(190px,15vw,250px) minmax(0,1fr);gap:8px;margin-top:6px;align-items:stretch}
+ #quiz25Screen .quiz25Sidebar{min-height:0;overflow:auto;margin:0;padding:8px}
+ #quiz25Screen .quiz25Main{display:flex;flex-direction:column;min-height:0}
+ #quiz25Screen #quiz25RelatedTerms{flex:none;max-height:90px;overflow:auto}
+ #quiz25Screen .quiz25Columns{flex:1;min-height:0;grid-template-columns:minmax(0,1.8fr) minmax(245px,1fr);align-items:stretch;gap:8px}
+ #quiz25Screen .questionpane,#quiz25Screen .quiz25AnswerCard{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain}
+ #quiz25Screen .questionpane{display:block}
+ #quiz25Screen .questionpane>.pdfbar{position:sticky;top:0;z-index:5;background:#f8fafc;padding:5px 8px}
+ #quiz25Screen .quiz25AnswerCard{display:flex;flex-direction:column;padding:0}
+ #quiz25Screen .quiz25AnswerScroll{flex:1;min-height:0;overflow:auto;padding:12px}
+ #quiz25Screen .quiz25AnswerCard>.quiz25Controls{flex:none;margin:0;padding:6px 8px;border-top:1px solid #e2e8f0;background:white;gap:5px}
+ #quiz25Screen .quiz25AnswerCard>.quiz25Controls button{flex:1;min-width:0;font-size:.82rem;padding:5px}
+}
+@media(min-width:1280px){
+ body:has(#quiz25Screen:not([hidden]) #quiz25Work:not([hidden])) #studyMenu{display:flex;align-items:center;gap:8px}
+ body:has(#quiz25Screen:not([hidden]) #quiz25Work:not([hidden])) #studyMenu .studyMenuNav{flex:none}
+ body:has(#quiz25Screen:not([hidden]) #quiz25Work:not([hidden])) #studyMenu #syncStatus{margin:0;flex:1;min-width:0;font-size:.72rem}
+}
+@media(max-width:650px){#quiz25Screen .questionText{padding:10px 12px}#quiz25Screen .quiz25Jump button{min-height:44px}}
+
 `;
 document.head.append(css);
 $('study').after(screen);
+const answerCard=screen.querySelector('.quiz25AnswerCard'),controls=answerCard.querySelector('.quiz25Controls');
+const answerScroll=document.createElement('div');answerScroll.className='quiz25AnswerScroll';
+for(const child of [...answerCard.childNodes])if(child!==controls)answerScroll.append(child);
+answerCard.insertBefore(answerScroll,controls);
 window.DBStudyAttachChoiceElimination?.($('quiz25OptionText'));
 prepareRelatedTermRegion($('quiz25RelatedTerms'));
 
@@ -191,14 +249,14 @@ function activate(){
 function statusText(){
  const answered=Object.keys(answers).length;
  set('quiz25Status','第'+stage+'ラウンド ／ '+round.length+'問中 '+answered+'問回答済み ／ '+(round.length-answered)+'問未回答');
- $('quiz25MeterFill').style.width=(round.length?Math.round(answered/round.length*100):0)+'%';
+ const pct=round.length?Math.round(answered/round.length*100):0;$('quiz25MeterFill').style.width=pct+'%';$('quiz25MeterFill').parentElement.setAttribute('aria-valuenow',String(pct));
 }
 function renderJump(){
  const list=$('quiz25Jump');list.replaceChildren();
  round.forEach((item,i)=>{
   const btn=document.createElement('button');btn.type='button';btn.className='qbtn unseen';btn.textContent=String(i+1);
   btn.title=item.year+'年度・問'+item.n;
-  if(i===position)btn.classList.add('quiz25Here');
+  if(i===position){btn.classList.add('quiz25Here');btn.setAttribute('aria-current','true');}
   if(Object.hasOwn(answers,item.id))btn.classList.add(answers[item.id]===item.answer?'quiz25Right':'quiz25Wrong');
   else if(drafts[item.id])btn.classList.add('quiz25Draft');
   btn.addEventListener('click',()=>{if(position===i)return;position=i;renderQuestion();scrollQuestion();});
@@ -253,6 +311,7 @@ function renderQuestion(){
  $('quiz25Back').disabled=position===0;
  $('quiz25Next').textContent=position===round.length-1?'結果を見る（未回答も含む）':'次の問題へ（未回答でも可）';
  statusText();renderJump();renderMobile();
+ screen.querySelector('.questionpane').scrollTop=0;answerScroll.scrollTop=0;
 }
 function renderOriginalPage(item){
  const available=Number(item.year)===2025;
@@ -294,6 +353,7 @@ function renderAnswerPanel(item){
  renderHistory(item);
 }
 function scrollQuestion(){
+ screen.querySelector('.questionpane').scrollTop=0;answerScroll.scrollTop=0;
  if(window.matchMedia('(max-width:650px)').matches)$('quiz25Source').scrollIntoView({behavior:'instant',block:'start'});
 }
 function renderMobile(){

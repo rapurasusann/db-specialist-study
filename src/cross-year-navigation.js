@@ -46,13 +46,13 @@
   if(lastListYear!==year){expandedYears.set(year,true);lastListYear=year}
   if(!items.length){root.textContent='該当問題なし';return}
   for(const y of [...new Set(items.map(q=>q.y))]){
-   const group=document.createElement('details');group.dataset.year=String(y);group.className='am2YearGroup';group.style.margin='8px 0';group.open=scope.value==='year'||(expandedYears.get(y)??y===year);
-   const heading=document.createElement('summary');heading.textContent=y+'年度（'+items.filter(q=>q.y===y).length+'問）'+(y===year?'・表示中':'');heading.style.cssText='cursor:pointer;font-weight:600;padding:10px 4px;min-height:24px';group.append(heading);
+   const group=document.createElement('details');group.dataset.year=String(y);group.className='am2YearGroup';group.style.margin='8px 0';group.dataset.currentYear=String(y===year);group.open=scope.value==='year'||(expandedYears.get(y)??y===year);
+   const heading=document.createElement('summary');heading.textContent=y+'年度（'+items.filter(q=>q.y===y).length+'問）'+(y===year?'・表示中':'');heading.style.cssText='cursor:pointer;font-weight:600;min-height:24px';group.append(heading);
    heading.addEventListener('click',()=>{expandedYears.set(y,!group.open)});
    const grid=document.createElement('div');grid.className='qgrid';group.append(grid);root.append(group);
    for(const q of items.filter(q=>q.y===y)){
     const st=status(progress[y+':am2:'+q.n]||{}),b=document.createElement('button');
-    b.className='qbtn '+st+(y===year&&q.n===number?' current':'');b.textContent=q.n;b.title=y+'年度 問'+q.n+'：'+st;b.dataset.year=String(y);b.onclick=()=>go(q);grid.append(b);
+    b.className='qbtn '+st+(y===year&&q.n===number?' current':'');b.textContent=q.n;b.title=y+'年度 問'+q.n+'：'+st;b.dataset.year=String(y);if(y===year&&q.n===number)b.setAttribute('aria-current','true');b.onclick=()=>go(q);grid.append(b);
    }
   }
  };
