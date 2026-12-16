@@ -1,4 +1,5 @@
 import {isRecord} from './read.mjs';
+import {MASTERY_KEY,validMasteryLedger} from '../../qualifications/db/mastery-storage.mjs';
 export const PORTAL_KEY='qualification-study-portal-v1';
 export const RESUME_MAP='qualification-study:db-specialist:resume-by-material:v1';
 const DB='db-specialist';
@@ -7,6 +8,7 @@ const filters=['all','available','unseen','review','learning','mastered'];
 const pos=x=>isRecord(x)&&x.qualification===DB&&filters.includes(x.filter)&&((x.kind==='term'&&typeof x.id==='string'&&x.id.length>0&&x.filter!=='available'&&(x.groupId==null||typeof x.groupId==='string'))||(x.kind==='past'&&['am1','am2'].includes(x.courseId)&&Number.isInteger(x.year)&&x.year>=2000&&x.year<=2100&&Number.isInteger(x.number)&&x.number>=1&&x.number<=100&&['all','year'].includes(x.scope)));
 const years=x=>isRecord(x)&&Object.entries(x).every(([k,v])=>isRecord(v)&&Number.isInteger(v.year)&&String(v.year)===k&&v.year>=2000&&v.year<=2100&&v.year!==2025&&Array.isArray(v.courses)&&v.courses.length>0&&v.courses.every(c=>isRecord(c)&&['am1','am2','pm1','pm2'].includes(c.id)&&['choice','written'].includes(c.type)&&Number.isInteger(c.count)&&c.count>=1&&c.count<=100&&[c.questionUrl,c.answerUrl,...(c.commentUrl?[c.commentUrl]:[])].every(u=>typeof u==='string'&&u.startsWith('https://'))&&(c.type!=='choice'||(Array.isArray(c.answers)&&c.answers.length===c.count&&c.answers.every(a=>['ア','イ','ウ','エ'].includes(a))))));
 const specs=Object.freeze({
+ [MASTERY_KEY]:validMasteryLedger,
  'db-study-progress-v1':recordMap,'db-study-years-v1':years,'db-study-terms-v1':recordMap,
  'db-study-resume-v1':pos,'db-study-am2-filter-v1':x=>isRecord(x)&&['all','year'].includes(x.scope)&&filters.includes(x.filter),
  'db-study-learning-assistance-v1':x=>['on','off'].includes(x),
