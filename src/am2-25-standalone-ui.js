@@ -1,3 +1,5 @@
+import {sampleMastery,itemIdentity} from './qualifications/db/mastery-sampling.mjs';
+import {initializeMasteryLedger} from './qualifications/db/mastery-storage.mjs';
 import {learnedVersion,needsRevisionReview} from './qualifications/db/revision-learning.mjs';
 import {attachReportControl} from './qualifications/db/report-ui.mjs';
 import {prepareRelatedTermRegion,renderRelatedTermLinks} from './related-term-study-links.js?v=20261202group2';
@@ -382,10 +384,11 @@ $('quiz25MobileReveal').onclick=()=>{$('quiz25Reveal').click();if(revealed.has(r
 function drawBatch(){
  const pool=eligibleQuestions(years,transcribed);
  if(!pool.length){set('quiz25Status','出題可能な問題がありません');return}
- const picked=weightedSample(pool,progress,BATCH_SIZE,[...new Set([...used,...previous])]);
+ const ledger=initializeMasteryLedger(localStorage);
+ const picked=sampleMastery(pool,ledger.value?.events||[],BATCH_SIZE,{avoid:[...used,...previous],revisionDue:q=>needsRevisionReview('am2',q.id,progress[q.id]||{})});
  if(!picked.length)return;
- if(used.size+picked.length>=pool.length)used.clear();
- picked.forEach(q=>used.add(q.id));
+ if(used.size+picked.length>=new Set(pool.map(itemIdentity)).size)used.clear();
+ picked.forEach(q=>used.add(itemIdentity(q)));
  previous=picked.map(q=>q.id);
  round=picked;position=0;answers={};drafts={};revealed.clear();answerSeen.clear();orders.clear();stage=1;initialResult=null;retry=[];complete=false;active=true;
  renderQuestion();
