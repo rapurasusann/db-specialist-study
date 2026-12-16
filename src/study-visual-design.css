@@ -151,3 +151,39 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 #study .levels .sel{background:#e5ebfb;border-color:#3658b7;color:#294ba5}
 #study .answer>.bottom{background:#fff;border-color:var(--study-border)}
 @media(max-width:650px){#study .questionText{padding:10px 12px}#study .pageNav button{min-height:44px}#study .levels button{min-height:44px}}
+
+/* UX-STU-06: vocabulary layout; existing category/filter/answer behavior unchanged. */
+#termPractice:not([hidden]) .termMetric{padding:8px 12px;border-color:#e2e8f0}
+#termPractice:not([hidden]) .termMetric strong{font-size:1.15rem;color:#294ba5;font-variant-numeric:tabular-nums}
+#termPractice:not([hidden]) .termPracticeLayout{gap:10px;margin-top:8px}
+#termPractice:not([hidden]) .termSidebar,#termPractice:not([hidden]) .termPracticeQuestion{border-color:#e2e8f0;padding:12px}
+#termPractice #termCategories button,#termPractice #termItems button{font-size:.85rem;min-height:36px;padding:6px 8px;overflow-wrap:anywhere}
+#termPractice #termCategories button.active{background:#e5ebfb;border-color:#3658b7;color:#294ba5}
+#termPractice #termItems button.active{outline-color:#3658b7}
+#termPractice #termSummary{background:#f1f5f9;padding:8px;border-radius:6px;line-height:1.6;font-size:.78rem}
+#termPractice #termPosition{font-variant-numeric:tabular-nums;color:#475569;font-size:.85rem}
+#termPractice #termPrompt{font-size:1.12rem;line-height:1.75}
+#termPractice #termChoices .termChoice{padding:10px;line-height:1.75;border-color:#cbd5e1}
+#termPractice #termChoices .termChoice:not([aria-disabled=true]):hover{background:#edf2ff;border-color:#3658b7}
+#termPractice #termChoices .termChoice>button{min-height:44px}
+#termPractice #termChoices .termChoice.correct{background:#d7f3e2;border-color:#3d8f63}
+#termPractice #termChoices .termChoice.incorrect{background:#ffe4df;border-color:#be6f68}
+#termPractice #termFeedback{background:#f5f8ff;border:1px solid #d4def8;overflow-wrap:anywhere}
+#termPractice .termPracticeQuestion>.toolbar{gap:6px}
+@media(min-width:921px){
+ body:has(#termPractice:not([hidden])){height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+ body:has(#termPractice:not([hidden]))>header{flex:none;padding:5px 16px}
+ body:has(#termPractice:not([hidden]))>main{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;max-width:none;padding:6px 10px;overflow:hidden}
+ body:has(#termPractice:not([hidden]))>main>#studyMenu{flex:none;margin-bottom:5px;padding:4px 8px}
+ body:has(#termPractice:not([hidden]))>main>.foot{display:none}
+ #termPractice:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0;margin:0;padding:8px}
+ #termPractice:not([hidden])>h2{margin:0 0 6px;font-size:1rem}
+ #termPractice:not([hidden]) .termMetrics{flex:none;gap:6px}
+ #termPractice:not([hidden]) .termPracticeLayout{flex:1;min-height:0;grid-template-columns:clamp(220px,21vw,300px) minmax(0,1fr)}
+ #termPractice:not([hidden]) .termSidebar,#termPractice:not([hidden]) .termPracticeQuestion{min-height:0;overflow:auto;overscroll-behavior:contain}
+ #termPractice .termPracticeQuestion>.toolbar{position:sticky;bottom:0;background:#fff;padding:8px 0;border-top:1px solid #e2e8f0;z-index:1}
+}
+@media(max-width:700px){
+ #termPractice #termCategories button,#termPractice #termItems button{min-height:44px}
+ #termPractice .termPracticeQuestion>.toolbar button{min-height:44px;flex:1 1 44%}
+}
