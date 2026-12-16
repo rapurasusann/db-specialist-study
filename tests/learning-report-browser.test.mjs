@@ -44,4 +44,18 @@ try{
   console.log('PASS learning report '+width);
   await page.close();
  }
+ // Measure the real scrollable question pane, excluding its sticky toolbar.
+ for(const height of [768,900,1080]){
+  const page=await browser.newPage({viewport:{width:1440,height}});
+  await page.goto(root+'index.html?studyAction=past');
+  await page.locator('#currentTitle + .qs-report-button').waitFor({state:'visible'});
+  await page.locator('#study .questionpane').waitFor({state:'visible'});
+  await page.evaluate(()=>document.fonts.ready);
+  const m=await page.evaluate(()=>{const p=document.querySelector('#study .questionpane');const bar=p.querySelector('.pdfbar');const b=p.getBoundingClientRect();return {viewport:innerHeight,pane:b.height,content:b.height-bar.getBoundingClientRect().height,bottom:b.bottom,overflow:document.documentElement.scrollWidth>innerWidth};});
+  console.log('UX-STU-01 HEIGHT '+JSON.stringify(m));
+  assert.equal(m.overflow,false);
+  assert.ok(m.bottom<=height+1,'question pane exceeds viewport');
+  assert.ok(m.pane/height>=0.80,'question pane below 80%: '+JSON.stringify(m));
+  await page.close();
+ }
 }finally{await browser.close();}
