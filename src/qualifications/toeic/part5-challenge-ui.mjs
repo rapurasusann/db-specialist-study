@@ -1,3 +1,4 @@
+import {recordAnswer,showSaveWarning} from './history-ui.mjs';
 import {validatePart5} from './part5.mjs';
 import {createChallenge} from './part5-challenge.mjs';
 const $=id=>document.getElementById(id);
@@ -55,7 +56,7 @@ try{
  $('prev').addEventListener('click',()=>{if(session.move(session.position-1))render();});
  $('next').addEventListener('click',()=>{if(session.move(session.position+1))render();});
  $('clear').addEventListener('click',()=>{if(session.clear()){for(const input of $('options').querySelectorAll('input'))input.checked=false;updateProgress();}});
- $('finish').addEventListener('click',()=>{const r=session.finish();if(r)showResult(r);});
+ $('finish').addEventListener('click',()=>{const r=session.finish();if(r){let failed=false;for(const item of r.items){if(item.status==='unanswered')continue;const saved=recordAnswer('part5',item.question,item.status==='correct');if(saved.status!=='saved'&&saved.status!=='duplicate')failed=true;}showResult(r);if(failed)showSaveWarning($('results'),true);}});
  $('retryMissed').addEventListener('click',()=>{if(session.retryMissed()){render();$('challenge').scrollIntoView({block:'start'});}});
  $('newRound').addEventListener('click',()=>{if(session.newRound()){render();$('challenge').scrollIntoView({block:'start'});}});
  $('loadStatus').hidden=true;render();

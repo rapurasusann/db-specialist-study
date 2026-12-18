@@ -1,3 +1,4 @@
+import {recordAnswer,showSaveWarning} from './history-ui.mjs';
 import {categories,validatePart5,createSession} from './part5.mjs';
 const $=id=>document.getElementById(id);
 const status=$('loadStatus'),study=$('study');
@@ -35,6 +36,6 @@ try{
  }
  $('category').addEventListener('change',()=>{session.filter($('category').value);render();});
  $('prev').addEventListener('click',()=>{if(session.move(session.position-1))render();});$('next').addEventListener('click',()=>{if(session.move(session.position+1))render();});
- $('grade').addEventListener('click',()=>{if(session.grade()!==null)render();});$('reveal').addEventListener('click',()=>{if(session.reveal())render();});$('retry').addEventListener('click',()=>{session.retry();render();});
+ $('grade').addEventListener('click',()=>{const correct=session.grade();if(correct!==null){const saved=recordAnswer('part5',session.current,correct);render();if(saved.status!=='saved'&&saved.status!=='duplicate')showSaveWarning(study,true);}});$('reveal').addEventListener('click',()=>{if(session.reveal())render();});$('retry').addEventListener('click',()=>{session.retry();render();});
  status.hidden=true;study.hidden=false;render();
 }catch{status.textContent='教材を読み込めませんでした。ページを再読み込みしてください。';}
