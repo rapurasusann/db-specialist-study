@@ -10,6 +10,7 @@ on:
       - 'qualifications/toeic/**'
       - 'tests/toeic-vocabulary*'
       - 'tests/toeic-grammar*'
+      - 'tests/toeic-part5*'
       - 'docs/TOEIC_*_REVIEW.csv'
       - '.github/workflows/toeic-vocabulary.yml'
   pull_request:
@@ -19,6 +20,7 @@ on:
       - 'qualifications/toeic/**'
       - 'tests/toeic-vocabulary*'
       - 'tests/toeic-grammar*'
+      - 'tests/toeic-part5*'
       - 'docs/TOEIC_*_REVIEW.csv'
       - '.github/workflows/toeic-vocabulary.yml'
 permissions:
@@ -32,8 +34,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test tests/toeic-vocabulary.test.mjs tests/toeic-grammar.test.mjs
+      - run: node --test tests/toeic-vocabulary.test.mjs tests/toeic-grammar.test.mjs tests/toeic-part5.test.mjs
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: node tests/toeic-vocabulary-browser.test.mjs
       - run: node tests/toeic-grammar-browser.test.mjs
+      - run: node tests/toeic-part5-browser.test.mjs
