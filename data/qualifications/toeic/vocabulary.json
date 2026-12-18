@@ -1643,6 +1643,4106 @@
       },
       "rights": "original",
       "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0041",
+      "version": "v1",
+      "category": "office",
+      "difficulty": "標準",
+      "headword": "attachment",
+      "partOfSpeech": "名詞",
+      "meaning": "添付ファイル",
+      "example": "Please open the attachment for the details of the contract.",
+      "exampleTranslation": "契約の詳細は添付ファイルを開いて確認してください。",
+      "prompt": "例文で使われている「attachment」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "添付ファイル"
+        },
+        {
+          "optionId": "o2",
+          "text": "通知・掲示"
+        },
+        {
+          "optionId": "o3",
+          "text": "下書き"
+        },
+        {
+          "optionId": "o4",
+          "text": "書式・用紙"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "open the attachment はメールなどに添えたファイルを開くことを表す。",
+        "incorrect": {
+          "o2": "「通知・掲示」は notice の意味です。open the attachment はメールなどに添えたファイルを開くことを表す。",
+          "o3": "「下書き」は draft の意味です。open the attachment はメールなどに添えたファイルを開くことを表す。",
+          "o4": "「書式・用紙」は form の意味です。open the attachment はメールなどに添えたファイルを開くことを表す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0042",
+      "version": "v1",
+      "category": "office",
+      "difficulty": "基礎",
+      "headword": "notice",
+      "partOfSpeech": "名詞",
+      "meaning": "通知・掲示",
+      "example": "The notice on the door explains the new opening hours.",
+      "exampleTranslation": "ドアの掲示には新しい営業時間が記載されている。",
+      "prompt": "例文で使われている「notice」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "添付ファイル"
+        },
+        {
+          "optionId": "o2",
+          "text": "通知・掲示"
+        },
+        {
+          "optionId": "o3",
+          "text": "下書き"
+        },
+        {
+          "optionId": "o4",
+          "text": "書式・用紙"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "ドアに掲示して知らせる文書を指す。",
+        "incorrect": {
+          "o1": "「添付ファイル」は attachment の意味です。ドアに掲示して知らせる文書を指す。",
+          "o3": "「下書き」は draft の意味です。ドアに掲示して知らせる文書を指す。",
+          "o4": "「書式・用紙」は form の意味です。ドアに掲示して知らせる文書を指す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0043",
+      "version": "v1",
+      "category": "office",
+      "difficulty": "標準",
+      "headword": "draft",
+      "partOfSpeech": "名詞",
+      "meaning": "下書き",
+      "example": "I will review the draft before you send the final report.",
+      "exampleTranslation": "最終報告書を送る前に下書きを確認します。",
+      "prompt": "例文で使われている「draft」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "添付ファイル"
+        },
+        {
+          "optionId": "o2",
+          "text": "通知・掲示"
+        },
+        {
+          "optionId": "o3",
+          "text": "下書き"
+        },
+        {
+          "optionId": "o4",
+          "text": "書式・用紙"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "final report の前段階の文書を指す。",
+        "incorrect": {
+          "o1": "「添付ファイル」は attachment の意味です。final report の前段階の文書を指す。",
+          "o2": "「通知・掲示」は notice の意味です。final report の前段階の文書を指す。",
+          "o4": "「書式・用紙」は form の意味です。final report の前段階の文書を指す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0044",
+      "version": "v1",
+      "category": "office",
+      "difficulty": "基礎",
+      "headword": "form",
+      "partOfSpeech": "名詞",
+      "meaning": "書式・用紙",
+      "example": "Fill out this form to request office supplies.",
+      "exampleTranslation": "備品を申請するにはこの用紙に記入してください。",
+      "prompt": "例文で使われている「form」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "添付ファイル"
+        },
+        {
+          "optionId": "o2",
+          "text": "通知・掲示"
+        },
+        {
+          "optionId": "o3",
+          "text": "下書き"
+        },
+        {
+          "optionId": "o4",
+          "text": "書式・用紙"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "fill out は用紙の空欄を埋めることを表す。",
+        "incorrect": {
+          "o1": "「添付ファイル」は attachment の意味です。fill out は用紙の空欄を埋めることを表す。",
+          "o2": "「通知・掲示」は notice の意味です。fill out は用紙の空欄を埋めることを表す。",
+          "o3": "「下書き」は draft の意味です。fill out は用紙の空欄を埋めることを表す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0045",
+      "version": "v1",
+      "category": "office",
+      "difficulty": "標準",
+      "headword": "procedure",
+      "partOfSpeech": "名詞",
+      "meaning": "手順",
+      "example": "Follow the procedure for submitting expense claims.",
+      "exampleTranslation": "経費精算申請を提出する手順に従ってください。",
+      "prompt": "例文で使われている「procedure」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "方針・規定"
+        },
+        {
+          "optionId": "o3",
+          "text": "予定表"
+        },
+        {
+          "optionId": "o4",
+          "text": "会場"
+        },
+        {
+          "optionId": "o1",
+          "text": "手順"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "follow と for submitting から実施手順を指す。",
+        "incorrect": {
+          "o2": "「方針・規定」は policy の意味です。follow と for submitting から実施手順を指す。",
+          "o3": "「予定表」は schedule の意味です。follow と for submitting から実施手順を指す。",
+          "o4": "「会場」は venue の意味です。follow と for submitting から実施手順を指す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0046",
+      "version": "v1",
+      "category": "office",
+      "difficulty": "基礎",
+      "headword": "policy",
+      "partOfSpeech": "名詞",
+      "meaning": "方針・規定",
+      "example": "The company's policy allows two days of remote work per week.",
+      "exampleTranslation": "会社の規定では週2日の在宅勤務が認められている。",
+      "prompt": "例文で使われている「policy」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "方針・規定"
+        },
+        {
+          "optionId": "o3",
+          "text": "予定表"
+        },
+        {
+          "optionId": "o4",
+          "text": "会場"
+        },
+        {
+          "optionId": "o1",
+          "text": "手順"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "勤務を認める会社の規則を表す。",
+        "incorrect": {
+          "o1": "「手順」は procedure の意味です。勤務を認める会社の規則を表す。",
+          "o3": "「予定表」は schedule の意味です。勤務を認める会社の規則を表す。",
+          "o4": "「会場」は venue の意味です。勤務を認める会社の規則を表す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0047",
+      "version": "v1",
+      "category": "office",
+      "difficulty": "標準",
+      "headword": "schedule",
+      "partOfSpeech": "名詞",
+      "meaning": "予定表",
+      "example": "Check the schedule for the time of the next session.",
+      "exampleTranslation": "次のセッションの時間を予定表で確認してください。",
+      "prompt": "例文で使われている「schedule」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "方針・規定"
+        },
+        {
+          "optionId": "o3",
+          "text": "予定表"
+        },
+        {
+          "optionId": "o4",
+          "text": "会場"
+        },
+        {
+          "optionId": "o1",
+          "text": "手順"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "次の開始時刻を確認する時間計画の表。",
+        "incorrect": {
+          "o1": "「手順」は procedure の意味です。次の開始時刻を確認する時間計画の表。",
+          "o2": "「方針・規定」は policy の意味です。次の開始時刻を確認する時間計画の表。",
+          "o4": "「会場」は venue の意味です。次の開始時刻を確認する時間計画の表。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0048",
+      "version": "v1",
+      "category": "office",
+      "difficulty": "標準",
+      "headword": "venue",
+      "partOfSpeech": "名詞",
+      "meaning": "会場",
+      "example": "The venue for the seminar is the city conference center.",
+      "exampleTranslation": "セミナーの会場は市の会議センターです。",
+      "prompt": "例文で使われている「venue」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "方針・規定"
+        },
+        {
+          "optionId": "o3",
+          "text": "予定表"
+        },
+        {
+          "optionId": "o4",
+          "text": "会場"
+        },
+        {
+          "optionId": "o1",
+          "text": "手順"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "催しが行われる場所を指す。",
+        "incorrect": {
+          "o1": "「手順」は procedure の意味です。催しが行われる場所を指す。",
+          "o2": "「方針・規定」は policy の意味です。催しが行われる場所を指す。",
+          "o3": "「予定表」は schedule の意味です。催しが行われる場所を指す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0049",
+      "version": "v1",
+      "category": "office",
+      "difficulty": "基礎",
+      "headword": "document",
+      "partOfSpeech": "名詞",
+      "meaning": "文書",
+      "example": "This document contains the instructions for using the software.",
+      "exampleTranslation": "この文書にはソフトウェアの使用手順が記載されている。",
+      "prompt": "例文で使われている「document」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "要約"
+        },
+        {
+          "optionId": "o4",
+          "text": "声明"
+        },
+        {
+          "optionId": "o1",
+          "text": "文書"
+        },
+        {
+          "optionId": "o2",
+          "text": "パンフレット"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "説明を含む書類・電子文書のこと。",
+        "incorrect": {
+          "o2": "「パンフレット」は brochure の意味です。説明を含む書類・電子文書のこと。",
+          "o3": "「要約」は summary の意味です。説明を含む書類・電子文書のこと。",
+          "o4": "「声明」は statement の意味です。説明を含む書類・電子文書のこと。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0050",
+      "version": "v1",
+      "category": "office",
+      "difficulty": "標準",
+      "headword": "brochure",
+      "partOfSpeech": "名詞",
+      "meaning": "パンフレット",
+      "example": "The travel agency gave us a brochure describing its tours.",
+      "exampleTranslation": "旅行代理店はツアーを紹介するパンフレットをくれた。",
+      "prompt": "例文で使われている「brochure」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "要約"
+        },
+        {
+          "optionId": "o4",
+          "text": "声明"
+        },
+        {
+          "optionId": "o1",
+          "text": "文書"
+        },
+        {
+          "optionId": "o2",
+          "text": "パンフレット"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "商品・サービスを紹介する冊子を指す。",
+        "incorrect": {
+          "o1": "「文書」は document の意味です。商品・サービスを紹介する冊子を指す。",
+          "o3": "「要約」は summary の意味です。商品・サービスを紹介する冊子を指す。",
+          "o4": "「声明」は statement の意味です。商品・サービスを紹介する冊子を指す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0051",
+      "version": "v1",
+      "category": "office",
+      "difficulty": "標準",
+      "headword": "summary",
+      "partOfSpeech": "名詞",
+      "meaning": "要約",
+      "example": "The summary gives a brief overview of the findings.",
+      "exampleTranslation": "要約には調査結果の概要が簡潔にまとめられている。",
+      "prompt": "例文で使われている「summary」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "要約"
+        },
+        {
+          "optionId": "o4",
+          "text": "声明"
+        },
+        {
+          "optionId": "o1",
+          "text": "文書"
+        },
+        {
+          "optionId": "o2",
+          "text": "パンフレット"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "brief overview は内容を短くまとめたもの。",
+        "incorrect": {
+          "o1": "「文書」は document の意味です。brief overview は内容を短くまとめたもの。",
+          "o2": "「パンフレット」は brochure の意味です。brief overview は内容を短くまとめたもの。",
+          "o4": "「声明」は statement の意味です。brief overview は内容を短くまとめたもの。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0052",
+      "version": "v1",
+      "category": "office",
+      "difficulty": "標準",
+      "headword": "statement",
+      "partOfSpeech": "名詞",
+      "meaning": "声明",
+      "example": "The director issued a statement about the incident.",
+      "exampleTranslation": "責任者はその出来事に関する声明を発表した。",
+      "prompt": "例文で使われている「statement」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "要約"
+        },
+        {
+          "optionId": "o4",
+          "text": "声明"
+        },
+        {
+          "optionId": "o1",
+          "text": "文書"
+        },
+        {
+          "optionId": "o2",
+          "text": "パンフレット"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "issue a statement は公式見解を発表する表現。",
+        "incorrect": {
+          "o1": "「文書」は document の意味です。issue a statement は公式見解を発表する表現。",
+          "o2": "「パンフレット」は brochure の意味です。issue a statement は公式見解を発表する表現。",
+          "o3": "「要約」は summary の意味です。issue a statement は公式見解を発表する表現。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0053",
+      "version": "v1",
+      "category": "finance",
+      "difficulty": "基礎",
+      "headword": "budget",
+      "partOfSpeech": "名詞",
+      "meaning": "予算",
+      "example": "Our advertising budget has been reduced this quarter.",
+      "exampleTranslation": "今四半期は広告予算が削減された。",
+      "prompt": "例文で使われている「budget」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "利益"
+        },
+        {
+          "optionId": "o1",
+          "text": "予算"
+        },
+        {
+          "optionId": "o2",
+          "text": "売上高・収入"
+        },
+        {
+          "optionId": "o3",
+          "text": "費用"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "ある目的に使える計画上の金額を指す。",
+        "incorrect": {
+          "o2": "「売上高・収入」は revenue の意味です。ある目的に使える計画上の金額を指す。",
+          "o3": "「費用」は expense の意味です。ある目的に使える計画上の金額を指す。",
+          "o4": "「利益」は profit の意味です。ある目的に使える計画上の金額を指す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0054",
+      "version": "v1",
+      "category": "finance",
+      "difficulty": "標準",
+      "headword": "revenue",
+      "partOfSpeech": "名詞",
+      "meaning": "売上高・収入",
+      "example": "The company's revenue increased by ten percent last year.",
+      "exampleTranslation": "昨年、会社の売上高は10パーセント増加した。",
+      "prompt": "例文で使われている「revenue」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "利益"
+        },
+        {
+          "optionId": "o1",
+          "text": "予算"
+        },
+        {
+          "optionId": "o2",
+          "text": "売上高・収入"
+        },
+        {
+          "optionId": "o3",
+          "text": "費用"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "事業から得た収入であり、費用控除後の利益とは異なる。",
+        "incorrect": {
+          "o1": "「予算」は budget の意味です。事業から得た収入であり、費用控除後の利益とは異なる。",
+          "o3": "「費用」は expense の意味です。事業から得た収入であり、費用控除後の利益とは異なる。",
+          "o4": "「利益」は profit の意味です。事業から得た収入であり、費用控除後の利益とは異なる。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0055",
+      "version": "v1",
+      "category": "finance",
+      "difficulty": "基礎",
+      "headword": "expense",
+      "partOfSpeech": "名詞",
+      "meaning": "費用",
+      "example": "Hotel charges are a business expense.",
+      "exampleTranslation": "ホテルの料金は業務上の費用です。",
+      "prompt": "例文で使われている「expense」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "利益"
+        },
+        {
+          "optionId": "o1",
+          "text": "予算"
+        },
+        {
+          "optionId": "o2",
+          "text": "売上高・収入"
+        },
+        {
+          "optionId": "o3",
+          "text": "費用"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "事業のために支出した金額を指す。",
+        "incorrect": {
+          "o1": "「予算」は budget の意味です。事業のために支出した金額を指す。",
+          "o2": "「売上高・収入」は revenue の意味です。事業のために支出した金額を指す。",
+          "o4": "「利益」は profit の意味です。事業のために支出した金額を指す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0056",
+      "version": "v1",
+      "category": "finance",
+      "difficulty": "基礎",
+      "headword": "profit",
+      "partOfSpeech": "名詞",
+      "meaning": "利益",
+      "example": "After paying all costs, the store made a small profit.",
+      "exampleTranslation": "すべての費用を支払った後、店はわずかな利益を得た。",
+      "prompt": "例文で使われている「profit」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "利益"
+        },
+        {
+          "optionId": "o1",
+          "text": "予算"
+        },
+        {
+          "optionId": "o2",
+          "text": "売上高・収入"
+        },
+        {
+          "optionId": "o3",
+          "text": "費用"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "収入から費用を差し引いて残る金額。",
+        "incorrect": {
+          "o1": "「予算」は budget の意味です。収入から費用を差し引いて残る金額。",
+          "o2": "「売上高・収入」は revenue の意味です。収入から費用を差し引いて残る金額。",
+          "o3": "「費用」は expense の意味です。収入から費用を差し引いて残る金額。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0057",
+      "version": "v1",
+      "category": "finance",
+      "difficulty": "標準",
+      "headword": "balance",
+      "partOfSpeech": "名詞",
+      "meaning": "残高",
+      "example": "You can check your account balance online.",
+      "exampleTranslation": "口座残高はオンラインで確認できる。",
+      "prompt": "例文で使われている「balance」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "残高"
+        },
+        {
+          "optionId": "o2",
+          "text": "手数料・料金"
+        },
+        {
+          "optionId": "o3",
+          "text": "値引き"
+        },
+        {
+          "optionId": "o4",
+          "text": "分割払いの1回分"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "account balance は口座にある金額を表す。",
+        "incorrect": {
+          "o2": "「手数料・料金」は fee の意味です。account balance は口座にある金額を表す。",
+          "o3": "「値引き」は discount の意味です。account balance は口座にある金額を表す。",
+          "o4": "「分割払いの1回分」は installment の意味です。account balance は口座にある金額を表す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0058",
+      "version": "v1",
+      "category": "finance",
+      "difficulty": "基礎",
+      "headword": "fee",
+      "partOfSpeech": "名詞",
+      "meaning": "手数料・料金",
+      "example": "There is a small fee for changing your booking.",
+      "exampleTranslation": "予約変更には少額の手数料がかかる。",
+      "prompt": "例文で使われている「fee」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "残高"
+        },
+        {
+          "optionId": "o2",
+          "text": "手数料・料金"
+        },
+        {
+          "optionId": "o3",
+          "text": "値引き"
+        },
+        {
+          "optionId": "o4",
+          "text": "分割払いの1回分"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "特定の手続きやサービスに対する料金。",
+        "incorrect": {
+          "o1": "「残高」は balance の意味です。特定の手続きやサービスに対する料金。",
+          "o3": "「値引き」は discount の意味です。特定の手続きやサービスに対する料金。",
+          "o4": "「分割払いの1回分」は installment の意味です。特定の手続きやサービスに対する料金。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0059",
+      "version": "v1",
+      "category": "finance",
+      "difficulty": "標準",
+      "headword": "discount",
+      "partOfSpeech": "名詞",
+      "meaning": "値引き",
+      "example": "Customers receive a discount when they buy five boxes.",
+      "exampleTranslation": "5箱購入すると値引きが受けられる。",
+      "prompt": "例文で使われている「discount」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "残高"
+        },
+        {
+          "optionId": "o2",
+          "text": "手数料・料金"
+        },
+        {
+          "optionId": "o3",
+          "text": "値引き"
+        },
+        {
+          "optionId": "o4",
+          "text": "分割払いの1回分"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "通常価格から引かれる金額や割合。",
+        "incorrect": {
+          "o1": "「残高」は balance の意味です。通常価格から引かれる金額や割合。",
+          "o2": "「手数料・料金」は fee の意味です。通常価格から引かれる金額や割合。",
+          "o4": "「分割払いの1回分」は installment の意味です。通常価格から引かれる金額や割合。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0060",
+      "version": "v1",
+      "category": "finance",
+      "difficulty": "標準",
+      "headword": "installment",
+      "partOfSpeech": "名詞",
+      "meaning": "分割払いの1回分",
+      "example": "The final installment is due in June.",
+      "exampleTranslation": "分割払いの最終回は6月が支払期限です。",
+      "prompt": "例文で使われている「installment」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "残高"
+        },
+        {
+          "optionId": "o2",
+          "text": "手数料・料金"
+        },
+        {
+          "optionId": "o3",
+          "text": "値引き"
+        },
+        {
+          "optionId": "o4",
+          "text": "分割払いの1回分"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "分けて支払う金額のうち1回分を指す。",
+        "incorrect": {
+          "o1": "「残高」は balance の意味です。分けて支払う金額のうち1回分を指す。",
+          "o2": "「手数料・料金」は fee の意味です。分けて支払う金額のうち1回分を指す。",
+          "o3": "「値引き」は discount の意味です。分けて支払う金額のうち1回分を指す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0061",
+      "version": "v1",
+      "category": "finance",
+      "difficulty": "標準",
+      "headword": "audit",
+      "partOfSpeech": "名詞",
+      "meaning": "監査",
+      "example": "The annual audit will examine the company's financial records.",
+      "exampleTranslation": "年次監査では会社の財務記録を検査する。",
+      "prompt": "例文で使われている「audit」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "取引"
+        },
+        {
+          "optionId": "o3",
+          "text": "見積もり"
+        },
+        {
+          "optionId": "o4",
+          "text": "立替費用の払い戻し"
+        },
+        {
+          "optionId": "o1",
+          "text": "監査"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "記録の正確性や適合性を正式に検査すること。",
+        "incorrect": {
+          "o2": "「取引」は transaction の意味です。記録の正確性や適合性を正式に検査すること。",
+          "o3": "「見積もり」は estimate の意味です。記録の正確性や適合性を正式に検査すること。",
+          "o4": "「立替費用の払い戻し」は reimbursement の意味です。記録の正確性や適合性を正式に検査すること。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0062",
+      "version": "v1",
+      "category": "finance",
+      "difficulty": "標準",
+      "headword": "transaction",
+      "partOfSpeech": "名詞",
+      "meaning": "取引",
+      "example": "The bank sent an alert about an unusual transaction on my account.",
+      "exampleTranslation": "銀行は私の口座の異常な取引について通知した。",
+      "prompt": "例文で使われている「transaction」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "取引"
+        },
+        {
+          "optionId": "o3",
+          "text": "見積もり"
+        },
+        {
+          "optionId": "o4",
+          "text": "立替費用の払い戻し"
+        },
+        {
+          "optionId": "o1",
+          "text": "監査"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "口座で行われた資金の移動など個別の取引。",
+        "incorrect": {
+          "o1": "「監査」は audit の意味です。口座で行われた資金の移動など個別の取引。",
+          "o3": "「見積もり」は estimate の意味です。口座で行われた資金の移動など個別の取引。",
+          "o4": "「立替費用の払い戻し」は reimbursement の意味です。口座で行われた資金の移動など個別の取引。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0063",
+      "version": "v1",
+      "category": "finance",
+      "difficulty": "標準",
+      "headword": "estimate",
+      "partOfSpeech": "名詞",
+      "meaning": "見積もり",
+      "example": "The contractor provided an estimate of the repair costs.",
+      "exampleTranslation": "請負業者は修理費用の見積もりを提示した。",
+      "prompt": "例文で使われている「estimate」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "取引"
+        },
+        {
+          "optionId": "o3",
+          "text": "見積もり"
+        },
+        {
+          "optionId": "o4",
+          "text": "立替費用の払い戻し"
+        },
+        {
+          "optionId": "o1",
+          "text": "監査"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "最終金額が確定する前の費用の概算。",
+        "incorrect": {
+          "o1": "「監査」は audit の意味です。最終金額が確定する前の費用の概算。",
+          "o2": "「取引」は transaction の意味です。最終金額が確定する前の費用の概算。",
+          "o4": "「立替費用の払い戻し」は reimbursement の意味です。最終金額が確定する前の費用の概算。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0064",
+      "version": "v1",
+      "category": "finance",
+      "difficulty": "標準",
+      "headword": "reimbursement",
+      "partOfSpeech": "名詞",
+      "meaning": "立替費用の払い戻し",
+      "example": "Submit your travel receipts to claim reimbursement.",
+      "exampleTranslation": "立替費用の払い戻しを請求するには出張の領収書を提出してください。",
+      "prompt": "例文で使われている「reimbursement」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "取引"
+        },
+        {
+          "optionId": "o3",
+          "text": "見積もり"
+        },
+        {
+          "optionId": "o4",
+          "text": "立替費用の払い戻し"
+        },
+        {
+          "optionId": "o1",
+          "text": "監査"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "本人が立て替えた費用を後から受け取ること。",
+        "incorrect": {
+          "o1": "「監査」は audit の意味です。本人が立て替えた費用を後から受け取ること。",
+          "o2": "「取引」は transaction の意味です。本人が立て替えた費用を後から受け取ること。",
+          "o3": "「見積もり」は estimate の意味です。本人が立て替えた費用を後から受け取ること。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0065",
+      "version": "v1",
+      "category": "hr",
+      "difficulty": "標準",
+      "headword": "recruit",
+      "partOfSpeech": "動詞",
+      "meaning": "採用する",
+      "example": "The company plans to recruit five engineers next month.",
+      "exampleTranslation": "会社は来月5人の技術者を採用する予定だ。",
+      "prompt": "例文で使われている「recruit」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "昇進させる"
+        },
+        {
+          "optionId": "o4",
+          "text": "辞職する"
+        },
+        {
+          "optionId": "o1",
+          "text": "採用する"
+        },
+        {
+          "optionId": "o2",
+          "text": "訓練する"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "人材を新たに募集・採用する意味。",
+        "incorrect": {
+          "o2": "「訓練する」は train の意味です。人材を新たに募集・採用する意味。",
+          "o3": "「昇進させる」は promote の意味です。人材を新たに募集・採用する意味。",
+          "o4": "「辞職する」は resign の意味です。人材を新たに募集・採用する意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0066",
+      "version": "v1",
+      "category": "hr",
+      "difficulty": "基礎",
+      "headword": "train",
+      "partOfSpeech": "動詞",
+      "meaning": "訓練する",
+      "example": "Experienced staff will train new employees on the system.",
+      "exampleTranslation": "経験豊富なスタッフが新入社員にシステムの研修を行う。",
+      "prompt": "例文で使われている「train」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "昇進させる"
+        },
+        {
+          "optionId": "o4",
+          "text": "辞職する"
+        },
+        {
+          "optionId": "o1",
+          "text": "採用する"
+        },
+        {
+          "optionId": "o2",
+          "text": "訓練する"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "仕事に必要な技能を身につけさせること。",
+        "incorrect": {
+          "o1": "「採用する」は recruit の意味です。仕事に必要な技能を身につけさせること。",
+          "o3": "「昇進させる」は promote の意味です。仕事に必要な技能を身につけさせること。",
+          "o4": "「辞職する」は resign の意味です。仕事に必要な技能を身につけさせること。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0067",
+      "version": "v1",
+      "category": "hr",
+      "difficulty": "標準",
+      "headword": "promote",
+      "partOfSpeech": "動詞",
+      "meaning": "昇進させる",
+      "example": "The board decided to promote her to regional manager.",
+      "exampleTranslation": "取締役会は彼女を地域責任者に昇進させることにした。",
+      "prompt": "例文で使われている「promote」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "昇進させる"
+        },
+        {
+          "optionId": "o4",
+          "text": "辞職する"
+        },
+        {
+          "optionId": "o1",
+          "text": "採用する"
+        },
+        {
+          "optionId": "o2",
+          "text": "訓練する"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "promote 人 to 役職 は役職を引き上げる表現。",
+        "incorrect": {
+          "o1": "「採用する」は recruit の意味です。promote 人 to 役職 は役職を引き上げる表現。",
+          "o2": "「訓練する」は train の意味です。promote 人 to 役職 は役職を引き上げる表現。",
+          "o4": "「辞職する」は resign の意味です。promote 人 to 役職 は役職を引き上げる表現。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0068",
+      "version": "v1",
+      "category": "hr",
+      "difficulty": "標準",
+      "headword": "resign",
+      "partOfSpeech": "動詞",
+      "meaning": "辞職する",
+      "example": "He decided to resign from his position for personal reasons.",
+      "exampleTranslation": "彼は個人的な理由で辞職することにした。",
+      "prompt": "例文で使われている「resign」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "昇進させる"
+        },
+        {
+          "optionId": "o4",
+          "text": "辞職する"
+        },
+        {
+          "optionId": "o1",
+          "text": "採用する"
+        },
+        {
+          "optionId": "o2",
+          "text": "訓練する"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "resign from a position は職を自ら辞める意味。",
+        "incorrect": {
+          "o1": "「採用する」は recruit の意味です。resign from a position は職を自ら辞める意味。",
+          "o2": "「訓練する」は train の意味です。resign from a position は職を自ら辞める意味。",
+          "o3": "「昇進させる」は promote の意味です。resign from a position は職を自ら辞める意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0069",
+      "version": "v1",
+      "category": "hr",
+      "difficulty": "基礎",
+      "headword": "salary",
+      "partOfSpeech": "名詞",
+      "meaning": "給与",
+      "example": "The job advertisement lists the starting salary.",
+      "exampleTranslation": "求人広告には初任給が記載されている。",
+      "prompt": "例文で使われている「salary」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "資格・適格要件"
+        },
+        {
+          "optionId": "o1",
+          "text": "給与"
+        },
+        {
+          "optionId": "o2",
+          "text": "福利厚生・給付"
+        },
+        {
+          "optionId": "o3",
+          "text": "欠員・空き職"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "仕事に対して定期的に支払われる給与。",
+        "incorrect": {
+          "o2": "「福利厚生・給付」は benefit の意味です。仕事に対して定期的に支払われる給与。",
+          "o3": "「欠員・空き職」は vacancy の意味です。仕事に対して定期的に支払われる給与。",
+          "o4": "「資格・適格要件」は qualification の意味です。仕事に対して定期的に支払われる給与。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0070",
+      "version": "v1",
+      "category": "hr",
+      "difficulty": "標準",
+      "headword": "benefit",
+      "partOfSpeech": "名詞",
+      "meaning": "福利厚生・給付",
+      "example": "Health insurance is one benefit of the job.",
+      "exampleTranslation": "健康保険はその仕事の福利厚生の一つです。",
+      "prompt": "例文で使われている「benefit」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "資格・適格要件"
+        },
+        {
+          "optionId": "o1",
+          "text": "給与"
+        },
+        {
+          "optionId": "o2",
+          "text": "福利厚生・給付"
+        },
+        {
+          "optionId": "o3",
+          "text": "欠員・空き職"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "雇用に伴って受けられる給与以外の便益を指す。",
+        "incorrect": {
+          "o1": "「給与」は salary の意味です。雇用に伴って受けられる給与以外の便益を指す。",
+          "o3": "「欠員・空き職」は vacancy の意味です。雇用に伴って受けられる給与以外の便益を指す。",
+          "o4": "「資格・適格要件」は qualification の意味です。雇用に伴って受けられる給与以外の便益を指す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0071",
+      "version": "v1",
+      "category": "hr",
+      "difficulty": "標準",
+      "headword": "vacancy",
+      "partOfSpeech": "名詞",
+      "meaning": "欠員・空き職",
+      "example": "There is a vacancy in the marketing department.",
+      "exampleTranslation": "マーケティング部に欠員があります。",
+      "prompt": "例文で使われている「vacancy」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "資格・適格要件"
+        },
+        {
+          "optionId": "o1",
+          "text": "給与"
+        },
+        {
+          "optionId": "o2",
+          "text": "福利厚生・給付"
+        },
+        {
+          "optionId": "o3",
+          "text": "欠員・空き職"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "現在人が配置されていない職を指す。",
+        "incorrect": {
+          "o1": "「給与」は salary の意味です。現在人が配置されていない職を指す。",
+          "o2": "「福利厚生・給付」は benefit の意味です。現在人が配置されていない職を指す。",
+          "o4": "「資格・適格要件」は qualification の意味です。現在人が配置されていない職を指す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0072",
+      "version": "v1",
+      "category": "hr",
+      "difficulty": "標準",
+      "headword": "qualification",
+      "partOfSpeech": "名詞",
+      "meaning": "資格・適格要件",
+      "example": "An accounting certificate is a required qualification for this role.",
+      "exampleTranslation": "会計の資格証明書はこの職務に必要な適格要件です。",
+      "prompt": "例文で使われている「qualification」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "資格・適格要件"
+        },
+        {
+          "optionId": "o1",
+          "text": "給与"
+        },
+        {
+          "optionId": "o2",
+          "text": "福利厚生・給付"
+        },
+        {
+          "optionId": "o3",
+          "text": "欠員・空き職"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "職務に必要な能力や資格を示す。",
+        "incorrect": {
+          "o1": "「給与」は salary の意味です。職務に必要な能力や資格を示す。",
+          "o2": "「福利厚生・給付」は benefit の意味です。職務に必要な能力や資格を示す。",
+          "o3": "「欠員・空き職」は vacancy の意味です。職務に必要な能力や資格を示す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0073",
+      "version": "v1",
+      "category": "hr",
+      "difficulty": "標準",
+      "headword": "attend",
+      "partOfSpeech": "動詞",
+      "meaning": "出席する",
+      "example": "All employees must attend the safety briefing.",
+      "exampleTranslation": "全従業員は安全説明会に出席しなければならない。",
+      "prompt": "例文で使われている「attend」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "出席する"
+        },
+        {
+          "optionId": "o2",
+          "text": "割り当てる"
+        },
+        {
+          "optionId": "o3",
+          "text": "評価する"
+        },
+        {
+          "optionId": "o4",
+          "text": "異動させる"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "会議や説明会に実際に参加すること。",
+        "incorrect": {
+          "o2": "「割り当てる」は assign の意味です。会議や説明会に実際に参加すること。",
+          "o3": "「評価する」は evaluate の意味です。会議や説明会に実際に参加すること。",
+          "o4": "「異動させる」は transfer の意味です。会議や説明会に実際に参加すること。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0074",
+      "version": "v1",
+      "category": "hr",
+      "difficulty": "標準",
+      "headword": "assign",
+      "partOfSpeech": "動詞",
+      "meaning": "割り当てる",
+      "example": "The manager assigned each employee a task.",
+      "exampleTranslation": "管理者は各従業員に作業を割り当てた。",
+      "prompt": "例文で使われている「assign」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "出席する"
+        },
+        {
+          "optionId": "o2",
+          "text": "割り当てる"
+        },
+        {
+          "optionId": "o3",
+          "text": "評価する"
+        },
+        {
+          "optionId": "o4",
+          "text": "異動させる"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "assign 人 仕事 は担当を与える表現。",
+        "incorrect": {
+          "o1": "「出席する」は attend の意味です。assign 人 仕事 は担当を与える表現。",
+          "o3": "「評価する」は evaluate の意味です。assign 人 仕事 は担当を与える表現。",
+          "o4": "「異動させる」は transfer の意味です。assign 人 仕事 は担当を与える表現。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0075",
+      "version": "v1",
+      "category": "hr",
+      "difficulty": "標準",
+      "headword": "evaluate",
+      "partOfSpeech": "動詞",
+      "meaning": "評価する",
+      "example": "Managers evaluate staff performance twice a year.",
+      "exampleTranslation": "管理者は年2回スタッフの業績を評価する。",
+      "prompt": "例文で使われている「evaluate」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "出席する"
+        },
+        {
+          "optionId": "o2",
+          "text": "割り当てる"
+        },
+        {
+          "optionId": "o3",
+          "text": "評価する"
+        },
+        {
+          "optionId": "o4",
+          "text": "異動させる"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "業績の質や成果を判断すること。",
+        "incorrect": {
+          "o1": "「出席する」は attend の意味です。業績の質や成果を判断すること。",
+          "o2": "「割り当てる」は assign の意味です。業績の質や成果を判断すること。",
+          "o4": "「異動させる」は transfer の意味です。業績の質や成果を判断すること。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0076",
+      "version": "v1",
+      "category": "hr",
+      "difficulty": "標準",
+      "headword": "transfer",
+      "partOfSpeech": "動詞",
+      "meaning": "異動させる",
+      "example": "The company will transfer two employees to the Osaka branch.",
+      "exampleTranslation": "会社は2人の従業員を大阪支店に異動させる。",
+      "prompt": "例文で使われている「transfer」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "出席する"
+        },
+        {
+          "optionId": "o2",
+          "text": "割り当てる"
+        },
+        {
+          "optionId": "o3",
+          "text": "評価する"
+        },
+        {
+          "optionId": "o4",
+          "text": "異動させる"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "従業員を別の所属先へ移す意味。",
+        "incorrect": {
+          "o1": "「出席する」は attend の意味です。従業員を別の所属先へ移す意味。",
+          "o2": "「割り当てる」は assign の意味です。従業員を別の所属先へ移す意味。",
+          "o3": "「評価する」は evaluate の意味です。従業員を別の所属先へ移す意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0077",
+      "version": "v1",
+      "category": "logistics",
+      "difficulty": "標準",
+      "headword": "dispatch",
+      "partOfSpeech": "動詞",
+      "meaning": "発送する",
+      "example": "The warehouse will dispatch the order this afternoon.",
+      "exampleTranslation": "倉庫は今日の午後に注文品を発送する。",
+      "prompt": "例文で使われている「dispatch」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "配達する"
+        },
+        {
+          "optionId": "o3",
+          "text": "検査する"
+        },
+        {
+          "optionId": "o4",
+          "text": "保管する"
+        },
+        {
+          "optionId": "o1",
+          "text": "発送する"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "注文品を送り出す段階を表す。",
+        "incorrect": {
+          "o2": "「配達する」は deliver の意味です。注文品を送り出す段階を表す。",
+          "o3": "「検査する」は inspect の意味です。注文品を送り出す段階を表す。",
+          "o4": "「保管する」は store の意味です。注文品を送り出す段階を表す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0078",
+      "version": "v1",
+      "category": "logistics",
+      "difficulty": "基礎",
+      "headword": "deliver",
+      "partOfSpeech": "動詞",
+      "meaning": "配達する",
+      "example": "The courier will deliver the package to your office.",
+      "exampleTranslation": "宅配業者は荷物をあなたの事務所に配達する。",
+      "prompt": "例文で使われている「deliver」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "配達する"
+        },
+        {
+          "optionId": "o3",
+          "text": "検査する"
+        },
+        {
+          "optionId": "o4",
+          "text": "保管する"
+        },
+        {
+          "optionId": "o1",
+          "text": "発送する"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "荷物を指定された届け先まで運ぶこと。",
+        "incorrect": {
+          "o1": "「発送する」は dispatch の意味です。荷物を指定された届け先まで運ぶこと。",
+          "o3": "「検査する」は inspect の意味です。荷物を指定された届け先まで運ぶこと。",
+          "o4": "「保管する」は store の意味です。荷物を指定された届け先まで運ぶこと。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0079",
+      "version": "v1",
+      "category": "logistics",
+      "difficulty": "標準",
+      "headword": "inspect",
+      "partOfSpeech": "動詞",
+      "meaning": "検査する",
+      "example": "Staff inspect each shipment for damage upon arrival.",
+      "exampleTranslation": "スタッフは到着時に出荷品ごとに破損がないか検査する。",
+      "prompt": "例文で使われている「inspect」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "配達する"
+        },
+        {
+          "optionId": "o3",
+          "text": "検査する"
+        },
+        {
+          "optionId": "o4",
+          "text": "保管する"
+        },
+        {
+          "optionId": "o1",
+          "text": "発送する"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "for damage は損傷を調べることを示す。",
+        "incorrect": {
+          "o1": "「発送する」は dispatch の意味です。for damage は損傷を調べることを示す。",
+          "o2": "「配達する」は deliver の意味です。for damage は損傷を調べることを示す。",
+          "o4": "「保管する」は store の意味です。for damage は損傷を調べることを示す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0080",
+      "version": "v1",
+      "category": "logistics",
+      "difficulty": "基礎",
+      "headword": "store",
+      "partOfSpeech": "動詞",
+      "meaning": "保管する",
+      "example": "Store these materials in a cool, dry place.",
+      "exampleTranslation": "これらの資材は涼しく乾燥した場所に保管してください。",
+      "prompt": "例文で使われている「store」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "配達する"
+        },
+        {
+          "optionId": "o3",
+          "text": "検査する"
+        },
+        {
+          "optionId": "o4",
+          "text": "保管する"
+        },
+        {
+          "optionId": "o1",
+          "text": "発送する"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "将来使用する物を適切な場所に置く意味。",
+        "incorrect": {
+          "o1": "「発送する」は dispatch の意味です。将来使用する物を適切な場所に置く意味。",
+          "o2": "「配達する」は deliver の意味です。将来使用する物を適切な場所に置く意味。",
+          "o3": "「検査する」は inspect の意味です。将来使用する物を適切な場所に置く意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0081",
+      "version": "v1",
+      "category": "logistics",
+      "difficulty": "基礎",
+      "headword": "quantity",
+      "partOfSpeech": "名詞",
+      "meaning": "数量",
+      "example": "Check the quantity of items listed on the order.",
+      "exampleTranslation": "注文書に記載された商品の数量を確認してください。",
+      "prompt": "例文で使われている「quantity」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "製造業者"
+        },
+        {
+          "optionId": "o4",
+          "text": "販売代理店・流通業者"
+        },
+        {
+          "optionId": "o1",
+          "text": "数量"
+        },
+        {
+          "optionId": "o2",
+          "text": "容器・コンテナ"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "商品の個数や量を指す。",
+        "incorrect": {
+          "o2": "「容器・コンテナ」は container の意味です。商品の個数や量を指す。",
+          "o3": "「製造業者」は manufacturer の意味です。商品の個数や量を指す。",
+          "o4": "「販売代理店・流通業者」は distributor の意味です。商品の個数や量を指す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0082",
+      "version": "v1",
+      "category": "logistics",
+      "difficulty": "標準",
+      "headword": "container",
+      "partOfSpeech": "名詞",
+      "meaning": "容器・コンテナ",
+      "example": "The glass bottles are packed in a protective container.",
+      "exampleTranslation": "ガラス瓶は保護用の容器に梱包されている。",
+      "prompt": "例文で使われている「container」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "製造業者"
+        },
+        {
+          "optionId": "o4",
+          "text": "販売代理店・流通業者"
+        },
+        {
+          "optionId": "o1",
+          "text": "数量"
+        },
+        {
+          "optionId": "o2",
+          "text": "容器・コンテナ"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "物を入れたり保護したりする入れ物。",
+        "incorrect": {
+          "o1": "「数量」は quantity の意味です。物を入れたり保護したりする入れ物。",
+          "o3": "「製造業者」は manufacturer の意味です。物を入れたり保護したりする入れ物。",
+          "o4": "「販売代理店・流通業者」は distributor の意味です。物を入れたり保護したりする入れ物。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0083",
+      "version": "v1",
+      "category": "logistics",
+      "difficulty": "標準",
+      "headword": "manufacturer",
+      "partOfSpeech": "名詞",
+      "meaning": "製造業者",
+      "example": "The manufacturer offers a two-year warranty on the equipment.",
+      "exampleTranslation": "製造業者はその機器に2年間の保証を提供する。",
+      "prompt": "例文で使われている「manufacturer」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "製造業者"
+        },
+        {
+          "optionId": "o4",
+          "text": "販売代理店・流通業者"
+        },
+        {
+          "optionId": "o1",
+          "text": "数量"
+        },
+        {
+          "optionId": "o2",
+          "text": "容器・コンテナ"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "製品を作る企業を指す。",
+        "incorrect": {
+          "o1": "「数量」は quantity の意味です。製品を作る企業を指す。",
+          "o2": "「容器・コンテナ」は container の意味です。製品を作る企業を指す。",
+          "o4": "「販売代理店・流通業者」は distributor の意味です。製品を作る企業を指す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0084",
+      "version": "v1",
+      "category": "logistics",
+      "difficulty": "標準",
+      "headword": "distributor",
+      "partOfSpeech": "名詞",
+      "meaning": "販売代理店・流通業者",
+      "example": "The distributor supplies the products to local retailers.",
+      "exampleTranslation": "流通業者は地元の小売店に製品を供給する。",
+      "prompt": "例文で使われている「distributor」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "製造業者"
+        },
+        {
+          "optionId": "o4",
+          "text": "販売代理店・流通業者"
+        },
+        {
+          "optionId": "o1",
+          "text": "数量"
+        },
+        {
+          "optionId": "o2",
+          "text": "容器・コンテナ"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "製品を仕入れて小売店などに供給する業者。",
+        "incorrect": {
+          "o1": "「数量」は quantity の意味です。製品を仕入れて小売店などに供給する業者。",
+          "o2": "「容器・コンテナ」は container の意味です。製品を仕入れて小売店などに供給する業者。",
+          "o3": "「製造業者」は manufacturer の意味です。製品を仕入れて小売店などに供給する業者。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0085",
+      "version": "v1",
+      "category": "logistics",
+      "difficulty": "基礎",
+      "headword": "stock",
+      "partOfSpeech": "名詞",
+      "meaning": "在庫品",
+      "example": "The store has plenty of stock for the holiday season.",
+      "exampleTranslation": "店には休暇シーズンに備え十分な在庫品がある。",
+      "prompt": "例文で使われている「stock」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "貨物"
+        },
+        {
+          "optionId": "o1",
+          "text": "在庫品"
+        },
+        {
+          "optionId": "o2",
+          "text": "欠陥"
+        },
+        {
+          "optionId": "o3",
+          "text": "商品・品物"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "販売や使用のために保有する品物。",
+        "incorrect": {
+          "o2": "「欠陥」は defect の意味です。販売や使用のために保有する品物。",
+          "o3": "「商品・品物」は goods の意味です。販売や使用のために保有する品物。",
+          "o4": "「貨物」は freight の意味です。販売や使用のために保有する品物。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0086",
+      "version": "v1",
+      "category": "logistics",
+      "difficulty": "標準",
+      "headword": "defect",
+      "partOfSpeech": "名詞",
+      "meaning": "欠陥",
+      "example": "Quality control found a defect in the product's casing.",
+      "exampleTranslation": "品質管理部門は製品の外装に欠陥を発見した。",
+      "prompt": "例文で使われている「defect」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "貨物"
+        },
+        {
+          "optionId": "o1",
+          "text": "在庫品"
+        },
+        {
+          "optionId": "o2",
+          "text": "欠陥"
+        },
+        {
+          "optionId": "o3",
+          "text": "商品・品物"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "製品にある不具合や不完全な箇所。",
+        "incorrect": {
+          "o1": "「在庫品」は stock の意味です。製品にある不具合や不完全な箇所。",
+          "o3": "「商品・品物」は goods の意味です。製品にある不具合や不完全な箇所。",
+          "o4": "「貨物」は freight の意味です。製品にある不具合や不完全な箇所。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0087",
+      "version": "v1",
+      "category": "logistics",
+      "difficulty": "標準",
+      "headword": "goods",
+      "partOfSpeech": "名詞",
+      "meaning": "商品・品物",
+      "example": "The goods must be checked before they are loaded onto the truck.",
+      "exampleTranslation": "商品はトラックに積む前に確認する必要がある。",
+      "prompt": "例文で使われている「goods」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "貨物"
+        },
+        {
+          "optionId": "o1",
+          "text": "在庫品"
+        },
+        {
+          "optionId": "o2",
+          "text": "欠陥"
+        },
+        {
+          "optionId": "o3",
+          "text": "商品・品物"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "輸送や販売の対象となる物品を指す。",
+        "incorrect": {
+          "o1": "「在庫品」は stock の意味です。輸送や販売の対象となる物品を指す。",
+          "o2": "「欠陥」は defect の意味です。輸送や販売の対象となる物品を指す。",
+          "o4": "「貨物」は freight の意味です。輸送や販売の対象となる物品を指す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0088",
+      "version": "v1",
+      "category": "logistics",
+      "difficulty": "標準",
+      "headword": "freight",
+      "partOfSpeech": "名詞",
+      "meaning": "貨物",
+      "example": "Freight is transported by rail between the two cities.",
+      "exampleTranslation": "貨物は2都市の間を鉄道で輸送される。",
+      "prompt": "例文で使われている「freight」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "貨物"
+        },
+        {
+          "optionId": "o1",
+          "text": "在庫品"
+        },
+        {
+          "optionId": "o2",
+          "text": "欠陥"
+        },
+        {
+          "optionId": "o3",
+          "text": "商品・品物"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "輸送される荷物・貨物をまとめて表す語。",
+        "incorrect": {
+          "o1": "「在庫品」は stock の意味です。輸送される荷物・貨物をまとめて表す語。",
+          "o2": "「欠陥」は defect の意味です。輸送される荷物・貨物をまとめて表す語。",
+          "o3": "「商品・品物」は goods の意味です。輸送される荷物・貨物をまとめて表す語。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0089",
+      "version": "v1",
+      "category": "travel",
+      "difficulty": "基礎",
+      "headword": "departure",
+      "partOfSpeech": "名詞",
+      "meaning": "出発",
+      "example": "The departure time has changed to 10 a.m.",
+      "exampleTranslation": "出発時刻は午前10時に変更された。",
+      "prompt": "例文で使われている「departure」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "出発"
+        },
+        {
+          "optionId": "o2",
+          "text": "到着"
+        },
+        {
+          "optionId": "o3",
+          "text": "目的地"
+        },
+        {
+          "optionId": "o4",
+          "text": "遅延"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "departure time は乗り物が出る時刻を指す。",
+        "incorrect": {
+          "o2": "「到着」は arrival の意味です。departure time は乗り物が出る時刻を指す。",
+          "o3": "「目的地」は destination の意味です。departure time は乗り物が出る時刻を指す。",
+          "o4": "「遅延」は delay の意味です。departure time は乗り物が出る時刻を指す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0090",
+      "version": "v1",
+      "category": "travel",
+      "difficulty": "基礎",
+      "headword": "arrival",
+      "partOfSpeech": "名詞",
+      "meaning": "到着",
+      "example": "Please call us on your arrival at the airport.",
+      "exampleTranslation": "空港に到着したら電話してください。",
+      "prompt": "例文で使われている「arrival」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "出発"
+        },
+        {
+          "optionId": "o2",
+          "text": "到着"
+        },
+        {
+          "optionId": "o3",
+          "text": "目的地"
+        },
+        {
+          "optionId": "o4",
+          "text": "遅延"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "on your arrival は到着したときという意味。",
+        "incorrect": {
+          "o1": "「出発」は departure の意味です。on your arrival は到着したときという意味。",
+          "o3": "「目的地」は destination の意味です。on your arrival は到着したときという意味。",
+          "o4": "「遅延」は delay の意味です。on your arrival は到着したときという意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0091",
+      "version": "v1",
+      "category": "travel",
+      "difficulty": "標準",
+      "headword": "destination",
+      "partOfSpeech": "名詞",
+      "meaning": "目的地",
+      "example": "The bus will reach its destination in two hours.",
+      "exampleTranslation": "バスは2時間後に目的地に到着する。",
+      "prompt": "例文で使われている「destination」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "出発"
+        },
+        {
+          "optionId": "o2",
+          "text": "到着"
+        },
+        {
+          "optionId": "o3",
+          "text": "目的地"
+        },
+        {
+          "optionId": "o4",
+          "text": "遅延"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "reach its destination は目指す場所に着くこと。",
+        "incorrect": {
+          "o1": "「出発」は departure の意味です。reach its destination は目指す場所に着くこと。",
+          "o2": "「到着」は arrival の意味です。reach its destination は目指す場所に着くこと。",
+          "o4": "「遅延」は delay の意味です。reach its destination は目指す場所に着くこと。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0092",
+      "version": "v1",
+      "category": "travel",
+      "difficulty": "基礎",
+      "headword": "delay",
+      "partOfSpeech": "名詞",
+      "meaning": "遅延",
+      "example": "A mechanical problem caused a flight delay.",
+      "exampleTranslation": "機械の問題により飛行機の遅延が発生した。",
+      "prompt": "例文で使われている「delay」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "出発"
+        },
+        {
+          "optionId": "o2",
+          "text": "到着"
+        },
+        {
+          "optionId": "o3",
+          "text": "目的地"
+        },
+        {
+          "optionId": "o4",
+          "text": "遅延"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "予定時刻より遅れることを表す。",
+        "incorrect": {
+          "o1": "「出発」は departure の意味です。予定時刻より遅れることを表す。",
+          "o2": "「到着」は arrival の意味です。予定時刻より遅れることを表す。",
+          "o3": "「目的地」は destination の意味です。予定時刻より遅れることを表す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0093",
+      "version": "v1",
+      "category": "travel",
+      "difficulty": "基礎",
+      "headword": "board",
+      "partOfSpeech": "動詞",
+      "meaning": "乗車・搭乗する",
+      "example": "Passengers may board the aircraft at gate twelve.",
+      "exampleTranslation": "乗客は12番ゲートから飛行機に搭乗できる。",
+      "prompt": "例文で使われている「board」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "取り消す"
+        },
+        {
+          "optionId": "o3",
+          "text": "延長する"
+        },
+        {
+          "optionId": "o4",
+          "text": "予約する"
+        },
+        {
+          "optionId": "o1",
+          "text": "乗車・搭乗する"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "board an aircraft は航空機に乗る意味。",
+        "incorrect": {
+          "o2": "「取り消す」は cancel の意味です。board an aircraft は航空機に乗る意味。",
+          "o3": "「延長する」は extend の意味です。board an aircraft は航空機に乗る意味。",
+          "o4": "「予約する」は reserve の意味です。board an aircraft は航空機に乗る意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0094",
+      "version": "v1",
+      "category": "travel",
+      "difficulty": "標準",
+      "headword": "cancel",
+      "partOfSpeech": "動詞",
+      "meaning": "取り消す",
+      "example": "You can cancel your hotel booking without charge today.",
+      "exampleTranslation": "今日は無料でホテルの予約を取り消せる。",
+      "prompt": "例文で使われている「cancel」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "取り消す"
+        },
+        {
+          "optionId": "o3",
+          "text": "延長する"
+        },
+        {
+          "optionId": "o4",
+          "text": "予約する"
+        },
+        {
+          "optionId": "o1",
+          "text": "乗車・搭乗する"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "予定や予約を無効にする意味。",
+        "incorrect": {
+          "o1": "「乗車・搭乗する」は board の意味です。予定や予約を無効にする意味。",
+          "o3": "「延長する」は extend の意味です。予定や予約を無効にする意味。",
+          "o4": "「予約する」は reserve の意味です。予定や予約を無効にする意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0095",
+      "version": "v1",
+      "category": "travel",
+      "difficulty": "標準",
+      "headword": "extend",
+      "partOfSpeech": "動詞",
+      "meaning": "延長する",
+      "example": "We would like to extend our stay by one night.",
+      "exampleTranslation": "滞在を1泊延長したいのですが。",
+      "prompt": "例文で使われている「extend」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "取り消す"
+        },
+        {
+          "optionId": "o3",
+          "text": "延長する"
+        },
+        {
+          "optionId": "o4",
+          "text": "予約する"
+        },
+        {
+          "optionId": "o1",
+          "text": "乗車・搭乗する"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "期間を長くする意味で by が延長分を示す。",
+        "incorrect": {
+          "o1": "「乗車・搭乗する」は board の意味です。期間を長くする意味で by が延長分を示す。",
+          "o2": "「取り消す」は cancel の意味です。期間を長くする意味で by が延長分を示す。",
+          "o4": "「予約する」は reserve の意味です。期間を長くする意味で by が延長分を示す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0096",
+      "version": "v1",
+      "category": "travel",
+      "difficulty": "基礎",
+      "headword": "reserve",
+      "partOfSpeech": "動詞",
+      "meaning": "予約する",
+      "example": "Please reserve a window seat for the afternoon train.",
+      "exampleTranslation": "午後の列車の窓側の席を予約してください。",
+      "prompt": "例文で使われている「reserve」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "取り消す"
+        },
+        {
+          "optionId": "o3",
+          "text": "延長する"
+        },
+        {
+          "optionId": "o4",
+          "text": "予約する"
+        },
+        {
+          "optionId": "o1",
+          "text": "乗車・搭乗する"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "利用前に座席などを確保すること。",
+        "incorrect": {
+          "o1": "「乗車・搭乗する」は board の意味です。利用前に座席などを確保すること。",
+          "o2": "「取り消す」は cancel の意味です。利用前に座席などを確保すること。",
+          "o3": "「延長する」は extend の意味です。利用前に座席などを確保すること。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0097",
+      "version": "v1",
+      "category": "operations",
+      "difficulty": "基礎",
+      "headword": "submit",
+      "partOfSpeech": "動詞",
+      "meaning": "提出する",
+      "example": "Submit the completed application by noon.",
+      "exampleTranslation": "記入済みの申請書を正午までに提出してください。",
+      "prompt": "例文で使われている「submit」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "修正する"
+        },
+        {
+          "optionId": "o4",
+          "text": "配布する"
+        },
+        {
+          "optionId": "o1",
+          "text": "提出する"
+        },
+        {
+          "optionId": "o2",
+          "text": "確認・見直しをする"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "書類を審査・処理のために差し出す意味。",
+        "incorrect": {
+          "o2": "「確認・見直しをする」は review の意味です。書類を審査・処理のために差し出す意味。",
+          "o3": "「修正する」は revise の意味です。書類を審査・処理のために差し出す意味。",
+          "o4": "「配布する」は distribute の意味です。書類を審査・処理のために差し出す意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0098",
+      "version": "v1",
+      "category": "operations",
+      "difficulty": "標準",
+      "headword": "review",
+      "partOfSpeech": "動詞",
+      "meaning": "確認・見直しをする",
+      "example": "The legal team will review the contract before signing.",
+      "exampleTranslation": "法務チームは署名前に契約書を確認する。",
+      "prompt": "例文で使われている「review」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "修正する"
+        },
+        {
+          "optionId": "o4",
+          "text": "配布する"
+        },
+        {
+          "optionId": "o1",
+          "text": "提出する"
+        },
+        {
+          "optionId": "o2",
+          "text": "確認・見直しをする"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "内容を精査し必要な問題がないか確認すること。",
+        "incorrect": {
+          "o1": "「提出する」は submit の意味です。内容を精査し必要な問題がないか確認すること。",
+          "o3": "「修正する」は revise の意味です。内容を精査し必要な問題がないか確認すること。",
+          "o4": "「配布する」は distribute の意味です。内容を精査し必要な問題がないか確認すること。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0099",
+      "version": "v1",
+      "category": "operations",
+      "difficulty": "標準",
+      "headword": "revise",
+      "partOfSpeech": "動詞",
+      "meaning": "修正する",
+      "example": "We must revise the proposal to include the new prices.",
+      "exampleTranslation": "新しい価格を盛り込むため提案書を修正する必要がある。",
+      "prompt": "例文で使われている「revise」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "修正する"
+        },
+        {
+          "optionId": "o4",
+          "text": "配布する"
+        },
+        {
+          "optionId": "o1",
+          "text": "提出する"
+        },
+        {
+          "optionId": "o2",
+          "text": "確認・見直しをする"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "既存文書を変更して改善する意味。",
+        "incorrect": {
+          "o1": "「提出する」は submit の意味です。既存文書を変更して改善する意味。",
+          "o2": "「確認・見直しをする」は review の意味です。既存文書を変更して改善する意味。",
+          "o4": "「配布する」は distribute の意味です。既存文書を変更して改善する意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0100",
+      "version": "v1",
+      "category": "operations",
+      "difficulty": "標準",
+      "headword": "distribute",
+      "partOfSpeech": "動詞",
+      "meaning": "配布する",
+      "example": "Please distribute the training materials to all participants.",
+      "exampleTranslation": "研修資料を全参加者に配布してください。",
+      "prompt": "例文で使われている「distribute」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "修正する"
+        },
+        {
+          "optionId": "o4",
+          "text": "配布する"
+        },
+        {
+          "optionId": "o1",
+          "text": "提出する"
+        },
+        {
+          "optionId": "o2",
+          "text": "確認・見直しをする"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "複数の人に物や資料を行き渡らせる意味。",
+        "incorrect": {
+          "o1": "「提出する」は submit の意味です。複数の人に物や資料を行き渡らせる意味。",
+          "o2": "「確認・見直しをする」は review の意味です。複数の人に物や資料を行き渡らせる意味。",
+          "o3": "「修正する」は revise の意味です。複数の人に物や資料を行き渡らせる意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0101",
+      "version": "v1",
+      "category": "operations",
+      "difficulty": "基礎",
+      "headword": "complete",
+      "partOfSpeech": "動詞",
+      "meaning": "完了する",
+      "example": "Can you complete the report by the end of the day?",
+      "exampleTranslation": "今日中に報告書を完成させられますか。",
+      "prompt": "例文で使われている「complete」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "監視・継続確認する"
+        },
+        {
+          "optionId": "o1",
+          "text": "完了する"
+        },
+        {
+          "optionId": "o2",
+          "text": "維持する"
+        },
+        {
+          "optionId": "o3",
+          "text": "実施・導入する"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "仕事や文書を終わらせること。",
+        "incorrect": {
+          "o2": "「維持する」は maintain の意味です。仕事や文書を終わらせること。",
+          "o3": "「実施・導入する」は implement の意味です。仕事や文書を終わらせること。",
+          "o4": "「監視・継続確認する」は monitor の意味です。仕事や文書を終わらせること。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0102",
+      "version": "v1",
+      "category": "operations",
+      "difficulty": "標準",
+      "headword": "maintain",
+      "partOfSpeech": "動詞",
+      "meaning": "維持する",
+      "example": "The technician maintains the office equipment regularly.",
+      "exampleTranslation": "技術者は定期的に事務機器を保守する。",
+      "prompt": "例文で使われている「maintain」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "監視・継続確認する"
+        },
+        {
+          "optionId": "o1",
+          "text": "完了する"
+        },
+        {
+          "optionId": "o2",
+          "text": "維持する"
+        },
+        {
+          "optionId": "o3",
+          "text": "実施・導入する"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "設備を良好な状態に保つ意味。",
+        "incorrect": {
+          "o1": "「完了する」は complete の意味です。設備を良好な状態に保つ意味。",
+          "o3": "「実施・導入する」は implement の意味です。設備を良好な状態に保つ意味。",
+          "o4": "「監視・継続確認する」は monitor の意味です。設備を良好な状態に保つ意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0103",
+      "version": "v1",
+      "category": "operations",
+      "difficulty": "標準",
+      "headword": "implement",
+      "partOfSpeech": "動詞",
+      "meaning": "実施・導入する",
+      "example": "The firm will implement a new filing system next month.",
+      "exampleTranslation": "会社は来月新しい文書管理システムを導入する。",
+      "prompt": "例文で使われている「implement」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "監視・継続確認する"
+        },
+        {
+          "optionId": "o1",
+          "text": "完了する"
+        },
+        {
+          "optionId": "o2",
+          "text": "維持する"
+        },
+        {
+          "optionId": "o3",
+          "text": "実施・導入する"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "計画や仕組みを実際に運用に移す意味。",
+        "incorrect": {
+          "o1": "「完了する」は complete の意味です。計画や仕組みを実際に運用に移す意味。",
+          "o2": "「維持する」は maintain の意味です。計画や仕組みを実際に運用に移す意味。",
+          "o4": "「監視・継続確認する」は monitor の意味です。計画や仕組みを実際に運用に移す意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0104",
+      "version": "v1",
+      "category": "operations",
+      "difficulty": "標準",
+      "headword": "monitor",
+      "partOfSpeech": "動詞",
+      "meaning": "監視・継続確認する",
+      "example": "The team monitors the server's performance throughout the day.",
+      "exampleTranslation": "チームは一日中サーバーの性能を監視する。",
+      "prompt": "例文で使われている「monitor」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "監視・継続確認する"
+        },
+        {
+          "optionId": "o1",
+          "text": "完了する"
+        },
+        {
+          "optionId": "o2",
+          "text": "維持する"
+        },
+        {
+          "optionId": "o3",
+          "text": "実施・導入する"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "継続的に状態や数値を確認すること。",
+        "incorrect": {
+          "o1": "「完了する」は complete の意味です。継続的に状態や数値を確認すること。",
+          "o2": "「維持する」は maintain の意味です。継続的に状態や数値を確認すること。",
+          "o3": "「実施・導入する」は implement の意味です。継続的に状態や数値を確認すること。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0105",
+      "version": "v1",
+      "category": "operations",
+      "difficulty": "基礎",
+      "headword": "request",
+      "partOfSpeech": "動詞",
+      "meaning": "依頼する",
+      "example": "You may request a copy of the report by email.",
+      "exampleTranslation": "報告書の写しをメールで依頼できます。",
+      "prompt": "例文で使われている「request」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "依頼する"
+        },
+        {
+          "optionId": "o2",
+          "text": "許可・権限付与する"
+        },
+        {
+          "optionId": "o3",
+          "text": "順守する"
+        },
+        {
+          "optionId": "o4",
+          "text": "調整する"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "必要なものを相手に求める意味。",
+        "incorrect": {
+          "o2": "「許可・権限付与する」は authorize の意味です。必要なものを相手に求める意味。",
+          "o3": "「順守する」は comply の意味です。必要なものを相手に求める意味。",
+          "o4": "「調整する」は coordinate の意味です。必要なものを相手に求める意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0106",
+      "version": "v1",
+      "category": "operations",
+      "difficulty": "標準",
+      "headword": "authorize",
+      "partOfSpeech": "動詞",
+      "meaning": "許可・権限付与する",
+      "example": "Only the director can authorize access to the records.",
+      "exampleTranslation": "記録へのアクセスを許可できるのは責任者だけです。",
+      "prompt": "例文で使われている「authorize」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "依頼する"
+        },
+        {
+          "optionId": "o2",
+          "text": "許可・権限付与する"
+        },
+        {
+          "optionId": "o3",
+          "text": "順守する"
+        },
+        {
+          "optionId": "o4",
+          "text": "調整する"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "権限を持つ者が正式に認めること。",
+        "incorrect": {
+          "o1": "「依頼する」は request の意味です。権限を持つ者が正式に認めること。",
+          "o3": "「順守する」は comply の意味です。権限を持つ者が正式に認めること。",
+          "o4": "「調整する」は coordinate の意味です。権限を持つ者が正式に認めること。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0107",
+      "version": "v1",
+      "category": "operations",
+      "difficulty": "標準",
+      "headword": "comply",
+      "partOfSpeech": "動詞",
+      "meaning": "順守する",
+      "example": "All contractors must comply with the building regulations.",
+      "exampleTranslation": "すべての請負業者は建築規則を順守しなければならない。",
+      "prompt": "例文で使われている「comply」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "依頼する"
+        },
+        {
+          "optionId": "o2",
+          "text": "許可・権限付与する"
+        },
+        {
+          "optionId": "o3",
+          "text": "順守する"
+        },
+        {
+          "optionId": "o4",
+          "text": "調整する"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "comply with は規則などに従う意味。",
+        "incorrect": {
+          "o1": "「依頼する」は request の意味です。comply with は規則などに従う意味。",
+          "o2": "「許可・権限付与する」は authorize の意味です。comply with は規則などに従う意味。",
+          "o4": "「調整する」は coordinate の意味です。comply with は規則などに従う意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0108",
+      "version": "v1",
+      "category": "operations",
+      "difficulty": "標準",
+      "headword": "coordinate",
+      "partOfSpeech": "動詞",
+      "meaning": "調整する",
+      "example": "She coordinates the schedules of the three project teams.",
+      "exampleTranslation": "彼女は3つのプロジェクトチームの予定を調整する。",
+      "prompt": "例文で使われている「coordinate」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "依頼する"
+        },
+        {
+          "optionId": "o2",
+          "text": "許可・権限付与する"
+        },
+        {
+          "optionId": "o3",
+          "text": "順守する"
+        },
+        {
+          "optionId": "o4",
+          "text": "調整する"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "複数の活動を整合させて進める意味。",
+        "incorrect": {
+          "o1": "「依頼する」は request の意味です。複数の活動を整合させて進める意味。",
+          "o2": "「許可・権限付与する」は authorize の意味です。複数の活動を整合させて進める意味。",
+          "o3": "「順守する」は comply の意味です。複数の活動を整合させて進める意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0109",
+      "version": "v1",
+      "category": "service",
+      "difficulty": "基礎",
+      "headword": "inquiry",
+      "partOfSpeech": "名詞",
+      "meaning": "問い合わせ",
+      "example": "We received an inquiry about our delivery options.",
+      "exampleTranslation": "配送方法について問い合わせを受けた。",
+      "prompt": "例文で使われている「inquiry」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "苦情"
+        },
+        {
+          "optionId": "o3",
+          "text": "保証"
+        },
+        {
+          "optionId": "o4",
+          "text": "意見・評価"
+        },
+        {
+          "optionId": "o1",
+          "text": "問い合わせ"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "情報を求める質問や連絡を指す。",
+        "incorrect": {
+          "o2": "「苦情」は complaint の意味です。情報を求める質問や連絡を指す。",
+          "o3": "「保証」は warranty の意味です。情報を求める質問や連絡を指す。",
+          "o4": "「意見・評価」は feedback の意味です。情報を求める質問や連絡を指す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0110",
+      "version": "v1",
+      "category": "service",
+      "difficulty": "基礎",
+      "headword": "complaint",
+      "partOfSpeech": "名詞",
+      "meaning": "苦情",
+      "example": "The customer filed a complaint about the late delivery.",
+      "exampleTranslation": "顧客は配達の遅れについて苦情を申し立てた。",
+      "prompt": "例文で使われている「complaint」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "苦情"
+        },
+        {
+          "optionId": "o3",
+          "text": "保証"
+        },
+        {
+          "optionId": "o4",
+          "text": "意見・評価"
+        },
+        {
+          "optionId": "o1",
+          "text": "問い合わせ"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "サービスへの不満を伝えること。",
+        "incorrect": {
+          "o1": "「問い合わせ」は inquiry の意味です。サービスへの不満を伝えること。",
+          "o3": "「保証」は warranty の意味です。サービスへの不満を伝えること。",
+          "o4": "「意見・評価」は feedback の意味です。サービスへの不満を伝えること。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0111",
+      "version": "v1",
+      "category": "service",
+      "difficulty": "標準",
+      "headword": "warranty",
+      "partOfSpeech": "名詞",
+      "meaning": "保証",
+      "example": "This refrigerator comes with a one-year warranty.",
+      "exampleTranslation": "この冷蔵庫には1年間の保証が付いている。",
+      "prompt": "例文で使われている「warranty」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "苦情"
+        },
+        {
+          "optionId": "o3",
+          "text": "保証"
+        },
+        {
+          "optionId": "o4",
+          "text": "意見・評価"
+        },
+        {
+          "optionId": "o1",
+          "text": "問い合わせ"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "一定期間の修理などを約束する製品保証。",
+        "incorrect": {
+          "o1": "「問い合わせ」は inquiry の意味です。一定期間の修理などを約束する製品保証。",
+          "o2": "「苦情」は complaint の意味です。一定期間の修理などを約束する製品保証。",
+          "o4": "「意見・評価」は feedback の意味です。一定期間の修理などを約束する製品保証。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0112",
+      "version": "v1",
+      "category": "service",
+      "difficulty": "標準",
+      "headword": "feedback",
+      "partOfSpeech": "名詞",
+      "meaning": "意見・評価",
+      "example": "We value feedback from customers who use our service.",
+      "exampleTranslation": "当社はサービス利用者からの意見を重視する。",
+      "prompt": "例文で使われている「feedback」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "苦情"
+        },
+        {
+          "optionId": "o3",
+          "text": "保証"
+        },
+        {
+          "optionId": "o4",
+          "text": "意見・評価"
+        },
+        {
+          "optionId": "o1",
+          "text": "問い合わせ"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "サービスの改善につながる利用者の反応や評価。",
+        "incorrect": {
+          "o1": "「問い合わせ」は inquiry の意味です。サービスの改善につながる利用者の反応や評価。",
+          "o2": "「苦情」は complaint の意味です。サービスの改善につながる利用者の反応や評価。",
+          "o3": "「保証」は warranty の意味です。サービスの改善につながる利用者の反応や評価。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0113",
+      "version": "v1",
+      "category": "service",
+      "difficulty": "標準",
+      "headword": "assist",
+      "partOfSpeech": "動詞",
+      "meaning": "手助けする",
+      "example": "A staff member will assist you with your registration.",
+      "exampleTranslation": "スタッフが登録手続きをお手伝いします。",
+      "prompt": "例文で使われている「assist」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "勧める"
+        },
+        {
+          "optionId": "o4",
+          "text": "謝罪する"
+        },
+        {
+          "optionId": "o1",
+          "text": "手助けする"
+        },
+        {
+          "optionId": "o2",
+          "text": "返答する"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "assist 人 with 事柄 は人の作業を助ける意味。",
+        "incorrect": {
+          "o2": "「返答する」は respond の意味です。assist 人 with 事柄 は人の作業を助ける意味。",
+          "o3": "「勧める」は recommend の意味です。assist 人 with 事柄 は人の作業を助ける意味。",
+          "o4": "「謝罪する」は apologize の意味です。assist 人 with 事柄 は人の作業を助ける意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0114",
+      "version": "v1",
+      "category": "service",
+      "difficulty": "標準",
+      "headword": "respond",
+      "partOfSpeech": "動詞",
+      "meaning": "返答する",
+      "example": "Our support team responds to inquiries within one business day.",
+      "exampleTranslation": "サポートチームは1営業日以内に問い合わせに返答する。",
+      "prompt": "例文で使われている「respond」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "勧める"
+        },
+        {
+          "optionId": "o4",
+          "text": "謝罪する"
+        },
+        {
+          "optionId": "o1",
+          "text": "手助けする"
+        },
+        {
+          "optionId": "o2",
+          "text": "返答する"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "respond to は質問などに応じる表現。",
+        "incorrect": {
+          "o1": "「手助けする」は assist の意味です。respond to は質問などに応じる表現。",
+          "o3": "「勧める」は recommend の意味です。respond to は質問などに応じる表現。",
+          "o4": "「謝罪する」は apologize の意味です。respond to は質問などに応じる表現。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0115",
+      "version": "v1",
+      "category": "service",
+      "difficulty": "基礎",
+      "headword": "recommend",
+      "partOfSpeech": "動詞",
+      "meaning": "勧める",
+      "example": "The clerk recommended a less expensive model.",
+      "exampleTranslation": "店員はより安価なモデルを勧めた。",
+      "prompt": "例文で使われている「recommend」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "勧める"
+        },
+        {
+          "optionId": "o4",
+          "text": "謝罪する"
+        },
+        {
+          "optionId": "o1",
+          "text": "手助けする"
+        },
+        {
+          "optionId": "o2",
+          "text": "返答する"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "適切な商品などを提案する意味。",
+        "incorrect": {
+          "o1": "「手助けする」は assist の意味です。適切な商品などを提案する意味。",
+          "o2": "「返答する」は respond の意味です。適切な商品などを提案する意味。",
+          "o4": "「謝罪する」は apologize の意味です。適切な商品などを提案する意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0116",
+      "version": "v1",
+      "category": "service",
+      "difficulty": "標準",
+      "headword": "apologize",
+      "partOfSpeech": "動詞",
+      "meaning": "謝罪する",
+      "example": "We apologize for the inconvenience caused by the outage.",
+      "exampleTranslation": "障害によって生じたご不便をお詫びします。",
+      "prompt": "例文で使われている「apologize」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "勧める"
+        },
+        {
+          "optionId": "o4",
+          "text": "謝罪する"
+        },
+        {
+          "optionId": "o1",
+          "text": "手助けする"
+        },
+        {
+          "optionId": "o2",
+          "text": "返答する"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "apologize for は不便などについて謝る表現。",
+        "incorrect": {
+          "o1": "「手助けする」は assist の意味です。apologize for は不便などについて謝る表現。",
+          "o2": "「返答する」は respond の意味です。apologize for は不便などについて謝る表現。",
+          "o3": "「勧める」は recommend の意味です。apologize for は不便などについて謝る表現。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0117",
+      "version": "v1",
+      "category": "descriptions",
+      "difficulty": "基礎",
+      "headword": "convenient",
+      "partOfSpeech": "形容詞",
+      "meaning": "便利な",
+      "example": "The station is in a convenient location near the hotel.",
+      "exampleTranslation": "駅はホテルの近くの便利な場所にある。",
+      "prompt": "例文で使われている「convenient」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "耐久性のある"
+        },
+        {
+          "optionId": "o1",
+          "text": "便利な"
+        },
+        {
+          "optionId": "o2",
+          "text": "信頼できる"
+        },
+        {
+          "optionId": "o3",
+          "text": "手頃な価格の"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "利用や移動がしやすいことを表す。",
+        "incorrect": {
+          "o2": "「信頼できる」は reliable の意味です。利用や移動がしやすいことを表す。",
+          "o3": "「手頃な価格の」は affordable の意味です。利用や移動がしやすいことを表す。",
+          "o4": "「耐久性のある」は durable の意味です。利用や移動がしやすいことを表す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0118",
+      "version": "v1",
+      "category": "descriptions",
+      "difficulty": "標準",
+      "headword": "reliable",
+      "partOfSpeech": "形容詞",
+      "meaning": "信頼できる",
+      "example": "We need a reliable supplier that delivers on time.",
+      "exampleTranslation": "時間どおりに配送する信頼できる仕入先が必要だ。",
+      "prompt": "例文で使われている「reliable」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "耐久性のある"
+        },
+        {
+          "optionId": "o1",
+          "text": "便利な"
+        },
+        {
+          "optionId": "o2",
+          "text": "信頼できる"
+        },
+        {
+          "optionId": "o3",
+          "text": "手頃な価格の"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "期待する品質や期日を継続的に満たせること。",
+        "incorrect": {
+          "o1": "「便利な」は convenient の意味です。期待する品質や期日を継続的に満たせること。",
+          "o3": "「手頃な価格の」は affordable の意味です。期待する品質や期日を継続的に満たせること。",
+          "o4": "「耐久性のある」は durable の意味です。期待する品質や期日を継続的に満たせること。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0119",
+      "version": "v1",
+      "category": "descriptions",
+      "difficulty": "標準",
+      "headword": "affordable",
+      "partOfSpeech": "形容詞",
+      "meaning": "手頃な価格の",
+      "example": "They offer affordable office furniture for small companies.",
+      "exampleTranslation": "小規模企業向けに手頃な価格のオフィス家具を提供している。",
+      "prompt": "例文で使われている「affordable」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "耐久性のある"
+        },
+        {
+          "optionId": "o1",
+          "text": "便利な"
+        },
+        {
+          "optionId": "o2",
+          "text": "信頼できる"
+        },
+        {
+          "optionId": "o3",
+          "text": "手頃な価格の"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "購入できる無理のない価格を表す。",
+        "incorrect": {
+          "o1": "「便利な」は convenient の意味です。購入できる無理のない価格を表す。",
+          "o2": "「信頼できる」は reliable の意味です。購入できる無理のない価格を表す。",
+          "o4": "「耐久性のある」は durable の意味です。購入できる無理のない価格を表す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0120",
+      "version": "v1",
+      "category": "descriptions",
+      "difficulty": "標準",
+      "headword": "durable",
+      "partOfSpeech": "形容詞",
+      "meaning": "耐久性のある",
+      "example": "These durable cases protect the equipment during transport.",
+      "exampleTranslation": "これらの耐久性のあるケースは輸送中に機器を保護する。",
+      "prompt": "例文で使われている「durable」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "耐久性のある"
+        },
+        {
+          "optionId": "o1",
+          "text": "便利な"
+        },
+        {
+          "optionId": "o2",
+          "text": "信頼できる"
+        },
+        {
+          "optionId": "o3",
+          "text": "手頃な価格の"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "長期間使用しても傷みにくいこと。",
+        "incorrect": {
+          "o1": "「便利な」は convenient の意味です。長期間使用しても傷みにくいこと。",
+          "o2": "「信頼できる」は reliable の意味です。長期間使用しても傷みにくいこと。",
+          "o3": "「手頃な価格の」は affordable の意味です。長期間使用しても傷みにくいこと。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0121",
+      "version": "v1",
+      "category": "descriptions",
+      "difficulty": "基礎",
+      "headword": "temporary",
+      "partOfSpeech": "形容詞",
+      "meaning": "一時的な",
+      "example": "We hired temporary staff for the busy season.",
+      "exampleTranslation": "繁忙期に一時的なスタッフを雇った。",
+      "prompt": "例文で使われている「temporary」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "一時的な"
+        },
+        {
+          "optionId": "o2",
+          "text": "恒久的な・常勤の"
+        },
+        {
+          "optionId": "o3",
+          "text": "義務付けられた"
+        },
+        {
+          "optionId": "o4",
+          "text": "任意の"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "限られた期間だけの雇用や状態を示す。",
+        "incorrect": {
+          "o2": "「恒久的な・常勤の」は permanent の意味です。限られた期間だけの雇用や状態を示す。",
+          "o3": "「義務付けられた」は mandatory の意味です。限られた期間だけの雇用や状態を示す。",
+          "o4": "「任意の」は optional の意味です。限られた期間だけの雇用や状態を示す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0122",
+      "version": "v1",
+      "category": "descriptions",
+      "difficulty": "標準",
+      "headword": "permanent",
+      "partOfSpeech": "形容詞",
+      "meaning": "恒久的な・常勤の",
+      "example": "She accepted a permanent position at the company.",
+      "exampleTranslation": "彼女は会社の常勤の職を引き受けた。",
+      "prompt": "例文で使われている「permanent」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "一時的な"
+        },
+        {
+          "optionId": "o2",
+          "text": "恒久的な・常勤の"
+        },
+        {
+          "optionId": "o3",
+          "text": "義務付けられた"
+        },
+        {
+          "optionId": "o4",
+          "text": "任意の"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "期間を限らない雇用を示す。",
+        "incorrect": {
+          "o1": "「一時的な」は temporary の意味です。期間を限らない雇用を示す。",
+          "o3": "「義務付けられた」は mandatory の意味です。期間を限らない雇用を示す。",
+          "o4": "「任意の」は optional の意味です。期間を限らない雇用を示す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0123",
+      "version": "v1",
+      "category": "descriptions",
+      "difficulty": "標準",
+      "headword": "mandatory",
+      "partOfSpeech": "形容詞",
+      "meaning": "義務付けられた",
+      "example": "Safety training is mandatory for all new employees.",
+      "exampleTranslation": "安全研修は全新入社員に義務付けられている。",
+      "prompt": "例文で使われている「mandatory」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "一時的な"
+        },
+        {
+          "optionId": "o2",
+          "text": "恒久的な・常勤の"
+        },
+        {
+          "optionId": "o3",
+          "text": "義務付けられた"
+        },
+        {
+          "optionId": "o4",
+          "text": "任意の"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "規則により必ず実施することを表す。",
+        "incorrect": {
+          "o1": "「一時的な」は temporary の意味です。規則により必ず実施することを表す。",
+          "o2": "「恒久的な・常勤の」は permanent の意味です。規則により必ず実施することを表す。",
+          "o4": "「任意の」は optional の意味です。規則により必ず実施することを表す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0124",
+      "version": "v1",
+      "category": "descriptions",
+      "difficulty": "標準",
+      "headword": "optional",
+      "partOfSpeech": "形容詞",
+      "meaning": "任意の",
+      "example": "The evening workshop is optional.",
+      "exampleTranslation": "夕方の研修会への参加は任意です。",
+      "prompt": "例文で使われている「optional」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "一時的な"
+        },
+        {
+          "optionId": "o2",
+          "text": "恒久的な・常勤の"
+        },
+        {
+          "optionId": "o3",
+          "text": "義務付けられた"
+        },
+        {
+          "optionId": "o4",
+          "text": "任意の"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "選択でき、必ず参加する必要はないことを表す。",
+        "incorrect": {
+          "o1": "「一時的な」は temporary の意味です。選択でき、必ず参加する必要はないことを表す。",
+          "o2": "「恒久的な・常勤の」は permanent の意味です。選択でき、必ず参加する必要はないことを表す。",
+          "o3": "「義務付けられた」は mandatory の意味です。選択でき、必ず参加する必要はないことを表す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0125",
+      "version": "v1",
+      "category": "adverbs",
+      "difficulty": "基礎",
+      "headword": "recently",
+      "partOfSpeech": "副詞",
+      "meaning": "最近",
+      "example": "The company recently opened a new branch.",
+      "exampleTranslation": "会社は最近新しい支店を開設した。",
+      "prompt": "例文で使われている「recently」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "頻繁に"
+        },
+        {
+          "optionId": "o3",
+          "text": "時々"
+        },
+        {
+          "optionId": "o4",
+          "text": "直ちに"
+        },
+        {
+          "optionId": "o1",
+          "text": "最近"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "現在から比較的近い過去の時期を示す。",
+        "incorrect": {
+          "o2": "「頻繁に」は frequently の意味です。現在から比較的近い過去の時期を示す。",
+          "o3": "「時々」は occasionally の意味です。現在から比較的近い過去の時期を示す。",
+          "o4": "「直ちに」は immediately の意味です。現在から比較的近い過去の時期を示す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0126",
+      "version": "v1",
+      "category": "adverbs",
+      "difficulty": "標準",
+      "headword": "frequently",
+      "partOfSpeech": "副詞",
+      "meaning": "頻繁に",
+      "example": "We frequently update the product catalogs.",
+      "exampleTranslation": "当社は製品カタログを頻繁に更新する。",
+      "prompt": "例文で使われている「frequently」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "頻繁に"
+        },
+        {
+          "optionId": "o3",
+          "text": "時々"
+        },
+        {
+          "optionId": "o4",
+          "text": "直ちに"
+        },
+        {
+          "optionId": "o1",
+          "text": "最近"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "行為が繰り返し起きる頻度を表す。",
+        "incorrect": {
+          "o1": "「最近」は recently の意味です。行為が繰り返し起きる頻度を表す。",
+          "o3": "「時々」は occasionally の意味です。行為が繰り返し起きる頻度を表す。",
+          "o4": "「直ちに」は immediately の意味です。行為が繰り返し起きる頻度を表す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0127",
+      "version": "v1",
+      "category": "adverbs",
+      "difficulty": "標準",
+      "headword": "occasionally",
+      "partOfSpeech": "副詞",
+      "meaning": "時々",
+      "example": "The manager occasionally visits the factory.",
+      "exampleTranslation": "管理者は時々工場を訪れる。",
+      "prompt": "例文で使われている「occasionally」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "頻繁に"
+        },
+        {
+          "optionId": "o3",
+          "text": "時々"
+        },
+        {
+          "optionId": "o4",
+          "text": "直ちに"
+        },
+        {
+          "optionId": "o1",
+          "text": "最近"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "常時ではなく時折行う頻度を示す。",
+        "incorrect": {
+          "o1": "「最近」は recently の意味です。常時ではなく時折行う頻度を示す。",
+          "o2": "「頻繁に」は frequently の意味です。常時ではなく時折行う頻度を示す。",
+          "o4": "「直ちに」は immediately の意味です。常時ではなく時折行う頻度を示す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0128",
+      "version": "v1",
+      "category": "adverbs",
+      "difficulty": "基礎",
+      "headword": "immediately",
+      "partOfSpeech": "副詞",
+      "meaning": "直ちに",
+      "example": "Report any safety concerns immediately.",
+      "exampleTranslation": "安全上の懸念があれば直ちに報告してください。",
+      "prompt": "例文で使われている「immediately」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "頻繁に"
+        },
+        {
+          "optionId": "o3",
+          "text": "時々"
+        },
+        {
+          "optionId": "o4",
+          "text": "直ちに"
+        },
+        {
+          "optionId": "o1",
+          "text": "最近"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "時間を置かずに行動することを表す。",
+        "incorrect": {
+          "o1": "「最近」は recently の意味です。時間を置かずに行動することを表す。",
+          "o2": "「頻繁に」は frequently の意味です。時間を置かずに行動することを表す。",
+          "o3": "「時々」は occasionally の意味です。時間を置かずに行動することを表す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0129",
+      "version": "v1",
+      "category": "adverbs",
+      "difficulty": "標準",
+      "headword": "accurately",
+      "partOfSpeech": "副詞",
+      "meaning": "正確に",
+      "example": "Please enter the shipping address accurately.",
+      "exampleTranslation": "配送先住所を正確に入力してください。",
+      "prompt": "例文で使われている「accurately」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "別々に"
+        },
+        {
+          "optionId": "o4",
+          "text": "徐々に"
+        },
+        {
+          "optionId": "o1",
+          "text": "正確に"
+        },
+        {
+          "optionId": "o2",
+          "text": "効率的に"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "誤りなく入力する方法を示す。",
+        "incorrect": {
+          "o2": "「効率的に」は efficiently の意味です。誤りなく入力する方法を示す。",
+          "o3": "「別々に」は separately の意味です。誤りなく入力する方法を示す。",
+          "o4": "「徐々に」は gradually の意味です。誤りなく入力する方法を示す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0130",
+      "version": "v1",
+      "category": "adverbs",
+      "difficulty": "標準",
+      "headword": "efficiently",
+      "partOfSpeech": "副詞",
+      "meaning": "効率的に",
+      "example": "The new software helps us process requests efficiently.",
+      "exampleTranslation": "新しいソフトウェアは依頼を効率的に処理するのに役立つ。",
+      "prompt": "例文で使われている「efficiently」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "別々に"
+        },
+        {
+          "optionId": "o4",
+          "text": "徐々に"
+        },
+        {
+          "optionId": "o1",
+          "text": "正確に"
+        },
+        {
+          "optionId": "o2",
+          "text": "効率的に"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "時間や労力の無駄を減らして行うこと。",
+        "incorrect": {
+          "o1": "「正確に」は accurately の意味です。時間や労力の無駄を減らして行うこと。",
+          "o3": "「別々に」は separately の意味です。時間や労力の無駄を減らして行うこと。",
+          "o4": "「徐々に」は gradually の意味です。時間や労力の無駄を減らして行うこと。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0131",
+      "version": "v1",
+      "category": "adverbs",
+      "difficulty": "標準",
+      "headword": "separately",
+      "partOfSpeech": "副詞",
+      "meaning": "別々に",
+      "example": "Each department must submit its expenses separately.",
+      "exampleTranslation": "各部署は経費を別々に提出しなければならない。",
+      "prompt": "例文で使われている「separately」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "別々に"
+        },
+        {
+          "optionId": "o4",
+          "text": "徐々に"
+        },
+        {
+          "optionId": "o1",
+          "text": "正確に"
+        },
+        {
+          "optionId": "o2",
+          "text": "効率的に"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "まとめずに個別に扱う意味。",
+        "incorrect": {
+          "o1": "「正確に」は accurately の意味です。まとめずに個別に扱う意味。",
+          "o2": "「効率的に」は efficiently の意味です。まとめずに個別に扱う意味。",
+          "o4": "「徐々に」は gradually の意味です。まとめずに個別に扱う意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0132",
+      "version": "v1",
+      "category": "adverbs",
+      "difficulty": "標準",
+      "headword": "gradually",
+      "partOfSpeech": "副詞",
+      "meaning": "徐々に",
+      "example": "Production increased gradually over the next six months.",
+      "exampleTranslation": "その後6か月間で生産量は徐々に増加した。",
+      "prompt": "例文で使われている「gradually」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "別々に"
+        },
+        {
+          "optionId": "o4",
+          "text": "徐々に"
+        },
+        {
+          "optionId": "o1",
+          "text": "正確に"
+        },
+        {
+          "optionId": "o2",
+          "text": "効率的に"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "急激にではなく時間をかけて変化すること。",
+        "incorrect": {
+          "o1": "「正確に」は accurately の意味です。急激にではなく時間をかけて変化すること。",
+          "o2": "「効率的に」は efficiently の意味です。急激にではなく時間をかけて変化すること。",
+          "o3": "「別々に」は separately の意味です。急激にではなく時間をかけて変化すること。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0133",
+      "version": "v1",
+      "category": "phrases",
+      "difficulty": "基礎",
+      "headword": "at least",
+      "partOfSpeech": "熟語",
+      "meaning": "少なくとも",
+      "example": "Please arrive at least ten minutes before the meeting.",
+      "exampleTranslation": "会議の少なくとも10分前に到着してください。",
+      "prompt": "例文で使われている「at least」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "その間に"
+        },
+        {
+          "optionId": "o1",
+          "text": "少なくとも"
+        },
+        {
+          "optionId": "o2",
+          "text": "遅くとも～までに"
+        },
+        {
+          "optionId": "o3",
+          "text": "～するとすぐに"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "必要な最低限の時間を示す。",
+        "incorrect": {
+          "o2": "「遅くとも～までに」は no later than の意味です。必要な最低限の時間を示す。",
+          "o3": "「～するとすぐに」は as soon as の意味です。必要な最低限の時間を示す。",
+          "o4": "「その間に」は in the meantime の意味です。必要な最低限の時間を示す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0134",
+      "version": "v1",
+      "category": "phrases",
+      "difficulty": "標準",
+      "headword": "no later than",
+      "partOfSpeech": "熟語",
+      "meaning": "遅くとも～までに",
+      "example": "Submit your application no later than Friday.",
+      "exampleTranslation": "遅くとも金曜日までに申請書を提出してください。",
+      "prompt": "例文で使われている「no later than」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "その間に"
+        },
+        {
+          "optionId": "o1",
+          "text": "少なくとも"
+        },
+        {
+          "optionId": "o2",
+          "text": "遅くとも～までに"
+        },
+        {
+          "optionId": "o3",
+          "text": "～するとすぐに"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "期限を超えないことを示す表現。",
+        "incorrect": {
+          "o1": "「少なくとも」は at least の意味です。期限を超えないことを示す表現。",
+          "o3": "「～するとすぐに」は as soon as の意味です。期限を超えないことを示す表現。",
+          "o4": "「その間に」は in the meantime の意味です。期限を超えないことを示す表現。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0135",
+      "version": "v1",
+      "category": "phrases",
+      "difficulty": "標準",
+      "headword": "as soon as",
+      "partOfSpeech": "熟語",
+      "meaning": "～するとすぐに",
+      "example": "We will contact you as soon as the order is ready.",
+      "exampleTranslation": "注文品の準備ができ次第すぐにご連絡します。",
+      "prompt": "例文で使われている「as soon as」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "その間に"
+        },
+        {
+          "optionId": "o1",
+          "text": "少なくとも"
+        },
+        {
+          "optionId": "o2",
+          "text": "遅くとも～までに"
+        },
+        {
+          "optionId": "o3",
+          "text": "～するとすぐに"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "ある出来事の直後に次の行動をすることを表す。",
+        "incorrect": {
+          "o1": "「少なくとも」は at least の意味です。ある出来事の直後に次の行動をすることを表す。",
+          "o2": "「遅くとも～までに」は no later than の意味です。ある出来事の直後に次の行動をすることを表す。",
+          "o4": "「その間に」は in the meantime の意味です。ある出来事の直後に次の行動をすることを表す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0136",
+      "version": "v1",
+      "category": "phrases",
+      "difficulty": "標準",
+      "headword": "in the meantime",
+      "partOfSpeech": "熟語",
+      "meaning": "その間に",
+      "example": "The technician is repairing the machine; in the meantime, use the spare one.",
+      "exampleTranslation": "技術者が機械を修理している。その間は予備の機械を使ってください。",
+      "prompt": "例文で使われている「in the meantime」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "その間に"
+        },
+        {
+          "optionId": "o1",
+          "text": "少なくとも"
+        },
+        {
+          "optionId": "o2",
+          "text": "遅くとも～までに"
+        },
+        {
+          "optionId": "o3",
+          "text": "～するとすぐに"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "別の出来事が進行する期間に行う行動を示す。",
+        "incorrect": {
+          "o1": "「少なくとも」は at least の意味です。別の出来事が進行する期間に行う行動を示す。",
+          "o2": "「遅くとも～までに」は no later than の意味です。別の出来事が進行する期間に行う行動を示す。",
+          "o3": "「～するとすぐに」は as soon as の意味です。別の出来事が進行する期間に行う行動を示す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0137",
+      "version": "v1",
+      "category": "phrases",
+      "difficulty": "標準",
+      "headword": "in charge of",
+      "partOfSpeech": "熟語",
+      "meaning": "～を担当して",
+      "example": "Who is in charge of organizing the conference?",
+      "exampleTranslation": "会議の企画を担当しているのは誰ですか。",
+      "prompt": "例文で使われている「in charge of」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "～を担当して"
+        },
+        {
+          "optionId": "o2",
+          "text": "～に加えて"
+        },
+        {
+          "optionId": "o3",
+          "text": "～の代わりに"
+        },
+        {
+          "optionId": "o4",
+          "text": "～に関係なく"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "特定の仕事に責任を持つ人を示す。",
+        "incorrect": {
+          "o2": "「～に加えて」は in addition to の意味です。特定の仕事に責任を持つ人を示す。",
+          "o3": "「～の代わりに」は instead of の意味です。特定の仕事に責任を持つ人を示す。",
+          "o4": "「～に関係なく」は regardless of の意味です。特定の仕事に責任を持つ人を示す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0138",
+      "version": "v1",
+      "category": "phrases",
+      "difficulty": "標準",
+      "headword": "in addition to",
+      "partOfSpeech": "熟語",
+      "meaning": "～に加えて",
+      "example": "In addition to the salary, the job offers paid leave.",
+      "exampleTranslation": "給与に加えて、その仕事には有給休暇がある。",
+      "prompt": "例文で使われている「in addition to」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "～を担当して"
+        },
+        {
+          "optionId": "o2",
+          "text": "～に加えて"
+        },
+        {
+          "optionId": "o3",
+          "text": "～の代わりに"
+        },
+        {
+          "optionId": "o4",
+          "text": "～に関係なく"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "既存の項目に別の内容を追加する表現。",
+        "incorrect": {
+          "o1": "「～を担当して」は in charge of の意味です。既存の項目に別の内容を追加する表現。",
+          "o3": "「～の代わりに」は instead of の意味です。既存の項目に別の内容を追加する表現。",
+          "o4": "「～に関係なく」は regardless of の意味です。既存の項目に別の内容を追加する表現。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0139",
+      "version": "v1",
+      "category": "phrases",
+      "difficulty": "標準",
+      "headword": "instead of",
+      "partOfSpeech": "熟語",
+      "meaning": "～の代わりに",
+      "example": "We used email instead of sending printed invitations.",
+      "exampleTranslation": "印刷した招待状を送る代わりにメールを使った。",
+      "prompt": "例文で使われている「instead of」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "～を担当して"
+        },
+        {
+          "optionId": "o2",
+          "text": "～に加えて"
+        },
+        {
+          "optionId": "o3",
+          "text": "～の代わりに"
+        },
+        {
+          "optionId": "o4",
+          "text": "～に関係なく"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "一方の行動の代替として別の行動を選ぶ意味。",
+        "incorrect": {
+          "o1": "「～を担当して」は in charge of の意味です。一方の行動の代替として別の行動を選ぶ意味。",
+          "o2": "「～に加えて」は in addition to の意味です。一方の行動の代替として別の行動を選ぶ意味。",
+          "o4": "「～に関係なく」は regardless of の意味です。一方の行動の代替として別の行動を選ぶ意味。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "v-0140",
+      "version": "v1",
+      "category": "phrases",
+      "difficulty": "標準",
+      "headword": "regardless of",
+      "partOfSpeech": "熟語",
+      "meaning": "～に関係なく",
+      "example": "All applicants will be considered regardless of age.",
+      "exampleTranslation": "年齢に関係なくすべての応募者が検討対象になる。",
+      "prompt": "例文で使われている「regardless of」の意味として最も適切なものを選んでください。",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "～を担当して"
+        },
+        {
+          "optionId": "o2",
+          "text": "～に加えて"
+        },
+        {
+          "optionId": "o3",
+          "text": "～の代わりに"
+        },
+        {
+          "optionId": "o4",
+          "text": "～に関係なく"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "条件による区別をせず扱うことを示す。",
+        "incorrect": {
+          "o1": "「～を担当して」は in charge of の意味です。条件による区別をせず扱うことを示す。",
+          "o2": "「～に加えて」は in addition to の意味です。条件による区別をせず扱うことを示す。",
+          "o3": "「～の代わりに」は instead of の意味です。条件による区別をせず扱うことを示す。"
+        }
+      },
+      "rights": "original",
+      "revisionRef": "v1"
     }
   ]
 }
