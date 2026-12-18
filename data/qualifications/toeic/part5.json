@@ -1,0 +1,5708 @@
+{
+  "qualificationId": "toeic-lr",
+  "materialId": "part5",
+  "version": "v1",
+  "published": false,
+  "questions": [
+    {
+      "questionId": "p5-0001",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "基礎",
+      "prompt": "Please keep your ___ as proof that you have paid for the repair.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "receipt"
+        },
+        {
+          "optionId": "o1",
+          "text": "agenda"
+        },
+        {
+          "optionId": "o2",
+          "text": "forecast"
+        },
+        {
+          "optionId": "o3",
+          "text": "permit"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "proof that you have paid が支払い済みの証明を示す。",
+        "incorrect": {
+          "o1": "議題表では支払いを証明できない。",
+          "o2": "予測であり支払いの証明ではない。",
+          "o3": "許可証であり支払い済みの証明ではない。"
+        },
+        "translation": "修理代を支払った証明として領収書を保管してください。",
+        "completedSentence": "Please keep your receipt as proof that you have paid for the repair."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0002",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "基礎",
+      "prompt": "The hotel will issue a full ___ to guests whose reservations were canceled.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "refund"
+        },
+        {
+          "optionId": "o4",
+          "text": "route"
+        },
+        {
+          "optionId": "o1",
+          "text": "deadline"
+        },
+        {
+          "optionId": "o3",
+          "text": "shift"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "full refund は全額返金。",
+        "incorrect": {
+          "o4": "経路であり返金とは異なる。",
+          "o1": "期限を発行する意味にはならない。",
+          "o3": "勤務時間帯であり予約取消の補償ではない。"
+        },
+        "translation": "ホテルは予約を取り消された宿泊客に全額返金する。",
+        "completedSentence": "The hotel will issue a full refund to guests whose reservations were canceled."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0003",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "基礎",
+      "prompt": "The company posted a job ___ for an additional receptionist.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "vacancy"
+        },
+        {
+          "optionId": "o1",
+          "text": "invoice"
+        },
+        {
+          "optionId": "o3",
+          "text": "payment"
+        },
+        {
+          "optionId": "o4",
+          "text": "warehouse"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "job vacancy は空き職・求人。",
+        "incorrect": {
+          "o1": "請求書は求人ではない。",
+          "o3": "支払いは求人ではない。",
+          "o4": "倉庫は職の空きではない。"
+        },
+        "translation": "会社は追加の受付係の求人を掲載した。",
+        "completedSentence": "The company posted a job vacancy for an additional receptionist."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0004",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "To ensure we have enough supplies, please check the current ___ before ordering more.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "attendance"
+        },
+        {
+          "optionId": "o1",
+          "text": "interview"
+        },
+        {
+          "optionId": "o3",
+          "text": "inventory"
+        },
+        {
+          "optionId": "o4",
+          "text": "itinerary"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "発注量を判断するには保有量 inventory を確認する。",
+        "incorrect": {
+          "o2": "出席状況では資材の保有量を確認できない。",
+          "o1": "面接では資材の量を確認できない。",
+          "o4": "旅程表は在庫とは異なる。"
+        },
+        "translation": "十分な資材を確保するため追加発注前に現在の在庫を確認してください。",
+        "completedSentence": "To ensure we have enough supplies, please check the current inventory before ordering more."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0005",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "基礎",
+      "prompt": "The organizer sent each speaker an updated ___ showing the times of all sessions.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "schedule"
+        },
+        {
+          "optionId": "o2",
+          "text": "receipt"
+        },
+        {
+          "optionId": "o4",
+          "text": "warranty"
+        },
+        {
+          "optionId": "o3",
+          "text": "ingredient"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "showing the times が予定表を示す。",
+        "incorrect": {
+          "o2": "領収書は時刻一覧ではない。",
+          "o4": "保証は日程を示さない。",
+          "o3": "材料・成分であり予定表ではない。"
+        },
+        "translation": "主催者は全セッションの時刻が載った最新の予定表を各講演者に送った。",
+        "completedSentence": "The organizer sent each speaker an updated schedule showing the times of all sessions."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0006",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The airline provides hotel ___ for passengers whose overnight flights are canceled.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "qualification"
+        },
+        {
+          "optionId": "o1",
+          "text": "commission"
+        },
+        {
+          "optionId": "o4",
+          "text": "accommodation"
+        },
+        {
+          "optionId": "o2",
+          "text": "announcement"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "hotel accommodation は宿泊場所を指す。",
+        "incorrect": {
+          "o3": "資格は宿泊場所ではない。",
+          "o1": "歩合給は乗客の宿泊先ではない。",
+          "o2": "告知は宿泊設備を指さない。"
+        },
+        "translation": "航空会社は夜間便が欠航した乗客に宿泊施設を提供する。",
+        "completedSentence": "The airline provides hotel accommodation for passengers whose overnight flights are canceled."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0007",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The factory stopped production because of a ___ of essential parts.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "venue"
+        },
+        {
+          "optionId": "o1",
+          "text": "brochure"
+        },
+        {
+          "optionId": "o2",
+          "text": "profit"
+        },
+        {
+          "optionId": "o4",
+          "text": "shortage"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "部品が足りないことを shortage で表す。",
+        "incorrect": {
+          "o3": "会場は部品の量を表さない。",
+          "o1": "パンフレットは停止理由にならない。",
+          "o2": "利益は部品不足を表さない。"
+        },
+        "translation": "工場は重要部品の不足のため生産を停止した。",
+        "completedSentence": "The factory stopped production because of a shortage of essential parts."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0008",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "基礎",
+      "prompt": "Contact the ___ if the goods are not delivered by the agreed date.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "pedestrian"
+        },
+        {
+          "optionId": "o1",
+          "text": "supplier"
+        },
+        {
+          "optionId": "o4",
+          "text": "audience"
+        },
+        {
+          "optionId": "o2",
+          "text": "trainee"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "商品を供給する業者 supplier が納入の連絡先となる。",
+        "incorrect": {
+          "o3": "歩行者は納入業者ではない。",
+          "o4": "聴衆は納品の連絡先ではない。",
+          "o2": "研修生は供給業者を意味しない。"
+        },
+        "translation": "合意した日までに商品が届かなければ仕入先に連絡してください。",
+        "completedSentence": "Contact the supplier if the goods are not delivered by the agreed date."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0009",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The legal team asked us to read the ___ carefully before signing it.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "temperature"
+        },
+        {
+          "optionId": "o4",
+          "text": "contract"
+        },
+        {
+          "optionId": "o2",
+          "text": "traffic"
+        },
+        {
+          "optionId": "o3",
+          "text": "discount"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "sign と legal team に合う署名対象は contract。",
+        "incorrect": {
+          "o1": "温度は署名できない。",
+          "o2": "交通状況は署名できない。",
+          "o3": "値引きは署名する文書ではない。"
+        },
+        "translation": "法務チームは署名前に契約書をよく読むよう求めた。",
+        "completedSentence": "The legal team asked us to read the contract carefully before signing it."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0010",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "基礎",
+      "prompt": "The train ticket is valid for a single trip to your ___.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "benefit"
+        },
+        {
+          "optionId": "o4",
+          "text": "ingredient"
+        },
+        {
+          "optionId": "o2",
+          "text": "policy"
+        },
+        {
+          "optionId": "o3",
+          "text": "destination"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "移動の到着先は destination。",
+        "incorrect": {
+          "o1": "利点は移動先ではない。",
+          "o4": "材料は移動先ではない。",
+          "o2": "方針は乗車の到着先ではない。"
+        },
+        "translation": "切符は目的地までの片道1回の乗車に有効だ。",
+        "completedSentence": "The train ticket is valid for a single trip to your destination."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0011",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "All visitors are required to wear an identification ___ while inside the building.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "loan"
+        },
+        {
+          "optionId": "o1",
+          "text": "fare"
+        },
+        {
+          "optionId": "o4",
+          "text": "budget"
+        },
+        {
+          "optionId": "o2",
+          "text": "badge"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "wear と identification から身に着ける証明書 badge。",
+        "incorrect": {
+          "o3": "融資は身に着けられない。",
+          "o1": "運賃は身に着ける物ではない。",
+          "o4": "予算は身に着けられない。"
+        },
+        "translation": "建物内では訪問者全員が身分証を着用する必要がある。",
+        "completedSentence": "All visitors are required to wear an identification badge while inside the building."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0012",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The technician replaced the damaged ___ rather than buying a new machine.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "component"
+        },
+        {
+          "optionId": "o2",
+          "text": "policy"
+        },
+        {
+          "optionId": "o4",
+          "text": "revenue"
+        },
+        {
+          "optionId": "o1",
+          "text": "deadline"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "機械の一部分を指す component。",
+        "incorrect": {
+          "o2": "方針は機械部品ではない。",
+          "o4": "売上は交換できる部品ではない。",
+          "o1": "期限は破損した機械内部の部品ではない。"
+        },
+        "translation": "技術者は新しい機械を買わず破損した部品を交換した。",
+        "completedSentence": "The technician replaced the damaged component rather than buying a new machine."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0013",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The manager reviewed the ___ to see how much money remained for the project.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "survey"
+        },
+        {
+          "optionId": "o2",
+          "text": "platform"
+        },
+        {
+          "optionId": "o3",
+          "text": "license"
+        },
+        {
+          "optionId": "o4",
+          "text": "budget"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "計画に使える金額は budget。",
+        "incorrect": {
+          "o1": "調査は残りの使える資金を直接示すものではない。",
+          "o2": "乗降ホーム・基盤は資金計画ではない。",
+          "o3": "許認可は予算残額を示さない。"
+        },
+        "translation": "管理者はプロジェクトに残る資金を確認するため予算を見直した。",
+        "completedSentence": "The manager reviewed the budget to see how much money remained for the project."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0014",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "基礎",
+      "prompt": "Employees receive a ten-percent ___ on products sold in the company store.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "defect"
+        },
+        {
+          "optionId": "o2",
+          "text": "departure"
+        },
+        {
+          "optionId": "o4",
+          "text": "discount"
+        },
+        {
+          "optionId": "o1",
+          "text": "directory"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "割合で値引きを示す discount。",
+        "incorrect": {
+          "o3": "欠陥は値引率を意味しない。",
+          "o2": "出発は価格の割引ではない。",
+          "o1": "名簿は価格を下げない。"
+        },
+        "translation": "従業員は社内店舗の商品を10％引きで購入できる。",
+        "completedSentence": "Employees receive a ten-percent discount on products sold in the company store."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0015",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The marketing team conducted a ___ to collect opinions from existing customers.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "loan"
+        },
+        {
+          "optionId": "o1",
+          "text": "survey"
+        },
+        {
+          "optionId": "o4",
+          "text": "receipt"
+        },
+        {
+          "optionId": "o3",
+          "text": "contract"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "conduct a survey は調査を実施する。",
+        "incorrect": {
+          "o2": "融資は意見収集ではない。",
+          "o4": "領収書は意見収集の活動ではない。",
+          "o3": "契約は調査ではない。"
+        },
+        "translation": "マーケティングチームは既存顧客の意見を集めるため調査を実施した。",
+        "completedSentence": "The marketing team conducted a survey to collect opinions from existing customers."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0016",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "Our shipping department specializes in transporting fragile ___ such as glassware.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "policies"
+        },
+        {
+          "optionId": "o3",
+          "text": "fees"
+        },
+        {
+          "optionId": "o1",
+          "text": "goods"
+        },
+        {
+          "optionId": "o2",
+          "text": "applicants"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "glassware は輸送する商品 goods の例。",
+        "incorrect": {
+          "o4": "方針は輸送する壊れやすい物ではない。",
+          "o3": "料金は輸送する物品ではない。",
+          "o2": "応募者はガラス製品ではない。"
+        },
+        "translation": "当社の配送部門はガラス製品など壊れやすい商品の輸送を専門としている。",
+        "completedSentence": "Our shipping department specializes in transporting fragile goods such as glassware."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0017",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "Since demand increased rapidly, the factory hired more staff to raise its production ___.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "absence"
+        },
+        {
+          "optionId": "o4",
+          "text": "receipt"
+        },
+        {
+          "optionId": "o3",
+          "text": "capacity"
+        },
+        {
+          "optionId": "o2",
+          "text": "itinerary"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "production capacity は生産可能な量。",
+        "incorrect": {
+          "o1": "不在は増産能力を示さない。",
+          "o4": "領収書は生産量を表さない。",
+          "o2": "旅程は生産能力ではない。"
+        },
+        "translation": "需要が急増したため、工場は生産能力を高めるため人員を増やした。",
+        "completedSentence": "Since demand increased rapidly, the factory hired more staff to raise its production capacity."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0018",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "基礎",
+      "prompt": "Customers should send any questions about their orders to our support ___.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "fare"
+        },
+        {
+          "optionId": "o1",
+          "text": "loan"
+        },
+        {
+          "optionId": "o4",
+          "text": "desk"
+        },
+        {
+          "optionId": "o2",
+          "text": "aisle"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "support desk は問い合わせを受ける窓口。",
+        "incorrect": {
+          "o3": "運賃は問い合わせ先ではない。",
+          "o1": "融資は問い合わせ先ではない。",
+          "o2": "通路は問い合わせ窓口ではない。"
+        },
+        "translation": "注文に関する質問は当社のサポート窓口までお送りください。",
+        "completedSentence": "Customers should send any questions about their orders to our support desk."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0019",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The guide explains the safety ___ that visitors must follow during the tour.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "departures"
+        },
+        {
+          "optionId": "o2",
+          "text": "reimbursements"
+        },
+        {
+          "optionId": "o4",
+          "text": "procedures"
+        },
+        {
+          "optionId": "o1",
+          "text": "earnings"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "follow procedures は手順に従う。",
+        "incorrect": {
+          "o3": "出発は手順を示さない。",
+          "o2": "払い戻しは安全上の手順を示さない。",
+          "o1": "収益は守る安全手順ではない。"
+        },
+        "translation": "ガイドは見学中に訪問者が守る安全手順を説明する。",
+        "completedSentence": "The guide explains the safety procedures that visitors must follow during the tour."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0020",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The company received positive ___ on its new online booking service.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "feedback"
+        },
+        {
+          "optionId": "o1",
+          "text": "inventory"
+        },
+        {
+          "optionId": "o3",
+          "text": "inventory levels"
+        },
+        {
+          "optionId": "o4",
+          "text": "freight charges"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "サービスへの利用者の反応を feedback と呼ぶ。",
+        "incorrect": {
+          "o1": "在庫は意見ではない。",
+          "o3": "在庫量は予約サービスへの意見ではない。",
+          "o4": "運送料は新しい予約サービスへの顧客の好意的な反応ではない。"
+        },
+        "translation": "会社は新しいオンライン予約サービスについて好意的な意見を受け取った。",
+        "completedSentence": "The company received positive feedback on its new online booking service."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0021",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The supervisor asked staff to ___ the meeting because several participants were ill.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "measure"
+        },
+        {
+          "optionId": "o2",
+          "text": "manufacture"
+        },
+        {
+          "optionId": "o1",
+          "text": "reimburse"
+        },
+        {
+          "optionId": "o3",
+          "text": "postpone"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "病欠が理由で開催日を後にずらす postpone。",
+        "incorrect": {
+          "o4": "測定する意味で開催日の変更ではない。",
+          "o2": "製造する意味で会議には適さない。",
+          "o1": "立替費用を払い戻す意味で meeting を目的語にできない。"
+        },
+        "translation": "数名の参加者が体調不良のため、上司は会議を延期するようスタッフに頼んだ。",
+        "completedSentence": "The supervisor asked staff to postpone the meeting because several participants were ill."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0022",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "基礎",
+      "prompt": "Please ___ the attached form and return it by email.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "complete"
+        },
+        {
+          "optionId": "o4",
+          "text": "borrow"
+        },
+        {
+          "optionId": "o3",
+          "text": "deliver"
+        },
+        {
+          "optionId": "o1",
+          "text": "repair"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "complete a form は用紙を記入して完成させる。",
+        "incorrect": {
+          "o4": "借りる意味で記入指示ではない。",
+          "o3": "deliver は届けることで、用紙の記入を意味しない。",
+          "o1": "修理する意味で記入と合わない。"
+        },
+        "translation": "添付用紙に記入しメールで返送してください。",
+        "completedSentence": "Please complete the attached form and return it by email."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0023",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "Our goal is to ___ unnecessary packaging by using smaller boxes.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "attend"
+        },
+        {
+          "optionId": "o1",
+          "text": "reserve"
+        },
+        {
+          "optionId": "o4",
+          "text": "reduce"
+        },
+        {
+          "optionId": "o3",
+          "text": "recruit"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "小型化で梱包量を減らす reduce。",
+        "incorrect": {
+          "o2": "出席する意味で梱包と合わない。",
+          "o1": "予約する意味で梱包量の減少ではない。",
+          "o3": "人材の募集・採用であり梱包を減らさない。"
+        },
+        "translation": "小さい箱を使用し不要な梱包を減らすことが目標だ。",
+        "completedSentence": "Our goal is to reduce unnecessary packaging by using smaller boxes."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0024",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The company will ___ employees for approved business travel expenses.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "reject"
+        },
+        {
+          "optionId": "o4",
+          "text": "reimburse"
+        },
+        {
+          "optionId": "o1",
+          "text": "publish"
+        },
+        {
+          "optionId": "o2",
+          "text": "inspect"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "reimburse 人 for 費用は立替分を返す。",
+        "incorrect": {
+          "o3": "拒否する意味で払い戻しの語法ではない。",
+          "o1": "出版する意味で従業員に支払うことではない。",
+          "o2": "検査する意味で費用の返金ではない。"
+        },
+        "translation": "会社は承認された出張費を従業員に払い戻す。",
+        "completedSentence": "The company will reimburse employees for approved business travel expenses."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0025",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "We need to ___ the cause of repeated equipment failures before replacing any parts.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "resign"
+        },
+        {
+          "optionId": "o4",
+          "text": "advertise"
+        },
+        {
+          "optionId": "o2",
+          "text": "identify"
+        },
+        {
+          "optionId": "o1",
+          "text": "ship"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "identify the cause は原因を特定するという組み合わせ。",
+        "incorrect": {
+          "o3": "辞職する意味で原因を特定しない。",
+          "o4": "宣伝する意味で原因解明とは異なる。",
+          "o1": "発送する意味で原因を目的語にできない。"
+        },
+        "translation": "部品を交換する前に繰り返す機器故障の原因を特定する必要がある。",
+        "completedSentence": "We need to identify the cause of repeated equipment failures before replacing any parts."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0026",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "基礎",
+      "prompt": "Please ___ your appointment by calling the office before noon.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "retire"
+        },
+        {
+          "optionId": "o1",
+          "text": "assemble"
+        },
+        {
+          "optionId": "o3",
+          "text": "confirm"
+        },
+        {
+          "optionId": "o2",
+          "text": "store"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "confirm an appointment は予約の確認。",
+        "incorrect": {
+          "o4": "退職する意味で予約に使えない。",
+          "o1": "組み立てる意味で予約を目的語にできない。",
+          "o2": "保管する意味で電話による確認ではない。"
+        },
+        "translation": "正午までに事務所へ電話し予約を確認してください。",
+        "completedSentence": "Please confirm your appointment by calling the office before noon."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0027",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "All staff should ___ any errors they find in the financial records to their supervisor.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "assemble"
+        },
+        {
+          "optionId": "o4",
+          "text": "depart"
+        },
+        {
+          "optionId": "o1",
+          "text": "report"
+        },
+        {
+          "optionId": "o2",
+          "text": "enroll"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "report A to B は相手に情報を伝える。",
+        "incorrect": {
+          "o3": "組み立てる意味で報告ではない。",
+          "o4": "出発する自動詞で誤りを目的語にできない。",
+          "o2": "登録する意味で誤りを報告しない。"
+        },
+        "translation": "財務記録で見つけた誤りはすべて上司に報告してください。",
+        "completedSentence": "All staff should report any errors they find in the financial records to their supervisor."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0028",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The sales team will ___ the revised proposal to the customer tomorrow.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "resign"
+        },
+        {
+          "optionId": "o3",
+          "text": "submit"
+        },
+        {
+          "optionId": "o2",
+          "text": "retire"
+        },
+        {
+          "optionId": "o1",
+          "text": "commute"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "submit a proposal to a customer は提案書を提出すること。",
+        "incorrect": {
+          "o4": "辞職する意味で提案書を目的語に取らない。",
+          "o2": "退職する意味で提案書を目的語に取らない。",
+          "o1": "通勤する意味で提案書を目的語に取らない。"
+        },
+        "translation": "営業チームは明日修正提案書を顧客に提出する。",
+        "completedSentence": "The sales team will submit the revised proposal to the customer tomorrow."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0029",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The maintenance team will ___ the machine to determine whether it is safe to use.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "inspect"
+        },
+        {
+          "optionId": "o1",
+          "text": "advertise"
+        },
+        {
+          "optionId": "o3",
+          "text": "enroll"
+        },
+        {
+          "optionId": "o4",
+          "text": "recruit"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "安全性確認のための検査 inspect。",
+        "incorrect": {
+          "o1": "宣伝する意味で安全確認ではない。",
+          "o3": "登録する意味で機器の検査ではない。",
+          "o4": "採用する意味で機器には使わない。"
+        },
+        "translation": "保守チームは機械が安全に使用できるか判断するため点検する。",
+        "completedSentence": "The maintenance team will inspect the machine to determine whether it is safe to use."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0030",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The staff will ___ your damaged suitcase with a new one.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "replace"
+        },
+        {
+          "optionId": "o4",
+          "text": "estimate"
+        },
+        {
+          "optionId": "o3",
+          "text": "announce"
+        },
+        {
+          "optionId": "o1",
+          "text": "promote"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "replace A with B はAをBに取り替える。",
+        "incorrect": {
+          "o4": "見積もる意味で交換を表さない。",
+          "o3": "発表する意味で交換ではない。",
+          "o1": "昇進・促進する意味で交換にはならない。"
+        },
+        "translation": "スタッフは破損したスーツケースを新品に交換する。",
+        "completedSentence": "The staff will replace your damaged suitcase with a new one."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0031",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "基礎",
+      "prompt": "The museum is ___ to the public every day except Monday.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "financial"
+        },
+        {
+          "optionId": "o3",
+          "text": "annual"
+        },
+        {
+          "optionId": "o2",
+          "text": "fragile"
+        },
+        {
+          "optionId": "o4",
+          "text": "open"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "open to the public は一般に開放されている。",
+        "incorrect": {
+          "o1": "財務のという形容詞で公開状態ではない。",
+          "o3": "年1回の意味で毎日の公開と合わない。",
+          "o2": "壊れやすい状態で公開とは違う。"
+        },
+        "translation": "博物館は月曜日以外毎日一般公開されている。",
+        "completedSentence": "The museum is open to the public every day except Monday."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0032",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "Please treat customer records as ___ and do not share them outside the company.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "confidential"
+        },
+        {
+          "optionId": "o2",
+          "text": "optional"
+        },
+        {
+          "optionId": "o1",
+          "text": "durable"
+        },
+        {
+          "optionId": "o3",
+          "text": "seasonal"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "社外共有禁止は confidential を示す。",
+        "incorrect": {
+          "o2": "任意という意味で秘密保持を示さない。",
+          "o1": "耐久性を表し情報の秘密性とは異なる。",
+          "o3": "季節性を表し機密とは異なる。"
+        },
+        "translation": "顧客記録は機密として扱い、社外に共有しないでください。",
+        "completedSentence": "Please treat customer records as confidential and do not share them outside the company."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0033",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The ___ equipment was returned because it did not function properly.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "annual"
+        },
+        {
+          "optionId": "o1",
+          "text": "eligible"
+        },
+        {
+          "optionId": "o2",
+          "text": "defective"
+        },
+        {
+          "optionId": "o3",
+          "text": "affordable"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "did not function properly が欠陥を示す。",
+        "incorrect": {
+          "o4": "年次のという意味で故障とは異なる。",
+          "o1": "資格があるという意味で不良品を示さない。",
+          "o3": "手頃な価格という意味で故障を表さない。"
+        },
+        "translation": "正常に動作しなかったため不良機器が返品された。",
+        "completedSentence": "The defective equipment was returned because it did not function properly."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0034",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "基礎",
+      "prompt": "Room service is ___ until midnight at this hotel.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "available"
+        },
+        {
+          "optionId": "o4",
+          "text": "fragile"
+        },
+        {
+          "optionId": "o1",
+          "text": "accurate"
+        },
+        {
+          "optionId": "o3",
+          "text": "permanent"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "時間帯に利用できることは available。",
+        "incorrect": {
+          "o4": "壊れやすいという意味でサービス提供には合わない。",
+          "o1": "正確なという意味で利用可否を表さない。",
+          "o3": "恒久的なという意味で利用時間を示さない。"
+        },
+        "translation": "このホテルでは深夜0時までルームサービスを利用できる。",
+        "completedSentence": "Room service is available until midnight at this hotel."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0035",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "Only employees with at least two years of experience are ___ for the promotion.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "eligible"
+        },
+        {
+          "optionId": "o4",
+          "text": "oversized"
+        },
+        {
+          "optionId": "o2",
+          "text": "recent"
+        },
+        {
+          "optionId": "o1",
+          "text": "courteous"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "eligible for は条件を満たし資格があること。",
+        "incorrect": {
+          "o4": "規定より大きいという意味で人事要件とは無関係。",
+          "o2": "最近のという意味で資格を表さない。",
+          "o1": "礼儀正しいという意味で資格を示さない。"
+        },
+        "translation": "経験2年以上の従業員のみ昇進の資格がある。",
+        "completedSentence": "Only employees with at least two years of experience are eligible for the promotion."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0036",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The temporary entrance will remain in use until the ___ entrance is repaired.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "main"
+        },
+        {
+          "optionId": "o3",
+          "text": "marginal"
+        },
+        {
+          "optionId": "o4",
+          "text": "annual"
+        },
+        {
+          "optionId": "o2",
+          "text": "affordable"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "temporary entrance と対比する通常の主要入口は main entrance。",
+        "incorrect": {
+          "o3": "わずかな・周辺のという意味で主要入口の対比にならない。",
+          "o4": "年次のという意味は入口の種類と合わない。",
+          "o2": "手頃な価格という意味で通常使う入口を表さない。"
+        },
+        "translation": "仮入口は主要入口が修理されるまで使用される。",
+        "completedSentence": "The temporary entrance will remain in use until the main entrance is repaired."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0037",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The company offers employees ___ working hours, allowing them to choose when to start.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "flexible"
+        },
+        {
+          "optionId": "o1",
+          "text": "confidential"
+        },
+        {
+          "optionId": "o3",
+          "text": "fragile"
+        },
+        {
+          "optionId": "o4",
+          "text": "marginal"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "choose when to start が時間調整可能な flexible を示す。",
+        "incorrect": {
+          "o1": "機密のという意味で勤務時間の柔軟性を表さない。",
+          "o3": "壊れやすいという意味で勤務時間には合わない。",
+          "o4": "わずかなという意味で選択可能性を示さない。"
+        },
+        "translation": "会社は従業員が開始時刻を選べる柔軟な勤務時間制度を提供する。",
+        "completedSentence": "The company offers employees flexible working hours, allowing them to choose when to start."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0038",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "Because the sample size was small, the results should be considered ___ rather than final.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "perishable"
+        },
+        {
+          "optionId": "o4",
+          "text": "complimentary"
+        },
+        {
+          "optionId": "o3",
+          "text": "mandatory"
+        },
+        {
+          "optionId": "o2",
+          "text": "preliminary"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "rather than final と対比される preliminary は予備的な結果。",
+        "incorrect": {
+          "o1": "傷みやすいという意味で結果の確定度ではない。",
+          "o4": "無料のという意味で結果の段階と無関係。",
+          "o3": "義務的なという意味で最終か暫定かを示さない。"
+        },
+        "translation": "標本数が少ないため、結果は最終ではなく暫定的と考えるべきだ。",
+        "completedSentence": "Because the sample size was small, the results should be considered preliminary rather than final."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0039",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The new insulation keeps the building warm while reducing energy costs, making it more ___.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "urgent"
+        },
+        {
+          "optionId": "o2",
+          "text": "seasonal"
+        },
+        {
+          "optionId": "o3",
+          "text": "efficient"
+        },
+        {
+          "optionId": "o1",
+          "text": "international"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "少ない資源で効果を得る efficient。",
+        "incorrect": {
+          "o4": "緊急性は省エネルギーと無関係。",
+          "o2": "季節的なという意味で効率を示さない。",
+          "o1": "国際的という意味で省エネ性能を示さない。"
+        },
+        "translation": "新しい断熱材により建物は暖かく、電力費を抑えられ、より効率的になる。",
+        "completedSentence": "The new insulation keeps the building warm while reducing energy costs, making it more efficient."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0040",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The manager requested a ___ report containing all relevant figures and supporting documents.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "temporary"
+        },
+        {
+          "optionId": "o1",
+          "text": "fragile"
+        },
+        {
+          "optionId": "o4",
+          "text": "comprehensive"
+        },
+        {
+          "optionId": "o3",
+          "text": "eligible"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "all relevant figures が幅広い網羅性を示す。",
+        "incorrect": {
+          "o2": "一時的なという意味で必要項目の網羅を表さない。",
+          "o1": "壊れやすいという意味で内容の網羅性ではない。",
+          "o3": "資格があるという意味で報告書の内容とは異なる。"
+        },
+        "translation": "管理者は関連数値と裏付け資料をすべて含む包括的な報告書を求めた。",
+        "completedSentence": "The manager requested a comprehensive report containing all relevant figures and supporting documents."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0041",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "基礎",
+      "prompt": "Please respond ___ if you discover a safety hazard.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "remotely"
+        },
+        {
+          "optionId": "o4",
+          "text": "annually"
+        },
+        {
+          "optionId": "o2",
+          "text": "previously"
+        },
+        {
+          "optionId": "o3",
+          "text": "immediately"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "危険発見後の迅速対応を示す immediately。",
+        "incorrect": {
+          "o1": "遠隔でという意味で必要な迅速性を示さない。",
+          "o4": "毎年では危険発見時の対応に合わない。",
+          "o2": "以前にという意味で発見後の対応に合わない。"
+        },
+        "translation": "安全上の危険を発見したら直ちに対応してください。",
+        "completedSentence": "Please respond immediately if you discover a safety hazard."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0042",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "基礎",
+      "prompt": "The two documents must be submitted ___, not in the same file.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "previously"
+        },
+        {
+          "optionId": "o1",
+          "text": "separately"
+        },
+        {
+          "optionId": "o4",
+          "text": "annually"
+        },
+        {
+          "optionId": "o2",
+          "text": "enormously"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "not in the same file が separately の意味を明示。",
+        "incorrect": {
+          "o3": "以前にという意味でファイルを分ける方法ではない。",
+          "o4": "毎年という頻度は別ファイルの指示と無関係。",
+          "o2": "非常に大きくという程度で別々の提出を表さない。"
+        },
+        "translation": "2つの文書は同じファイルではなく別々に提出してください。",
+        "completedSentence": "The two documents must be submitted separately, not in the same file."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0043",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The cost of the renovation was ___ twice the original estimate.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "individually"
+        },
+        {
+          "optionId": "o3",
+          "text": "politely"
+        },
+        {
+          "optionId": "o4",
+          "text": "approximately"
+        },
+        {
+          "optionId": "o1",
+          "text": "securely"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "twice の概算を示す approximately。",
+        "incorrect": {
+          "o2": "個別にという意味で数値の概算ではない。",
+          "o3": "礼儀正しくという様態で数値を修飾できない。",
+          "o1": "安全・確実にという意味で倍率の概算を示さない。"
+        },
+        "translation": "改装費は当初の見積もりのおよそ2倍だった。",
+        "completedSentence": "The cost of the renovation was approximately twice the original estimate."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0044",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The application process has been ___ simplified, reducing the number of required forms from ten to two.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "previously"
+        },
+        {
+          "optionId": "o2",
+          "text": "locally"
+        },
+        {
+          "optionId": "o1",
+          "text": "significantly"
+        },
+        {
+          "optionId": "o3",
+          "text": "weekly"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "大きな削減を示す significantly。",
+        "incorrect": {
+          "o4": "以前にという意味で削減程度を示さない。",
+          "o2": "地元でという意味で変更程度を示さない。",
+          "o3": "毎週という頻度は今回の削減の大きさを示さない。"
+        },
+        "translation": "申請手続きが大幅に簡素化され、必要書類が10種類から2種類に減った。",
+        "completedSentence": "The application process has been significantly simplified, reducing the number of required forms from ten to two."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0045",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "All participants are asked to write their names ___ so that they can be read without difficulty.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "clearly"
+        },
+        {
+          "optionId": "o2",
+          "text": "annually"
+        },
+        {
+          "optionId": "o3",
+          "text": "gradually"
+        },
+        {
+          "optionId": "o4",
+          "text": "therefore"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "without difficulty が読みやすさを示す clearly。",
+        "incorrect": {
+          "o2": "毎年という頻度は文字の読みやすさとは無関係。",
+          "o3": "徐々にという意味で読みやすさとは異なる。",
+          "o4": "したがってという接続副詞で書き方を示さない。"
+        },
+        "translation": "参加者全員は容易に読めるよう名前を明瞭に書いてください。",
+        "completedSentence": "All participants are asked to write their names clearly so that they can be read without difficulty."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0046",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The technician tightened the bolts ___ to prevent the cover from coming loose.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "otherwise"
+        },
+        {
+          "optionId": "o4",
+          "text": "approximately"
+        },
+        {
+          "optionId": "o3",
+          "text": "quarterly"
+        },
+        {
+          "optionId": "o1",
+          "text": "firmly"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "prevent ... coming loose から確実に締める firmly。",
+        "incorrect": {
+          "o2": "さもなければという条件の接続副詞で締め方ではない。",
+          "o4": "およそという概算を示し締める様態には合わない。",
+          "o3": "四半期ごとにという頻度だけでは締め方を表せない。"
+        },
+        "translation": "技術者はカバーが緩まないようボルトをしっかり締めた。",
+        "completedSentence": "The technician tightened the bolts firmly to prevent the cover from coming loose."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0047",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The company's products are sold ___ online, with very few sales in physical stores.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "primarily"
+        },
+        {
+          "optionId": "o4",
+          "text": "secretly"
+        },
+        {
+          "optionId": "o1",
+          "text": "separately"
+        },
+        {
+          "optionId": "o3",
+          "text": "temporarily"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "very few physical sales から大部分を意味する primarily。",
+        "incorrect": {
+          "o4": "秘密にという意味で販売割合を表さない。",
+          "o1": "別々にという意味で販売経路の割合を示さない。",
+          "o3": "一時的にという意味で主な販売経路とは異なる。"
+        },
+        "translation": "当社製品は主にオンラインで販売され、実店舗での売上はごく少ない。",
+        "completedSentence": "The company's products are sold primarily online, with very few sales in physical stores."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0048",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The shuttle service runs ___ in the summer, departing every fifteen minutes.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "annually"
+        },
+        {
+          "optionId": "o1",
+          "text": "remotely"
+        },
+        {
+          "optionId": "o4",
+          "text": "occasionally"
+        },
+        {
+          "optionId": "o3",
+          "text": "frequently"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "every fifteen minutes は高頻度なので frequently。",
+        "incorrect": {
+          "o2": "毎年では夏の運行間隔を示さない。",
+          "o1": "遠隔でという意味で交通の頻度に合わない。",
+          "o4": "時々では15分間隔の頻繁な運行と合わない。"
+        },
+        "translation": "夏季にはシャトル便が頻繁に運行し15分ごとに出発する。",
+        "completedSentence": "The shuttle service runs frequently in the summer, departing every fifteen minutes."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0049",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "The system sends confirmation emails ___ without any action by staff.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "occasionally"
+        },
+        {
+          "optionId": "o4",
+          "text": "automatically"
+        },
+        {
+          "optionId": "o2",
+          "text": "separately"
+        },
+        {
+          "optionId": "o3",
+          "text": "manually"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "without any action by staff が自動処理を示す。",
+        "incorrect": {
+          "o1": "時々という頻度は人の操作有無を示さない。",
+          "o2": "別々にという意味で自動処理を示さない。",
+          "o3": "手作業ではスタッフ操作なしという条件に反する。"
+        },
+        "translation": "システムはスタッフの操作なしで確認メールを自動送信する。",
+        "completedSentence": "The system sends confirmation emails automatically without any action by staff."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0050",
+      "version": "v1",
+      "category": "vocabulary",
+      "difficulty": "標準",
+      "prompt": "Opening hours are ___ displayed on the front door so visitors can easily see them.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "occasionally"
+        },
+        {
+          "optionId": "o1",
+          "text": "prominently"
+        },
+        {
+          "optionId": "o4",
+          "text": "confidentially"
+        },
+        {
+          "optionId": "o2",
+          "text": "approximately"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "easily see から目立つよう表示する prominently。",
+        "incorrect": {
+          "o3": "時々という意味で表示の見やすさを示さない。",
+          "o4": "秘密に表示すると誰でも容易に確認する目的に反する。",
+          "o2": "およそという意味で目立つ場所への表示を説明しない。"
+        },
+        "translation": "営業時間は訪問者が容易に確認できるよう入口に目立つ形で表示されている。",
+        "completedSentence": "Opening hours are prominently displayed on the front door so visitors can easily see them."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0051",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The new catalog contains a ___ description of each product.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "detail"
+        },
+        {
+          "optionId": "o2",
+          "text": "detailed"
+        },
+        {
+          "optionId": "o3",
+          "text": "detailing"
+        },
+        {
+          "optionId": "o1",
+          "text": "details"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "名詞 description を修飾する形容詞 detailed が必要。",
+        "incorrect": {
+          "o4": "detail は名詞・動詞でこの語順では不自然。",
+          "o3": "現在分詞 detailing なら説明する対象が後に必要。",
+          "o1": "複数名詞 details は a と一致しない。"
+        },
+        "translation": "新しいカタログには各製品の詳しい説明が載っている。",
+        "completedSentence": "The new catalog contains a detailed description of each product."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0052",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "基礎",
+      "prompt": "Please handle the glass containers ___.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "carefully"
+        },
+        {
+          "optionId": "o1",
+          "text": "care"
+        },
+        {
+          "optionId": "o4",
+          "text": "careful"
+        },
+        {
+          "optionId": "o2",
+          "text": "carefulness"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "動詞 handle を修飾する副詞 carefully。",
+        "incorrect": {
+          "o1": "care は名詞・動詞で様態を表す副詞にならない。",
+          "o4": "careful は形容詞で動詞を修飾しない。",
+          "o2": "carefulness は名詞で動作を修飾しない。"
+        },
+        "translation": "ガラス容器は慎重に取り扱ってください。",
+        "completedSentence": "Please handle the glass containers carefully."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0053",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The ___ of the online registration system has improved.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "reliable"
+        },
+        {
+          "optionId": "o1",
+          "text": "reliably"
+        },
+        {
+          "optionId": "o2",
+          "text": "reliability"
+        },
+        {
+          "optionId": "o3",
+          "text": "rely"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "the ___ of の中心は名詞 reliability。",
+        "incorrect": {
+          "o4": "reliable は形容詞で名詞の中心にならない。",
+          "o1": "reliably は副詞で主語にならない。",
+          "o3": "rely は動詞で主語を構成できない。"
+        },
+        "translation": "オンライン登録システムの信頼性が向上した。",
+        "completedSentence": "The reliability of the online registration system has improved."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0054",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The new training course is particularly ___ to first-time managers.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "benefited"
+        },
+        {
+          "optionId": "o2",
+          "text": "beneficial"
+        },
+        {
+          "optionId": "o3",
+          "text": "benefit"
+        },
+        {
+          "optionId": "o1",
+          "text": "beneficially"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "is の補語に形容詞 beneficial を置く。",
+        "incorrect": {
+          "o4": "benefited は過去分詞で、講座が人に有益だという能動的意味を表さない。",
+          "o3": "benefit は名詞・動詞でここでの補語に不適切。",
+          "o1": "副詞は講座の性質を説明する補語にならない。"
+        },
+        "translation": "新しい研修講座は初めて管理職になる人に特に有益だ。",
+        "completedSentence": "The new training course is particularly beneficial to first-time managers."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0055",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "A ___ of the two suppliers revealed significant differences in prices.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "comparison"
+        },
+        {
+          "optionId": "o3",
+          "text": "comparative"
+        },
+        {
+          "optionId": "o4",
+          "text": "comparatively"
+        },
+        {
+          "optionId": "o1",
+          "text": "compare"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "a と of に挟まれ主語となる名詞 comparison。",
+        "incorrect": {
+          "o3": "comparative は通常形容詞で比較そのものを表す名詞ではない。",
+          "o4": "comparatively は副詞で主語の中心になれない。",
+          "o1": "compare は動詞なので冠詞に続く主語にならない。"
+        },
+        "translation": "2社の仕入先を比較した結果、価格に大きな違いが明らかになった。",
+        "completedSentence": "A comparison of the two suppliers revealed significant differences in prices."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0056",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "基礎",
+      "prompt": "The shop ___ its doors at six last night.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "closes"
+        },
+        {
+          "optionId": "o1",
+          "text": "has closed"
+        },
+        {
+          "optionId": "o4",
+          "text": "is closing"
+        },
+        {
+          "optionId": "o2",
+          "text": "closed"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "last night が完了した過去の時点を指定するので過去形。",
+        "incorrect": {
+          "o3": "現在の習慣を表し昨夜のことではない。",
+          "o1": "現在完了は特定の終了済み過去時点と通常併用しない。",
+          "o4": "現在進行形は昨夜の動作を表さない。"
+        },
+        "translation": "店は昨夜6時に閉店した。",
+        "completedSentence": "The shop closed its doors at six last night."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0057",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "We ___ three new branches since the beginning of this year and plan to open more.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "have opened"
+        },
+        {
+          "optionId": "o2",
+          "text": "had opened"
+        },
+        {
+          "optionId": "o4",
+          "text": "open"
+        },
+        {
+          "optionId": "o3",
+          "text": "are opening"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "since と現在に至る年内の実績から現在完了。",
+        "incorrect": {
+          "o2": "過去完了を基準づける過去時点がない。",
+          "o4": "現在形では since で始まる現在までの完了件数を表せない。",
+          "o3": "現在進行形はすでに開設した件数を示さない。"
+        },
+        "translation": "当社は今年の初めから新たに3支店を開設しており、さらに開設する予定だ。",
+        "completedSentence": "We have opened three new branches since the beginning of this year and plan to open more."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0058",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The visitor ___ the lobby when the receptionist called her name.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "will enter"
+        },
+        {
+          "optionId": "o1",
+          "text": "was entering"
+        },
+        {
+          "optionId": "o4",
+          "text": "enters"
+        },
+        {
+          "optionId": "o3",
+          "text": "has entered"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "過去の出来事と同時に進行中の動作には過去進行形。",
+        "incorrect": {
+          "o2": "未来形は過去の場面に合わない。",
+          "o4": "現在形は過去の呼びかけと時制が合わない。",
+          "o3": "現在完了は過去の時点での進行を示さない。"
+        },
+        "translation": "受付係が名前を呼んだとき、訪問者はロビーに入りかけていた。",
+        "completedSentence": "The visitor was entering the lobby when the receptionist called her name."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0059",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "By the end of this month, the team ___ the migration to the new platform.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "finished"
+        },
+        {
+          "optionId": "o2",
+          "text": "has been finishing"
+        },
+        {
+          "optionId": "o3",
+          "text": "had finished"
+        },
+        {
+          "optionId": "o1",
+          "text": "will have finished"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "未来の期限までの完了を明示する未来完了。",
+        "incorrect": {
+          "o4": "過去形では未来の期限までの完了を表せない。",
+          "o2": "現在完了進行形は現在までの継続で未来の完了を表さない。",
+          "o3": "過去完了は過去の基準時点を要求する。"
+        },
+        "translation": "今月末までにはチームは新基盤への移行を終えているだろう。",
+        "completedSentence": "By the end of this month, the team will have finished the migration to the new platform."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0060",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "When the conference ___ tomorrow, participants will be guided to the exhibition hall.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "ends"
+        },
+        {
+          "optionId": "o3",
+          "text": "ended"
+        },
+        {
+          "optionId": "o2",
+          "text": "would end"
+        },
+        {
+          "optionId": "o4",
+          "text": "will end"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "時間の副詞節では未来の予定も現在形で表す。",
+        "incorrect": {
+          "o3": "過去形で未来の予定と合わない。",
+          "o2": "仮定・過去から見た未来の形でこの予定と合わない。",
+          "o4": "時間の副詞節内では通常 will を用いない。"
+        },
+        "translation": "明日会議が終わると参加者は展示ホールへ案内される。",
+        "completedSentence": "When the conference ends tomorrow, participants will be guided to the exhibition hall."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0061",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "基礎",
+      "prompt": "The annual report ___ on the company's website last week.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "published"
+        },
+        {
+          "optionId": "o2",
+          "text": "was published"
+        },
+        {
+          "optionId": "o4",
+          "text": "is publishing"
+        },
+        {
+          "optionId": "o3",
+          "text": "has published"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "報告書は公開される対象で、last week なので過去受動態。",
+        "incorrect": {
+          "o1": "能動態で報告書自身が何かを出版する意味になる。",
+          "o4": "現在進行の能動態で意味と時制が異なる。",
+          "o3": "現在完了の能動態で主語と時制に合わない。"
+        },
+        "translation": "年次報告書は先週会社のウェブサイトで公開された。",
+        "completedSentence": "The annual report was published on the company's website last week."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0062",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "Entry to the laboratory must ___ by the department head.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "being authorized"
+        },
+        {
+          "optionId": "o1",
+          "text": "be authorized"
+        },
+        {
+          "optionId": "o2",
+          "text": "authorize"
+        },
+        {
+          "optionId": "o3",
+          "text": "authorized"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "must be + 過去分詞で助動詞つき受動態。",
+        "incorrect": {
+          "o4": "must の後に現在分詞を直接置かない。",
+          "o2": "能動態になり entry が許可する意味になる。",
+          "o3": "must の後に原形 be が必要。"
+        },
+        "translation": "研究室への立入りは部門長の許可を得なければならない。",
+        "completedSentence": "Entry to the laboratory must be authorized by the department head."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0063",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The maintenance plan has already ___ by the safety committee.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "been approved"
+        },
+        {
+          "optionId": "o4",
+          "text": "approved"
+        },
+        {
+          "optionId": "o3",
+          "text": "be approved"
+        },
+        {
+          "optionId": "o2",
+          "text": "being approved"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "has been + 過去分詞の現在完了受動態。",
+        "incorrect": {
+          "o4": "能動態で計画が何かを承認する意味になる。",
+          "o3": "完了形には過去分詞 been が必要。",
+          "o2": "has の後に being を直接置かない。"
+        },
+        "translation": "保守計画は既に安全委員会から承認されている。",
+        "completedSentence": "The maintenance plan has already been approved by the safety committee."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0064",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The product labels ___ at the factory right now.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "were printing"
+        },
+        {
+          "optionId": "o3",
+          "text": "have printed"
+        },
+        {
+          "optionId": "o1",
+          "text": "are printing"
+        },
+        {
+          "optionId": "o4",
+          "text": "are being printed"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "現在進行中の受動態 are being printed。",
+        "incorrect": {
+          "o2": "過去進行形で right now と合わない。",
+          "o3": "現在完了の能動態でラベルが動作主になる。",
+          "o1": "能動態でラベルが何かを印刷する意味になる。"
+        },
+        "translation": "商品ラベルはまさに今工場で印刷されている。",
+        "completedSentence": "The product labels are being printed at the factory right now."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0065",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "基礎",
+      "prompt": "The head office ___ the expenses of each branch every quarter.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "is reviewed"
+        },
+        {
+          "optionId": "o3",
+          "text": "reviews"
+        },
+        {
+          "optionId": "o2",
+          "text": "are reviewing"
+        },
+        {
+          "optionId": "o1",
+          "text": "being reviewed"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "head office は単数の動作主で、習慣を示す現在形。",
+        "incorrect": {
+          "o4": "受動態で head office が審査される意味になり目的語と合わない。",
+          "o2": "are が単数の主語に一致しない。",
+          "o1": "定形動詞がなく文が完結しない。"
+        },
+        "translation": "本社は四半期ごとに各支店の費用を確認する。",
+        "completedSentence": "The head office reviews the expenses of each branch every quarter."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0066",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "基礎",
+      "prompt": "Each new supplier ___ a copy of the purchasing policy.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "receives"
+        },
+        {
+          "optionId": "o2",
+          "text": "have received"
+        },
+        {
+          "optionId": "o4",
+          "text": "are receiving"
+        },
+        {
+          "optionId": "o1",
+          "text": "receive"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "each + 単数名詞は単数扱い。",
+        "incorrect": {
+          "o2": "have は単数主語に一致しない。",
+          "o4": "are は単数主語に一致しない。",
+          "o1": "単数主語なので三単現の s が必要。"
+        },
+        "translation": "新規仕入先はそれぞれ購買方針の写しを受け取る。",
+        "completedSentence": "Each new supplier receives a copy of the purchasing policy."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0067",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The results of the customer survey ___ available on the internal website.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "is"
+        },
+        {
+          "optionId": "o1",
+          "text": "was"
+        },
+        {
+          "optionId": "o4",
+          "text": "are"
+        },
+        {
+          "optionId": "o3",
+          "text": "has been"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "中心語 results は複数なので are。",
+        "incorrect": {
+          "o2": "survey ではなく results が主語なので is は不適切。",
+          "o1": "was は過去の単数形で一致しない。",
+          "o3": "has は単数主語用。"
+        },
+        "translation": "顧客調査の結果は社内ウェブサイトで閲覧できる。",
+        "completedSentence": "The results of the customer survey are available on the internal website."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0068",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "A set of replacement batteries ___ included with every device.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "have been"
+        },
+        {
+          "optionId": "o2",
+          "text": "are"
+        },
+        {
+          "optionId": "o1",
+          "text": "is"
+        },
+        {
+          "optionId": "o3",
+          "text": "were"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "主語の中心は set で単数扱い。",
+        "incorrect": {
+          "o4": "have は単数主語には使えない。",
+          "o2": "batteries は of 以下で、中心語 set には一致しない。",
+          "o3": "were も複数主語用。"
+        },
+        "translation": "交換用電池のセットは各機器に1組付属している。",
+        "completedSentence": "A set of replacement batteries is included with every device."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0069",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "Neither the director nor the assistants ___ available at this time.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "was"
+        },
+        {
+          "optionId": "o4",
+          "text": "is"
+        },
+        {
+          "optionId": "o1",
+          "text": "has been"
+        },
+        {
+          "optionId": "o3",
+          "text": "are"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "neither A nor B では近い方の主語 assistants（複数）に一致させる。",
+        "incorrect": {
+          "o2": "was は単数かつ過去形で文脈と合わない。",
+          "o4": "近接する assistants に一致しない。",
+          "o1": "has は単数主語用。"
+        },
+        "translation": "責任者も補佐たちも現在対応できない。",
+        "completedSentence": "Neither the director nor the assistants are available at this time."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0070",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The amount of paper used in the office ___ decreased since the new policy began.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "have"
+        },
+        {
+          "optionId": "o2",
+          "text": "are"
+        },
+        {
+          "optionId": "o1",
+          "text": "were"
+        },
+        {
+          "optionId": "o3",
+          "text": "has"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "the amount は単数で since を伴う現在完了 has decreased。",
+        "incorrect": {
+          "o4": "have は単数主語に一致しない。",
+          "o2": "are decreased は現在完了ではない。",
+          "o1": "were は単数に一致しない。"
+        },
+        "translation": "新方針開始以来、事務所で使用する紙の量が減少した。",
+        "completedSentence": "The amount of paper used in the office has decreased since the new policy began."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0071",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "基礎",
+      "prompt": "The manager sent ___ a confirmation message.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "I"
+        },
+        {
+          "optionId": "o2",
+          "text": "my"
+        },
+        {
+          "optionId": "o1",
+          "text": "me"
+        },
+        {
+          "optionId": "o4",
+          "text": "mine"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "send + 人 + 物の人は目的格 me。",
+        "incorrect": {
+          "o3": "I は主格で目的語にならない。",
+          "o2": "my は後ろに所有対象の名詞が必要。",
+          "o4": "mine は独立所有代名詞で私自身を示す目的格ではない。"
+        },
+        "translation": "管理者は私に確認メッセージを送った。",
+        "completedSentence": "The manager sent me a confirmation message."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0072",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "基礎",
+      "prompt": "Please update ___ contact details on the employee portal.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "yourself"
+        },
+        {
+          "optionId": "o4",
+          "text": "you"
+        },
+        {
+          "optionId": "o3",
+          "text": "your"
+        },
+        {
+          "optionId": "o2",
+          "text": "yours"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "名詞 contact details を所有の意味で修飾する your。",
+        "incorrect": {
+          "o1": "yourself は再帰代名詞で所有を示さない。",
+          "o4": "you は主格・目的格で所有限定詞ではない。",
+          "o2": "yours は名詞の前に置けない独立所有代名詞。"
+        },
+        "translation": "従業員用ポータルであなたの連絡先情報を更新してください。",
+        "completedSentence": "Please update your contact details on the employee portal."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0073",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The participants introduced ___ before the workshop began.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "they"
+        },
+        {
+          "optionId": "o3",
+          "text": "themselves"
+        },
+        {
+          "optionId": "o1",
+          "text": "them"
+        },
+        {
+          "optionId": "o2",
+          "text": "their"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "主語と紹介する相手が同じなので再帰代名詞。",
+        "incorrect": {
+          "o4": "they は主格で目的語にならない。",
+          "o1": "them は別の人々を紹介する意味になり自己紹介にはならない。",
+          "o2": "their は所有限定詞で名詞が必要。"
+        },
+        "translation": "参加者は実習会の開始前に自己紹介した。",
+        "completedSentence": "The participants introduced themselves before the workshop began."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0074",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The company ordered two printers, but only one of ___ has arrived.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "them"
+        },
+        {
+          "optionId": "o1",
+          "text": "their"
+        },
+        {
+          "optionId": "o2",
+          "text": "theirs"
+        },
+        {
+          "optionId": "o4",
+          "text": "they"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "前置詞 of の目的語として物を指す them。",
+        "incorrect": {
+          "o1": "their は所有限定詞で後ろの名詞が必要。",
+          "o2": "theirs は所有物を表す代名詞でここで2台のプリンター自体を指すには不適切。",
+          "o4": "they は主格で前置詞の目的語にならない。"
+        },
+        "translation": "会社はプリンターを2台注文したが、そのうち1台しか届いていない。",
+        "completedSentence": "The company ordered two printers, but only one of them has arrived."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0075",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "基礎",
+      "prompt": "There are ___ seats left, so we can still accept three reservations.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "every"
+        },
+        {
+          "optionId": "o2",
+          "text": "enough"
+        },
+        {
+          "optionId": "o1",
+          "text": "much"
+        },
+        {
+          "optionId": "o3",
+          "text": "each"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "複数名詞 seats に十分な量を表す enough。",
+        "incorrect": {
+          "o4": "every は可算名詞単数に続く。",
+          "o1": "much は不可算名詞向け。",
+          "o3": "each は可算名詞単数に続く。"
+        },
+        "translation": "席が十分残っているのであと3件予約を受け付けられる。",
+        "completedSentence": "There are enough seats left, so we can still accept three reservations."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0076",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "基礎",
+      "prompt": "The shipment is expected to arrive ___ noon.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "at"
+        },
+        {
+          "optionId": "o1",
+          "text": "on"
+        },
+        {
+          "optionId": "o4",
+          "text": "since"
+        },
+        {
+          "optionId": "o2",
+          "text": "in"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "noon は時刻を表すので at。",
+        "incorrect": {
+          "o1": "on は曜日や日付を表す。",
+          "o4": "since は過去からの起点を表し単一の到着予定時刻に合わない。",
+          "o2": "in noon とは通常言わない。"
+        },
+        "translation": "荷物は正午に到着する予定だ。",
+        "completedSentence": "The shipment is expected to arrive at noon."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0077",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "基礎",
+      "prompt": "The building will be closed ___ August for major renovations.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "since"
+        },
+        {
+          "optionId": "o1",
+          "text": "at"
+        },
+        {
+          "optionId": "o2",
+          "text": "on"
+        },
+        {
+          "optionId": "o3",
+          "text": "in"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "月を表す前置詞は in。",
+        "incorrect": {
+          "o4": "since は過去の起点を表し未来の閉鎖月ではない。",
+          "o1": "at は時刻などに使う。",
+          "o2": "on は曜日・日付に使う。"
+        },
+        "translation": "大規模改装のため建物は8月に閉鎖される。",
+        "completedSentence": "The building will be closed in August for major renovations."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0078",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "___ the instructions were clear, some participants needed additional assistance.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "During"
+        },
+        {
+          "optionId": "o2",
+          "text": "Although"
+        },
+        {
+          "optionId": "o3",
+          "text": "Despite"
+        },
+        {
+          "optionId": "o1",
+          "text": "Because of"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "主語動詞を含む節を導き対比を表す Although。",
+        "incorrect": {
+          "o4": "During は時間の名詞句を導く。",
+          "o3": "Despite は名詞句を導く。",
+          "o1": "Because of は名詞句を導き、理由関係も文脈と異なる。"
+        },
+        "translation": "説明は明確だったが、一部の参加者には追加の支援が必要だった。",
+        "completedSentence": "Although the instructions were clear, some participants needed additional assistance."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0079",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The delivery was delayed ___ a mechanical issue with the truck.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "although"
+        },
+        {
+          "optionId": "o3",
+          "text": "because"
+        },
+        {
+          "optionId": "o1",
+          "text": "while"
+        },
+        {
+          "optionId": "o4",
+          "text": "due to"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "名詞句の前で理由を示す due to。",
+        "incorrect": {
+          "o2": "although は譲歩の節を導く。",
+          "o3": "because は主語と動詞を持つ節を導く。",
+          "o1": "while は時間・対比の節を導く。"
+        },
+        "translation": "トラックの機械的な問題が原因で配送が遅れた。",
+        "completedSentence": "The delivery was delayed due to a mechanical issue with the truck."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0080",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "Please remain seated ___ the aircraft has come to a complete stop.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "because of"
+        },
+        {
+          "optionId": "o3",
+          "text": "until"
+        },
+        {
+          "optionId": "o4",
+          "text": "during"
+        },
+        {
+          "optionId": "o2",
+          "text": "despite"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "until は継続する状態の終点を表す節を導く。",
+        "incorrect": {
+          "o1": "because of は理由の名詞句を導く。",
+          "o4": "during は期間を表す名詞句を導く。",
+          "o2": "despite は譲歩の前置詞。"
+        },
+        "translation": "航空機が完全に停止するまでは着席したままでいてください。",
+        "completedSentence": "Please remain seated until the aircraft has come to a complete stop."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0081",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "基礎",
+      "prompt": "The office is much ___ to the station than the previous location.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "as close"
+        },
+        {
+          "optionId": "o2",
+          "text": "closer"
+        },
+        {
+          "optionId": "o4",
+          "text": "close"
+        },
+        {
+          "optionId": "o1",
+          "text": "closest"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "much と than を伴う比較級 closer。",
+        "incorrect": {
+          "o3": "as close は as による同等比較を作る。",
+          "o4": "原級で than に対応できない。",
+          "o1": "最上級で二者比較には適さない。"
+        },
+        "translation": "事務所は以前の場所よりずっと駅に近い。",
+        "completedSentence": "The office is much closer to the station than the previous location."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0082",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "基礎",
+      "prompt": "The replacement battery lasts as long ___ the original one.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "like"
+        },
+        {
+          "optionId": "o3",
+          "text": "than"
+        },
+        {
+          "optionId": "o1",
+          "text": "as"
+        },
+        {
+          "optionId": "o2",
+          "text": "of"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "as long as は同程度の持続時間を表す。",
+        "incorrect": {
+          "o4": "like は同等比較構文の後半の as にならない。",
+          "o3": "than は比較級に続く。",
+          "o2": "of はこの比較構文を完成させない。"
+        },
+        "translation": "交換用電池は元の電池と同じくらい長持ちする。",
+        "completedSentence": "The replacement battery lasts as long as the original one."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0083",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "Of the four proposals, this one is the ___ costly.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "less"
+        },
+        {
+          "optionId": "o4",
+          "text": "least"
+        },
+        {
+          "optionId": "o3",
+          "text": "as"
+        },
+        {
+          "optionId": "o2",
+          "text": "little"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "最上級 the least costly で費用が最小であることを示す。",
+        "incorrect": {
+          "o1": "less は比較級で4件の中の最小を示さない。",
+          "o3": "as は対応する比較対象が必要。",
+          "o2": "little costly は通常の程度修飾ではない。"
+        },
+        "translation": "4件の提案のうちこれが最も費用が少ない。",
+        "completedSentence": "Of the four proposals, this one is the least costly."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0084",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The new model is considerably ___ to maintain than the older version.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "simplest"
+        },
+        {
+          "optionId": "o3",
+          "text": "simpler"
+        },
+        {
+          "optionId": "o1",
+          "text": "simply"
+        },
+        {
+          "optionId": "o2",
+          "text": "simplicity"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "than を伴う形容詞比較級 simpler。",
+        "incorrect": {
+          "o4": "simplest は最上級で than に続かない。",
+          "o1": "simply は副詞で is の補語と比較級にならない。",
+          "o2": "simplicity は名詞で比較級ではない。"
+        },
+        "translation": "新モデルは旧モデルよりも保守がかなり簡単だ。",
+        "completedSentence": "The new model is considerably simpler to maintain than the older version."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0085",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The more frequently the team tests its software, the ___ defects are likely to remain.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "few"
+        },
+        {
+          "optionId": "o3",
+          "text": "fewer"
+        },
+        {
+          "optionId": "o1",
+          "text": "least"
+        },
+        {
+          "optionId": "o4",
+          "text": "much"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "the 比較級, the 比較級構文で可算複数 defects には fewer。",
+        "incorrect": {
+          "o2": "few は原級。",
+          "o1": "least は最上級で構文に合わない。",
+          "o4": "much は不可算名詞向けで比較級ではない。"
+        },
+        "translation": "チームが頻繁にソフトウェアを試験すればするほど残存不具合は少なくなる可能性が高い。",
+        "completedSentence": "The more frequently the team tests its software, the fewer defects are likely to remain."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0086",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "基礎",
+      "prompt": "The visitors agreed ___ their badges at reception.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "to return"
+        },
+        {
+          "optionId": "o1",
+          "text": "return"
+        },
+        {
+          "optionId": "o2",
+          "text": "returned"
+        },
+        {
+          "optionId": "o3",
+          "text": "returning"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "agree は to 不定詞を目的語に取る。",
+        "incorrect": {
+          "o1": "原形には to が必要。",
+          "o2": "過去形・過去分詞は目的語にならない。",
+          "o3": "agree に動名詞を直接続けない。"
+        },
+        "translation": "来訪者は受付で入館証を返すことに同意した。",
+        "completedSentence": "The visitors agreed to return their badges at reception."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0087",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "We recommend ___ the software before the next training session.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "to updating"
+        },
+        {
+          "optionId": "o3",
+          "text": "updating"
+        },
+        {
+          "optionId": "o1",
+          "text": "updated"
+        },
+        {
+          "optionId": "o4",
+          "text": "update"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "recommend は動名詞を目的語に取れる。",
+        "incorrect": {
+          "o2": "to updating はこの動詞の補文として不適切。",
+          "o1": "過去分詞は推奨する行為の目的語にならない。",
+          "o4": "原形を直接目的語に取らない。"
+        },
+        "translation": "次回の研修前にソフトウェアを更新することをお勧めします。",
+        "completedSentence": "We recommend updating the software before the next training session."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0088",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The contractor is responsible for ___ all required permits.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "to obtain"
+        },
+        {
+          "optionId": "o3",
+          "text": "obtaining"
+        },
+        {
+          "optionId": "o4",
+          "text": "obtained"
+        },
+        {
+          "optionId": "o1",
+          "text": "obtain"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "前置詞 for の目的語には動名詞 obtaining。",
+        "incorrect": {
+          "o2": "for に to 不定詞を直接続けない。",
+          "o4": "過去分詞は前置詞の目的語にならない。",
+          "o1": "原形は前置詞の目的語にならない。"
+        },
+        "translation": "請負業者は必要な許可証をすべて取得する責任がある。",
+        "completedSentence": "The contractor is responsible for obtaining all required permits."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0089",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "We expect the supplier ___ the order by Tuesday.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "delivered"
+        },
+        {
+          "optionId": "o3",
+          "text": "delivering"
+        },
+        {
+          "optionId": "o1",
+          "text": "deliver"
+        },
+        {
+          "optionId": "o2",
+          "text": "to deliver"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "expect + 目的語 + to 不定詞で期待する行動を表す。",
+        "incorrect": {
+          "o4": "過去分詞では仕入先が届けるという能動的行為を示せない。",
+          "o3": "現在分詞はこの expect の目的格補語に適さない。",
+          "o1": "expect は目的語の後で原形を直接取らない。"
+        },
+        "translation": "仕入先が火曜日までに注文品を届けることを期待している。",
+        "completedSentence": "We expect the supplier to deliver the order by Tuesday."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0090",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The brochures ___ on the table contain information about our services.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "place"
+        },
+        {
+          "optionId": "o3",
+          "text": "placing"
+        },
+        {
+          "optionId": "o4",
+          "text": "will place"
+        },
+        {
+          "optionId": "o2",
+          "text": "placed"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "過去分詞 placed が brochures を受動的に後置修飾する。",
+        "incorrect": {
+          "o1": "原形 place は修飾に使えず述語 contain と重複する。",
+          "o3": "placing はパンフレット自身が何かを置く意味になる。",
+          "o4": "will place は定形動詞で contain と重複する。"
+        },
+        "translation": "机に置かれたパンフレットには当社サービスの情報が載っている。",
+        "completedSentence": "The brochures placed on the table contain information about our services."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0091",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "基礎",
+      "prompt": "The technician ___ repaired the elevator received a thank-you note.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "where"
+        },
+        {
+          "optionId": "o1",
+          "text": "whose"
+        },
+        {
+          "optionId": "o3",
+          "text": "which"
+        },
+        {
+          "optionId": "o2",
+          "text": "who"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "人を先行詞とし関係節の主語になる who。",
+        "incorrect": {
+          "o4": "where は場所を表し主語にならない。",
+          "o1": "whose は所有を示し名詞が続く。",
+          "o3": "which は通常物を先行詞とする。"
+        },
+        "translation": "エレベーターを修理した技術者は感謝状を受け取った。",
+        "completedSentence": "The technician who repaired the elevator received a thank-you note."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0092",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "基礎",
+      "prompt": "The policy ___ was revised in April applies to all employees.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "who"
+        },
+        {
+          "optionId": "o4",
+          "text": "that"
+        },
+        {
+          "optionId": "o1",
+          "text": "where"
+        },
+        {
+          "optionId": "o2",
+          "text": "whose"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "物の先行詞 policy を修飾し主語になる that。",
+        "incorrect": {
+          "o3": "who は人を先行詞にする。",
+          "o1": "where は場所を示し was revised の主語になれない。",
+          "o2": "whose は所有限定詞で名詞が続く。"
+        },
+        "translation": "4月に改訂された方針は全従業員に適用される。",
+        "completedSentence": "The policy that was revised in April applies to all employees."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0093",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The designer ___ work appears on the cover will attend the event.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "which"
+        },
+        {
+          "optionId": "o1",
+          "text": "whose"
+        },
+        {
+          "optionId": "o4",
+          "text": "who"
+        },
+        {
+          "optionId": "o2",
+          "text": "whom"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "designer と work の所有関係を表す whose。",
+        "incorrect": {
+          "o3": "which は所有限定詞でなく人にも適さない。",
+          "o4": "who は関係節主語で、work は既に主語。",
+          "o2": "whom は目的格で所有を表さない。"
+        },
+        "translation": "作品が表紙に掲載されているデザイナーはイベントに参加する。",
+        "completedSentence": "The designer whose work appears on the cover will attend the event."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0094",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The warehouse ___ the goods are stored is located near the port.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "whose"
+        },
+        {
+          "optionId": "o3",
+          "text": "who"
+        },
+        {
+          "optionId": "o1",
+          "text": "which"
+        },
+        {
+          "optionId": "o4",
+          "text": "where"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "完結した受動節に場所を示す関係副詞 where を使う。",
+        "incorrect": {
+          "o2": "whose は所有を示すがこの節の意味に合わない。",
+          "o3": "who は人を先行詞とする。",
+          "o1": "which を使うなら in which など前置詞が必要。"
+        },
+        "translation": "商品が保管される倉庫は港の近くにある。",
+        "completedSentence": "The warehouse where the goods are stored is located near the port."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0095",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The contract, ___ was signed yesterday, will take effect next month.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "when"
+        },
+        {
+          "optionId": "o1",
+          "text": "who"
+        },
+        {
+          "optionId": "o2",
+          "text": "which"
+        },
+        {
+          "optionId": "o3",
+          "text": "that"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "コンマのある非制限用法で物の主語には which。",
+        "incorrect": {
+          "o4": "when は時を示し was signed の主語にならない。",
+          "o1": "who は人を先行詞とする。",
+          "o3": "that は非制限用法では使わない。"
+        },
+        "translation": "昨日署名されたその契約は来月発効する。",
+        "completedSentence": "The contract, which was signed yesterday, will take effect next month."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0096",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The new reporting tool allows users ___ charts from raw data.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "created"
+        },
+        {
+          "optionId": "o1",
+          "text": "creating"
+        },
+        {
+          "optionId": "o2",
+          "text": "create"
+        },
+        {
+          "optionId": "o3",
+          "text": "to create"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "allow + 人 + to 不定詞。",
+        "incorrect": {
+          "o4": "過去分詞は利用者が作成する意味を表さない。",
+          "o1": "allow は目的語の後に動名詞をこの形で続けない。",
+          "o2": "allow は let と異なり原形の前に to が必要。"
+        },
+        "translation": "新しい報告ツールは利用者が生データからチャートを作成できるようにする。",
+        "completedSentence": "The new reporting tool allows users to create charts from raw data."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0097",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "We found the instructions ___ enough to follow without assistance.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "clearer than"
+        },
+        {
+          "optionId": "o4",
+          "text": "clarity"
+        },
+        {
+          "optionId": "o3",
+          "text": "clearly"
+        },
+        {
+          "optionId": "o2",
+          "text": "clear"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "find + 目的語 + 形容詞補語に clear enough が続く。",
+        "incorrect": {
+          "o1": "比較の than の後に比較対象がない。",
+          "o4": "抽象名詞 clarity は形容詞補語ではない。",
+          "o3": "副詞は instructions の性質を表す補語にならない。"
+        },
+        "translation": "私たちは説明が助けなしで従えるほど明確だと感じた。",
+        "completedSentence": "We found the instructions clear enough to follow without assistance."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0098",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The clerk showed ___ how to use the self-service kiosk.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "our"
+        },
+        {
+          "optionId": "o4",
+          "text": "ours"
+        },
+        {
+          "optionId": "o1",
+          "text": "we"
+        },
+        {
+          "optionId": "o2",
+          "text": "us"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "show + 人 + how to の人は目的格 us。",
+        "incorrect": {
+          "o3": "our は所有限定詞で名詞が必要。",
+          "o4": "ours は独立所有代名詞で人への説明の目的語には不適切。",
+          "o1": "we は主格。"
+        },
+        "translation": "店員は私たちにセルフサービス端末の使い方を実演した。",
+        "completedSentence": "The clerk showed us how to use the self-service kiosk."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0099",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "The staff kept the entrance ___ throughout the inspection.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "lock"
+        },
+        {
+          "optionId": "o2",
+          "text": "locking"
+        },
+        {
+          "optionId": "o3",
+          "text": "lockingly"
+        },
+        {
+          "optionId": "o1",
+          "text": "locked"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "keep + 目的語 + 過去分詞で目的語の状態維持を表す。",
+        "incorrect": {
+          "o4": "原形は keep の状態補語として使わない。",
+          "o2": "locking は入口が能動的に施錠する状態となり不適切。",
+          "o3": "lockingly は一般的な状態を示す補語ではない。"
+        },
+        "translation": "スタッフは点検中ずっと入口を施錠したままにした。",
+        "completedSentence": "The staff kept the entrance locked throughout the inspection."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0100",
+      "version": "v1",
+      "category": "grammar",
+      "difficulty": "標準",
+      "prompt": "It is essential ___ your identity when collecting the package.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "to verifying"
+        },
+        {
+          "optionId": "o1",
+          "text": "verified"
+        },
+        {
+          "optionId": "o4",
+          "text": "to verify"
+        },
+        {
+          "optionId": "o2",
+          "text": "verify"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "It is + 形容詞 + to 不定詞の形式主語構文。",
+        "incorrect": {
+          "o3": "to 不定詞の後は動詞原形。",
+          "o1": "過去形・過去分詞は真主語にならない。",
+          "o2": "原形 verify は to なしで形容詞に続けられない。"
+        },
+        "translation": "荷物受け取り時に本人確認することが不可欠だ。",
+        "completedSentence": "It is essential to verify your identity when collecting the package."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0101",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "All contractors must comply ___ the factory's safety regulations.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "with"
+        },
+        {
+          "optionId": "o1",
+          "text": "for"
+        },
+        {
+          "optionId": "o3",
+          "text": "at"
+        },
+        {
+          "optionId": "o2",
+          "text": "to"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "comply with は規則・要求に従う語法。",
+        "incorrect": {
+          "o1": "for は目的等を表し comply の対象には with が必要。",
+          "o3": "at は場所や時刻を表し規則への準拠を示さない。",
+          "o2": "comply は通常 to で規則を導かない。"
+        },
+        "translation": "すべての請負業者は工場の安全規則を順守しなければならない。",
+        "completedSentence": "All contractors must comply with the factory's safety regulations."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0102",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The purchasing manager is responsible ___ selecting suppliers.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "to"
+        },
+        {
+          "optionId": "o3",
+          "text": "at"
+        },
+        {
+          "optionId": "o2",
+          "text": "for"
+        },
+        {
+          "optionId": "o4",
+          "text": "of"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "be responsible for + 名詞・動名詞で責任範囲を示す。",
+        "incorrect": {
+          "o1": "responsible to は責任を負う相手を示し selecting という業務には不適切。",
+          "o3": "at は責任範囲を示さない。",
+          "o4": "of は responsible の責任範囲を導かない。"
+        },
+        "translation": "購買管理者は仕入先を選定する責任を負う。",
+        "completedSentence": "The purchasing manager is responsible for selecting suppliers."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0103",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "We apologize ___ the delay in sending your invoice.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "at"
+        },
+        {
+          "optionId": "o2",
+          "text": "for"
+        },
+        {
+          "optionId": "o1",
+          "text": "to"
+        },
+        {
+          "optionId": "o4",
+          "text": "with"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "apologize for + 事柄で謝罪の理由を示す。",
+        "incorrect": {
+          "o3": "at は謝罪の理由を導く前置詞ではない。",
+          "o1": "apologize to は謝罪する相手を示す。",
+          "o4": "with は謝罪理由を導かない。"
+        },
+        "translation": "請求書の送付が遅れたことをお詫びします。",
+        "completedSentence": "We apologize for the delay in sending your invoice."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0104",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The staff member assisted the customer ___ completing the registration form.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "with"
+        },
+        {
+          "optionId": "o1",
+          "text": "at"
+        },
+        {
+          "optionId": "o4",
+          "text": "of"
+        },
+        {
+          "optionId": "o3",
+          "text": "to"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "assist 人 with + 名詞・動名詞で援助内容を示す。",
+        "incorrect": {
+          "o1": "at は援助内容を表す前置詞ではない。",
+          "o4": "of は assist の援助内容に使わない。",
+          "o3": "to を使うなら to complete という不定詞にする。"
+        },
+        "translation": "スタッフは顧客が登録用紙を記入するのを手伝った。",
+        "completedSentence": "The staff member assisted the customer with completing the registration form."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0105",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "Please notify the receptionist ___ any changes to your arrival time.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "from"
+        },
+        {
+          "optionId": "o2",
+          "text": "at"
+        },
+        {
+          "optionId": "o3",
+          "text": "of"
+        },
+        {
+          "optionId": "o1",
+          "text": "by"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "notify 人 of 事柄 は通知の内容を示す。",
+        "incorrect": {
+          "o4": "from は起点を示し通知内容ではない。",
+          "o2": "at は知らせる内容を導かない。",
+          "o1": "by は手段を示すが changes は通知内容。"
+        },
+        "translation": "到着時刻に変更があれば受付係に知らせてください。",
+        "completedSentence": "Please notify the receptionist of any changes to your arrival time."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0106",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The company specializes ___ energy-efficient equipment for small factories.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "at"
+        },
+        {
+          "optionId": "o4",
+          "text": "in"
+        },
+        {
+          "optionId": "o3",
+          "text": "on"
+        },
+        {
+          "optionId": "o2",
+          "text": "with"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "specialize in は専門分野を示す。",
+        "incorrect": {
+          "o1": "at は場所などを示し専門分野を導かない。",
+          "o3": "on は focus on などで使うが specialize には in。",
+          "o2": "with は専門分野を示す標準的な語法ではない。"
+        },
+        "translation": "会社は小規模工場向けの省エネ設備を専門としている。",
+        "completedSentence": "The company specializes in energy-efficient equipment for small factories."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0107",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "We would like to congratulate the team ___ completing the project ahead of schedule.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "to"
+        },
+        {
+          "optionId": "o2",
+          "text": "on"
+        },
+        {
+          "optionId": "o3",
+          "text": "with"
+        },
+        {
+          "optionId": "o1",
+          "text": "in"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "congratulate 人 on + 事柄・動名詞が標準。",
+        "incorrect": {
+          "o4": "to は後続の動名詞とこの語法に合わない。",
+          "o3": "with は祝福の理由を示す標準的な語法ではない。",
+          "o1": "in は祝う理由を導く前置詞ではない。"
+        },
+        "translation": "予定より早くプロジェクトを完了したチームを称えたい。",
+        "completedSentence": "We would like to congratulate the team on completing the project ahead of schedule."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0108",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The customer complained ___ the noise from the adjacent room.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "about"
+        },
+        {
+          "optionId": "o1",
+          "text": "to"
+        },
+        {
+          "optionId": "o3",
+          "text": "at"
+        },
+        {
+          "optionId": "o2",
+          "text": "with"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "complain about + 苦情の対象。",
+        "incorrect": {
+          "o1": "complain to は苦情を伝える相手であり、noise は対象。",
+          "o3": "at は苦情の内容には使わない。",
+          "o2": "with は標準的な苦情の対象の前置詞ではない。"
+        },
+        "translation": "顧客は隣室からの騒音について苦情を述べた。",
+        "completedSentence": "The customer complained about the noise from the adjacent room."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0109",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The new policy applies ___ all employees regardless of their position.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "at"
+        },
+        {
+          "optionId": "o4",
+          "text": "with"
+        },
+        {
+          "optionId": "o2",
+          "text": "for"
+        },
+        {
+          "optionId": "o1",
+          "text": "to"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "apply to は規則などの適用対象を示す。",
+        "incorrect": {
+          "o3": "at は適用対象を導く標準的な語法ではない。",
+          "o4": "with は適用対象を導かない。",
+          "o2": "apply for は職や許可に応募・申請する意味。"
+        },
+        "translation": "新方針は役職に関係なく全従業員に適用される。",
+        "completedSentence": "The new policy applies to all employees regardless of their position."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0110",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The candidate applied ___ the open position in the finance department.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "for"
+        },
+        {
+          "optionId": "o3",
+          "text": "on"
+        },
+        {
+          "optionId": "o1",
+          "text": "with"
+        },
+        {
+          "optionId": "o4",
+          "text": "to"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "apply for + 職・許可などは取得を求める。",
+        "incorrect": {
+          "o3": "on はこの目的で使わない。",
+          "o1": "with は応募対象を示さない。",
+          "o4": "apply to は組織などへの応募、規則の適用を表すが position への応募には for。"
+        },
+        "translation": "候補者は財務部門の空き職に応募した。",
+        "completedSentence": "The candidate applied for the open position in the finance department."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0111",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The project depends ___ timely deliveries from several suppliers.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "on"
+        },
+        {
+          "optionId": "o1",
+          "text": "at"
+        },
+        {
+          "optionId": "o2",
+          "text": "for"
+        },
+        {
+          "optionId": "o3",
+          "text": "with"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "depend on は依存関係を示す。",
+        "incorrect": {
+          "o1": "at は場所や時刻を表す。",
+          "o2": "for は目的・期間を表し依存対象を示さない。",
+          "o3": "with は depend の標準的な依存対象の前置詞ではない。"
+        },
+        "translation": "プロジェクトは複数の仕入先からの期日どおりの納入に依存している。",
+        "completedSentence": "The project depends on timely deliveries from several suppliers."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0112",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The technician will deal ___ the issue as soon as possible.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "at"
+        },
+        {
+          "optionId": "o4",
+          "text": "of"
+        },
+        {
+          "optionId": "o3",
+          "text": "from"
+        },
+        {
+          "optionId": "o1",
+          "text": "with"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "deal with は問題への対処を表す熟語。",
+        "incorrect": {
+          "o2": "at は deal の対象に使わない。",
+          "o4": "of は deal の対象に使わない。",
+          "o3": "from は起点を示し問題への対処にならない。"
+        },
+        "translation": "技術者はできるだけ早く問題に対処する。",
+        "completedSentence": "The technician will deal with the issue as soon as possible."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0113",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "All staff are familiar ___ the emergency evacuation procedures.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "with"
+        },
+        {
+          "optionId": "o1",
+          "text": "for"
+        },
+        {
+          "optionId": "o4",
+          "text": "at"
+        },
+        {
+          "optionId": "o2",
+          "text": "about"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "be familiar with は物事をよく知っている状態。",
+        "incorrect": {
+          "o1": "for は familiar の対象に使わない。",
+          "o4": "at は熟知の対象を導かない。",
+          "o2": "about は話題を示すが familiar の語法には with。"
+        },
+        "translation": "全スタッフは緊急避難手順をよく知っている。",
+        "completedSentence": "All staff are familiar with the emergency evacuation procedures."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0114",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The updated policy is intended ___ employees who work remotely.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "for"
+        },
+        {
+          "optionId": "o2",
+          "text": "from"
+        },
+        {
+          "optionId": "o3",
+          "text": "with"
+        },
+        {
+          "optionId": "o4",
+          "text": "at"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "intended for は意図された対象者を示す。",
+        "incorrect": {
+          "o2": "from は起点・出所を示す。",
+          "o3": "with は方針の対象者を導かない。",
+          "o4": "at は aimed at などで使うが intended for が適切。"
+        },
+        "translation": "更新された方針は在宅勤務をする従業員を対象としている。",
+        "completedSentence": "The updated policy is intended for employees who work remotely."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0115",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "Please refer ___ the user manual for detailed installation instructions.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "of"
+        },
+        {
+          "optionId": "o3",
+          "text": "at"
+        },
+        {
+          "optionId": "o1",
+          "text": "to"
+        },
+        {
+          "optionId": "o4",
+          "text": "with"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "refer to + 情報源 は参照する意味。",
+        "incorrect": {
+          "o2": "of は参照先の前置詞ではない。",
+          "o3": "at は refer の対象を導かない。",
+          "o4": "with は参照先を示さない。"
+        },
+        "translation": "詳しい導入手順は利用者マニュアルを参照してください。",
+        "completedSentence": "Please refer to the user manual for detailed installation instructions."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0116",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The marketing team is working ___ a campaign for the new product.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "to"
+        },
+        {
+          "optionId": "o3",
+          "text": "of"
+        },
+        {
+          "optionId": "o4",
+          "text": "at"
+        },
+        {
+          "optionId": "o1",
+          "text": "on"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "work on + プロジェクト・課題は取り組む意味。",
+        "incorrect": {
+          "o2": "to を使うなら work to improve のように目的の不定詞が続く。",
+          "o3": "of は取り組む対象を導かない。",
+          "o4": "work at は職場・地点や技能向上などに用い、この campaign には on が自然。"
+        },
+        "translation": "マーケティングチームは新製品の販促活動に取り組んでいる。",
+        "completedSentence": "The marketing team is working on a campaign for the new product."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0117",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The conference has been postponed ___ further notice.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "through"
+        },
+        {
+          "optionId": "o4",
+          "text": "by"
+        },
+        {
+          "optionId": "o3",
+          "text": "since"
+        },
+        {
+          "optionId": "o1",
+          "text": "until"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "until further notice は次の通知まで状態が継続する定型表現。",
+        "incorrect": {
+          "o2": "through は期間を通じることを表しここでは定型表現にならない。",
+          "o4": "by は期限を示すが further notice との定型表現ではない。",
+          "o3": "since は過去の起点を示す。"
+        },
+        "translation": "会議は追って通知があるまで延期された。",
+        "completedSentence": "The conference has been postponed until further notice."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0118",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "Please submit requests ___ advance so that we can prepare the materials.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "by"
+        },
+        {
+          "optionId": "o2",
+          "text": "in"
+        },
+        {
+          "optionId": "o4",
+          "text": "at"
+        },
+        {
+          "optionId": "o1",
+          "text": "on"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "in advance は事前に。",
+        "incorrect": {
+          "o3": "by advance はこの意味の熟語ではない。",
+          "o4": "at advance はこの意味の熟語ではない。",
+          "o1": "on advance とは言わない。"
+        },
+        "translation": "資材を準備できるよう、依頼は前もって提出してください。",
+        "completedSentence": "Please submit requests in advance so that we can prepare the materials."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0119",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The speaker arrived ___ time to meet the organizers before the session.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "in"
+        },
+        {
+          "optionId": "o2",
+          "text": "of"
+        },
+        {
+          "optionId": "o4",
+          "text": "at"
+        },
+        {
+          "optionId": "o3",
+          "text": "out"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "in time to + 動詞は目的に間に合うこと。",
+        "incorrect": {
+          "o2": "of time は到着の様態を示さない。",
+          "o4": "at time では時点の特定も不十分で定型表現に合わない。",
+          "o3": "out of time なら時間切れを表すが arrived out time という構文にはならない。"
+        },
+        "translation": "講演者はセッション前に主催者と会うのに間に合って到着した。",
+        "completedSentence": "The speaker arrived in time to meet the organizers before the session."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0120",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The package arrived two days ahead ___ schedule.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "at"
+        },
+        {
+          "optionId": "o3",
+          "text": "in"
+        },
+        {
+          "optionId": "o4",
+          "text": "to"
+        },
+        {
+          "optionId": "o2",
+          "text": "of"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "ahead of schedule は予定より早く。",
+        "incorrect": {
+          "o1": "at schedule も予定より早い意味にならない。",
+          "o3": "in schedule は ahead とこの形で組み合わせない。",
+          "o4": "ahead to schedule とは言わない。"
+        },
+        "translation": "荷物は予定より2日早く到着した。",
+        "completedSentence": "The package arrived two days ahead of schedule."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0121",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The company offered a discount in ___ to customer feedback.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "advance"
+        },
+        {
+          "optionId": "o3",
+          "text": "response"
+        },
+        {
+          "optionId": "o4",
+          "text": "charge"
+        },
+        {
+          "optionId": "o1",
+          "text": "case"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "in response to は～に応じて・対応して。",
+        "incorrect": {
+          "o2": "in advance は前もってだが in advance to とは通常言わない。",
+          "o4": "in charge of は担当している意味で to ではない。",
+          "o1": "in case of は～の場合にという意味で to ではない。"
+        },
+        "translation": "会社は顧客の意見に応えて値引きを提供した。",
+        "completedSentence": "The company offered a discount in response to customer feedback."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0122",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "All shipments are checked in ___ with the quality assurance policy.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "charge"
+        },
+        {
+          "optionId": "o2",
+          "text": "addition"
+        },
+        {
+          "optionId": "o3",
+          "text": "case"
+        },
+        {
+          "optionId": "o1",
+          "text": "accordance"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "in accordance with は規則や方針に従って。",
+        "incorrect": {
+          "o4": "in charge of は担当を示し with ではない。",
+          "o2": "in addition to は追加を示し with ではない。",
+          "o3": "in case of は条件を示し with ではない。"
+        },
+        "translation": "すべての出荷品は品質保証方針に従って検査される。",
+        "completedSentence": "All shipments are checked in accordance with the quality assurance policy."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0123",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The office will remain closed ___ to unforeseen maintenance work.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "prior"
+        },
+        {
+          "optionId": "o2",
+          "text": "next"
+        },
+        {
+          "optionId": "o3",
+          "text": "close"
+        },
+        {
+          "optionId": "o4",
+          "text": "due"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "due to は原因を示す。",
+        "incorrect": {
+          "o1": "prior to は～より前で原因ではない。",
+          "o2": "next to は隣を示し保守作業の原因関係を表さない。",
+          "o3": "close to は近さを表す。"
+        },
+        "translation": "予期しない保守作業のため事務所は閉鎖されたままとなる。",
+        "completedSentence": "The office will remain closed due to unforeseen maintenance work."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0124",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "___ behalf of the organizers, I would like to thank all the volunteers.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "In"
+        },
+        {
+          "optionId": "o4",
+          "text": "At"
+        },
+        {
+          "optionId": "o2",
+          "text": "For"
+        },
+        {
+          "optionId": "o1",
+          "text": "On"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "on behalf of は代表してという熟語。",
+        "incorrect": {
+          "o3": "in behalf of は一部の用法で利益のためを意味するが代表の定型は on behalf of。",
+          "o4": "at behalf of という熟語はない。",
+          "o2": "for behalf of とは通常言わない。"
+        },
+        "translation": "主催者を代表して、ボランティア全員に感謝申し上げます。",
+        "completedSentence": "On behalf of the organizers, I would like to thank all the volunteers."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0125",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "___ addition to the regular salary, employees receive a yearly performance bonus.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "On"
+        },
+        {
+          "optionId": "o1",
+          "text": "At"
+        },
+        {
+          "optionId": "o4",
+          "text": "In"
+        },
+        {
+          "optionId": "o2",
+          "text": "By"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "in addition to は追加を示す。",
+        "incorrect": {
+          "o3": "on addition to とは言わない。",
+          "o1": "at addition to は定型表現ではない。",
+          "o2": "by addition to はこの追加を示す前置詞句にならない。"
+        },
+        "translation": "通常給与に加え、従業員は年1回の業績賞与を受け取る。",
+        "completedSentence": "In addition to the regular salary, employees receive a yearly performance bonus."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0126",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The fee is refundable ___ of the reason for cancellation, provided you cancel before Friday.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "instead"
+        },
+        {
+          "optionId": "o1",
+          "text": "because"
+        },
+        {
+          "optionId": "o4",
+          "text": "regardless"
+        },
+        {
+          "optionId": "o3",
+          "text": "apart"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "regardless of は条件に左右されないことを示す。",
+        "incorrect": {
+          "o2": "instead of は代わりにという意味。",
+          "o1": "because of は理由を示し理由不問とは異なる。",
+          "o3": "apart from が標準で apart of ではない。"
+        },
+        "translation": "金曜日前に取り消せば、取消理由にかかわらず料金は払い戻し可能だ。",
+        "completedSentence": "The fee is refundable regardless of the reason for cancellation, provided you cancel before Friday."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0127",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The manager is in ___ of coordinating schedules for the entire department.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "result"
+        },
+        {
+          "optionId": "o3",
+          "text": "charge"
+        },
+        {
+          "optionId": "o4",
+          "text": "response"
+        },
+        {
+          "optionId": "o1",
+          "text": "advance"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "in charge of は担当している意味。",
+        "incorrect": {
+          "o2": "as a result of は結果としてで in result of ではない。",
+          "o4": "in response to は対応を表す。",
+          "o1": "in advance は前もっての意味で of と結びつかない。"
+        },
+        "translation": "管理者は部署全体の日程調整を担当している。",
+        "completedSentence": "The manager is in charge of coordinating schedules for the entire department."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0128",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "Please contact the help desk in ___ of an emergency.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "response"
+        },
+        {
+          "optionId": "o4",
+          "text": "case"
+        },
+        {
+          "optionId": "o2",
+          "text": "charge"
+        },
+        {
+          "optionId": "o3",
+          "text": "advance"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "in case of は～の場合に。",
+        "incorrect": {
+          "o1": "in response to が標準で of にはならない。",
+          "o2": "in charge of は担当者が何かを担当する意味で緊急時を示さない。",
+          "o3": "in advance of は～より前で緊急時に連絡する指示と異なる。"
+        },
+        "translation": "緊急時にはサポート窓口に連絡してください。",
+        "completedSentence": "Please contact the help desk in case of an emergency."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0129",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The technician will follow up ___ your request after speaking with the supplier.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "on"
+        },
+        {
+          "optionId": "o3",
+          "text": "to"
+        },
+        {
+          "optionId": "o1",
+          "text": "from"
+        },
+        {
+          "optionId": "o2",
+          "text": "at"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "follow up on + 事柄は後から確認する意味。",
+        "incorrect": {
+          "o3": "to は follow up on の対象を導く語法ではない。",
+          "o1": "from は起点であり対象を示さない。",
+          "o2": "at は依頼の継続確認を導かない。"
+        },
+        "translation": "技術者は仕入先と話した後に依頼の状況を引き続き確認する。",
+        "completedSentence": "The technician will follow up on your request after speaking with the supplier."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0130",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "We must take ___ account the rise in transportation costs when preparing the budget.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "in"
+        },
+        {
+          "optionId": "o2",
+          "text": "on"
+        },
+        {
+          "optionId": "o3",
+          "text": "into"
+        },
+        {
+          "optionId": "o1",
+          "text": "by"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "take into account は考慮に入れる熟語。",
+        "incorrect": {
+          "o4": "take in account とは標準的には言わない。",
+          "o2": "take on account はこの意味では使わない。",
+          "o1": "take by account は定型表現ではない。"
+        },
+        "translation": "予算作成時には輸送費上昇を考慮に入れる必要がある。",
+        "completedSentence": "We must take into account the rise in transportation costs when preparing the budget."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0131",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The committee reached an ___ after discussing the revised terms.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "achievement"
+        },
+        {
+          "optionId": "o3",
+          "text": "appointment"
+        },
+        {
+          "optionId": "o2",
+          "text": "arrival"
+        },
+        {
+          "optionId": "o4",
+          "text": "agreement"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "reach an agreement は合意に達する定型的な組み合わせ。",
+        "incorrect": {
+          "o1": "achievement は達成という名詞だが条件の話合いの結論には agreement が適切。",
+          "o3": "reach an appointment は約束を取り付ける標準的表現ではない。",
+          "o2": "reach an arrival は到着を意味する自然な表現ではない。"
+        },
+        "translation": "委員会は改訂条件を話し合った後、合意に達した。",
+        "completedSentence": "The committee reached an agreement after discussing the revised terms."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0132",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "Please ___ a reservation before visiting the restaurant on Saturday evening.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "make"
+        },
+        {
+          "optionId": "o3",
+          "text": "perform"
+        },
+        {
+          "optionId": "o2",
+          "text": "take"
+        },
+        {
+          "optionId": "o1",
+          "text": "cancel out"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "make a reservation は予約する自然な組み合わせ。",
+        "incorrect": {
+          "o3": "perform a reservation は通常使わない。",
+          "o2": "take a reservation は店側が予約を受ける場合に使い、来店客が予約する意味とは異なる。",
+          "o1": "cancel out は打ち消す意味で来店前に予約をするという指示に合わない。"
+        },
+        "translation": "土曜日の夜にレストランへ行く前に予約してください。",
+        "completedSentence": "Please make a reservation before visiting the restaurant on Saturday evening."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0133",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The department has decided to ___ a survey of employee satisfaction.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "operate"
+        },
+        {
+          "optionId": "o1",
+          "text": "manufacture"
+        },
+        {
+          "optionId": "o2",
+          "text": "conduct"
+        },
+        {
+          "optionId": "o3",
+          "text": "commit"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "conduct a survey は調査を実施する定型的な組み合わせ。",
+        "incorrect": {
+          "o4": "operate は機械・事業を動かす意味で調査とは合わない。",
+          "o1": "manufacture は製造する意味で調査には使わない。",
+          "o3": "commit は約束する・違反を犯す意味などで調査を実施しない。"
+        },
+        "translation": "部署は従業員満足度調査を実施することに決めた。",
+        "completedSentence": "The department has decided to conduct a survey of employee satisfaction."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0134",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "Please ___ attention to the warning labels on the packaging.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "make"
+        },
+        {
+          "optionId": "o1",
+          "text": "take"
+        },
+        {
+          "optionId": "o2",
+          "text": "pay"
+        },
+        {
+          "optionId": "o3",
+          "text": "perform"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "pay attention to は注意を払う熟語。",
+        "incorrect": {
+          "o4": "make attention とは言わない。",
+          "o1": "take attention とは通常言わない。",
+          "o3": "perform attention という組み合わせはない。"
+        },
+        "translation": "梱包に表示された警告ラベルに注意を払ってください。",
+        "completedSentence": "Please pay attention to the warning labels on the packaging."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0135",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The company must ___ the delivery deadline to avoid a contractual penalty.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "reach out"
+        },
+        {
+          "optionId": "o4",
+          "text": "join"
+        },
+        {
+          "optionId": "o1",
+          "text": "attend"
+        },
+        {
+          "optionId": "o3",
+          "text": "meet"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "meet a deadline は期限に間に合わせる。",
+        "incorrect": {
+          "o2": "reach out は連絡するなどの意味で期限を守る意味ではない。",
+          "o4": "join は参加・結合する意味で期限には合わない。",
+          "o1": "attend は会議等に出席する意味。"
+        },
+        "translation": "会社は契約上の違約金を避けるため納入期限を守らなければならない。",
+        "completedSentence": "The company must meet the delivery deadline to avoid a contractual penalty."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0136",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The finance team will ___ a decision after reviewing the cost estimates.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "hold"
+        },
+        {
+          "optionId": "o4",
+          "text": "do"
+        },
+        {
+          "optionId": "o3",
+          "text": "make"
+        },
+        {
+          "optionId": "o2",
+          "text": "perform"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "make a decision は決定する自然な組み合わせ。",
+        "incorrect": {
+          "o1": "hold a decision は決定を下す標準的表現ではない。",
+          "o4": "do a decision は通常使わない。",
+          "o2": "perform a decision は決定する意味ではない。"
+        },
+        "translation": "財務チームは費用見積もりを確認した後に決定する。",
+        "completedSentence": "The finance team will make a decision after reviewing the cost estimates."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0137",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The company has ___ a complaint with the shipping carrier about the missing items.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "drawn"
+        },
+        {
+          "optionId": "o3",
+          "text": "taken"
+        },
+        {
+          "optionId": "o1",
+          "text": "filed"
+        },
+        {
+          "optionId": "o4",
+          "text": "performed"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "file a complaint は正式に苦情を申し立てる。",
+        "incorrect": {
+          "o2": "draw a complaint は通常苦情を申し立てる意味ではない。",
+          "o3": "take a complaint は受け付ける側の用法があり申し立てる側と合わない。",
+          "o4": "perform a complaint は自然な組み合わせではない。"
+        },
+        "translation": "会社は紛失品について運送業者へ苦情を申し立てた。",
+        "completedSentence": "The company has filed a complaint with the shipping carrier about the missing items."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0138",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "We will ___ a price quote once we receive the exact dimensions.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "provide"
+        },
+        {
+          "optionId": "o1",
+          "text": "perform"
+        },
+        {
+          "optionId": "o2",
+          "text": "operate"
+        },
+        {
+          "optionId": "o4",
+          "text": "hold"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "provide a price quote は価格の見積もりを提示する自然な表現。",
+        "incorrect": {
+          "o1": "perform は行為を実行する動詞で、価格見積もりを提示する組み合わせには適さない。",
+          "o2": "operate は機械・業務を運用する意味で見積もりを提示しない。",
+          "o4": "hold a price quote は提示する意味にならない。"
+        },
+        "translation": "正確な寸法を受け取ったら価格見積もりを提示します。",
+        "completedSentence": "We will provide a price quote once we receive the exact dimensions."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0139",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The vendor ___ responsibility for the damage caused during delivery.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "performed"
+        },
+        {
+          "optionId": "o4",
+          "text": "made"
+        },
+        {
+          "optionId": "o3",
+          "text": "paid"
+        },
+        {
+          "optionId": "o2",
+          "text": "accepted"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "accept responsibility for は責任を引き受ける・認める。",
+        "incorrect": {
+          "o1": "perform responsibility は責任を認める表現ではない。",
+          "o4": "make responsibility という組み合わせはない。",
+          "o3": "pay responsibility とは言わない。"
+        },
+        "translation": "販売業者は配送中の損傷について責任を認めた。",
+        "completedSentence": "The vendor accepted responsibility for the damage caused during delivery."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0140",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The new procedure will ___ a significant difference to processing times.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "make"
+        },
+        {
+          "optionId": "o4",
+          "text": "do"
+        },
+        {
+          "optionId": "o1",
+          "text": "hold"
+        },
+        {
+          "optionId": "o2",
+          "text": "take"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "make a difference は変化や影響をもたらす熟語。",
+        "incorrect": {
+          "o4": "do a difference とは言わない。",
+          "o1": "hold a difference は標準的な組み合わせではない。",
+          "o2": "take a difference はこの意味では使わない。"
+        },
+        "translation": "新手順は処理時間に大きな変化をもたらす。",
+        "completedSentence": "The new procedure will make a significant difference to processing times."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0141",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "Please ___ the form in capital letters and sign it at the bottom.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "carry out"
+        },
+        {
+          "optionId": "o3",
+          "text": "fill out"
+        },
+        {
+          "optionId": "o4",
+          "text": "set off"
+        },
+        {
+          "optionId": "o1",
+          "text": "turn up"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "fill out a form は用紙の記入を表す。",
+        "incorrect": {
+          "o2": "carry out は計画などを実行する意味で用紙の記入ではない。",
+          "o4": "set off は出発する・作動させる意味で記入とは異なる。",
+          "o1": "turn up は現れる・音量を上げるなどの意味。"
+        },
+        "translation": "用紙に大文字で記入し下部に署名してください。",
+        "completedSentence": "Please fill out the form in capital letters and sign it at the bottom."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0142",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The company plans to ___ a temporary office while the main building is renovated.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "turn down"
+        },
+        {
+          "optionId": "o3",
+          "text": "set up"
+        },
+        {
+          "optionId": "o1",
+          "text": "put off"
+        },
+        {
+          "optionId": "o4",
+          "text": "take after"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "set up は設置・開設する。",
+        "incorrect": {
+          "o2": "turn down は拒否する・音量を下げる意味。",
+          "o1": "put off は延期する意味で事務所の開設とは異なる。",
+          "o4": "take after は人が親などに似る意味。"
+        },
+        "translation": "本館の改装中に会社は仮事務所を設置する予定だ。",
+        "completedSentence": "The company plans to set up a temporary office while the main building is renovated."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0143",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "Please ___ the visitor from the airport at nine tomorrow morning.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "pick up"
+        },
+        {
+          "optionId": "o2",
+          "text": "turn in"
+        },
+        {
+          "optionId": "o4",
+          "text": "look into"
+        },
+        {
+          "optionId": "o3",
+          "text": "take apart"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "pick up は指定場所で人を迎える意味。",
+        "incorrect": {
+          "o2": "turn in は提出するなどの意味。",
+          "o4": "look into は調査する意味。",
+          "o3": "take apart は分解する意味。"
+        },
+        "translation": "明朝9時に空港へ来訪者を迎えに行ってください。",
+        "completedSentence": "Please pick up the visitor from the airport at nine tomorrow morning."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0144",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The auditors will ___ the discrepancies found in the financial report.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "look after"
+        },
+        {
+          "optionId": "o3",
+          "text": "turn off"
+        },
+        {
+          "optionId": "o1",
+          "text": "put on"
+        },
+        {
+          "optionId": "o2",
+          "text": "look into"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "look into は問題などを調査する。",
+        "incorrect": {
+          "o4": "look after は世話をする意味で不一致の調査ではない。",
+          "o3": "turn off は電源等を切る意味。",
+          "o1": "put on は着る・装着する意味などで調査を表さない。"
+        },
+        "translation": "監査人は財務報告書で発見された不一致を調査する。",
+        "completedSentence": "The auditors will look into the discrepancies found in the financial report."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0145",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "We need to ___ the outdated software before installing the new version.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "run into"
+        },
+        {
+          "optionId": "o3",
+          "text": "remove"
+        },
+        {
+          "optionId": "o2",
+          "text": "look after"
+        },
+        {
+          "optionId": "o4",
+          "text": "look forward to"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "remove + 目的語で旧版ソフトウェアを削除するという意味になる。",
+        "incorrect": {
+          "o1": "run into は偶然出会う・問題に遭遇する意味。",
+          "o2": "look after は世話や管理をする意味で削除を表さない。",
+          "o4": "look forward to は楽しみにする意味で旧版の削除ではない。"
+        },
+        "translation": "新版をインストールする前に古いソフトウェアをパソコンから削除する必要がある。",
+        "completedSentence": "We need to remove the outdated software before installing the new version."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0146",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The hotel agreed to ___ the cancellation fee as a gesture of goodwill.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "charge"
+        },
+        {
+          "optionId": "o2",
+          "text": "waive"
+        },
+        {
+          "optionId": "o4",
+          "text": "calculate"
+        },
+        {
+          "optionId": "o1",
+          "text": "raise"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "waive a fee は料金を免除する定型的な組み合わせ。",
+        "incorrect": {
+          "o3": "charge は請求する意味で免除ではない。",
+          "o4": "calculate は算出する意味で顧客への好意による免除を示さない。",
+          "o1": "raise は料金を引き上げる意味で好意による免除と反対。"
+        },
+        "translation": "ホテルは好意のしるしとして取消料を免除することに同意した。",
+        "completedSentence": "The hotel agreed to waive the cancellation fee as a gesture of goodwill."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0147",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The technician has been asked to ___ an estimate of the repair costs.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "turn over"
+        },
+        {
+          "optionId": "o4",
+          "text": "drop off"
+        },
+        {
+          "optionId": "o3",
+          "text": "draw up"
+        },
+        {
+          "optionId": "o2",
+          "text": "take after"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "draw up は文書・計画などを作成する意味。",
+        "incorrect": {
+          "o1": "turn over は引き渡す・ひっくり返すなどの意味で作成ではない。",
+          "o4": "drop off は届ける・降ろすなどの意味で見積りの作成とは異なる。",
+          "o2": "take after は人が親などに似る意味。"
+        },
+        "translation": "技術者は修理費用の見積もりを作成するよう依頼された。",
+        "completedSentence": "The technician has been asked to draw up an estimate of the repair costs."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0148",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "Please ___ a record of all expenses incurred during the business trip.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "hold"
+        },
+        {
+          "optionId": "o4",
+          "text": "keep"
+        },
+        {
+          "optionId": "o1",
+          "text": "take"
+        },
+        {
+          "optionId": "o3",
+          "text": "do"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "keep a record of は継続して記録・保管する定型表現。",
+        "incorrect": {
+          "o2": "hold a record は最高記録を保持するなどの意味になり費用記録とは異なる。",
+          "o1": "take a record は標準的な記録保持の表現ではない。",
+          "o3": "do a record は通常言わない。"
+        },
+        "translation": "出張中に発生したすべての費用の記録を保管してください。",
+        "completedSentence": "Please keep a record of all expenses incurred during the business trip."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0149",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The committee will ___ into consideration the feedback received from local residents.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "do"
+        },
+        {
+          "optionId": "o3",
+          "text": "make"
+        },
+        {
+          "optionId": "o2",
+          "text": "take"
+        },
+        {
+          "optionId": "o1",
+          "text": "put"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "take into consideration は考慮に入れる熟語。",
+        "incorrect": {
+          "o4": "do into consideration は定型表現ではない。",
+          "o3": "make into consideration とは言わない。",
+          "o1": "put into consideration は標準的な表現ではない。"
+        },
+        "translation": "委員会は地域住民から寄せられた意見を考慮する。",
+        "completedSentence": "The committee will take into consideration the feedback received from local residents."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "p5-0150",
+      "version": "v1",
+      "category": "usage",
+      "difficulty": "標準",
+      "prompt": "The company aims to ___ its employees with opportunities for professional development.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "give"
+        },
+        {
+          "optionId": "o4",
+          "text": "deliver"
+        },
+        {
+          "optionId": "o1",
+          "text": "provide"
+        },
+        {
+          "optionId": "o3",
+          "text": "offer"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "provide 人 with 物 は人に何かを提供する語法。",
+        "incorrect": {
+          "o2": "give 人 物 または give 物 to 人 を用い、人 with 物 とは続けない。",
+          "o4": "deliver 物 to 人 は可能だが deliver 人 with 物 とは続けない。",
+          "o3": "offer 人 物 または offer 物 to 人 が標準であり、人 with 物 とは続けない。"
+        },
+        "translation": "会社は従業員に専門能力開発の機会を提供することを目指す。",
+        "completedSentence": "The company aims to provide its employees with opportunities for professional development."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    }
+  ]
+}
