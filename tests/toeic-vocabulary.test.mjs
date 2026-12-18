@@ -10,3 +10,16 @@ test('missing and duplicate options rejected',()=>{assert.ok(mutate(x=>x.questio
 test('misaligned answer and explanation rejected',()=>{assert.ok(mutate(x=>x.questions[0].correctOptionId='bogus').length);assert.ok(mutate(x=>x.questions[0].explanation.correct='').length);});
 test('answer once, retry independently',()=>{const s=createSession(data.questions);assert.equal(s.grade(),null);assert.ok(s.select(s.current.correctOptionId));assert.equal(s.grade(),true);assert.equal(s.grade(),null);assert.equal(s.select('o2'),false);s.retry();assert.equal(s.grade(),null);s.select(s.current.options.find(o=>o.optionId!==s.current.correctOptionId).optionId);assert.equal(s.grade(),false);});
 test('reveal does not grade; ungraded navigation and filtering',()=>{const s=createSession(data.questions);assert.ok(s.reveal());assert.equal(s.grade(),null);assert.equal(s.select(s.current.correctOptionId),false);assert.ok(s.move(1));assert.equal(s.revealed,false);assert.equal(s.selected,null);assert.equal(s.move(-1),false);s.filter('finance');assert.equal(s.count,52);assert.equal(s.current.category,'finance');s.filter('missing');assert.equal(s.current,null);assert.equal(s.grade(),null);});
+test('review coverage and distractor explanation correspondence',()=>{
+ const reviewed=readFileSync(new URL('../docs/TOEIC_VOCABULARY_REVIEW.csv',import.meta.url),'utf8').trim().split(/\r?\n/);
+ assert.equal(reviewed.shift(),'questionId,headword,difficulty,reviewStatus,changedFields');
+ assert.equal(reviewed.length,data.questions.length);
+ for(const [i,q] of data.questions.entries()){
+  const [id,word,difficulty,status,fields]=reviewed[i].split(',');
+  assert.deepEqual([id,word,difficulty,status],[q.questionId,q.headword,q.difficulty,'AI_REVIEWED']);
+  assert.ok(fields);
+  for(const o of q.options.filter(o=>o.optionId!==q.correctOptionId)){
+   assert.ok(data.questions.some(candidate=>candidate.partOfSpeech===q.partOfSpeech&&candidate.meaning===o.text&&q.explanation.incorrect[o.optionId]===`「${candidate.meaning}」は ${candidate.headword} の意味です。${q.explanation.correct}`),q.questionId+' '+o.optionId);
+  }
+ }
+});
