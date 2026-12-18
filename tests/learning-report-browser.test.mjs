@@ -65,6 +65,7 @@ try{
    assert.equal(await page.locator('#study .studyAnswerScroll>.bottom').evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight+1),true);
   }
   await page.locator('#viewTerms').click();
+  await page.locator('#mobileStudyControls').waitFor({state:'hidden'});
   await check('#termPrompt');
   assert.match(await page.locator('#termMetrics').innerText(),/70問/);
   assert.equal(await page.locator('#termChoices .termChoice').count(),4);
@@ -87,6 +88,7 @@ try{
   }
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await page.locator('#viewQuiz25').click();
+  await page.locator('#mobileStudyControls').waitFor({state:'hidden'});
   await check('#quiz25Title');
   assert.equal(await page.locator('#quiz25Jump button').count(),25);
   assert.equal(await page.locator('#quiz25Jump [aria-current=true]').textContent(),'1');
@@ -111,6 +113,7 @@ try{
    assert.equal(await page.locator('#quiz25Jump button').count(),25);
   }
   await page.locator('#viewDashboard').click();
+  await page.locator('#mobileStudyControls').waitFor({state:'hidden'});
   await page.locator('#coverageRows .coverage-card').first().waitFor({state:'visible'});
   const coverage=page.locator('#coverageRows .coverage-card');
   assert.equal(await coverage.count(),3);
@@ -161,6 +164,7 @@ try{
   for(const [nav,pane] of [['#viewStudy','#study .questionpane'],['#viewTerms','#termPractice .termPracticeQuestion'],['#viewQuiz25','#quiz25Screen .questionpane']]){
    await page.locator(nav).click();
    await page.locator(pane).waitFor({state:'visible'});
+   await page.locator('#mobileStudyControls').waitFor({state:width<=650&&nav==='#viewStudy'?'visible':'hidden'});
    const bounds=await page.locator(pane).boundingBox();
    assert.ok(bounds.width>0&&bounds.height>0);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,nav+' horizontal overflow '+width);
