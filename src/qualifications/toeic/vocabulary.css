@@ -22,3 +22,5 @@
 
 /* Keep the two-line problem label and mastery score inside each scrollable row. */
 #study #questions{grid-auto-rows:max-content;align-content:start}
+
+.trademark-notice{margin:24px 0 0;padding:12px 0;border-top:1px solid #dbe4eb;color:#536577;font-size:.875rem;line-height:1.6;overflow-wrap:anywhere}.trademark-notice p{margin:0 0 6px}.trademark-notice p:last-child{margin-bottom:0}

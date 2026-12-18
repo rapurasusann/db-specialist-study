@@ -35,5 +35,6 @@ if(available){
  document.querySelector('main').hidden=true;
  const p=document.createElement('p');p.textContent='この資格はまだ公開されていません。';
  const a=document.createElement('a');a.href='./';a.textContent='資格学習ホームへ戻る';
- document.body.append(p,a);
+ const footer=document.getElementById('toeicTrademarkNotice');
+ document.body.insertBefore(p,footer);document.body.insertBefore(a,footer);
 }

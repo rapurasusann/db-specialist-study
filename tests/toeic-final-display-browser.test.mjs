@@ -28,11 +28,27 @@ try{
    await page.evaluate(()=>window.scrollTo(0,0));
    await page.screenshot({path:output+'/'+width+'-'+label+'.png',animations:'disabled'});
   };
+  const notice=async label=>{
+   const footer=page.locator('footer#toeicTrademarkNotice');
+   assert.equal(await footer.count(),1);
+   await reach('footer#toeicTrademarkNotice');
+   assert.match(await footer.innerText(),/TOEIC® はETSの登録商標/);
+   assert.match(await footer.innerText(),/ETSの承認・後援を受けておらず/);
+   assert.match(await footer.locator('[lang=en]').innerText(),/not endorsed or approved by ETS/);
+   assert.ok(await footer.evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=14));
+   await noOverflow(label+' trademark');
+  };
+  await page.goto(root+'portal/');
+  assert.equal(await page.locator('.qualificationCard').count(),2);
+  const card=page.locator('.qualificationCard').filter({hasText:'TOEIC®'});
+  assert.equal(await card.count(),1);
+  assert.match(await card.innerText(),/TOEIC® Listening & Reading Test 対策/);
+  await notice('portal');await shot('portal');
   await page.goto(root+'portal/toeic.html');
   await page.locator('#summary p').last().waitFor();
   assert.match(await page.locator('#summary').innerText(),/500問/);
   assert.match(await page.locator('#summary').innerText(),/150問/);
-  await reach('#methods a');await noOverflow('dashboard');await shot('dashboard');
+  await reach('#methods a');await notice('dashboard');await shot('dashboard');
   for(const [file,label] of [['index.html','vocabulary'],['grammar.html','grammar'],['part5.html','part5']]){
    await page.goto(root+'qualifications/toeic/'+file);
    await page.locator('#study').waitFor({state:'visible'});
@@ -42,7 +58,9 @@ try{
     const b=button.getBoundingClientRect(),s=score.getBoundingClientRect();
     return s.top>=b.top&&s.bottom<=b.bottom+0.5&&s.left>=b.left&&s.right<=b.right+0.5;
    })),width+' '+label+' mastery label overflows question button');
-   await noOverflow(label);await shot(label);
+   assert.match(await page.title(),/クオスタディ \| TOEIC® テスト対策/);
+   assert.match(await page.locator('header').innerText(),/TOEIC® テスト対策/);
+   await notice(label);await shot(label);
    if(label==='part5'){
     await page.locator('#word + .qs-report-button').click();
     const dialog=page.locator('dialog[open]');
@@ -56,15 +74,18 @@ try{
   await page.goto(root+'qualifications/toeic/part5-challenge.html');
   await page.locator('#challenge').waitFor({state:'visible'});
   for(const selector of ['#word','#options .option','#next','#finish'])await reach(selector);
-  await noOverflow('challenge');await shot('challenge');
+  assert.match(await page.title(),/クオスタディ \| TOEIC® テスト対策/);
+  assert.match(await page.locator('header').innerText(),/TOEIC® テスト対策/);
+  await notice('challenge');await shot('challenge');
   await page.locator('#finish').click();
   assert.equal(await page.locator('#resultList > details').count(),30);
   assert.equal(await page.locator('#unansweredCount').textContent(),'30');
   await page.locator('#resultList > details > summary').first().click();
   await reach('#resultList > details .qs-report-button');await reach('#retryMissed');
-  await noOverflow('results');await shot('result');
+  await notice('results');await shot('result');
+  if([1440,390].includes(width)){await reach('footer#toeicTrademarkNotice');await page.screenshot({path:output+'/'+width+'-trademark-footer.png',animations:'disabled'});}
   assert.deepEqual(errors,[]);
-  console.log('PASS final TOEIC display '+width+'x'+height+' dashboard/3 materials/challenge/results/report');
+  console.log('PASS final TOEIC display '+width+'x'+height+' portal/dashboard/3 materials/challenge/results/report/trademark');
   await context.close();
  }
 }finally{await browser.close();}

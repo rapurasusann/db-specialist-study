@@ -10,14 +10,17 @@ try {
   await page.goto(root+'portal/');
   await page.locator('.qualificationCard').first().waitFor();
   assert.equal(await page.locator('.qualificationCard').count(),1);
+  assert.ok(await page.locator('#toeicTrademarkNotice').isHidden());
   assert.equal(await page.locator('#summary').count(),0);
   await page.goto(root+'portal/toeic.html');
   await page.getByText('この資格はまだ公開されていません。',{exact:true}).waitFor();
   assert.equal(await page.locator('#methods').isVisible(),false);
+  assert.ok(await page.locator('#toeicTrademarkNotice').isVisible());
   await page.goto(root+'portal/');
   await page.locator('.qualificationCard').click();
   await page.locator('#coverageRows').waitFor({state:'visible'});
   assert.match(await page.locator('header h1').innerText(),/データベーススペシャリスト/);
+  assert.equal(await page.locator('#toeicTrademarkNotice').count(),0);
   await page.locator('header a[href="portal/db-specialist.html"]').click();
   await page.locator('#recommendations a').first().waitFor();
   assert.match(await page.locator('#summary').innerText(),/224問/);

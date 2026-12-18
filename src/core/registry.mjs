@@ -1,7 +1,7 @@
 const dbActions = Object.freeze(['start','resume','review','unseen','learning','due','challenge','past','term','progress']);
 const descriptors = Object.freeze([
   Object.freeze({qualificationId:'db-specialist',label:'データベーススペシャリスト',published:true,entry:'index.html',actions:dbActions}),
-  Object.freeze({qualificationId:'toeic-lr',label:'TOEIC Listening & Reading',published:false,entry:'qualifications/toeic/index.html',actions:Object.freeze(['vocabulary','grammar','part5','challenge'])})
+  Object.freeze({qualificationId:'toeic-lr',label:'TOEIC® Listening & Reading Test 対策',published:false,entry:'qualifications/toeic/index.html',actions:Object.freeze(['vocabulary','grammar','part5','challenge'])})
 ]);
 export function listQualifications() { return descriptors.slice(); }
 export function getQualification(id) { return descriptors.find(d=>d.qualificationId===id) ?? null; }
