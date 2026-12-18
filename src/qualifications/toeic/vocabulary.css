@@ -19,3 +19,6 @@
 .qs-revision-history ul{margin:4px 0 8px;padding-left:20px}
 .qs-revision-meta{display:block;color:#203345}
 .qs-revision-detail{margin-bottom:6px}
+
+/* Keep the two-line problem label and mastery score inside each scrollable row. */
+#study #questions{grid-auto-rows:max-content;align-content:start}

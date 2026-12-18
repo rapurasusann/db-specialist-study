@@ -37,6 +37,11 @@ try{
    await page.goto(root+'qualifications/toeic/'+file);
    await page.locator('#study').waitFor({state:'visible'});
    for(const selector of ['#word','#options .option','#next','#prev','#grade','#word + .qs-report-button'])await reach(selector);
+   assert.ok(await page.locator('#questions button').evaluateAll(buttons=>buttons.length>0&&buttons.every(button=>{
+    const score=button.querySelector('small');if(!score)return false;
+    const b=button.getBoundingClientRect(),s=score.getBoundingClientRect();
+    return s.top>=b.top&&s.bottom<=b.bottom+0.5&&s.left>=b.left&&s.right<=b.right+0.5;
+   })),width+' '+label+' mastery label overflows question button');
    await noOverflow(label);await shot(label);
    if(label==='part5'){
     await page.locator('#word + .qs-report-button').click();
