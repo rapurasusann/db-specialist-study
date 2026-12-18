@@ -295,7 +295,7 @@
 - 2026-12-15のUI改善優先によるR2保留を解除（2026-12-18ユーザー承認）。main実装基準 b31607beae92fedf40315699a16d98d7a041ca9a（MASTERY完了記録）。R1/QS-P06〜07の受入と既存の未確定事項を維持。
 - R2-01 要件確定：CLOSED。承認済み初回範囲・公開条件の正本は [共通・資格別要求仕様](REQUIREMENTS.md#r2-01-toeic初回公開要求2026-12-18-jst-ユーザー承認)。
 - R2-02 設計：CLOSED（2026-12-18ユーザー承認）。正本 [TOEIC R2設計](TOEIC_R2_DESIGN.md)。現行registry/portal/backup/DB習熟度/受付コード照合済み。TOEIC未公開、教材・専用画面・試験は未実施。次はR2-03。
-- R2-03〜05：隔離開発完了（語彙500、文法100、Part 5 150・30問チャレンジ。引継ぎ記録および試験対象 ac79b1a の [CI](https://github.com/rapurasusann/db-specialist-study/actions/runs/50203102716) 成功）。R2-06：CLOSED。R2-07〜10：未着手。R2進捗6/10（60%、工程数ベース）。教材専門家レビュー・本番公開は未実施。R2-09は教材品質確認と公開前秘密情報検査/設定点検を含む。R2-10はQS-P09の段階公開判定を適用する。
+- R2-03〜05：隔離開発完了（語彙500、文法100、Part 5 150・30問チャレンジ。引継ぎ記録および試験対象 ac79b1a の [CI](https://github.com/rapurasusann/db-specialist-study/actions/runs/50203102716) 成功）。R2-06・R2-07：CLOSED。次工程R2-08（問題報告・改訂連携）、R2-09〜10未着手。R2進捗7/10（70%、工程数ベース）。教材専門家レビュー・本番公開は未実施。R2-09は教材品質確認と公開前秘密情報検査/設定点検を含む。R2-10はQS-P09の段階公開判定を適用する。
 - 本工程は文書のみ。コード、教材、Cloudflare設定、GitHub可視性、本番配信は変更しない。実装試験・全履歴秘密情報検査は未実施。次はR2-03英単語・熟語。
 
 
@@ -346,3 +346,5 @@
 - R2-07-05 画面接続受入（2026-12-18 JST）：実装SHA 11ae133cbaa9204d243b849d7e89e14c3913efee、変更19ファイル（教材・registry・DB実装変更なし）。Node構文13ファイルPASS。[TOEIC learning run 50254083534](https://github.com/rapurasusann/db-specialist-study/actions/runs/50254083534) job 154996228547 全step SUCCESS（単体、PC1440/390の単語・文法・Part5/30問）。[R2-06 acceptance run 50254083542](https://github.com/rapurasusann/db-specialist-study/actions/runs/50254083542) job 154996228716 全step SUCCESS（DB対象回帰、TOEIC・切替・バックアップ・報告・習熟度）。[Qualification portal run 50254083624](https://github.com/rapurasusann/db-specialist-study/actions/runs/50254083624) job 154996228798 全step SUCCESS。新規検証：正解30%、誤答15%、未学習と0%苦手区別、初回10問・復習20問・重複排除、空対象開始不可、破損保持、復習/優先重みの単体確認、資格別おすすめからの初回10問遷移、チャレンジ採点結果の習熟度表示。R2-07-05 CLOSED（5/6小工程、83.3%）。R2全体6/10（60%）。R2-07-06で横断受入・実際の通常→チャレンジ共通ID、推奨からの復習運用等を確認。推薦集合途中復元・重要改訂連携・厳密複数タブ排他・実機目視・DevProgress同期未実施、本番未反映。
 
 - R2-07-06 総合受入試験追加（2026-12-18 JST）：隔離ブラウザPC1440/390、通常→チャレンジ→通常の同一ID・採点前非保存・解説除外・30→51→25.5%・未回答29問非保存、重み閾値による実抽選の確認、3教材独立、教材別網羅率/定着率、推奨復習20問・集合固定・再開位置非上書き、DB非干渉。試験とCI・工程記録のみ追加、製品コード変更なし。実行結果未取得。
+
+- R2-07-06 総合受入完了（2026-12-18 JST）：試験SHA f5853484ef95bec407051250da6cf783a210e75d。製品コード変更なし。[R2-06 acceptance run 50254844543](https://github.com/rapurasusann/db-specialist-study/actions/runs/50254844543) job 154998747082 全step SUCCESS、ログで PASS TOEIC R2-07 cross-mode mastery and recommendation 1440/390 の2件を確認。[Qualification portal run 50254845103](https://github.com/rapurasusann/db-specialist-study/actions/runs/50254845103) job 154998748486 全step SUCCESS。通常正解30%→チャレンジ正解51%→通常誤答25.5%→復習誤答12.8%、同一問題ID、採点前・解説表示・未回答29問の非記録、0.004固定乱数で均等抽選との差を確認、教材別分離・集計（Part 5網羅0.7%、定着0.2%）、復習20問・集合維持、通常再開位置保持、DB履歴非干渉、既存報告/バックアップ/習熟度回帰PASS。R2-07 CLOSED（6/6、100%）、R2全体7/10（70%）。次はR2-08 問題報告・改訂連携。推薦・チャレンジ途中復元・重要改訂連携・厳密な複数タブ排他・実機目視・DevProgress同期未実施、本番未反映。
