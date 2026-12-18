@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {nextMastery,displayMastery,buildMastery,masteryLevel,summarizeMastery,priorityWeight,selectPriority} from '../src/qualifications/toeic/mastery.mjs';
+import {nextMastery,displayMastery,buildMastery,masteryLevel,summarizeMastery,priorityWeight,selectPriority,reviewReason,reviewCandidates,REVIEW_INTERVAL_MS} from '../src/qualifications/toeic/mastery.mjs';
 import {questionKey} from '../src/core/question-ref.mjs';
 const ref=(materialId='vocabulary',questionId='v-0001')=>({qualificationId:'toeic-lr',materialId,questionId});
 const event=(id,correct,questionRef=ref())=>({id,presentationId:'p'+id,questionRef,correct,answerSeen:false,materialVersion:'v1',at:'2026-12-18T00:00:00Z'});
@@ -44,4 +44,21 @@ test('weighted selection is unique, respects exclusions and shortage',()=>{
  assert.deepEqual(selectPriority([a,b,b,c],states,30,{exclude:new Set([questionKey(c)]),random:()=>0.5}),[b,a]);
  assert.deepEqual(selectPriority([a],states,0),[]);
  assert.throws(()=>selectPriority([a],states,1,{random:()=>1}));
+});
+
+test('review reasons distinguish weak, new, learning, revision and seven-day retention',()=>{
+ const lastAnsweredAt='2026-12-01T00:00:00Z',last=Date.parse(lastAnsweredAt);
+ assert.equal(reviewReason(undefined,{now:last}),'unanswered');
+ assert.equal(reviewReason({score:49,lastAnsweredAt},{now:last}),'weak');
+ assert.equal(reviewReason({score:50,lastAnsweredAt},{now:last}),'learning');
+ assert.equal(reviewReason({score:90,lastAnsweredAt},{now:last+REVIEW_INTERVAL_MS-1}),null);
+ assert.equal(reviewReason({score:90,lastAnsweredAt},{now:last+REVIEW_INTERVAL_MS}),'retention-check');
+ assert.equal(reviewReason({score:99,lastAnsweredAt},{now:last,importantRevision:true}),'revision');
+});
+test('review candidates are ordered, unique, limited and omit recently mastered',()=>{
+ const refs=Array.from({length:5},(_,i)=>ref('vocabulary','v-'+String(i+1).padStart(4,'0')));
+ const lastAnsweredAt='2026-12-01T00:00:00Z',now=Date.parse(lastAnsweredAt)+REVIEW_INTERVAL_MS;
+ const states=new Map([[questionKey(refs[0]),{score:90,lastAnsweredAt}],[questionKey(refs[1]),{score:30,lastAnsweredAt}],[questionKey(refs[3]),{score:60,lastAnsweredAt}],[questionKey(refs[4]),{score:99,lastAnsweredAt:new Date(now).toISOString()}]]);
+ assert.deepEqual(reviewCandidates([...refs,refs[1]],states,{now}).map(x=>x.reason),['weak','unanswered','learning','retention-check']);
+ assert.equal(reviewCandidates(refs,states,{now,limit:2}).length,2);
 });

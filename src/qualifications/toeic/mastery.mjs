@@ -64,3 +64,28 @@ export function selectPriority(refs,states,count,{exclude=new Set(),random=Math.
  }
  return selected;
 }
+
+export const REVIEW_INTERVAL_MS=7*24*60*60*1000;
+export function reviewReason(state,{now=Date.now(),importantRevision=false}={}){
+ if(!Number.isFinite(now))throw new TypeError('Invalid review time');
+ if(!state)return 'unanswered';
+ if(importantRevision)return 'revision';
+ if(state.score<50)return 'weak';
+ if(state.score<90)return 'learning';
+ const last=Date.parse(state.lastAnsweredAt);
+ return Number.isFinite(last)&&now-last>=REVIEW_INTERVAL_MS?'retention-check':null;
+}
+export function reviewCandidates(refs,states,{now=Date.now(),revisedKeys=new Set(),limit=20}={}){
+ if(!Number.isSafeInteger(limit)||limit<0)throw new TypeError('Invalid limit');
+ const rank={revision:0,weak:0,unanswered:1,learning:2,'retention-check':3};
+ const seen=new Set(),items=[];
+ for(const ref of refs){
+  if(ref.qualificationId!=='toeic-lr')throw new TypeError('Foreign qualification');
+  const key=questionKey(ref);
+  if(seen.has(key))continue;
+  seen.add(key);
+  const state=states.get(key),reason=reviewReason(state,{now,importantRevision:revisedKeys.has(key)});
+  if(reason)items.push({ref,reason,score:state?.score??0});
+ }
+ return items.sort((a,b)=>rank[a.reason]-rank[b.reason]||a.score-b.score).slice(0,limit);
+}
