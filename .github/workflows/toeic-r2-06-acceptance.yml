@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['feat/r2-toeic-vocabulary-20261218']
-    paths: ['.github/workflows/toeic-r2-06-acceptance.yml','tests/am2-25-standalone-ui.test.mjs','tests/qualification-switch-browser.test.mjs']
+    paths: ['.github/workflows/toeic-r2-06-acceptance.yml','tests/am2-25-standalone-ui.test.mjs','tests/qualification-switch-browser.test.mjs','tests/toeic-r2-07-browser.test.mjs']
 permissions:
   contents: read
 jobs:
@@ -34,5 +34,6 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8766/index.html >/dev/null && break; sleep 1; done
           node tests/portal-browser.test.mjs
           node tests/qualification-switch-browser.test.mjs
+          node tests/toeic-r2-07-browser.test.mjs
           node tests/learning-report-browser.test.mjs
           TEST_ROOT=http://127.0.0.1:8766/ node tests/mastery-browser.test.mjs
