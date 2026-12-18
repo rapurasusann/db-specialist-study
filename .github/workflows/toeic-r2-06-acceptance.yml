@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['feat/r2-toeic-vocabulary-20261218']
-    paths: ['.github/workflows/toeic-r2-06-acceptance.yml']
+    paths: ['.github/workflows/toeic-r2-06-acceptance.yml','tests/am2-25-standalone-ui.test.mjs']
 permissions:
   contents: read
 jobs:

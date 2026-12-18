@@ -48,12 +48,14 @@ test('navigation commits a selected answer once, skips unanswered and preserves 
  assert.equal(nav.length,2);
  const simulate=new Function('round',`
  let active=true,complete=false,position=0,drafts={},answers={},progress={},answerSeen=new Set(),saves=0,renders=0,finished=false;
- const handlers={};
+ const handlers={},masteryPresentations=new Map(),masteryEvents=[],localStorage={};
+ const newPresentation=()=> 'presentation-'+(masteryPresentations.size+1);
+ const recordIndependentAnswer=(storage,id,presentation,correct,seen)=>masteryEvents.push({id,presentation,correct,seen});
  const $=id=>({addEventListener:(event,fn)=>{handlers[id]=fn}});
  const learnedVersion=()=> 'v1';
  const save=()=>saves++,renderMetrics=()=>{},renderQuestion=()=>renders++,finish=()=>{finished=true;complete=true};
  `+ui.slice(start,end)+'\n'+nav.join('\n')+`
- return {drafts,answers,progress,handlers,state:()=>({position,saves,renders,finished})};
+ return {drafts,answers,progress,handlers,masteryEvents,state:()=>({position,saves,renders,finished})};
  `);
  const h=simulate([{id:'a',answer:'ア'},{id:'b',answer:'イ'},{id:'c',answer:'ウ'}]);
  h.drafts.a='ア';h.handlers.quiz25Next();
@@ -67,4 +69,5 @@ test('navigation commits a selected answer once, skips unanswered and preserves 
  assert.equal(h.progress.c.correct,false);
  assert.equal(h.state().finished,true);
  assert.equal(h.state().saves,2);
+ assert.deepEqual(h.masteryEvents,[{id:'a',presentation:'presentation-1',correct:true,seen:false},{id:'c',presentation:'presentation-2',correct:false,seen:false}]);
 });
