@@ -315,3 +315,5 @@
 - UX-R2-01 完了（通常過去問画面）：c1857d24 実装、初回CI 50216809797 は短い問題のスクロール条件でFAIL。a7d3e8c9 試験用長文相当fixture追加、CI 50217554844 / job 154876953310 で1440/390 PASS。実画面目視・本番・他学習画面の横断確認は04で実施。次はUX-R2-02。
 
 - UX-R2-02 完了：e5c49eb5 初期分離、90210a8c ユーザー承認に基づき既存DB学習状況へ直接遷移、資格名ヘッダー、設定・学習サポート別ページ維持。CI 50219008557 / job 154881713447: portal・independent panes 各1440/390 PASS。UI改善2/4、次UX-R2-03。目視・本番・TOEIC統合・DevProgress同期未確認。
+
+- UX-R2-03 完了：既存 src/glossary.js は設定なしON、明示OFF維持。実装変更不要。d773940e CIに既存learning-assistance-toggle追加。CI 50219844816 / job 154884448368 で assistance・portal・independent panes 各1440/390 PASS。3/4完了、次UX-R2-04。目視・本番・TOEIC統合・DevProgress同期未確認。
