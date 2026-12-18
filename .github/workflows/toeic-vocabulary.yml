@@ -1,4 +1,4 @@
-name: TOEIC vocabulary
+name: TOEIC learning
 on:
   workflow_dispatch:
   push:
@@ -9,6 +9,8 @@ on:
       - 'src/qualifications/toeic/**'
       - 'qualifications/toeic/**'
       - 'tests/toeic-vocabulary*'
+      - 'tests/toeic-grammar*'
+      - 'docs/TOEIC_*_REVIEW.csv'
       - '.github/workflows/toeic-vocabulary.yml'
   pull_request:
     paths:
@@ -16,6 +18,8 @@ on:
       - 'src/qualifications/toeic/**'
       - 'qualifications/toeic/**'
       - 'tests/toeic-vocabulary*'
+      - 'tests/toeic-grammar*'
+      - 'docs/TOEIC_*_REVIEW.csv'
       - '.github/workflows/toeic-vocabulary.yml'
 permissions:
   contents: read
@@ -28,7 +32,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test tests/toeic-vocabulary.test.mjs
+      - run: node --test tests/toeic-vocabulary.test.mjs tests/toeic-grammar.test.mjs
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: node tests/toeic-vocabulary-browser.test.mjs
+      - run: node tests/toeic-grammar-browser.test.mjs
