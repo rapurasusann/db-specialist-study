@@ -24,7 +24,7 @@ try{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port+'/qualifications/toeic/index.html');
   await page.locator('#study').waitFor({state:'visible'});
-  assert.equal(await page.locator('#questions button').count(),140);
+  assert.equal(await page.locator('#questions button').count(),260);
   assert.equal(await page.locator('#word').textContent(),'agenda');
   assert.equal(await page.locator('#details').isVisible(),false);
   assert.equal(await page.locator('#grade').isDisabled(),true);
@@ -36,7 +36,7 @@ try{
   await page.locator('#next').click();assert.equal(await page.locator('#word').textContent(),'minutes');
   await page.locator('#reveal').click();assert.match(await page.locator('#feedback').textContent(),/評価対象外/);
   await page.locator('#category').selectOption('finance');
-  assert.equal(await page.locator('#questions button').count(),16);
+  assert.equal(await page.locator('#questions button').count(),28);
   assert.equal(await page.locator('#word').textContent(),'invoice');
   await page.locator('input[value=o2]').check();await page.locator('#grade').click();
   assert.equal(await page.locator('#feedback').textContent(),'不正解です。');
