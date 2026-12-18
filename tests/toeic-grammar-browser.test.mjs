@@ -54,7 +54,14 @@ try{
   await page.locator('#next').click();
   assert.match(await page.locator('#example').textContent(),/yesterday/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-  assert.equal(await page.evaluate(()=>localStorage.length),0);
+  const history=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('qualification-study:toeic-lr:progress:v1')).events);
+  const events=await history();assert.equal(events.length,2);
+  assert.ok(events.every(e=>e.questionRef.qualificationId==='toeic-lr'&&e.questionRef.materialId==='grammar'&&e.answerSeen===false));
+  assert.equal(new Set(events.map(e=>e.presentationId)).size,events.length);
+  assert.equal(events.filter(e=>!e.correct).length,1);
+  assert.equal(await page.evaluate(()=>localStorage.length),1);
+  await page.reload();await page.locator('#study').waitFor({state:'visible'});
+  assert.deepEqual(await history(),events);
   await page.getByRole('link',{name:'英単語・熟語',exact:true}).click();
   await page.locator('#study').waitFor({state:'visible'});
   assert.equal(await page.locator('#questions button').count(),500);

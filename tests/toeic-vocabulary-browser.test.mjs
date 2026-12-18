@@ -43,7 +43,19 @@ try{
   await page.locator('input[value=o2]').check();await page.locator('#grade').click();
   assert.equal(await page.locator('#feedback').textContent(),'不正解です。');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-  assert.equal(await page.evaluate(()=>localStorage.length),0);
+  const history=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('qualification-study:toeic-lr:progress:v1')).events);
+  const events=await history();assert.equal(events.length,2);
+  assert.ok(events.every(e=>e.questionRef.qualificationId==='toeic-lr'&&e.questionRef.materialId==='vocabulary'&&e.answerSeen===false));
+  assert.equal(new Set(events.map(e=>e.presentationId)).size,events.length);
+  assert.equal(events.filter(e=>!e.correct).length,1);
+  assert.equal(await page.evaluate(()=>localStorage.length),1);
+  await page.reload();await page.locator('#study').waitFor({state:'visible'});
+  assert.deepEqual(await history(),events);
+  await page.evaluate(()=>localStorage.setItem('qualification-study:toeic-lr:progress:v1','{'));
+  await page.locator('input[value=o1]').check();await page.locator('#grade').click();
+  assert.equal(await page.locator('[data-history-warning]').isVisible(),true);
+  assert.equal(await page.locator('#feedback').textContent(),'正解です。');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('qualification-study:toeic-lr:progress:v1')),'{');
   assert.deepEqual(errors,[]);
   await page.close();console.log('PASS vocabulary browser '+width);
  }

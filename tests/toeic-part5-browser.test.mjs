@@ -59,6 +59,8 @@ try{
   }
   assert.match(await page.locator('#count').textContent(),/^29 \/ 30/);
   await page.locator('#finish').click();
+  const roundEvents=await page.evaluate(()=>JSON.parse(localStorage.getItem('qualification-study:toeic-lr:progress:v1')).events);
+  assert.equal(roundEvents.length,30);assert.deepEqual(roundEvents.slice(1).map(e=>e.questionRef.questionId),first.filter((_,i)=>i!==1));
   assert.equal(await page.locator('#rate').textContent(),'93.3%');
   assert.equal(await page.locator('#correctCount').textContent(),'28 / 30');
   assert.equal(await page.locator('#incorrectCount').textContent(),'1');
@@ -81,7 +83,14 @@ try{
   const next=await getIds();assert.equal(next.length,30);assert.equal(new Set(next).size,30);assert.ok(next.every(id=>!first.includes(id)));
   assert.equal(await page.locator('#results').isVisible(),false);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-  assert.equal(await page.evaluate(()=>localStorage.length),0);
+  const history=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('qualification-study:toeic-lr:progress:v1')).events);
+  const events=await history();assert.equal(events.length,32);
+  assert.ok(events.every(e=>e.questionRef.qualificationId==='toeic-lr'&&e.questionRef.materialId==='part5'&&e.answerSeen===false));
+  assert.equal(new Set(events.map(e=>e.presentationId)).size,events.length);
+  assert.equal(events.filter(e=>!e.correct).length,1);
+  assert.equal(await page.evaluate(()=>localStorage.length),1);
+  await page.reload();await page.locator('#challenge').waitFor({state:'visible'});
+  assert.deepEqual(await history(),events);
   await page.getByRole('link',{name:'通常学習',exact:true}).click();
   await page.locator('#study').waitFor({state:'visible'});assert.equal(await page.locator('#questions button').count(),150);
   assert.deepEqual(errors,[]);
