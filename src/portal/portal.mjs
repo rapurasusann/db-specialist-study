@@ -1,12 +1,9 @@
 import {PORTAL_KEY,RESUME_MAP} from '../core/history/backup.mjs';
 import {readStored} from '../core/history/read.mjs';
-import {listQualifications,loadQualification,resolveAction} from '../core/registry.mjs';
+import {loadQualification,resolveAction} from '../core/registry.mjs';
 const $=id=>document.getElementById(id), root=new URL('../../',import.meta.url), id='db-specialist';
-const select=$('qualification');
-for(const q of listQualifications()){const option=document.createElement('option');option.value=q.qualificationId;option.textContent=q.label+(q.published?'':'（準備中）');option.disabled=!q.published;select.append(option);}
-select.value=id;
 function saveSelection(){try{const s=readStored(localStorage,PORTAL_KEY);if(s.status==='missing'||s.status==='ok')localStorage.setItem(PORTAL_KEY,JSON.stringify({...s.value,lastQualificationId:id}));}catch{}}
-select.addEventListener('change',saveSelection);saveSelection();
+saveSelection();
 const link=(action,label)=>{const a=document.createElement('a');a.href=resolveAction(id,action,root);a.textContent=label;return a};
 for(const [action,label] of [['past','過去問学習'],['challenge','25問チャレンジ'],['term','単語理解'],['progress','学習状況']])$('methods').append(link(action,label));
 async function refresh(){

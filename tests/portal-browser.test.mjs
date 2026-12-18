@@ -8,11 +8,18 @@ try {
   const page=await context.newPage(),errors=[];
   page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE_ERROR',e.stack||e.message);});
   await page.goto(root+'portal/');
+  await page.locator('.qualificationCard').first().waitFor();
+  assert.equal(await page.locator('.qualificationCard').count(),1);
+  assert.equal(await page.locator('#summary').count(),0);
+  await page.locator('.qualificationCard').click();
+  await page.locator('#coverageRows').waitFor({state:'visible'});
+  assert.match(await page.locator('header h1').innerText(),/データベーススペシャリスト/);
+  await page.locator('header a[href="portal/db-specialist.html"]').click();
   await page.locator('#recommendations a').first().waitFor();
   assert.match(await page.locator('#summary').innerText(),/224問/);
   assert.match(await page.locator('#summary').innerText(),/70問/);
   assert.match(await page.locator('#summary').innerText(),/午前Ⅰ：30問/);
-  assert.equal(await page.locator('#qualification option[value="toeic-lr"]').isDisabled(),true);
+  assert.match(page.url(),/db-specialist\.html$/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await page.locator('#recommendations a').first().click();
   await page.locator('#randomSession').waitFor({state:'visible'});
@@ -20,6 +27,8 @@ try {
   assert.equal(new URL(page.url()).searchParams.has('studyAction'),false);
   await page.locator('#randomStop').click();
   await page.locator('header a[href="portal/"]').click();
+  await page.locator('.qualificationCard').click();
+  await page.locator('header a[href="portal/db-specialist.html"]').click();
   await page.locator('#resumeLink').waitFor({state:'visible'});
   await page.locator('#resumeLink').click();
   await page.waitForURL(url=>!url.searchParams.has('studyAction')&&!url.pathname.endsWith('/portal/'));
@@ -28,7 +37,7 @@ try {
   assert.equal(await page.locator('#termPractice').isVisible(),true);
   await page.goto(root+'index.html?studyAction=bad');
   await page.getByText('指定された学習を開始できません。学習方法を選んでください。',{exact:true}).waitFor();
-  await page.goto(root+'portal/');
+  await page.goto(root+'portal/db-specialist.html');
   await page.evaluate(()=>localStorage.setItem('db-study-progress-v1','broken'));
   await page.reload();
   await page.getByText('学習履歴を読み取れません。自由選択は利用できます。',{exact:true}).waitFor();

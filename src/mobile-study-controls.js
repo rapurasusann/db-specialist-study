@@ -64,5 +64,8 @@
   });
   $('filter').addEventListener('change',refresh);
   window.addEventListener('resize',refresh);
+  // Term and challenge modules can hide the study pane without calling renderMode.
+  // The actual pane visibility is the source of truth for its fixed controls.
+  new MutationObserver(refresh).observe($('study'),{attributes:true,attributeFilter:['class']});
   refresh();
 })();

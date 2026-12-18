@@ -18,10 +18,12 @@ try {
   await page.goto(origin+'/');
   await page.locator('#coverageRows').waitFor({state:'visible'});
   await page.locator('#viewStudy').click();
+  const openList=async()=>{if(width===390&&await page.locator('#studyListToggle').getAttribute('aria-expanded')==='false'){await page.locator('#studyListToggle').click();assert.equal(await page.locator('#studyListToggle').getAttribute('aria-expanded'),'true')}};
+  await openList();
   await page.locator('#year').selectOption('2025');
   await page.locator('#courses .course').filter({hasText:'午前Ⅱ'}).click();
   const prev=page.locator(width===390?'#mobileStudyPrev':'#previous'),next=page.locator(width===390?'#mobileStudyNext':'#next');
-  const select=async n=>{const y=await page.locator('#year').inputValue();const am=await page.locator('#am2StudyScope').isVisible();await page.locator(am?'#questions .qbtn[data-year="'+y+'"]':'#questions .qbtn').filter({hasText:new RegExp('^'+n+'$')}).click()};
+  const select=async n=>{await openList();const y=await page.locator('#year').inputValue();const am=await page.locator('#am2StudyScope').isVisible();await page.locator(am?'#questions .qbtn[data-year="'+y+'"]':'#questions .qbtn').filter({hasText:new RegExp('^'+n+'$')}).click()};
   const verify=async(y,n)=>{
    assert.equal(await page.locator('#year').inputValue(),String(y));
    assert.match(await page.locator('#currentTitle').innerText(),new RegExp(y+'年度 午前Ⅱ・問'+n+'$'));
@@ -39,7 +41,7 @@ try {
   await prev.click();await verify(2025,25);
   await next.click();await verify(2024,1);
   await next.click();await verify(2024,2);
-  await page.locator('#filter').selectOption('available');
+  await openList();await page.locator('#filter').selectOption('available');
   for(let y=2024;y>=2017;y--){
    await page.locator('#year').selectOption(String(y));await select(25);
    await next.click();await verify(y-1,1);
@@ -49,7 +51,7 @@ try {
   await verify(2016,25);assert.equal(await next.isDisabled(),true);
   await prev.click();await verify(2016,24);
   await page.locator('#year').selectOption('2025');
-  await page.locator('#filter').selectOption('all');
+  await openList();await page.locator('#filter').selectOption('all');
   await page.locator('#courses .course').filter({hasText:'午前Ⅰ'}).click();
   await select(30);
   if(width===390)assert.equal(await next.isDisabled(),true);else await next.click();

@@ -1,0 +1,99 @@
+name: UI R2 navigation
+on:
+  push:
+    branches: ['fix/qualification-ui-r2-20261218']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser/independent-study-panes.mjs
+      - run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 &
+          node tests/portal-browser.test.mjs
+      - run: node tests/browser/learning-assistance-toggle.mjs
+
+      - name: UX-R2-04 regression
+        run: |
+          status=0
+          node --test tests/qualification-core.test.mjs || status=1
+          for test in study-menu study-visual-spacing study-progress-display study-resume cross-year-navigation all-year-filter year-list-collapse related-term-navigation afternoon-pause; do
+            echo "=== $test ==="
+            if ! node "tests/browser/$test.mjs"; then
+              echo "::error::Regression failed: $test"
+              status=1
+            fi
+          done
+          exit "$status"
+      - name: Learning history and reporting
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -m http.server 8767 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8767/index.html >/dev/null && break; sleep 1; done
+          status=0
+          TEST_ROOT=http://127.0.0.1:8767/ node tests/mastery-browser.test.mjs || status=1
+          TEST_ROOT=http://127.0.0.1:8767/ node tests/learning-report-browser.test.mjs || status=1
+          exit "$status"
+      - name: Capture release candidate visual evidence
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          python3 -m http.server 8768 --bind 127.0.0.1 > /tmp/ux-visual-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8768/index.html >/dev/null && break; sleep 1; done
+          mkdir -p ux-visual
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import assert from 'node:assert/strict';
+          const root='http://127.0.0.1:8768/';
+          const browser=await chromium.launch({headless:true});
+          try {
+            for(const [width,height] of [[1440,900],[390,844]]) {
+              const ctx=await browser.newContext({viewport:{width,height},serviceWorkers:'block',locale:'ja-JP'});
+              await ctx.route('**/*',r=>r.request().url().startsWith(root)?r.continue():r.abort());
+              const page=await ctx.newPage(),errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              const shot=async name=>{await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:'ux-visual/'+width+'-'+name+'.png',animations:'disabled'});};
+              await page.goto(root+'portal/');
+              await page.locator('.qualificationCard').waitFor({state:'visible'});
+              await shot('01-home');
+              await page.locator('.qualificationCard').click();
+              await page.locator('#coverageRows').waitFor({state:'visible'});
+              await shot('02-dashboard');
+              await page.locator('#viewStudy').click();
+              if(width===390){await page.locator('#studyListToggle').click();await shot('03-list');}
+              await page.locator('#year').selectOption('2025');
+              await page.locator('#courses .course').filter({hasText:'午前Ⅱ'}).click();
+              await page.locator('#questions .qbtn[data-year="2025"]').filter({hasText:/^8$/}).click();
+              await page.locator('#currentTitle').waitFor({state:'visible'});
+              await shot('04-study');
+              if(width===390){await page.locator('#mobileStudyGrade').scrollIntoViewIfNeeded();await shot('05-mobile-answer');}
+              await page.locator('#viewTerms').click();
+              await page.locator('#termPractice').waitFor({state:'visible'});
+              await shot('06-terms');
+              await page.locator('#viewQuiz25').click();
+              await page.locator('#quiz25Screen').waitFor({state:'visible'});
+              assert.equal(await page.locator('#quiz25Jump button').count(),25);
+              await shot('07-challenge');
+              assert.deepEqual(errors,[]);
+              await ctx.close();
+            }
+          } finally {await browser.close();}
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ux-r2-visual-evidence
+          path: ux-visual/
+          retention-days: 3
+          if-no-files-found: error

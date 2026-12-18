@@ -22,6 +22,7 @@ try{
   const initial=await scores();
   await page.locator('#viewStudy').click();
   await page.locator('#year').selectOption('2024');
+  if(width===390){await page.locator('#studyListToggle').click();assert.equal(await page.locator('#am2StudyScope').isVisible(),true);}
   await page.locator('#am2StudyScope').selectOption('year');
   await page.locator('#filter').selectOption('unseen');
   await page.locator('#questions .qbtn[data-year="2024"]').filter({hasText:/^13$/}).click();
