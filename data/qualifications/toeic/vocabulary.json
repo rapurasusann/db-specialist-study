@@ -358,14 +358,14 @@
         },
         {
           "optionId": "o2",
-          "text": "直属の上司・監督者"
+          "text": "監督者・責任者"
         }
       ],
       "correctOptionId": "o1",
       "explanation": {
         "correct": "履歴書を提出する採用応募者を指す。",
         "incorrect": {
-          "o2": "「直属の上司・監督者」は supervisor の意味です。履歴書を提出する採用応募者を指す。",
+          "o2": "「監督者・責任者」は supervisor の意味です。履歴書を提出する採用応募者を指す。",
           "o3": "「同僚」は colleague の意味です。履歴書を提出する採用応募者を指す。",
           "o4": "「受取人」は recipient の意味です。履歴書を提出する採用応募者を指す。"
         }
@@ -380,9 +380,9 @@
       "difficulty": "標準",
       "headword": "supervisor",
       "partOfSpeech": "名詞",
-      "meaning": "直属の上司・監督者",
+      "meaning": "監督者・責任者",
       "example": "Ask your supervisor for permission to leave early.",
-      "exampleTranslation": "早退の許可を直属の上司に求めてください。",
+      "exampleTranslation": "早退の許可を監督者に求めてください。",
       "prompt": "例文で使われている「supervisor」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -399,7 +399,7 @@
         },
         {
           "optionId": "o2",
-          "text": "直属の上司・監督者"
+          "text": "監督者・責任者"
         }
       ],
       "correctOptionId": "o2",
@@ -440,7 +440,7 @@
         },
         {
           "optionId": "o2",
-          "text": "直属の上司・監督者"
+          "text": "監督者・責任者"
         }
       ],
       "correctOptionId": "o3",
@@ -449,7 +449,7 @@
         "incorrect": {
           "o4": "「受取人」は recipient の意味です。同じ職場で働く人を指す。",
           "o1": "「応募者」は applicant の意味です。同じ職場で働く人を指す。",
-          "o2": "「直属の上司・監督者」は supervisor の意味です。同じ職場で働く人を指す。"
+          "o2": "「監督者・責任者」は supervisor の意味です。同じ職場で働く人を指す。"
         }
       },
       "rights": "original",
@@ -481,7 +481,7 @@
         },
         {
           "optionId": "o2",
-          "text": "直属の上司・監督者"
+          "text": "監督者・責任者"
         }
       ],
       "correctOptionId": "o4",
@@ -489,7 +489,7 @@
         "correct": "荷物を受け取る人を指す。",
         "incorrect": {
           "o1": "「応募者」は applicant の意味です。荷物を受け取る人を指す。",
-          "o2": "「直属の上司・監督者」は supervisor の意味です。荷物を受け取る人を指す。",
+          "o2": "「監督者・責任者」は supervisor の意味です。荷物を受け取る人を指す。",
           "o3": "「同僚」は colleague の意味です。荷物を受け取る人を指す。"
         }
       },
@@ -1670,7 +1670,7 @@
         },
         {
           "optionId": "o4",
-          "text": "書式・用紙"
+          "text": "会議・大会"
         }
       ],
       "correctOptionId": "o1",
@@ -1679,7 +1679,7 @@
         "incorrect": {
           "o2": "「通知・掲示」は notice の意味です。open the attachment はメールなどに添えたファイルを開くことを表す。",
           "o3": "「下書き」は draft の意味です。open the attachment はメールなどに添えたファイルを開くことを表す。",
-          "o4": "「書式・用紙」は form の意味です。open the attachment はメールなどに添えたファイルを開くことを表す。"
+          "o4": "「会議・大会」は conference の意味です。open the attachment はメールなどに添えたファイルを開くことを表す。"
         }
       },
       "rights": "original",
@@ -1781,7 +1781,7 @@
       "options": [
         {
           "optionId": "o1",
-          "text": "添付ファイル"
+          "text": "実習型研修会"
         },
         {
           "optionId": "o2",
@@ -1800,7 +1800,7 @@
       "explanation": {
         "correct": "fill out は用紙の空欄を埋めることを表す。",
         "incorrect": {
-          "o1": "「添付ファイル」は attachment の意味です。fill out は用紙の空欄を埋めることを表す。",
+          "o1": "「実習型研修会」は workshop の意味です。fill out は用紙の空欄を埋めることを表す。",
           "o2": "「通知・掲示」は notice の意味です。fill out は用紙の空欄を埋めることを表す。",
           "o3": "「下書き」は draft の意味です。fill out は用紙の空欄を埋めることを表す。"
         }
@@ -1986,11 +1986,11 @@
       "options": [
         {
           "optionId": "o3",
-          "text": "要約"
+          "text": "予算"
         },
         {
           "optionId": "o4",
-          "text": "声明"
+          "text": "費用"
         },
         {
           "optionId": "o1",
@@ -1998,16 +1998,16 @@
         },
         {
           "optionId": "o2",
-          "text": "パンフレット"
+          "text": "予約"
         }
       ],
       "correctOptionId": "o1",
       "explanation": {
         "correct": "説明を含む書類・電子文書のこと。",
         "incorrect": {
-          "o2": "「パンフレット」は brochure の意味です。説明を含む書類・電子文書のこと。",
-          "o3": "「要約」は summary の意味です。説明を含む書類・電子文書のこと。",
-          "o4": "「声明」は statement の意味です。説明を含む書類・電子文書のこと。"
+          "o2": "「予約」は reservation の意味です。説明を含む書類・電子文書のこと。",
+          "o3": "「予算」は budget の意味です。説明を含む書類・電子文書のこと。",
+          "o4": "「費用」は expense の意味です。説明を含む書類・電子文書のこと。"
         }
       },
       "rights": "original",
@@ -2035,7 +2035,7 @@
         },
         {
           "optionId": "o1",
-          "text": "文書"
+          "text": "旅程表"
         },
         {
           "optionId": "o2",
@@ -2046,7 +2046,7 @@
       "explanation": {
         "correct": "商品・サービスを紹介する冊子を指す。",
         "incorrect": {
-          "o1": "「文書」は document の意味です。商品・サービスを紹介する冊子を指す。",
+          "o1": "「旅程表」は itinerary の意味です。商品・サービスを紹介する冊子を指す。",
           "o3": "「要約」は summary の意味です。商品・サービスを紹介する冊子を指す。",
           "o4": "「声明」は statement の意味です。商品・サービスを紹介する冊子を指す。"
         }
@@ -2076,7 +2076,7 @@
         },
         {
           "optionId": "o1",
-          "text": "文書"
+          "text": "売上高・収入"
         },
         {
           "optionId": "o2",
@@ -2087,7 +2087,7 @@
       "explanation": {
         "correct": "brief overview は内容を短くまとめたもの。",
         "incorrect": {
-          "o1": "「文書」は document の意味です。brief overview は内容を短くまとめたもの。",
+          "o1": "「売上高・収入」は revenue の意味です。brief overview は内容を短くまとめたもの。",
           "o2": "「パンフレット」は brochure の意味です。brief overview は内容を短くまとめたもの。",
           "o4": "「声明」は statement の意味です。brief overview は内容を短くまとめたもの。"
         }
@@ -2117,7 +2117,7 @@
         },
         {
           "optionId": "o1",
-          "text": "文書"
+          "text": "利益"
         },
         {
           "optionId": "o2",
@@ -2128,7 +2128,7 @@
       "explanation": {
         "correct": "issue a statement は公式見解を発表する表現。",
         "incorrect": {
-          "o1": "「文書」は document の意味です。issue a statement は公式見解を発表する表現。",
+          "o1": "「利益」は profit の意味です。issue a statement は公式見解を発表する表現。",
           "o2": "「パンフレット」は brochure の意味です。issue a statement は公式見解を発表する表現。",
           "o3": "「要約」は summary の意味です。issue a statement は公式見解を発表する表現。"
         }
@@ -2806,7 +2806,7 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "資格・適格要件"
+          "text": "資格・必要条件"
         },
         {
           "optionId": "o1",
@@ -2827,7 +2827,7 @@
         "incorrect": {
           "o2": "「福利厚生・給付」は benefit の意味です。仕事に対して定期的に支払われる給与。",
           "o3": "「欠員・空き職」は vacancy の意味です。仕事に対して定期的に支払われる給与。",
-          "o4": "「資格・適格要件」は qualification の意味です。仕事に対して定期的に支払われる給与。"
+          "o4": "「資格・必要条件」は qualification の意味です。仕事に対して定期的に支払われる給与。"
         }
       },
       "rights": "original",
@@ -2847,7 +2847,7 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "資格・適格要件"
+          "text": "資格・必要条件"
         },
         {
           "optionId": "o1",
@@ -2868,7 +2868,7 @@
         "incorrect": {
           "o1": "「給与」は salary の意味です。雇用に伴って受けられる給与以外の便益を指す。",
           "o3": "「欠員・空き職」は vacancy の意味です。雇用に伴って受けられる給与以外の便益を指す。",
-          "o4": "「資格・適格要件」は qualification の意味です。雇用に伴って受けられる給与以外の便益を指す。"
+          "o4": "「資格・必要条件」は qualification の意味です。雇用に伴って受けられる給与以外の便益を指す。"
         }
       },
       "rights": "original",
@@ -2888,7 +2888,7 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "資格・適格要件"
+          "text": "資格・必要条件"
         },
         {
           "optionId": "o1",
@@ -2909,7 +2909,7 @@
         "incorrect": {
           "o1": "「給与」は salary の意味です。現在人が配置されていない職を指す。",
           "o2": "「福利厚生・給付」は benefit の意味です。現在人が配置されていない職を指す。",
-          "o4": "「資格・適格要件」は qualification の意味です。現在人が配置されていない職を指す。"
+          "o4": "「資格・必要条件」は qualification の意味です。現在人が配置されていない職を指す。"
         }
       },
       "rights": "original",
@@ -2922,14 +2922,14 @@
       "difficulty": "標準",
       "headword": "qualification",
       "partOfSpeech": "名詞",
-      "meaning": "資格・適格要件",
+      "meaning": "資格・必要条件",
       "example": "An accounting certificate is a required qualification for this role.",
-      "exampleTranslation": "会計の資格証明書はこの職務に必要な適格要件です。",
+      "exampleTranslation": "会計の資格証明書はこの職務に必要な資格です。",
       "prompt": "例文で使われている「qualification」の意味として最も適切なものを選んでください。",
       "options": [
         {
           "optionId": "o4",
-          "text": "資格・適格要件"
+          "text": "資格・必要条件"
         },
         {
           "optionId": "o1",
@@ -3134,7 +3134,7 @@
       "options": [
         {
           "optionId": "o2",
-          "text": "配達する"
+          "text": "完了する"
         },
         {
           "optionId": "o3",
@@ -3153,7 +3153,7 @@
       "explanation": {
         "correct": "注文品を送り出す段階を表す。",
         "incorrect": {
-          "o2": "「配達する」は deliver の意味です。注文品を送り出す段階を表す。",
+          "o2": "「完了する」は complete の意味です。注文品を送り出す段階を表す。",
           "o3": "「検査する」は inspect の意味です。注文品を送り出す段階を表す。",
           "o4": "「保管する」は store の意味です。注文品を送り出す段階を表す。"
         }
@@ -3187,14 +3187,14 @@
         },
         {
           "optionId": "o1",
-          "text": "発送する"
+          "text": "乗車・搭乗する"
         }
       ],
       "correctOptionId": "o2",
       "explanation": {
         "correct": "荷物を指定された届け先まで運ぶこと。",
         "incorrect": {
-          "o1": "「発送する」は dispatch の意味です。荷物を指定された届け先まで運ぶこと。",
+          "o1": "「乗車・搭乗する」は board の意味です。荷物を指定された届け先まで運ぶこと。",
           "o3": "「検査する」は inspect の意味です。荷物を指定された届け先まで運ぶこと。",
           "o4": "「保管する」は store の意味です。荷物を指定された届け先まで運ぶこと。"
         }
@@ -3462,7 +3462,7 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "貨物"
+          "text": "予約"
         },
         {
           "optionId": "o1",
@@ -3474,7 +3474,7 @@
         },
         {
           "optionId": "o3",
-          "text": "商品・品物"
+          "text": "数量"
         }
       ],
       "correctOptionId": "o1",
@@ -3482,8 +3482,8 @@
         "correct": "販売や使用のために保有する品物。",
         "incorrect": {
           "o2": "「欠陥」は defect の意味です。販売や使用のために保有する品物。",
-          "o3": "「商品・品物」は goods の意味です。販売や使用のために保有する品物。",
-          "o4": "「貨物」は freight の意味です。販売や使用のために保有する品物。"
+          "o3": "「数量」は quantity の意味です。販売や使用のために保有する品物。",
+          "o4": "「予約」は reservation の意味です。販売や使用のために保有する品物。"
         }
       },
       "rights": "original",
@@ -3544,11 +3544,11 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "貨物"
+          "text": "運賃"
         },
         {
           "optionId": "o1",
-          "text": "在庫品"
+          "text": "製造業者"
         },
         {
           "optionId": "o2",
@@ -3563,9 +3563,9 @@
       "explanation": {
         "correct": "輸送や販売の対象となる物品を指す。",
         "incorrect": {
-          "o1": "「在庫品」は stock の意味です。輸送や販売の対象となる物品を指す。",
+          "o1": "「製造業者」は manufacturer の意味です。輸送や販売の対象となる物品を指す。",
           "o2": "「欠陥」は defect の意味です。輸送や販売の対象となる物品を指す。",
-          "o4": "「貨物」は freight の意味です。輸送や販売の対象となる物品を指す。"
+          "o4": "「運賃」は fare の意味です。輸送や販売の対象となる物品を指す。"
         }
       },
       "rights": "original",
@@ -3589,7 +3589,7 @@
         },
         {
           "optionId": "o1",
-          "text": "在庫品"
+          "text": "旅程表"
         },
         {
           "optionId": "o2",
@@ -3597,16 +3597,16 @@
         },
         {
           "optionId": "o3",
-          "text": "商品・品物"
+          "text": "宿泊施設"
         }
       ],
       "correctOptionId": "o4",
       "explanation": {
         "correct": "輸送される荷物・貨物をまとめて表す語。",
         "incorrect": {
-          "o1": "「在庫品」は stock の意味です。輸送される荷物・貨物をまとめて表す語。",
+          "o1": "「旅程表」は itinerary の意味です。輸送される荷物・貨物をまとめて表す語。",
           "o2": "「欠陥」は defect の意味です。輸送される荷物・貨物をまとめて表す語。",
-          "o3": "「商品・品物」は goods の意味です。輸送される荷物・貨物をまとめて表す語。"
+          "o3": "「宿泊施設」は accommodation の意味です。輸送される荷物・貨物をまとめて表す語。"
         }
       },
       "rights": "original",
@@ -3966,14 +3966,14 @@
         },
         {
           "optionId": "o2",
-          "text": "確認・見直しをする"
+          "text": "精査する・見直す"
         }
       ],
       "correctOptionId": "o1",
       "explanation": {
         "correct": "書類を審査・処理のために差し出す意味。",
         "incorrect": {
-          "o2": "「確認・見直しをする」は review の意味です。書類を審査・処理のために差し出す意味。",
+          "o2": "「精査する・見直す」は review の意味です。書類を審査・処理のために差し出す意味。",
           "o3": "「修正する」は revise の意味です。書類を審査・処理のために差し出す意味。",
           "o4": "「配布する」は distribute の意味です。書類を審査・処理のために差し出す意味。"
         }
@@ -3988,14 +3988,14 @@
       "difficulty": "標準",
       "headword": "review",
       "partOfSpeech": "動詞",
-      "meaning": "確認・見直しをする",
+      "meaning": "精査する・見直す",
       "example": "The legal team will review the contract before signing.",
       "exampleTranslation": "法務チームは署名前に契約書を確認する。",
       "prompt": "例文で使われている「review」の意味として最も適切なものを選んでください。",
       "options": [
         {
           "optionId": "o3",
-          "text": "修正する"
+          "text": "維持する"
         },
         {
           "optionId": "o4",
@@ -4007,16 +4007,16 @@
         },
         {
           "optionId": "o2",
-          "text": "確認・見直しをする"
+          "text": "精査する・見直す"
         }
       ],
       "correctOptionId": "o2",
       "explanation": {
-        "correct": "内容を精査し必要な問題がないか確認すること。",
+        "correct": "契約書などを詳しく調べ、内容や問題点を確認する意味。",
         "incorrect": {
-          "o1": "「提出する」は submit の意味です。内容を精査し必要な問題がないか確認すること。",
-          "o3": "「修正する」は revise の意味です。内容を精査し必要な問題がないか確認すること。",
-          "o4": "「配布する」は distribute の意味です。内容を精査し必要な問題がないか確認すること。"
+          "o1": "「提出する」は submit の意味です。契約書などを詳しく調べ、内容や問題点を確認する意味。",
+          "o3": "「維持する」は maintain の意味です。契約書などを詳しく調べ、内容や問題点を確認する意味。",
+          "o4": "「配布する」は distribute の意味です。契約書などを詳しく調べ、内容や問題点を確認する意味。"
         }
       },
       "rights": "original",
@@ -4048,7 +4048,7 @@
         },
         {
           "optionId": "o2",
-          "text": "確認・見直しをする"
+          "text": "実施・導入する"
         }
       ],
       "correctOptionId": "o3",
@@ -4056,7 +4056,7 @@
         "correct": "既存文書を変更して改善する意味。",
         "incorrect": {
           "o1": "「提出する」は submit の意味です。既存文書を変更して改善する意味。",
-          "o2": "「確認・見直しをする」は review の意味です。既存文書を変更して改善する意味。",
+          "o2": "「実施・導入する」は implement の意味です。既存文書を変更して改善する意味。",
           "o4": "「配布する」は distribute の意味です。既存文書を変更して改善する意味。"
         }
       },
@@ -4089,7 +4089,7 @@
         },
         {
           "optionId": "o2",
-          "text": "確認・見直しをする"
+          "text": "精査する・見直す"
         }
       ],
       "correctOptionId": "o4",
@@ -4097,7 +4097,7 @@
         "correct": "複数の人に物や資料を行き渡らせる意味。",
         "incorrect": {
           "o1": "「提出する」は submit の意味です。複数の人に物や資料を行き渡らせる意味。",
-          "o2": "「確認・見直しをする」は review の意味です。複数の人に物や資料を行き渡らせる意味。",
+          "o2": "「精査する・見直す」は review の意味です。複数の人に物や資料を行き渡らせる意味。",
           "o3": "「修正する」は revise の意味です。複数の人に物や資料を行き渡らせる意味。"
         }
       },
@@ -4130,7 +4130,7 @@
         },
         {
           "optionId": "o3",
-          "text": "実施・導入する"
+          "text": "許可・権限付与する"
         }
       ],
       "correctOptionId": "o1",
@@ -4138,7 +4138,7 @@
         "correct": "仕事や文書を終わらせること。",
         "incorrect": {
           "o2": "「維持する」は maintain の意味です。仕事や文書を終わらせること。",
-          "o3": "「実施・導入する」は implement の意味です。仕事や文書を終わらせること。",
+          "o3": "「許可・権限付与する」は authorize の意味です。仕事や文書を終わらせること。",
           "o4": "「監視・継続確認する」は monitor の意味です。仕事や文書を終わらせること。"
         }
       },
@@ -4159,7 +4159,7 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "監視・継続確認する"
+          "text": "予約する"
         },
         {
           "optionId": "o1",
@@ -4180,7 +4180,7 @@
         "incorrect": {
           "o1": "「完了する」は complete の意味です。設備を良好な状態に保つ意味。",
           "o3": "「実施・導入する」は implement の意味です。設備を良好な状態に保つ意味。",
-          "o4": "「監視・継続確認する」は monitor の意味です。設備を良好な状態に保つ意味。"
+          "o4": "「予約する」は reserve の意味です。設備を良好な状態に保つ意味。"
         }
       },
       "rights": "original",
@@ -4204,7 +4204,7 @@
         },
         {
           "optionId": "o1",
-          "text": "完了する"
+          "text": "調整する"
         },
         {
           "optionId": "o2",
@@ -4219,7 +4219,7 @@
       "explanation": {
         "correct": "計画や仕組みを実際に運用に移す意味。",
         "incorrect": {
-          "o1": "「完了する」は complete の意味です。計画や仕組みを実際に運用に移す意味。",
+          "o1": "「調整する」は coordinate の意味です。計画や仕組みを実際に運用に移す意味。",
           "o2": "「維持する」は maintain の意味です。計画や仕組みを実際に運用に移す意味。",
           "o4": "「監視・継続確認する」は monitor の意味です。計画や仕組みを実際に運用に移す意味。"
         }
@@ -4249,7 +4249,7 @@
         },
         {
           "optionId": "o2",
-          "text": "維持する"
+          "text": "取り消す"
         },
         {
           "optionId": "o3",
@@ -4261,7 +4261,7 @@
         "correct": "継続的に状態や数値を確認すること。",
         "incorrect": {
           "o1": "「完了する」は complete の意味です。継続的に状態や数値を確認すること。",
-          "o2": "「維持する」は maintain の意味です。継続的に状態や数値を確認すること。",
+          "o2": "「取り消す」は cancel の意味です。継続的に状態や数値を確認すること。",
           "o3": "「実施・導入する」は implement の意味です。継続的に状態や数値を確認すること。"
         }
       },
@@ -4832,11 +4832,11 @@
       ],
       "correctOptionId": "o2",
       "explanation": {
-        "correct": "期待する品質や期日を継続的に満たせること。",
+        "correct": "予定どおりの納品など、期待される役割を安定して果たせること。",
         "incorrect": {
-          "o1": "「便利な」は convenient の意味です。期待する品質や期日を継続的に満たせること。",
-          "o3": "「手頃な価格の」は affordable の意味です。期待する品質や期日を継続的に満たせること。",
-          "o4": "「耐久性のある」は durable の意味です。期待する品質や期日を継続的に満たせること。"
+          "o1": "「便利な」は convenient の意味です。予定どおりの納品など、期待される役割を安定して果たせること。",
+          "o3": "「手頃な価格の」は affordable の意味です。予定どおりの納品など、期待される役割を安定して果たせること。",
+          "o4": "「耐久性のある」は durable の意味です。予定どおりの納品など、期待される役割を安定して果たせること。"
         }
       },
       "rights": "original",
@@ -4942,7 +4942,7 @@
         },
         {
           "optionId": "o2",
-          "text": "恒久的な・常勤の"
+          "text": "恒久的な・期間の定めがない"
         },
         {
           "optionId": "o3",
@@ -4957,7 +4957,7 @@
       "explanation": {
         "correct": "限られた期間だけの雇用や状態を示す。",
         "incorrect": {
-          "o2": "「恒久的な・常勤の」は permanent の意味です。限られた期間だけの雇用や状態を示す。",
+          "o2": "「恒久的な・期間の定めがない」は permanent の意味です。限られた期間だけの雇用や状態を示す。",
           "o3": "「義務付けられた」は mandatory の意味です。限られた期間だけの雇用や状態を示す。",
           "o4": "「任意の」は optional の意味です。限られた期間だけの雇用や状態を示す。"
         }
@@ -4972,9 +4972,9 @@
       "difficulty": "標準",
       "headword": "permanent",
       "partOfSpeech": "形容詞",
-      "meaning": "恒久的な・常勤の",
+      "meaning": "恒久的な・期間の定めがない",
       "example": "She accepted a permanent position at the company.",
-      "exampleTranslation": "彼女は会社の常勤の職を引き受けた。",
+      "exampleTranslation": "彼女はその会社の期間の定めのない職を引き受けた。",
       "prompt": "例文で使われている「permanent」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -4983,7 +4983,7 @@
         },
         {
           "optionId": "o2",
-          "text": "恒久的な・常勤の"
+          "text": "恒久的な・期間の定めがない"
         },
         {
           "optionId": "o3",
@@ -4996,11 +4996,11 @@
       ],
       "correctOptionId": "o2",
       "explanation": {
-        "correct": "期間を限らない雇用を示す。",
+        "correct": "permanent position は雇用期間に定めのない職。勤務時間が長いこと（full-time）とは別。",
         "incorrect": {
-          "o1": "「一時的な」は temporary の意味です。期間を限らない雇用を示す。",
-          "o3": "「義務付けられた」は mandatory の意味です。期間を限らない雇用を示す。",
-          "o4": "「任意の」は optional の意味です。期間を限らない雇用を示す。"
+          "o1": "「一時的な」は temporary の意味です。permanent position は雇用期間に定めのない職。勤務時間が長いこと（full-time）とは別。",
+          "o3": "「義務付けられた」は mandatory の意味です。permanent position は雇用期間に定めのない職。勤務時間が長いこと（full-time）とは別。",
+          "o4": "「任意の」は optional の意味です。permanent position は雇用期間に定めのない職。勤務時間が長いこと（full-time）とは別。"
         }
       },
       "rights": "original",
@@ -5024,7 +5024,7 @@
         },
         {
           "optionId": "o2",
-          "text": "恒久的な・常勤の"
+          "text": "恒久的な・期間の定めがない"
         },
         {
           "optionId": "o3",
@@ -5040,7 +5040,7 @@
         "correct": "規則により必ず実施することを表す。",
         "incorrect": {
           "o1": "「一時的な」は temporary の意味です。規則により必ず実施することを表す。",
-          "o2": "「恒久的な・常勤の」は permanent の意味です。規則により必ず実施することを表す。",
+          "o2": "「恒久的な・期間の定めがない」は permanent の意味です。規則により必ず実施することを表す。",
           "o4": "「任意の」は optional の意味です。規則により必ず実施することを表す。"
         }
       },
@@ -5065,7 +5065,7 @@
         },
         {
           "optionId": "o2",
-          "text": "恒久的な・常勤の"
+          "text": "恒久的な・期間の定めがない"
         },
         {
           "optionId": "o3",
@@ -5081,7 +5081,7 @@
         "correct": "選択でき、必ず参加する必要はないことを表す。",
         "incorrect": {
           "o1": "「一時的な」は temporary の意味です。選択でき、必ず参加する必要はないことを表す。",
-          "o2": "「恒久的な・常勤の」は permanent の意味です。選択でき、必ず参加する必要はないことを表す。",
+          "o2": "「恒久的な・期間の定めがない」は permanent の意味です。選択でき、必ず参加する必要はないことを表す。",
           "o3": "「義務付けられた」は mandatory の意味です。選択でき、必ず参加する必要はないことを表す。"
         }
       },
@@ -5766,7 +5766,7 @@
         },
         {
           "optionId": "o3",
-          "text": "念押しの通知"
+          "text": "リマインダー・再通知"
         },
         {
           "optionId": "o4",
@@ -5778,7 +5778,7 @@
         "correct": "日付を確認するための表を指す。",
         "incorrect": {
           "o2": "「面会の約束」は appointment の意味です。日付を確認するための表を指す。",
-          "o3": "「念押しの通知」は reminder の意味です。日付を確認するための表を指す。",
+          "o3": "「リマインダー・再通知」は reminder の意味です。日付を確認するための表を指す。",
           "o4": "「招待状」は invitation の意味です。日付を確認するための表を指す。"
         }
       },
@@ -5807,7 +5807,7 @@
         },
         {
           "optionId": "o3",
-          "text": "念押しの通知"
+          "text": "リマインダー・再通知"
         },
         {
           "optionId": "o4",
@@ -5819,7 +5819,7 @@
         "correct": "with a client と時刻が面会の約束を示す。",
         "incorrect": {
           "o1": "「カレンダー・日程表」は calendar の意味です。with a client と時刻が面会の約束を示す。",
-          "o3": "「念押しの通知」は reminder の意味です。with a client と時刻が面会の約束を示す。",
+          "o3": "「リマインダー・再通知」は reminder の意味です。with a client と時刻が面会の約束を示す。",
           "o4": "「招待状」は invitation の意味です。with a client と時刻が面会の約束を示す。"
         }
       },
@@ -5833,9 +5833,9 @@
       "difficulty": "標準",
       "headword": "reminder",
       "partOfSpeech": "名詞",
-      "meaning": "念押しの通知",
+      "meaning": "リマインダー・再通知",
       "example": "The system sent a reminder about tomorrow's meeting.",
-      "exampleTranslation": "システムは明日の会議について念押しの通知を送った。",
+      "exampleTranslation": "システムは明日の会議についてリマインダーを送った。",
       "prompt": "例文で使われている「reminder」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -5848,7 +5848,7 @@
         },
         {
           "optionId": "o3",
-          "text": "念押しの通知"
+          "text": "リマインダー・再通知"
         },
         {
           "optionId": "o4",
@@ -5889,7 +5889,7 @@
         },
         {
           "optionId": "o3",
-          "text": "念押しの通知"
+          "text": "リマインダー・再通知"
         },
         {
           "optionId": "o4",
@@ -5902,7 +5902,7 @@
         "incorrect": {
           "o1": "「カレンダー・日程表」は calendar の意味です。行事への参加を求める連絡。",
           "o2": "「面会の約束」は appointment の意味です。行事への参加を求める連絡。",
-          "o3": "「念押しの通知」は reminder の意味です。行事への参加を求める連絡。"
+          "o3": "「リマインダー・再通知」は reminder の意味です。行事への参加を求める連絡。"
         }
       },
       "rights": "original",
@@ -5922,7 +5922,7 @@
       "options": [
         {
           "optionId": "o2",
-          "text": "実習型研修会"
+          "text": "予算"
         },
         {
           "optionId": "o3",
@@ -5930,7 +5930,7 @@
         },
         {
           "optionId": "o4",
-          "text": "説明会"
+          "text": "出発"
         },
         {
           "optionId": "o1",
@@ -5941,9 +5941,9 @@
       "explanation": {
         "correct": "共通のテーマについて多人数が集まる会議。",
         "incorrect": {
-          "o2": "「実習型研修会」は workshop の意味です。共通のテーマについて多人数が集まる会議。",
+          "o2": "「予算」は budget の意味です。共通のテーマについて多人数が集まる会議。",
           "o3": "「展示会」は exhibition の意味です。共通のテーマについて多人数が集まる会議。",
-          "o4": "「説明会」は briefing の意味です。共通のテーマについて多人数が集まる会議。"
+          "o4": "「出発」は departure の意味です。共通のテーマについて多人数が集まる会議。"
         }
       },
       "rights": "original",
@@ -5971,20 +5971,20 @@
         },
         {
           "optionId": "o4",
-          "text": "説明会"
+          "text": "数量"
         },
         {
           "optionId": "o1",
-          "text": "会議・大会"
+          "text": "費用"
         }
       ],
       "correctOptionId": "o2",
       "explanation": {
         "correct": "hands-on experience が実践を伴う研修を示す。",
         "incorrect": {
-          "o1": "「会議・大会」は conference の意味です。hands-on experience が実践を伴う研修を示す。",
+          "o1": "「費用」は expense の意味です。hands-on experience が実践を伴う研修を示す。",
           "o3": "「展示会」は exhibition の意味です。hands-on experience が実践を伴う研修を示す。",
-          "o4": "「説明会」は briefing の意味です。hands-on experience が実践を伴う研修を示す。"
+          "o4": "「数量」は quantity の意味です。hands-on experience が実践を伴う研修を示す。"
         }
       },
       "rights": "original",
@@ -6045,7 +6045,7 @@
       "options": [
         {
           "optionId": "o2",
-          "text": "実習型研修会"
+          "text": "容器・コンテナ"
         },
         {
           "optionId": "o3",
@@ -6057,15 +6057,15 @@
         },
         {
           "optionId": "o1",
-          "text": "会議・大会"
+          "text": "到着"
         }
       ],
       "correctOptionId": "o4",
       "explanation": {
         "correct": "必要な情報や注意事項を事前に伝える場。",
         "incorrect": {
-          "o1": "「会議・大会」は conference の意味です。必要な情報や注意事項を事前に伝える場。",
-          "o2": "「実習型研修会」は workshop の意味です。必要な情報や注意事項を事前に伝える場。",
+          "o1": "「到着」は arrival の意味です。必要な情報や注意事項を事前に伝える場。",
+          "o2": "「容器・コンテナ」は container の意味です。必要な情報や注意事項を事前に伝える場。",
           "o3": "「展示会」は exhibition の意味です。必要な情報や注意事項を事前に伝える場。"
         }
       },
@@ -6258,7 +6258,7 @@
         },
         {
           "optionId": "o2",
-          "text": "請求料金"
+          "text": "数量"
         },
         {
           "optionId": "o3",
@@ -6269,7 +6269,7 @@
       "explanation": {
         "correct": "代金などを支払う行為または支払金額。",
         "incorrect": {
-          "o2": "「請求料金」は charge の意味です。代金などを支払う行為または支払金額。",
+          "o2": "「数量」は quantity の意味です。代金などを支払う行為または支払金額。",
           "o3": "「税金」は tax の意味です。代金などを支払う行為または支払金額。",
           "o4": "「販売手数料・歩合給」は commission の意味です。代金などを支払う行為または支払金額。"
         }
@@ -6295,7 +6295,7 @@
         },
         {
           "optionId": "o1",
-          "text": "支払い"
+          "text": "容器・コンテナ"
         },
         {
           "optionId": "o2",
@@ -6310,7 +6310,7 @@
       "explanation": {
         "correct": "特定サービスに対して請求される金額。",
         "incorrect": {
-          "o1": "「支払い」は payment の意味です。特定サービスに対して請求される金額。",
+          "o1": "「容器・コンテナ」は container の意味です。特定サービスに対して請求される金額。",
           "o3": "「税金」は tax の意味です。特定サービスに対して請求される金額。",
           "o4": "「販売手数料・歩合給」は commission の意味です。特定サービスに対して請求される金額。"
         }
@@ -6422,7 +6422,7 @@
         },
         {
           "optionId": "o3",
-          "text": "資本"
+          "text": "応募者"
         },
         {
           "optionId": "o4",
@@ -6434,7 +6434,7 @@
         "correct": "所有する経済的価値のある資源。",
         "incorrect": {
           "o2": "「負債」は liability の意味です。所有する経済的価値のある資源。",
-          "o3": "「資本」は capital の意味です。所有する経済的価値のある資源。",
+          "o3": "「応募者」は applicant の意味です。所有する経済的価値のある資源。",
           "o4": "「融資・借入金」は loan の意味です。所有する経済的価値のある資源。"
         }
       },
@@ -6467,7 +6467,7 @@
         },
         {
           "optionId": "o4",
-          "text": "融資・借入金"
+          "text": "予約"
         }
       ],
       "correctOptionId": "o2",
@@ -6476,7 +6476,7 @@
         "incorrect": {
           "o1": "「資産」は asset の意味です。返済などの義務を負っている金額。",
           "o3": "「資本」は capital の意味です。返済などの義務を負っている金額。",
-          "o4": "「融資・借入金」は loan の意味です。返済などの義務を負っている金額。"
+          "o4": "「予約」は reservation の意味です。返済などの義務を負っている金額。"
         }
       },
       "rights": "original",
@@ -6496,7 +6496,7 @@
       "options": [
         {
           "optionId": "o1",
-          "text": "資産"
+          "text": "同僚"
         },
         {
           "optionId": "o2",
@@ -6515,7 +6515,7 @@
       "explanation": {
         "correct": "事業の開始や継続に使う資金。",
         "incorrect": {
-          "o1": "「資産」は asset の意味です。事業の開始や継続に使う資金。",
+          "o1": "「同僚」は colleague の意味です。事業の開始や継続に使う資金。",
           "o2": "「負債」は liability の意味です。事業の開始や継続に使う資金。",
           "o4": "「融資・借入金」は loan の意味です。事業の開始や継続に使う資金。"
         }
@@ -6541,7 +6541,7 @@
         },
         {
           "optionId": "o2",
-          "text": "負債"
+          "text": "旅程表"
         },
         {
           "optionId": "o3",
@@ -6557,7 +6557,7 @@
         "correct": "返済を条件に借りる資金。",
         "incorrect": {
           "o1": "「資産」は asset の意味です。返済を条件に借りる資金。",
-          "o2": "「負債」は liability の意味です。返済を条件に借りる資金。",
+          "o2": "「旅程表」は itinerary の意味です。返済を条件に借りる資金。",
           "o3": "「資本」は capital の意味です。返済を条件に借りる資金。"
         }
       },
@@ -6696,7 +6696,7 @@
       "partOfSpeech": "形容詞",
       "meaning": "年率換算した",
       "example": "The report shows the annualized growth rate for the quarter.",
-      "exampleTranslation": "報告書は四半期の成長率を年率換算して示している。",
+      "exampleTranslation": "報告書には四半期の成長率を年率換算した値が示されている。",
       "prompt": "例文で使われている「annualized」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -7680,7 +7680,7 @@
       "partOfSpeech": "名詞",
       "meaning": "収容能力・生産能力",
       "example": "The warehouse has a storage capacity of five thousand pallets.",
-      "exampleTranslation": "倉庫は5000パレットの保管能力がある。",
+      "exampleTranslation": "倉庫には5000パレットを保管できる容量がある。",
       "prompt": "例文で使われている「capacity」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -7730,7 +7730,7 @@
         },
         {
           "optionId": "o2",
-          "text": "通勤者・通学者"
+          "text": "推薦・照会先"
         },
         {
           "optionId": "o3",
@@ -7738,16 +7738,16 @@
         },
         {
           "optionId": "o4",
-          "text": "宿泊客・来客"
+          "text": "資本"
         }
       ],
       "correctOptionId": "o1",
       "explanation": {
         "correct": "交通機関を利用して移動する人。",
         "incorrect": {
-          "o2": "「通勤者・通学者」は commuter の意味です。交通機関を利用して移動する人。",
+          "o2": "「推薦・照会先」は reference の意味です。交通機関を利用して移動する人。",
           "o3": "「歩行者」は pedestrian の意味です。交通機関を利用して移動する人。",
-          "o4": "「宿泊客・来客」は guest の意味です。交通機関を利用して移動する人。"
+          "o4": "「資本」は capital の意味です。交通機関を利用して移動する人。"
         }
       },
       "rights": "original",
@@ -7767,7 +7767,7 @@
       "options": [
         {
           "optionId": "o1",
-          "text": "乗客"
+          "text": "新任者向け説明会"
         },
         {
           "optionId": "o2",
@@ -7786,7 +7786,7 @@
       "explanation": {
         "correct": "仕事や学校へ定期的に往復する人。",
         "incorrect": {
-          "o1": "「乗客」は passenger の意味です。仕事や学校へ定期的に往復する人。",
+          "o1": "「新任者向け説明会」は orientation の意味です。仕事や学校へ定期的に往復する人。",
           "o3": "「歩行者」は pedestrian の意味です。仕事や学校へ定期的に往復する人。",
           "o4": "「宿泊客・来客」は guest の意味です。仕事や学校へ定期的に往復する人。"
         }
@@ -7849,7 +7849,7 @@
       "options": [
         {
           "optionId": "o1",
-          "text": "乗客"
+          "text": "融資・借入金"
         },
         {
           "optionId": "o2",
@@ -7868,7 +7868,7 @@
       "explanation": {
         "correct": "ホテルに滞在する利用者を表す。",
         "incorrect": {
-          "o1": "「乗客」は passenger の意味です。ホテルに滞在する利用者を表す。",
+          "o1": "「融資・借入金」は loan の意味です。ホテルに滞在する利用者を表す。",
           "o2": "「通勤者・通学者」は commuter の意味です。ホテルに滞在する利用者を表す。",
           "o3": "「歩行者」は pedestrian の意味です。ホテルに滞在する利用者を表す。"
         }
@@ -8226,7 +8226,7 @@
         },
         {
           "optionId": "o2",
-          "text": "設立・確立する"
+          "text": "乗車・搭乗する"
         },
         {
           "optionId": "o3",
@@ -8237,7 +8237,7 @@
       "explanation": {
         "correct": "仕組みや製品を新たに作り上げる意味。",
         "incorrect": {
-          "o2": "「設立・確立する」は establish の意味です。仕組みや製品を新たに作り上げる意味。",
+          "o2": "「乗車・搭乗する」は board の意味です。仕組みや製品を新たに作り上げる意味。",
           "o3": "「拡大する」は expand の意味です。仕組みや製品を新たに作り上げる意味。",
           "o4": "「減らす」は reduce の意味です。仕組みや製品を新たに作り上げる意味。"
         }
@@ -8263,7 +8263,7 @@
         },
         {
           "optionId": "o1",
-          "text": "開発・策定する"
+          "text": "取り消す"
         },
         {
           "optionId": "o2",
@@ -8278,7 +8278,7 @@
       "explanation": {
         "correct": "組織や制度を新たに確立する意味。",
         "incorrect": {
-          "o1": "「開発・策定する」は develop の意味です。組織や制度を新たに確立する意味。",
+          "o1": "「取り消す」は cancel の意味です。組織や制度を新たに確立する意味。",
           "o3": "「拡大する」は expand の意味です。組織や制度を新たに確立する意味。",
           "o4": "「減らす」は reduce の意味です。組織や制度を新たに確立する意味。"
         }
@@ -8390,7 +8390,7 @@
         },
         {
           "optionId": "o3",
-          "text": "測定する"
+          "text": "異動させる"
         },
         {
           "optionId": "o4",
@@ -8402,7 +8402,7 @@
         "correct": "原因などが何であるかを明らかにすること。",
         "incorrect": {
           "o2": "「見積もる」は estimate の意味です。原因などが何であるかを明らかにすること。",
-          "o3": "「測定する」は measure の意味です。原因などが何であるかを明らかにすること。",
+          "o3": "「異動させる」は transfer の意味です。原因などが何であるかを明らかにすること。",
           "o4": "「比較する」は compare の意味です。原因などが何であるかを明らかにすること。"
         }
       },
@@ -8464,7 +8464,7 @@
       "options": [
         {
           "optionId": "o1",
-          "text": "特定する"
+          "text": "発送する"
         },
         {
           "optionId": "o2",
@@ -8483,7 +8483,7 @@
       "explanation": {
         "correct": "測定器などで数値を得ること。",
         "incorrect": {
-          "o1": "「特定する」は identify の意味です。測定器などで数値を得ること。",
+          "o1": "「発送する」は dispatch の意味です。測定器などで数値を得ること。",
           "o2": "「見積もる」は estimate の意味です。測定器などで数値を得ること。",
           "o4": "「比較する」は compare の意味です。測定器などで数値を得ること。"
         }
@@ -8710,11 +8710,11 @@
       "options": [
         {
           "optionId": "o3",
-          "text": "会員"
+          "text": "残高"
         },
         {
           "optionId": "o4",
-          "text": "購読者・契約利用者"
+          "text": "値引き"
         },
         {
           "optionId": "o1",
@@ -8722,16 +8722,16 @@
         },
         {
           "optionId": "o2",
-          "text": "依頼主・取引先"
+          "text": "費用"
         }
       ],
       "correctOptionId": "o1",
       "explanation": {
         "correct": "商品やサービスを購入する人を指す。",
         "incorrect": {
-          "o2": "「依頼主・取引先」は client の意味です。商品やサービスを購入する人を指す。",
-          "o3": "「会員」は member の意味です。商品やサービスを購入する人を指す。",
-          "o4": "「購読者・契約利用者」は subscriber の意味です。商品やサービスを購入する人を指す。"
+          "o2": "「費用」は expense の意味です。商品やサービスを購入する人を指す。",
+          "o3": "「残高」は balance の意味です。商品やサービスを購入する人を指す。",
+          "o4": "「値引き」は discount の意味です。商品やサービスを購入する人を指す。"
         }
       },
       "rights": "original",
@@ -8751,15 +8751,15 @@
       "options": [
         {
           "optionId": "o3",
-          "text": "会員"
+          "text": "取引"
         },
         {
           "optionId": "o4",
-          "text": "購読者・契約利用者"
+          "text": "立替費用の払い戻し"
         },
         {
           "optionId": "o1",
-          "text": "顧客"
+          "text": "利益"
         },
         {
           "optionId": "o2",
@@ -8770,9 +8770,9 @@
       "explanation": {
         "correct": "専門サービスを依頼する相手などを指す。",
         "incorrect": {
-          "o1": "「顧客」は customer の意味です。専門サービスを依頼する相手などを指す。",
-          "o3": "「会員」は member の意味です。専門サービスを依頼する相手などを指す。",
-          "o4": "「購読者・契約利用者」は subscriber の意味です。専門サービスを依頼する相手などを指す。"
+          "o1": "「利益」は profit の意味です。専門サービスを依頼する相手などを指す。",
+          "o3": "「取引」は transaction の意味です。専門サービスを依頼する相手などを指す。",
+          "o4": "「立替費用の払い戻し」は reimbursement の意味です。専門サービスを依頼する相手などを指す。"
         }
       },
       "rights": "original",
@@ -8796,24 +8796,24 @@
         },
         {
           "optionId": "o4",
-          "text": "購読者・契約利用者"
+          "text": "給与"
         },
         {
           "optionId": "o1",
-          "text": "顧客"
+          "text": "手数料・料金"
         },
         {
           "optionId": "o2",
-          "text": "依頼主・取引先"
+          "text": "見積もり"
         }
       ],
       "correctOptionId": "o3",
       "explanation": {
         "correct": "組織やサービスに加入している人。",
         "incorrect": {
-          "o1": "「顧客」は customer の意味です。組織やサービスに加入している人。",
-          "o2": "「依頼主・取引先」は client の意味です。組織やサービスに加入している人。",
-          "o4": "「購読者・契約利用者」は subscriber の意味です。組織やサービスに加入している人。"
+          "o1": "「手数料・料金」は fee の意味です。組織やサービスに加入している人。",
+          "o2": "「見積もり」は estimate の意味です。組織やサービスに加入している人。",
+          "o4": "「給与」は salary の意味です。組織やサービスに加入している人。"
         }
       },
       "rights": "original",
@@ -8833,7 +8833,7 @@
       "options": [
         {
           "optionId": "o3",
-          "text": "会員"
+          "text": "福利厚生・給付"
         },
         {
           "optionId": "o4",
@@ -8841,20 +8841,20 @@
         },
         {
           "optionId": "o1",
-          "text": "顧客"
+          "text": "分割払いの1回分"
         },
         {
           "optionId": "o2",
-          "text": "依頼主・取引先"
+          "text": "予約"
         }
       ],
       "correctOptionId": "o4",
       "explanation": {
         "correct": "定期購読や契約をしている人。",
         "incorrect": {
-          "o1": "「顧客」は customer の意味です。定期購読や契約をしている人。",
-          "o2": "「依頼主・取引先」は client の意味です。定期購読や契約をしている人。",
-          "o3": "「会員」は member の意味です。定期購読や契約をしている人。"
+          "o1": "「分割払いの1回分」は installment の意味です。定期購読や契約をしている人。",
+          "o2": "「予約」は reservation の意味です。定期購読や契約をしている人。",
+          "o3": "「福利厚生・給付」は benefit の意味です。定期購読や契約をしている人。"
         }
       },
       "rights": "original",
@@ -8869,12 +8869,12 @@
       "partOfSpeech": "動詞",
       "meaning": "確実にする",
       "example": "Please ensure that all doors are locked before leaving.",
-      "exampleTranslation": "退出前にすべてのドアが施錠されていることを確実にしてください。",
+      "exampleTranslation": "退出前にすべてのドアが確実に施錠されていることを確認してください。",
       "prompt": "例文で使われている「ensure」の意味として最も適切なものを選んでください。",
       "options": [
         {
           "optionId": "o4",
-          "text": "要望に対応する・収容する"
+          "text": "要望を受け入れる・収容する"
         },
         {
           "optionId": "o1",
@@ -8882,7 +8882,7 @@
         },
         {
           "optionId": "o2",
-          "text": "対応する・扱う"
+          "text": "処理する・取り扱う"
         },
         {
           "optionId": "o3",
@@ -8893,9 +8893,9 @@
       "explanation": {
         "correct": "必要な状態が実現しているよう確認・措置すること。",
         "incorrect": {
-          "o2": "「対応する・扱う」は handle の意味です。必要な状態が実現しているよう確認・措置すること。",
+          "o2": "「処理する・取り扱う」は handle の意味です。必要な状態が実現しているよう確認・措置すること。",
           "o3": "「提供する」は offer の意味です。必要な状態が実現しているよう確認・措置すること。",
-          "o4": "「要望に対応する・収容する」は accommodate の意味です。必要な状態が実現しているよう確認・措置すること。"
+          "o4": "「要望を受け入れる・収容する」は accommodate の意味です。必要な状態が実現しているよう確認・措置すること。"
         }
       },
       "rights": "original",
@@ -8908,14 +8908,14 @@
       "difficulty": "標準",
       "headword": "handle",
       "partOfSpeech": "動詞",
-      "meaning": "対応する・扱う",
+      "meaning": "処理する・取り扱う",
       "example": "Our team handles customer complaints and refund requests.",
       "exampleTranslation": "当チームは顧客の苦情と返金の依頼に対応する。",
       "prompt": "例文で使われている「handle」の意味として最も適切なものを選んでください。",
       "options": [
         {
           "optionId": "o4",
-          "text": "要望に対応する・収容する"
+          "text": "設立・確立する"
         },
         {
           "optionId": "o1",
@@ -8923,7 +8923,7 @@
         },
         {
           "optionId": "o2",
-          "text": "対応する・扱う"
+          "text": "処理する・取り扱う"
         },
         {
           "optionId": "o3",
@@ -8932,11 +8932,11 @@
       ],
       "correctOptionId": "o2",
       "explanation": {
-        "correct": "問題や業務を引き受け処理する意味。",
+        "correct": "苦情や申請などを担当して処理する意味。",
         "incorrect": {
-          "o1": "「確実にする」は ensure の意味です。問題や業務を引き受け処理する意味。",
-          "o3": "「提供する」は offer の意味です。問題や業務を引き受け処理する意味。",
-          "o4": "「要望に対応する・収容する」は accommodate の意味です。問題や業務を引き受け処理する意味。"
+          "o1": "「確実にする」は ensure の意味です。苦情や申請などを担当して処理する意味。",
+          "o3": "「提供する」は offer の意味です。苦情や申請などを担当して処理する意味。",
+          "o4": "「設立・確立する」は establish の意味です。苦情や申請などを担当して処理する意味。"
         }
       },
       "rights": "original",
@@ -8956,7 +8956,7 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "要望に対応する・収容する"
+          "text": "要望を受け入れる・収容する"
         },
         {
           "optionId": "o1",
@@ -8964,7 +8964,7 @@
         },
         {
           "optionId": "o2",
-          "text": "対応する・扱う"
+          "text": "処理する・取り扱う"
         },
         {
           "optionId": "o3",
@@ -8976,8 +8976,8 @@
         "correct": "利用できるサービスなどを提示・提供する意味。",
         "incorrect": {
           "o1": "「確実にする」は ensure の意味です。利用できるサービスなどを提示・提供する意味。",
-          "o2": "「対応する・扱う」は handle の意味です。利用できるサービスなどを提示・提供する意味。",
-          "o4": "「要望に対応する・収容する」は accommodate の意味です。利用できるサービスなどを提示・提供する意味。"
+          "o2": "「処理する・取り扱う」は handle の意味です。利用できるサービスなどを提示・提供する意味。",
+          "o4": "「要望を受け入れる・収容する」は accommodate の意味です。利用できるサービスなどを提示・提供する意味。"
         }
       },
       "rights": "original",
@@ -8990,14 +8990,14 @@
       "difficulty": "標準",
       "headword": "accommodate",
       "partOfSpeech": "動詞",
-      "meaning": "要望に対応する・収容する",
+      "meaning": "要望を受け入れる・収容する",
       "example": "The staff accommodated the guest's request for an early check-in.",
-      "exampleTranslation": "スタッフは宿泊客の早めのチェックイン希望に対応した。",
+      "exampleTranslation": "スタッフは宿泊客の早めのチェックインの希望を受け入れた。",
       "prompt": "例文で使われている「accommodate」の意味として最も適切なものを選んでください。",
       "options": [
         {
           "optionId": "o4",
-          "text": "要望に対応する・収容する"
+          "text": "要望を受け入れる・収容する"
         },
         {
           "optionId": "o1",
@@ -9005,7 +9005,7 @@
         },
         {
           "optionId": "o2",
-          "text": "対応する・扱う"
+          "text": "拡大する"
         },
         {
           "optionId": "o3",
@@ -9017,7 +9017,7 @@
         "correct": "要望に合わせて柔軟に対応する意味。",
         "incorrect": {
           "o1": "「確実にする」は ensure の意味です。要望に合わせて柔軟に対応する意味。",
-          "o2": "「対応する・扱う」は handle の意味です。要望に合わせて柔軟に対応する意味。",
+          "o2": "「拡大する」は expand の意味です。要望に合わせて柔軟に対応する意味。",
           "o3": "「提供する」は offer の意味です。要望に合わせて柔軟に対応する意味。"
         }
       },
@@ -9074,7 +9074,7 @@
       "partOfSpeech": "名詞",
       "meaning": "評判",
       "example": "The hotel has a reputation for excellent service.",
-      "exampleTranslation": "そのホテルは素晴らしいサービスで評判がある。",
+      "exampleTranslation": "そのホテルは素晴らしいサービスで評判だ。",
       "prompt": "例文で使われている「reputation」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -9202,7 +9202,7 @@
       "options": [
         {
           "optionId": "o2",
-          "text": "適切な"
+          "text": "便利な"
         },
         {
           "optionId": "o3",
@@ -9221,7 +9221,7 @@
       "explanation": {
         "correct": "事実や数値などが誤りのない状態を表す。",
         "incorrect": {
-          "o2": "「適切な」は appropriate の意味です。事実や数値などが誤りのない状態を表す。",
+          "o2": "「便利な」は convenient の意味です。事実や数値などが誤りのない状態を表す。",
           "o3": "「具体的な・特定の」は specific の意味です。事実や数値などが誤りのない状態を表す。",
           "o4": "「機密の」は confidential の意味です。事実や数値などが誤りのない状態を表す。"
         }
@@ -9255,14 +9255,14 @@
         },
         {
           "optionId": "o1",
-          "text": "正確な"
+          "text": "信頼できる"
         }
       ],
       "correctOptionId": "o2",
       "explanation": {
         "correct": "場面や目的に合っていること。",
         "incorrect": {
-          "o1": "「正確な」は accurate の意味です。場面や目的に合っていること。",
+          "o1": "「信頼できる」は reliable の意味です。場面や目的に合っていること。",
           "o3": "「具体的な・特定の」は specific の意味です。場面や目的に合っていること。",
           "o4": "「機密の」は confidential の意味です。場面や目的に合っていること。"
         }
@@ -9411,7 +9411,7 @@
         },
         {
           "optionId": "o4",
-          "text": "かなりの・相当な"
+          "text": "手頃な価格の"
         },
         {
           "optionId": "o1",
@@ -9428,7 +9428,7 @@
         "incorrect": {
           "o1": "「追加の」は additional の意味です。必要な量や程度を満たしていること。",
           "o3": "「限られた」は limited の意味です。必要な量や程度を満たしていること。",
-          "o4": "「かなりの・相当な」は substantial の意味です。必要な量や程度を満たしていること。"
+          "o4": "「手頃な価格の」は affordable の意味です。必要な量や程度を満たしていること。"
         }
       },
       "rights": "original",
@@ -9501,7 +9501,7 @@
         },
         {
           "optionId": "o2",
-          "text": "十分な"
+          "text": "耐久性のある"
         }
       ],
       "correctOptionId": "o4",
@@ -9509,7 +9509,7 @@
         "correct": "量や程度がかなり大きいこと。",
         "incorrect": {
           "o1": "「追加の」は additional の意味です。量や程度がかなり大きいこと。",
-          "o2": "「十分な」は sufficient の意味です。量や程度がかなり大きいこと。",
+          "o2": "「耐久性のある」は durable の意味です。量や程度がかなり大きいこと。",
           "o3": "「限られた」は limited の意味です。量や程度がかなり大きいこと。"
         }
       },
@@ -9862,7 +9862,7 @@
         },
         {
           "optionId": "o3",
-          "text": "一般に"
+          "text": "最近"
         },
         {
           "optionId": "o4",
@@ -9878,7 +9878,7 @@
         "correct": "主要な経路や理由であること。",
         "incorrect": {
           "o2": "「具体的に・特に」は specifically の意味です。主要な経路や理由であること。",
-          "o3": "「一般に」は generally の意味です。主要な経路や理由であること。",
+          "o3": "「最近」は recently の意味です。主要な経路や理由であること。",
           "o4": "「完全に」は entirely の意味です。主要な経路や理由であること。"
         }
       },
@@ -9952,14 +9952,14 @@
         },
         {
           "optionId": "o1",
-          "text": "主に"
+          "text": "頻繁に"
         }
       ],
       "correctOptionId": "o3",
       "explanation": {
         "correct": "例外はあり得るが大筋で当てはまる判断を示す。",
         "incorrect": {
-          "o1": "「主に」は primarily の意味です。例外はあり得るが大筋で当てはまる判断を示す。",
+          "o1": "「頻繁に」は frequently の意味です。例外はあり得るが大筋で当てはまる判断を示す。",
           "o2": "「具体的に・特に」は specifically の意味です。例外はあり得るが大筋で当てはまる判断を示す。",
           "o4": "「完全に」は entirely の意味です。例外はあり得るが大筋で当てはまる判断を示す。"
         }
@@ -10022,11 +10022,11 @@
       "options": [
         {
           "optionId": "o3",
-          "text": "特に"
+          "text": "速やかに"
         },
         {
           "optionId": "o4",
-          "text": "比較的"
+          "text": "以前に"
         },
         {
           "optionId": "o1",
@@ -10042,8 +10042,8 @@
         "correct": "変化や差の程度が大きいことを示す。",
         "incorrect": {
           "o2": "「わずかに」は slightly の意味です。変化や差の程度が大きいことを示す。",
-          "o3": "「特に」は particularly の意味です。変化や差の程度が大きいことを示す。",
-          "o4": "「比較的」は relatively の意味です。変化や差の程度が大きいことを示す。"
+          "o3": "「速やかに」は promptly の意味です。変化や差の程度が大きいことを示す。",
+          "o4": "「以前に」は previously の意味です。変化や差の程度が大きいことを示す。"
         }
       },
       "rights": "original",
@@ -10112,7 +10112,7 @@
         },
         {
           "optionId": "o1",
-          "text": "かなり"
+          "text": "およそ"
         },
         {
           "optionId": "o2",
@@ -10123,7 +10123,7 @@
       "explanation": {
         "correct": "ある対象でとりわけ程度が大きいこと。",
         "incorrect": {
-          "o1": "「かなり」は considerably の意味です。ある対象でとりわけ程度が大きいこと。",
+          "o1": "「およそ」は approximately の意味です。ある対象でとりわけ程度が大きいこと。",
           "o2": "「わずかに」は slightly の意味です。ある対象でとりわけ程度が大きいこと。",
           "o4": "「比較的」は relatively の意味です。ある対象でとりわけ程度が大きいこと。"
         }
@@ -10153,7 +10153,7 @@
         },
         {
           "optionId": "o1",
-          "text": "かなり"
+          "text": "自動的に"
         },
         {
           "optionId": "o2",
@@ -10164,7 +10164,7 @@
       "explanation": {
         "correct": "他のものや基準と比べた程度を示す。",
         "incorrect": {
-          "o1": "「かなり」は considerably の意味です。他のものや基準と比べた程度を示す。",
+          "o1": "「自動的に」は automatically の意味です。他のものや基準と比べた程度を示す。",
           "o2": "「わずかに」は slightly の意味です。他のものや基準と比べた程度を示す。",
           "o3": "「特に」は particularly の意味です。他のものや基準と比べた程度を示す。"
         }
@@ -10186,7 +10186,7 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "～の対象となる"
+          "text": "～の対象となる・～の可能性がある"
         },
         {
           "optionId": "o1",
@@ -10207,7 +10207,7 @@
         "incorrect": {
           "o2": "「～に精通している」は be familiar with の意味です。be responsible for の後に担当する事柄が続く。",
           "o3": "「～に適している」は be suitable for の意味です。be responsible for の後に担当する事柄が続く。",
-          "o4": "「～の対象となる」は be subject to の意味です。be responsible for の後に担当する事柄が続く。"
+          "o4": "「～の対象となる・～の可能性がある」は be subject to の意味です。be responsible for の後に担当する事柄が続く。"
         }
       },
       "rights": "original",
@@ -10227,7 +10227,7 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "～の対象となる"
+          "text": "～の対象となる・～の可能性がある"
         },
         {
           "optionId": "o1",
@@ -10248,7 +10248,7 @@
         "incorrect": {
           "o1": "「～に責任を負う」は be responsible for の意味です。familiar with は物事をよく知っている状態を表す。",
           "o3": "「～に適している」は be suitable for の意味です。familiar with は物事をよく知っている状態を表す。",
-          "o4": "「～の対象となる」は be subject to の意味です。familiar with は物事をよく知っている状態を表す。"
+          "o4": "「～の対象となる・～の可能性がある」は be subject to の意味です。familiar with は物事をよく知っている状態を表す。"
         }
       },
       "rights": "original",
@@ -10268,7 +10268,7 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "～の対象となる"
+          "text": "～の対象となる・～の可能性がある"
         },
         {
           "optionId": "o1",
@@ -10289,7 +10289,7 @@
         "incorrect": {
           "o1": "「～に責任を負う」は be responsible for の意味です。目的や対象に合っていることを示す。",
           "o2": "「～に精通している」は be familiar with の意味です。目的や対象に合っていることを示す。",
-          "o4": "「～の対象となる」は be subject to の意味です。目的や対象に合っていることを示す。"
+          "o4": "「～の対象となる・～の可能性がある」は be subject to の意味です。目的や対象に合っていることを示す。"
         }
       },
       "rights": "original",
@@ -10302,14 +10302,14 @@
       "difficulty": "標準",
       "headword": "be subject to",
       "partOfSpeech": "熟語",
-      "meaning": "～の対象となる",
+      "meaning": "～の対象となる・～の可能性がある",
       "example": "All prices are subject to change without notice.",
       "exampleTranslation": "すべての価格は予告なく変更される場合がある。",
       "prompt": "例文で使われている「be subject to」の意味として最も適切なものを選んでください。",
       "options": [
         {
           "optionId": "o4",
-          "text": "～の対象となる"
+          "text": "～の対象となる・～の可能性がある"
         },
         {
           "optionId": "o1",
@@ -10326,11 +10326,11 @@
       ],
       "correctOptionId": "o4",
       "explanation": {
-        "correct": "subject to change は変更の可能性や適用対象を示す。",
+        "correct": "be subject to change は変更される可能性があるという定型表現。subject to は規則等の適用を受ける場合にも使う。",
         "incorrect": {
-          "o1": "「～に責任を負う」は be responsible for の意味です。subject to change は変更の可能性や適用対象を示す。",
-          "o2": "「～に精通している」は be familiar with の意味です。subject to change は変更の可能性や適用対象を示す。",
-          "o3": "「～に適している」は be suitable for の意味です。subject to change は変更の可能性や適用対象を示す。"
+          "o1": "「～に責任を負う」は be responsible for の意味です。be subject to change は変更される可能性があるという定型表現。subject to は規則等の適用を受ける場合にも使う。",
+          "o2": "「～に精通している」は be familiar with の意味です。be subject to change は変更される可能性があるという定型表現。subject to は規則等の適用を受ける場合にも使う。",
+          "o3": "「～に適している」は be suitable for の意味です。be subject to change は変更される可能性があるという定型表現。subject to は規則等の適用を受ける場合にも使う。"
         }
       },
       "rights": "original",
@@ -10514,7 +10514,7 @@
       "options": [
         {
           "optionId": "o2",
-          "text": "～の場合に備えて"
+          "text": "～の場合には"
         },
         {
           "optionId": "o3",
@@ -10533,7 +10533,7 @@
       "explanation": {
         "correct": "前の出来事を受けて行動することを表す。",
         "incorrect": {
-          "o2": "「～の場合に備えて」は in case of の意味です。前の出来事を受けて行動することを表す。",
+          "o2": "「～の場合には」は in case of の意味です。前の出来事を受けて行動することを表す。",
           "o3": "「～より前に」は prior to の意味です。前の出来事を受けて行動することを表す。",
           "o4": "「～によると」は according to の意味です。前の出来事を受けて行動することを表す。"
         }
@@ -10548,14 +10548,14 @@
       "difficulty": "標準",
       "headword": "in case of",
       "partOfSpeech": "熟語",
-      "meaning": "～の場合に備えて",
+      "meaning": "～の場合には",
       "example": "Use the stairs in case of a power failure.",
       "exampleTranslation": "停電の場合は階段を使ってください。",
       "prompt": "例文で使われている「in case of」の意味として最も適切なものを選んでください。",
       "options": [
         {
           "optionId": "o2",
-          "text": "～の場合に備えて"
+          "text": "～の場合には"
         },
         {
           "optionId": "o3",
@@ -10572,11 +10572,11 @@
       ],
       "correctOptionId": "o2",
       "explanation": {
-        "correct": "特定の事態が起きた場合の対応を示す。",
+        "correct": "in case of は名詞を伴い、その事態が起きた場合を表す。in case + 文（～に備えて）と区別する。",
         "incorrect": {
-          "o1": "「～に応じて・対応して」は in response to の意味です。特定の事態が起きた場合の対応を示す。",
-          "o3": "「～より前に」は prior to の意味です。特定の事態が起きた場合の対応を示す。",
-          "o4": "「～によると」は according to の意味です。特定の事態が起きた場合の対応を示す。"
+          "o1": "「～に応じて・対応して」は in response to の意味です。in case of は名詞を伴い、その事態が起きた場合を表す。in case + 文（～に備えて）と区別する。",
+          "o3": "「～より前に」は prior to の意味です。in case of は名詞を伴い、その事態が起きた場合を表す。in case + 文（～に備えて）と区別する。",
+          "o4": "「～によると」は according to の意味です。in case of は名詞を伴い、その事態が起きた場合を表す。in case + 文（～に備えて）と区別する。"
         }
       },
       "rights": "original",
@@ -10596,7 +10596,7 @@
       "options": [
         {
           "optionId": "o2",
-          "text": "～の場合に備えて"
+          "text": "～の場合には"
         },
         {
           "optionId": "o3",
@@ -10616,7 +10616,7 @@
         "correct": "ある出来事に先行する時点を表す。",
         "incorrect": {
           "o1": "「～に応じて・対応して」は in response to の意味です。ある出来事に先行する時点を表す。",
-          "o2": "「～の場合に備えて」は in case of の意味です。ある出来事に先行する時点を表す。",
+          "o2": "「～の場合には」は in case of の意味です。ある出来事に先行する時点を表す。",
           "o4": "「～によると」は according to の意味です。ある出来事に先行する時点を表す。"
         }
       },
@@ -10637,7 +10637,7 @@
       "options": [
         {
           "optionId": "o2",
-          "text": "～の場合に備えて"
+          "text": "～の場合には"
         },
         {
           "optionId": "o3",
@@ -10657,7 +10657,7 @@
         "correct": "情報の出所を示す表現。",
         "incorrect": {
           "o1": "「～に応じて・対応して」は in response to の意味です。情報の出所を示す表現。",
-          "o2": "「～の場合に備えて」は in case of の意味です。情報の出所を示す表現。",
+          "o2": "「～の場合には」は in case of の意味です。情報の出所を示す表現。",
           "o3": "「～より前に」は prior to の意味です。情報の出所を示す表現。"
         }
       },
@@ -11014,7 +11014,7 @@
         },
         {
           "optionId": "o2",
-          "text": "伝言・メッセージ"
+          "text": "数量"
         },
         {
           "optionId": "o3",
@@ -11025,7 +11025,7 @@
       "explanation": {
         "correct": "複数の人に知らせる正式な発表。",
         "incorrect": {
-          "o2": "「伝言・メッセージ」は message の意味です。複数の人に知らせる正式な発表。",
+          "o2": "「数量」は quantity の意味です。複数の人に知らせる正式な発表。",
           "o3": "「社内連絡文」は memo の意味です。複数の人に知らせる正式な発表。",
           "o4": "「通信・通信文書」は correspondence の意味です。複数の人に知らせる正式な発表。"
         }
@@ -11047,11 +11047,11 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "通信・通信文書"
+          "text": "出発"
         },
         {
           "optionId": "o1",
-          "text": "発表・告知"
+          "text": "容器・コンテナ"
         },
         {
           "optionId": "o2",
@@ -11059,16 +11059,16 @@
         },
         {
           "optionId": "o3",
-          "text": "社内連絡文"
+          "text": "製造業者"
         }
       ],
       "correctOptionId": "o2",
       "explanation": {
         "correct": "相手に伝える内容を指す。",
         "incorrect": {
-          "o1": "「発表・告知」は announcement の意味です。相手に伝える内容を指す。",
-          "o3": "「社内連絡文」は memo の意味です。相手に伝える内容を指す。",
-          "o4": "「通信・通信文書」は correspondence の意味です。相手に伝える内容を指す。"
+          "o1": "「容器・コンテナ」は container の意味です。相手に伝える内容を指す。",
+          "o3": "「製造業者」は manufacturer の意味です。相手に伝える内容を指す。",
+          "o4": "「出発」は departure の意味です。相手に伝える内容を指す。"
         }
       },
       "rights": "original",
@@ -11088,7 +11088,7 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "通信・通信文書"
+          "text": "目的地"
         },
         {
           "optionId": "o1",
@@ -11096,7 +11096,7 @@
         },
         {
           "optionId": "o2",
-          "text": "伝言・メッセージ"
+          "text": "販売代理店・流通業者"
         },
         {
           "optionId": "o3",
@@ -11108,8 +11108,8 @@
         "correct": "組織内の簡潔な連絡文。",
         "incorrect": {
           "o1": "「発表・告知」は announcement の意味です。組織内の簡潔な連絡文。",
-          "o2": "「伝言・メッセージ」は message の意味です。組織内の簡潔な連絡文。",
-          "o4": "「通信・通信文書」は correspondence の意味です。組織内の簡潔な連絡文。"
+          "o2": "「販売代理店・流通業者」は distributor の意味です。組織内の簡潔な連絡文。",
+          "o4": "「目的地」は destination の意味です。組織内の簡潔な連絡文。"
         }
       },
       "rights": "original",
@@ -11137,11 +11137,11 @@
         },
         {
           "optionId": "o2",
-          "text": "伝言・メッセージ"
+          "text": "到着"
         },
         {
           "optionId": "o3",
-          "text": "社内連絡文"
+          "text": "遅延"
         }
       ],
       "correctOptionId": "o4",
@@ -11149,8 +11149,8 @@
         "correct": "手紙やメールのやり取りをまとめて指す。",
         "incorrect": {
           "o1": "「発表・告知」は announcement の意味です。手紙やメールのやり取りをまとめて指す。",
-          "o2": "「伝言・メッセージ」は message の意味です。手紙やメールのやり取りをまとめて指す。",
-          "o3": "「社内連絡文」は memo の意味です。手紙やメールのやり取りをまとめて指す。"
+          "o2": "「到着」は arrival の意味です。手紙やメールのやり取りをまとめて指す。",
+          "o3": "「遅延」は delay の意味です。手紙やメールのやり取りをまとめて指す。"
         }
       },
       "rights": "original",
@@ -11174,11 +11174,11 @@
         },
         {
           "optionId": "o2",
-          "text": "支出"
+          "text": "残高"
         },
         {
           "optionId": "o3",
-          "text": "収益"
+          "text": "利益（企業の収益）"
         },
         {
           "optionId": "o4",
@@ -11189,8 +11189,8 @@
       "explanation": {
         "correct": "商品やサービスを用意するための費用。",
         "incorrect": {
-          "o2": "「支出」は expenditure の意味です。商品やサービスを用意するための費用。",
-          "o3": "「収益」は earnings の意味です。商品やサービスを用意するための費用。",
+          "o2": "「残高」は balance の意味です。商品やサービスを用意するための費用。",
+          "o3": "「利益（企業の収益）」は earnings の意味です。商品やサービスを用意するための費用。",
           "o4": "「資金の流れ・キャッシュフロー」は cash flow の意味です。商品やサービスを用意するための費用。"
         }
       },
@@ -11211,7 +11211,7 @@
       "options": [
         {
           "optionId": "o1",
-          "text": "費用・原価"
+          "text": "手数料・料金"
         },
         {
           "optionId": "o2",
@@ -11219,7 +11219,7 @@
         },
         {
           "optionId": "o3",
-          "text": "収益"
+          "text": "利益（企業の収益）"
         },
         {
           "optionId": "o4",
@@ -11230,8 +11230,8 @@
       "explanation": {
         "correct": "組織が使った金額を指す。",
         "incorrect": {
-          "o1": "「費用・原価」は cost の意味です。組織が使った金額を指す。",
-          "o3": "「収益」は earnings の意味です。組織が使った金額を指す。",
+          "o1": "「手数料・料金」は fee の意味です。組織が使った金額を指す。",
+          "o3": "「利益（企業の収益）」は earnings の意味です。組織が使った金額を指す。",
           "o4": "「資金の流れ・キャッシュフロー」は cash flow の意味です。組織が使った金額を指す。"
         }
       },
@@ -11245,9 +11245,9 @@
       "difficulty": "標準",
       "headword": "earnings",
       "partOfSpeech": "名詞",
-      "meaning": "収益",
+      "meaning": "利益（企業の収益）",
       "example": "The firm reported higher earnings this quarter.",
-      "exampleTranslation": "同社は今四半期の収益増加を報告した。",
+      "exampleTranslation": "同社は今四半期の利益増加を報告した。",
       "prompt": "例文で使われている「earnings」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -11260,7 +11260,7 @@
         },
         {
           "optionId": "o3",
-          "text": "収益"
+          "text": "利益（企業の収益）"
         },
         {
           "optionId": "o4",
@@ -11269,11 +11269,11 @@
       ],
       "correctOptionId": "o3",
       "explanation": {
-        "correct": "事業から得られた収益。",
+        "correct": "企業の業績報告で earnings は通常、費用控除後の利益を指す。売上高（revenue）とは区別する。",
         "incorrect": {
-          "o1": "「費用・原価」は cost の意味です。事業から得られた収益。",
-          "o2": "「支出」は expenditure の意味です。事業から得られた収益。",
-          "o4": "「資金の流れ・キャッシュフロー」は cash flow の意味です。事業から得られた収益。"
+          "o1": "「費用・原価」は cost の意味です。企業の業績報告で earnings は通常、費用控除後の利益を指す。売上高（revenue）とは区別する。",
+          "o2": "「支出」は expenditure の意味です。企業の業績報告で earnings は通常、費用控除後の利益を指す。売上高（revenue）とは区別する。",
+          "o4": "「資金の流れ・キャッシュフロー」は cash flow の意味です。企業の業績報告で earnings は通常、費用控除後の利益を指す。売上高（revenue）とは区別する。"
         }
       },
       "rights": "original",
@@ -11301,7 +11301,7 @@
         },
         {
           "optionId": "o3",
-          "text": "収益"
+          "text": "利益（企業の収益）"
         },
         {
           "optionId": "o4",
@@ -11314,7 +11314,7 @@
         "incorrect": {
           "o1": "「費用・原価」は cost の意味です。現金の流入と流出を表す。",
           "o2": "「支出」は expenditure の意味です。現金の流入と流出を表す。",
-          "o3": "「収益」は earnings の意味です。現金の流入と流出を表す。"
+          "o3": "「利益（企業の収益）」は earnings の意味です。現金の流入と流出を表す。"
         }
       },
       "rights": "original",
@@ -11662,7 +11662,7 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "代表者・担当者"
+          "text": "税金"
         },
         {
           "optionId": "o1",
@@ -11670,20 +11670,20 @@
         },
         {
           "optionId": "o2",
-          "text": "管理者・部門長"
+          "text": "名簿・連絡先一覧"
         },
         {
           "optionId": "o3",
-          "text": "経営幹部"
+          "text": "支払い"
         }
       ],
       "correctOptionId": "o1",
       "explanation": {
         "correct": "組織で働く人々をまとめて指す。",
         "incorrect": {
-          "o2": "「管理者・部門長」は manager の意味です。組織で働く人々をまとめて指す。",
-          "o3": "「経営幹部」は executive の意味です。組織で働く人々をまとめて指す。",
-          "o4": "「代表者・担当者」は representative の意味です。組織で働く人々をまとめて指す。"
+          "o2": "「名簿・連絡先一覧」は directory の意味です。組織で働く人々をまとめて指す。",
+          "o3": "「支払い」は payment の意味です。組織で働く人々をまとめて指す。",
+          "o4": "「税金」は tax の意味です。組織で働く人々をまとめて指す。"
         }
       },
       "rights": "original",
@@ -11703,11 +11703,11 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "代表者・担当者"
+          "text": "資本"
         },
         {
           "optionId": "o1",
-          "text": "職員・スタッフ"
+          "text": "保存記録・保管庫"
         },
         {
           "optionId": "o2",
@@ -11715,16 +11715,16 @@
         },
         {
           "optionId": "o3",
-          "text": "経営幹部"
+          "text": "資産"
         }
       ],
       "correctOptionId": "o2",
       "explanation": {
         "correct": "業務や組織を管理する役職の人。",
         "incorrect": {
-          "o1": "「職員・スタッフ」は staff の意味です。業務や組織を管理する役職の人。",
-          "o3": "「経営幹部」は executive の意味です。業務や組織を管理する役職の人。",
-          "o4": "「代表者・担当者」は representative の意味です。業務や組織を管理する役職の人。"
+          "o1": "「保存記録・保管庫」は archive の意味です。業務や組織を管理する役職の人。",
+          "o3": "「資産」は asset の意味です。業務や組織を管理する役職の人。",
+          "o4": "「資本」は capital の意味です。業務や組織を管理する役職の人。"
         }
       },
       "rights": "original",
@@ -11744,15 +11744,15 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "代表者・担当者"
+          "text": "面接"
         },
         {
           "optionId": "o1",
-          "text": "職員・スタッフ"
+          "text": "請求料金"
         },
         {
           "optionId": "o2",
-          "text": "管理者・部門長"
+          "text": "負債"
         },
         {
           "optionId": "o3",
@@ -11763,9 +11763,9 @@
       "explanation": {
         "correct": "会社の経営上の重要な決定に関わる人。",
         "incorrect": {
-          "o1": "「職員・スタッフ」は staff の意味です。会社の経営上の重要な決定に関わる人。",
-          "o2": "「管理者・部門長」は manager の意味です。会社の経営上の重要な決定に関わる人。",
-          "o4": "「代表者・担当者」は representative の意味です。会社の経営上の重要な決定に関わる人。"
+          "o1": "「請求料金」は charge の意味です。会社の経営上の重要な決定に関わる人。",
+          "o2": "「負債」は liability の意味です。会社の経営上の重要な決定に関わる人。",
+          "o4": "「面接」は interview の意味です。会社の経営上の重要な決定に関わる人。"
         }
       },
       "rights": "original",
@@ -11789,24 +11789,24 @@
         },
         {
           "optionId": "o1",
-          "text": "職員・スタッフ"
+          "text": "販売手数料・歩合給"
         },
         {
           "optionId": "o2",
-          "text": "管理者・部門長"
+          "text": "融資・借入金"
         },
         {
           "optionId": "o3",
-          "text": "経営幹部"
+          "text": "履歴書・職務経歴書"
         }
       ],
       "correctOptionId": "o4",
       "explanation": {
         "correct": "組織を代表して対応する人。",
         "incorrect": {
-          "o1": "「職員・スタッフ」は staff の意味です。組織を代表して対応する人。",
-          "o2": "「管理者・部門長」は manager の意味です。組織を代表して対応する人。",
-          "o3": "「経営幹部」は executive の意味です。組織を代表して対応する人。"
+          "o1": "「販売手数料・歩合給」は commission の意味です。組織を代表して対応する人。",
+          "o2": "「融資・借入金」は loan の意味です。組織を代表して対応する人。",
+          "o3": "「履歴書・職務経歴書」は résumé の意味です。組織を代表して対応する人。"
         }
       },
       "rights": "original",
@@ -11838,7 +11838,7 @@
         },
         {
           "optionId": "o4",
-          "text": "欠席・不在"
+          "text": "残高"
         }
       ],
       "correctOptionId": "o1",
@@ -11847,7 +11847,7 @@
         "incorrect": {
           "o2": "「勤務シフト」は shift の意味です。be on leave は仕事を休んでいる状態。",
           "o3": "「時間外勤務」は overtime の意味です。be on leave は仕事を休んでいる状態。",
-          "o4": "「欠席・不在」は absence の意味です。be on leave は仕事を休んでいる状態。"
+          "o4": "「残高」は balance の意味です。be on leave は仕事を休んでいる状態。"
         }
       },
       "rights": "original",
@@ -11949,7 +11949,7 @@
       "options": [
         {
           "optionId": "o1",
-          "text": "休暇"
+          "text": "手数料・料金"
         },
         {
           "optionId": "o2",
@@ -11968,7 +11968,7 @@
       "explanation": {
         "correct": "出席・出勤すべき場所にいないこと。",
         "incorrect": {
-          "o1": "「休暇」は leave の意味です。出席・出勤すべき場所にいないこと。",
+          "o1": "「手数料・料金」は fee の意味です。出席・出勤すべき場所にいないこと。",
           "o2": "「勤務シフト」は shift の意味です。出席・出勤すべき場所にいないこと。",
           "o3": "「時間外勤務」は overtime の意味です。出席・出勤すべき場所にいないこと。"
         }
@@ -11990,7 +11990,7 @@
       "options": [
         {
           "optionId": "o2",
-          "text": "専門知識"
+          "text": "面接"
         },
         {
           "optionId": "o3",
@@ -12009,7 +12009,7 @@
       "explanation": {
         "correct": "実際に仕事を行い得た知識や技能。",
         "incorrect": {
-          "o2": "「専門知識」は expertise の意味です。実際に仕事を行い得た知識や技能。",
+          "o2": "「面接」は interview の意味です。実際に仕事を行い得た知識や技能。",
           "o3": "「責任・担当業務」は responsibility の意味です。実際に仕事を行い得た知識や技能。",
           "o4": "「成果・達成」は achievement の意味です。実際に仕事を行い得た知識や技能。"
         }
@@ -12043,14 +12043,14 @@
         },
         {
           "optionId": "o1",
-          "text": "経験"
+          "text": "履歴書・職務経歴書"
         }
       ],
       "correctOptionId": "o2",
       "explanation": {
         "correct": "特定分野の専門的な知識・技能。",
         "incorrect": {
-          "o1": "「経験」は experience の意味です。特定分野の専門的な知識・技能。",
+          "o1": "「履歴書・職務経歴書」は résumé の意味です。特定分野の専門的な知識・技能。",
           "o3": "「責任・担当業務」は responsibility の意味です。特定分野の専門的な知識・技能。",
           "o4": "「成果・達成」は achievement の意味です。特定分野の専門的な知識・技能。"
         }
@@ -12158,7 +12158,7 @@
         },
         {
           "optionId": "o4",
-          "text": "輸送用の木箱"
+          "text": "運賃"
         },
         {
           "optionId": "o1",
@@ -12166,16 +12166,16 @@
         },
         {
           "optionId": "o2",
-          "text": "紙製の容器"
+          "text": "予約"
         }
       ],
       "correctOptionId": "o1",
       "explanation": {
         "correct": "物を入れる箱型の容器。",
         "incorrect": {
-          "o2": "「紙製の容器」は carton の意味です。物を入れる箱型の容器。",
+          "o2": "「予約」は reservation の意味です。物を入れる箱型の容器。",
           "o3": "「封筒」は envelope の意味です。物を入れる箱型の容器。",
-          "o4": "「輸送用の木箱」は crate の意味です。物を入れる箱型の容器。"
+          "o4": "「運賃」は fare の意味です。物を入れる箱型の容器。"
         }
       },
       "rights": "original",
@@ -12188,7 +12188,7 @@
       "difficulty": "標準",
       "headword": "carton",
       "partOfSpeech": "名詞",
-      "meaning": "紙製の容器",
+      "meaning": "紙製の容器・カートン",
       "example": "The milk is sold in one-liter cartons.",
       "exampleTranslation": "牛乳は1リットルの紙製容器で販売されている。",
       "prompt": "例文で使われている「carton」の意味として最も適切なものを選んでください。",
@@ -12199,24 +12199,24 @@
         },
         {
           "optionId": "o4",
-          "text": "輸送用の木箱"
+          "text": "文書"
         },
         {
           "optionId": "o1",
-          "text": "箱"
+          "text": "旅程表"
         },
         {
           "optionId": "o2",
-          "text": "紙製の容器"
+          "text": "紙製の容器・カートン"
         }
       ],
       "correctOptionId": "o2",
       "explanation": {
         "correct": "紙や厚紙で作られた商品容器を指す。",
         "incorrect": {
-          "o1": "「箱」は box の意味です。紙や厚紙で作られた商品容器を指す。",
+          "o1": "「旅程表」は itinerary の意味です。紙や厚紙で作られた商品容器を指す。",
           "o3": "「封筒」は envelope の意味です。紙や厚紙で作られた商品容器を指す。",
-          "o4": "「輸送用の木箱」は crate の意味です。紙や厚紙で作られた商品容器を指す。"
+          "o4": "「文書」は document の意味です。紙や厚紙で作られた商品容器を指す。"
         }
       },
       "rights": "original",
@@ -12248,7 +12248,7 @@
         },
         {
           "optionId": "o2",
-          "text": "紙製の容器"
+          "text": "紙製の容器・カートン"
         }
       ],
       "correctOptionId": "o3",
@@ -12256,7 +12256,7 @@
         "correct": "手紙や書類を郵送するための入れ物。",
         "incorrect": {
           "o1": "「箱」は box の意味です。手紙や書類を郵送するための入れ物。",
-          "o2": "「紙製の容器」は carton の意味です。手紙や書類を郵送するための入れ物。",
+          "o2": "「紙製の容器・カートン」は carton の意味です。手紙や書類を郵送するための入れ物。",
           "o4": "「輸送用の木箱」は crate の意味です。手紙や書類を郵送するための入れ物。"
         }
       },
@@ -12285,19 +12285,19 @@
         },
         {
           "optionId": "o1",
-          "text": "箱"
+          "text": "宿泊施設"
         },
         {
           "optionId": "o2",
-          "text": "紙製の容器"
+          "text": "パンフレット"
         }
       ],
       "correctOptionId": "o4",
       "explanation": {
         "correct": "重量物などを運ぶ頑丈な箱。",
         "incorrect": {
-          "o1": "「箱」は box の意味です。重量物などを運ぶ頑丈な箱。",
-          "o2": "「紙製の容器」は carton の意味です。重量物などを運ぶ頑丈な箱。",
+          "o1": "「宿泊施設」は accommodation の意味です。重量物などを運ぶ頑丈な箱。",
+          "o2": "「パンフレット」は brochure の意味です。重量物などを運ぶ頑丈な箱。",
           "o3": "「封筒」は envelope の意味です。重量物などを運ぶ頑丈な箱。"
         }
       },
@@ -12326,7 +12326,7 @@
         },
         {
           "optionId": "o2",
-          "text": "構成部品"
+          "text": "予算"
         },
         {
           "optionId": "o3",
@@ -12337,7 +12337,7 @@
       "explanation": {
         "correct": "製造に使う素材を指す。",
         "incorrect": {
-          "o2": "「構成部品」は component の意味です。製造に使う素材を指す。",
+          "o2": "「予算」は budget の意味です。製造に使う素材を指す。",
           "o3": "「機器・設備」は equipment の意味です。製造に使う素材を指す。",
           "o4": "「販売商品」は merchandise の意味です。製造に使う素材を指す。"
         }
@@ -12363,7 +12363,7 @@
         },
         {
           "optionId": "o1",
-          "text": "材料・資材"
+          "text": "売上高・収入"
         },
         {
           "optionId": "o2",
@@ -12371,15 +12371,15 @@
         },
         {
           "optionId": "o3",
-          "text": "機器・設備"
+          "text": "費用"
         }
       ],
       "correctOptionId": "o2",
       "explanation": {
         "correct": "機器などを構成する個々の部分。",
         "incorrect": {
-          "o1": "「材料・資材」は material の意味です。機器などを構成する個々の部分。",
-          "o3": "「機器・設備」は equipment の意味です。機器などを構成する個々の部分。",
+          "o1": "「売上高・収入」は revenue の意味です。機器などを構成する個々の部分。",
+          "o3": "「費用」は expense の意味です。機器などを構成する個々の部分。",
           "o4": "「販売商品」は merchandise の意味です。機器などを構成する個々の部分。"
         }
       },
@@ -12408,7 +12408,7 @@
         },
         {
           "optionId": "o2",
-          "text": "構成部品"
+          "text": "利益"
         },
         {
           "optionId": "o3",
@@ -12420,7 +12420,7 @@
         "correct": "業務に使う機器・設備の総称で不可算名詞。",
         "incorrect": {
           "o1": "「材料・資材」は material の意味です。業務に使う機器・設備の総称で不可算名詞。",
-          "o2": "「構成部品」は component の意味です。業務に使う機器・設備の総称で不可算名詞。",
+          "o2": "「利益」は profit の意味です。業務に使う機器・設備の総称で不可算名詞。",
           "o4": "「販売商品」は merchandise の意味です。業務に使う機器・設備の総称で不可算名詞。"
         }
       },
@@ -12822,14 +12822,14 @@
         },
         {
           "optionId": "o2",
-          "text": "係員"
+          "text": "予約"
         }
       ],
       "correctOptionId": "o1",
       "explanation": {
         "correct": "受付で利用者の手続きを行う人。",
         "incorrect": {
-          "o2": "「係員」は attendant の意味です。受付で利用者の手続きを行う人。",
+          "o2": "「予約」は reservation の意味です。受付で利用者の手続きを行う人。",
           "o3": "「案内人」は guide の意味です。受付で利用者の手続きを行う人。",
           "o4": "「運転手」は driver の意味です。受付で利用者の手続きを行う人。"
         }
@@ -12859,7 +12859,7 @@
         },
         {
           "optionId": "o1",
-          "text": "受付係"
+          "text": "旅程表"
         },
         {
           "optionId": "o2",
@@ -12870,7 +12870,7 @@
       "explanation": {
         "correct": "flight attendant は航空機の客室乗務員を指す。",
         "incorrect": {
-          "o1": "「受付係」は receptionist の意味です。flight attendant は航空機の客室乗務員を指す。",
+          "o1": "「旅程表」は itinerary の意味です。flight attendant は航空機の客室乗務員を指す。",
           "o3": "「案内人」は guide の意味です。flight attendant は航空機の客室乗務員を指す。",
           "o4": "「運転手」は driver の意味です。flight attendant は航空機の客室乗務員を指す。"
         }
@@ -12967,7 +12967,7 @@
       "difficulty": "標準",
       "headword": "connect",
       "partOfSpeech": "動詞",
-      "meaning": "接続する",
+      "meaning": "結ぶ・接続する",
       "example": "The shuttle connects the airport with the city center.",
       "exampleTranslation": "シャトルは空港と市内中心部を結ぶ。",
       "prompt": "例文で使われている「connect」の意味として最も適切なものを選んでください。",
@@ -12978,7 +12978,7 @@
         },
         {
           "optionId": "o1",
-          "text": "接続する"
+          "text": "結ぶ・接続する"
         },
         {
           "optionId": "o2",
@@ -13019,7 +13019,7 @@
         },
         {
           "optionId": "o1",
-          "text": "接続する"
+          "text": "結ぶ・接続する"
         },
         {
           "optionId": "o2",
@@ -13034,7 +13034,7 @@
       "explanation": {
         "correct": "自宅と勤務先などを定期的に往復すること。",
         "incorrect": {
-          "o1": "「接続する」は connect の意味です。自宅と勤務先などを定期的に往復すること。",
+          "o1": "「結ぶ・接続する」は connect の意味です。自宅と勤務先などを定期的に往復すること。",
           "o3": "「出発する」は depart の意味です。自宅と勤務先などを定期的に往復すること。",
           "o4": "「到着する」は arrive の意味です。自宅と勤務先などを定期的に往復すること。"
         }
@@ -13060,7 +13060,7 @@
         },
         {
           "optionId": "o1",
-          "text": "接続する"
+          "text": "結ぶ・接続する"
         },
         {
           "optionId": "o2",
@@ -13075,7 +13075,7 @@
       "explanation": {
         "correct": "乗り物が出発地点を離れる意味。",
         "incorrect": {
-          "o1": "「接続する」は connect の意味です。乗り物が出発地点を離れる意味。",
+          "o1": "「結ぶ・接続する」は connect の意味です。乗り物が出発地点を離れる意味。",
           "o2": "「通勤・通学する」は commute の意味です。乗り物が出発地点を離れる意味。",
           "o4": "「到着する」は arrive の意味です。乗り物が出発地点を離れる意味。"
         }
@@ -13101,7 +13101,7 @@
         },
         {
           "optionId": "o1",
-          "text": "接続する"
+          "text": "結ぶ・接続する"
         },
         {
           "optionId": "o2",
@@ -13116,7 +13116,7 @@
       "explanation": {
         "correct": "目的の場所に着くこと。",
         "incorrect": {
-          "o1": "「接続する」は connect の意味です。目的の場所に着くこと。",
+          "o1": "「結ぶ・接続する」は connect の意味です。目的の場所に着くこと。",
           "o2": "「通勤・通学する」は commute の意味です。目的の場所に着くこと。",
           "o3": "「出発する」は depart の意味です。目的の場所に着くこと。"
         }
@@ -13133,7 +13133,7 @@
       "partOfSpeech": "動詞",
       "meaning": "計画する",
       "example": "We plan to introduce the service in April.",
-      "exampleTranslation": "4月にサービスを導入する計画だ。",
+      "exampleTranslation": "私たちは4月にサービスを導入する予定だ。",
       "prompt": "例文で使われている「plan」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -13150,7 +13150,7 @@
         },
         {
           "optionId": "o4",
-          "text": "企画・準備する"
+          "text": "取り消す"
         }
       ],
       "correctOptionId": "o1",
@@ -13159,7 +13159,7 @@
         "incorrect": {
           "o2": "「実行する」は execute の意味です。将来の行動について予定を立てること。",
           "o3": "「管理する」は manage の意味です。将来の行動について予定を立てること。",
-          "o4": "「企画・準備する」は organize の意味です。将来の行動について予定を立てること。"
+          "o4": "「取り消す」は cancel の意味です。将来の行動について予定を立てること。"
         }
       },
       "rights": "original",
@@ -13232,7 +13232,7 @@
         },
         {
           "optionId": "o4",
-          "text": "企画・準備する"
+          "text": "予約する"
         }
       ],
       "correctOptionId": "o3",
@@ -13241,7 +13241,7 @@
         "incorrect": {
           "o1": "「計画する」は plan の意味です。業務や資源を管理・運営すること。",
           "o2": "「実行する」は execute の意味です。業務や資源を管理・運営すること。",
-          "o4": "「企画・準備する」は organize の意味です。業務や資源を管理・運営すること。"
+          "o4": "「予約する」は reserve の意味です。業務や資源を管理・運営すること。"
         }
       },
       "rights": "original",
@@ -13261,7 +13261,7 @@
       "options": [
         {
           "optionId": "o1",
-          "text": "計画する"
+          "text": "延長する"
         },
         {
           "optionId": "o2",
@@ -13269,7 +13269,7 @@
         },
         {
           "optionId": "o3",
-          "text": "管理する"
+          "text": "提出する"
         },
         {
           "optionId": "o4",
@@ -13280,9 +13280,9 @@
       "explanation": {
         "correct": "行事の内容や必要事項を整えて開催すること。",
         "incorrect": {
-          "o1": "「計画する」は plan の意味です。行事の内容や必要事項を整えて開催すること。",
+          "o1": "「延長する」は extend の意味です。行事の内容や必要事項を整えて開催すること。",
           "o2": "「実行する」は execute の意味です。行事の内容や必要事項を整えて開催すること。",
-          "o3": "「管理する」は manage の意味です。行事の内容や必要事項を整えて開催すること。"
+          "o3": "「提出する」は submit の意味です。行事の内容や必要事項を整えて開催すること。"
         }
       },
       "rights": "original",
@@ -13379,7 +13379,7 @@
       "partOfSpeech": "動詞",
       "meaning": "決定・判定する",
       "example": "The survey helped us determine the best location.",
-      "exampleTranslation": "調査により最適な場所を判定できた。",
+      "exampleTranslation": "調査により最適な場所を決めることができた。",
       "prompt": "例文で使われている「determine」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -13638,7 +13638,7 @@
         },
         {
           "optionId": "o2",
-          "text": "支援・サポート"
+          "text": "残高"
         },
         {
           "optionId": "o3",
@@ -13649,7 +13649,7 @@
       "explanation": {
         "correct": "利用者に対して行う役務を指す。",
         "incorrect": {
-          "o2": "「支援・サポート」は support の意味です。利用者に対して行う役務を指す。",
+          "o2": "「残高」は balance の意味です。利用者に対して行う役務を指す。",
           "o3": "「援助・手助け」は assistance の意味です。利用者に対して行う役務を指す。",
           "o4": "「助言」は advice の意味です。利用者に対して行う役務を指す。"
         }
@@ -13671,11 +13671,11 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "助言"
+          "text": "監査"
         },
         {
           "optionId": "o1",
-          "text": "サービス"
+          "text": "手数料・料金"
         },
         {
           "optionId": "o2",
@@ -13683,16 +13683,16 @@
         },
         {
           "optionId": "o3",
-          "text": "援助・手助け"
+          "text": "値引き"
         }
       ],
       "correctOptionId": "o2",
       "explanation": {
         "correct": "不明点や問題の解消を助ける支援。",
         "incorrect": {
-          "o1": "「サービス」は service の意味です。不明点や問題の解消を助ける支援。",
-          "o3": "「援助・手助け」は assistance の意味です。不明点や問題の解消を助ける支援。",
-          "o4": "「助言」は advice の意味です。不明点や問題の解消を助ける支援。"
+          "o1": "「手数料・料金」は fee の意味です。不明点や問題の解消を助ける支援。",
+          "o3": "「値引き」は discount の意味です。不明点や問題の解消を助ける支援。",
+          "o4": "「監査」は audit の意味です。不明点や問題の解消を助ける支援。"
         }
       },
       "rights": "original",
@@ -13712,7 +13712,7 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "助言"
+          "text": "見積もり"
         },
         {
           "optionId": "o1",
@@ -13720,7 +13720,7 @@
         },
         {
           "optionId": "o2",
-          "text": "支援・サポート"
+          "text": "分割払いの1回分"
         },
         {
           "optionId": "o3",
@@ -13732,8 +13732,8 @@
         "correct": "ask for assistance は助けを求める表現。",
         "incorrect": {
           "o1": "「サービス」は service の意味です。ask for assistance は助けを求める表現。",
-          "o2": "「支援・サポート」は support の意味です。ask for assistance は助けを求める表現。",
-          "o4": "「助言」は advice の意味です。ask for assistance は助けを求める表現。"
+          "o2": "「分割払いの1回分」は installment の意味です。ask for assistance は助けを求める表現。",
+          "o4": "「見積もり」は estimate の意味です。ask for assistance は助けを求める表現。"
         }
       },
       "rights": "original",
@@ -13761,11 +13761,11 @@
         },
         {
           "optionId": "o2",
-          "text": "支援・サポート"
+          "text": "取引"
         },
         {
           "optionId": "o3",
-          "text": "援助・手助け"
+          "text": "立替費用の払い戻し"
         }
       ],
       "correctOptionId": "o4",
@@ -13773,8 +13773,8 @@
         "correct": "問題への対応などについての助言。不可算名詞。",
         "incorrect": {
           "o1": "「サービス」は service の意味です。問題への対応などについての助言。不可算名詞。",
-          "o2": "「支援・サポート」は support の意味です。問題への対応などについての助言。不可算名詞。",
-          "o3": "「援助・手助け」は assistance の意味です。問題への対応などについての助言。不可算名詞。"
+          "o2": "「取引」は transaction の意味です。問題への対応などについての助言。不可算名詞。",
+          "o3": "「立替費用の払い戻し」は reimbursement の意味です。問題への対応などについての助言。不可算名詞。"
         }
       },
       "rights": "original",
@@ -13798,7 +13798,7 @@
         },
         {
           "optionId": "o2",
-          "text": "説明する"
+          "text": "乗車・搭乗する"
         },
         {
           "optionId": "o3",
@@ -13813,7 +13813,7 @@
       "explanation": {
         "correct": "質問に対して答えを返す意味。",
         "incorrect": {
-          "o2": "「説明する」は explain の意味です。質問に対して答えを返す意味。",
+          "o2": "「乗車・搭乗する」は board の意味です。質問に対して答えを返す意味。",
           "o3": "「実演する」は demonstrate の意味です。質問に対して答えを返す意味。",
           "o4": "「提案する」は suggest の意味です。質問に対して答えを返す意味。"
         }
@@ -13835,7 +13835,7 @@
       "options": [
         {
           "optionId": "o1",
-          "text": "回答する"
+          "text": "取り消す"
         },
         {
           "optionId": "o2",
@@ -13843,7 +13843,7 @@
         },
         {
           "optionId": "o3",
-          "text": "実演する"
+          "text": "延長する"
         },
         {
           "optionId": "o4",
@@ -13854,8 +13854,8 @@
       "explanation": {
         "correct": "内容が分かるように伝えること。",
         "incorrect": {
-          "o1": "「回答する」は answer の意味です。内容が分かるように伝えること。",
-          "o3": "「実演する」は demonstrate の意味です。内容が分かるように伝えること。",
+          "o1": "「取り消す」は cancel の意味です。内容が分かるように伝えること。",
+          "o3": "「延長する」は extend の意味です。内容が分かるように伝えること。",
           "o4": "「提案する」は suggest の意味です。内容が分かるように伝えること。"
         }
       },
@@ -13880,7 +13880,7 @@
         },
         {
           "optionId": "o2",
-          "text": "説明する"
+          "text": "予約する"
         },
         {
           "optionId": "o3",
@@ -13896,7 +13896,7 @@
         "correct": "実際に操作して方法を示すこと。",
         "incorrect": {
           "o1": "「回答する」は answer の意味です。実際に操作して方法を示すこと。",
-          "o2": "「説明する」は explain の意味です。実際に操作して方法を示すこと。",
+          "o2": "「予約する」は reserve の意味です。実際に操作して方法を示すこと。",
           "o4": "「提案する」は suggest の意味です。実際に操作して方法を示すこと。"
         }
       },
@@ -14034,8 +14034,8 @@
       "headword": "satisfactory",
       "partOfSpeech": "形容詞",
       "meaning": "満足のいく",
-      "example": "The repair provided a satisfactory solution.",
-      "exampleTranslation": "修理により満足のいく解決策が得られた。",
+      "example": "The technician found a satisfactory solution to the problem.",
+      "exampleTranslation": "技術者はその問題に満足のいく解決策を見つけた。",
       "prompt": "例文で使われている「satisfactory」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -14126,7 +14126,7 @@
         },
         {
           "optionId": "o4",
-          "text": "快く～する意思がある"
+          "text": "～する意思がある"
         },
         {
           "optionId": "o1",
@@ -14143,7 +14143,7 @@
         "incorrect": {
           "o2": "「認識している」は aware の意味です。必要な準備が済んでいること。",
           "o3": "「能力がある」は capable の意味です。必要な準備が済んでいること。",
-          "o4": "「快く～する意思がある」は willing の意味です。必要な準備が済んでいること。"
+          "o4": "「～する意思がある」は willing の意味です。必要な準備が済んでいること。"
         }
       },
       "rights": "original",
@@ -14167,7 +14167,7 @@
         },
         {
           "optionId": "o4",
-          "text": "快く～する意思がある"
+          "text": "～する意思がある"
         },
         {
           "optionId": "o1",
@@ -14184,7 +14184,7 @@
         "incorrect": {
           "o1": "「準備ができた」は ready の意味です。be aware of は物事を知っている状態。",
           "o3": "「能力がある」は capable の意味です。be aware of は物事を知っている状態。",
-          "o4": "「快く～する意思がある」は willing の意味です。be aware of は物事を知っている状態。"
+          "o4": "「～する意思がある」は willing の意味です。be aware of は物事を知っている状態。"
         }
       },
       "rights": "original",
@@ -14208,7 +14208,7 @@
         },
         {
           "optionId": "o4",
-          "text": "快く～する意思がある"
+          "text": "～する意思がある"
         },
         {
           "optionId": "o1",
@@ -14225,7 +14225,7 @@
         "incorrect": {
           "o1": "「準備ができた」は ready の意味です。be capable of は何かを行う能力があること。",
           "o2": "「認識している」は aware の意味です。be capable of は何かを行う能力があること。",
-          "o4": "「快く～する意思がある」は willing の意味です。be capable of は何かを行う能力があること。"
+          "o4": "「～する意思がある」は willing の意味です。be capable of は何かを行う能力があること。"
         }
       },
       "rights": "original",
@@ -14238,7 +14238,7 @@
       "difficulty": "標準",
       "headword": "willing",
       "partOfSpeech": "形容詞",
-      "meaning": "快く～する意思がある",
+      "meaning": "～する意思がある",
       "example": "She is willing to work on the weekend if needed.",
       "exampleTranslation": "彼女は必要なら週末に働く意思がある。",
       "prompt": "例文で使われている「willing」の意味として最も適切なものを選んでください。",
@@ -14249,7 +14249,7 @@
         },
         {
           "optionId": "o4",
-          "text": "快く～する意思がある"
+          "text": "～する意思がある"
         },
         {
           "optionId": "o1",
@@ -14262,11 +14262,11 @@
       ],
       "correctOptionId": "o4",
       "explanation": {
-        "correct": "be willing to は自発的にする気があること。",
+        "correct": "be willing to は拒まずに行う意思があること。必ずしも喜んで行うとは限らない。",
         "incorrect": {
-          "o1": "「準備ができた」は ready の意味です。be willing to は自発的にする気があること。",
-          "o2": "「認識している」は aware の意味です。be willing to は自発的にする気があること。",
-          "o3": "「能力がある」は capable の意味です。be willing to は自発的にする気があること。"
+          "o1": "「準備ができた」は ready の意味です。be willing to は拒まずに行う意思があること。必ずしも喜んで行うとは限らない。",
+          "o2": "「認識している」は aware の意味です。be willing to は拒まずに行う意思があること。必ずしも喜んで行うとは限らない。",
+          "o3": "「能力がある」は capable の意味です。be willing to は拒まずに行う意思があること。必ずしも喜んで行うとは限らない。"
         }
       },
       "rights": "original",
@@ -14294,7 +14294,7 @@
         },
         {
           "optionId": "o2",
-          "text": "地域の"
+          "text": "便利な"
         },
         {
           "optionId": "o3",
@@ -14305,7 +14305,7 @@
       "explanation": {
         "correct": "近隣地域に属していること。",
         "incorrect": {
-          "o2": "「地域の」は regional の意味です。近隣地域に属していること。",
+          "o2": "「便利な」は convenient の意味です。近隣地域に属していること。",
           "o3": "「国内の」は domestic の意味です。近隣地域に属していること。",
           "o4": "「国際的な」は international の意味です。近隣地域に属していること。"
         }
@@ -14331,7 +14331,7 @@
         },
         {
           "optionId": "o1",
-          "text": "地元の"
+          "text": "信頼できる"
         },
         {
           "optionId": "o2",
@@ -14339,15 +14339,15 @@
         },
         {
           "optionId": "o3",
-          "text": "国内の"
+          "text": "手頃な価格の"
         }
       ],
       "correctOptionId": "o2",
       "explanation": {
         "correct": "特定の地域を対象としていること。",
         "incorrect": {
-          "o1": "「地元の」は local の意味です。特定の地域を対象としていること。",
-          "o3": "「国内の」は domestic の意味です。特定の地域を対象としていること。",
+          "o1": "「信頼できる」は reliable の意味です。特定の地域を対象としていること。",
+          "o3": "「手頃な価格の」は affordable の意味です。特定の地域を対象としていること。",
           "o4": "「国際的な」は international の意味です。特定の地域を対象としていること。"
         }
       },
@@ -14376,7 +14376,7 @@
         },
         {
           "optionId": "o2",
-          "text": "地域の"
+          "text": "耐久性のある"
         },
         {
           "optionId": "o3",
@@ -14388,7 +14388,7 @@
         "correct": "自国内を対象とすること。",
         "incorrect": {
           "o1": "「地元の」は local の意味です。自国内を対象とすること。",
-          "o2": "「地域の」は regional の意味です。自国内を対象とすること。",
+          "o2": "「耐久性のある」は durable の意味です。自国内を対象とすること。",
           "o4": "「国際的な」は international の意味です。自国内を対象とすること。"
         }
       },
@@ -14778,11 +14778,11 @@
       "options": [
         {
           "optionId": "o3",
-          "text": "四半期ごとに"
+          "text": "以前に"
         },
         {
           "optionId": "o4",
-          "text": "毎週"
+          "text": "最近"
         },
         {
           "optionId": "o1",
@@ -14790,16 +14790,16 @@
         },
         {
           "optionId": "o2",
-          "text": "毎年"
+          "text": "速やかに"
         }
       ],
       "correctOptionId": "o1",
       "explanation": {
         "correct": "一定の間隔で繰り返すこと。",
         "incorrect": {
-          "o2": "「毎年」は annually の意味です。一定の間隔で繰り返すこと。",
-          "o3": "「四半期ごとに」は quarterly の意味です。一定の間隔で繰り返すこと。",
-          "o4": "「毎週」は weekly の意味です。一定の間隔で繰り返すこと。"
+          "o2": "「速やかに」は promptly の意味です。一定の間隔で繰り返すこと。",
+          "o3": "「以前に」は previously の意味です。一定の間隔で繰り返すこと。",
+          "o4": "「最近」は recently の意味です。一定の間隔で繰り返すこと。"
         }
       },
       "rights": "original",
@@ -14827,7 +14827,7 @@
         },
         {
           "optionId": "o1",
-          "text": "定期的に"
+          "text": "およそ"
         },
         {
           "optionId": "o2",
@@ -14838,7 +14838,7 @@
       "explanation": {
         "correct": "1年に1回の頻度を指す。",
         "incorrect": {
-          "o1": "「定期的に」は regularly の意味です。1年に1回の頻度を指す。",
+          "o1": "「およそ」は approximately の意味です。1年に1回の頻度を指す。",
           "o3": "「四半期ごとに」は quarterly の意味です。1年に1回の頻度を指す。",
           "o4": "「毎週」は weekly の意味です。1年に1回の頻度を指す。"
         }
@@ -14868,7 +14868,7 @@
         },
         {
           "optionId": "o1",
-          "text": "定期的に"
+          "text": "自動的に"
         },
         {
           "optionId": "o2",
@@ -14879,7 +14879,7 @@
       "explanation": {
         "correct": "3か月ごとに実施する意味。",
         "incorrect": {
-          "o1": "「定期的に」は regularly の意味です。3か月ごとに実施する意味。",
+          "o1": "「自動的に」は automatically の意味です。3か月ごとに実施する意味。",
           "o2": "「毎年」は annually の意味です。3か月ごとに実施する意味。",
           "o4": "「毎週」は weekly の意味です。3か月ごとに実施する意味。"
         }
@@ -14909,7 +14909,7 @@
         },
         {
           "optionId": "o1",
-          "text": "定期的に"
+          "text": "頻繁に"
         },
         {
           "optionId": "o2",
@@ -14920,7 +14920,7 @@
       "explanation": {
         "correct": "1週間に1回など毎週の頻度を示す。",
         "incorrect": {
-          "o1": "「定期的に」は regularly の意味です。1週間に1回など毎週の頻度を示す。",
+          "o1": "「頻繁に」は frequently の意味です。1週間に1回など毎週の頻度を示す。",
           "o2": "「毎年」は annually の意味です。1週間に1回など毎週の頻度を示す。",
           "o3": "「四半期ごとに」は quarterly の意味です。1週間に1回など毎週の頻度を示す。"
         }
@@ -14954,7 +14954,7 @@
         },
         {
           "optionId": "o3",
-          "text": "適切に"
+          "text": "速やかに"
         }
       ],
       "correctOptionId": "o1",
@@ -14962,7 +14962,7 @@
         "correct": "目的どおりに処理が完了したこと。",
         "incorrect": {
           "o2": "「注意深く」は carefully の意味です。目的どおりに処理が完了したこと。",
-          "o3": "「適切に」は properly の意味です。目的どおりに処理が完了したこと。",
+          "o3": "「速やかに」は promptly の意味です。目的どおりに処理が完了したこと。",
           "o4": "「安全に」は safely の意味です。目的どおりに処理が完了したこと。"
         }
       },
@@ -14995,7 +14995,7 @@
         },
         {
           "optionId": "o3",
-          "text": "適切に"
+          "text": "以前に"
         }
       ],
       "correctOptionId": "o2",
@@ -15003,7 +15003,7 @@
         "correct": "誤りや見落としがないよう注意すること。",
         "incorrect": {
           "o1": "「正常に・成功裏に」は successfully の意味です。誤りや見落としがないよう注意すること。",
-          "o3": "「適切に」は properly の意味です。誤りや見落としがないよう注意すること。",
+          "o3": "「以前に」は previously の意味です。誤りや見落としがないよう注意すること。",
           "o4": "「安全に」は safely の意味です。誤りや見落としがないよう注意すること。"
         }
       },
@@ -15024,15 +15024,15 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "安全に"
+          "text": "最近"
         },
         {
           "optionId": "o1",
-          "text": "正常に・成功裏に"
+          "text": "およそ"
         },
         {
           "optionId": "o2",
-          "text": "注意深く"
+          "text": "自動的に"
         },
         {
           "optionId": "o3",
@@ -15043,9 +15043,9 @@
       "explanation": {
         "correct": "正しい手順や方法で行うこと。",
         "incorrect": {
-          "o1": "「正常に・成功裏に」は successfully の意味です。正しい手順や方法で行うこと。",
-          "o2": "「注意深く」は carefully の意味です。正しい手順や方法で行うこと。",
-          "o4": "「安全に」は safely の意味です。正しい手順や方法で行うこと。"
+          "o1": "「およそ」は approximately の意味です。正しい手順や方法で行うこと。",
+          "o2": "「自動的に」は automatically の意味です。正しい手順や方法で行うこと。",
+          "o4": "「最近」は recently の意味です。正しい手順や方法で行うこと。"
         }
       },
       "rights": "original",
@@ -15077,7 +15077,7 @@
         },
         {
           "optionId": "o3",
-          "text": "適切に"
+          "text": "頻繁に"
         }
       ],
       "correctOptionId": "o4",
@@ -15086,7 +15086,7 @@
         "incorrect": {
           "o1": "「正常に・成功裏に」は successfully の意味です。危険や事故を避ける方法で行うこと。",
           "o2": "「注意深く」は carefully の意味です。危険や事故を避ける方法で行うこと。",
-          "o3": "「適切に」は properly の意味です。危険や事故を避ける方法で行うこと。"
+          "o3": "「頻繁に」は frequently の意味です。危険や事故を避ける方法で行うこと。"
         }
       },
       "rights": "original",
@@ -15114,7 +15114,7 @@
         },
         {
           "optionId": "o3",
-          "text": "～を引き続き確認する"
+          "text": "前もって"
         },
         {
           "optionId": "o4",
@@ -15126,7 +15126,7 @@
         "correct": "継続的に記録や進み具合を追う表現。",
         "incorrect": {
           "o2": "「～に連絡を取る」は get in touch with の意味です。継続的に記録や進み具合を追う表現。",
-          "o3": "「～を引き続き確認する」は follow up on の意味です。継続的に記録や進み具合を追う表現。",
+          "o3": "「前もって」は in advance の意味です。継続的に記録や進み具合を追う表現。",
           "o4": "「～に対処する」は deal with の意味です。継続的に記録や進み具合を追う表現。"
         }
       },
@@ -15188,7 +15188,7 @@
       "options": [
         {
           "optionId": "o1",
-          "text": "～の状況を把握する"
+          "text": "～を代表して"
         },
         {
           "optionId": "o2",
@@ -15207,7 +15207,7 @@
       "explanation": {
         "correct": "すでに受けた依頼の状況を後から確認すること。",
         "incorrect": {
-          "o1": "「～の状況を把握する」は keep track of の意味です。すでに受けた依頼の状況を後から確認すること。",
+          "o1": "「～を代表して」は on behalf of の意味です。すでに受けた依頼の状況を後から確認すること。",
           "o2": "「～に連絡を取る」は get in touch with の意味です。すでに受けた依頼の状況を後から確認すること。",
           "o4": "「～に対処する」は deal with の意味です。すでに受けた依頼の状況を後から確認すること。"
         }
@@ -15434,7 +15434,7 @@
       "options": [
         {
           "optionId": "o3",
-          "text": "～に関して"
+          "text": "少なくとも"
         },
         {
           "optionId": "o4",
@@ -15454,7 +15454,7 @@
         "correct": "ある出来事から生じた結果を示す表現。",
         "incorrect": {
           "o2": "「～を目的として」は for the purpose of の意味です。ある出来事から生じた結果を示す表現。",
-          "o3": "「～に関して」は with regard to の意味です。ある出来事から生じた結果を示す表現。",
+          "o3": "「少なくとも」は at least の意味です。ある出来事から生じた結果を示す表現。",
           "o4": "「～の観点で」は in terms of の意味です。ある出来事から生じた結果を示す表現。"
         }
       },
@@ -15520,11 +15520,11 @@
         },
         {
           "optionId": "o4",
-          "text": "～の観点で"
+          "text": "～するとすぐに"
         },
         {
           "optionId": "o1",
-          "text": "～の結果として"
+          "text": "遅くとも～までに"
         },
         {
           "optionId": "o2",
@@ -15535,9 +15535,9 @@
       "explanation": {
         "correct": "話題とする対象を示す表現。",
         "incorrect": {
-          "o1": "「～の結果として」は as a result of の意味です。話題とする対象を示す表現。",
+          "o1": "「遅くとも～までに」は no later than の意味です。話題とする対象を示す表現。",
           "o2": "「～を目的として」は for the purpose of の意味です。話題とする対象を示す表現。",
-          "o4": "「～の観点で」は in terms of の意味です。話題とする対象を示す表現。"
+          "o4": "「～するとすぐに」は as soon as の意味です。話題とする対象を示す表現。"
         }
       },
       "rights": "original",
@@ -15552,12 +15552,12 @@
       "partOfSpeech": "熟語",
       "meaning": "～の観点で",
       "example": "The machines are similar in terms of performance.",
-      "exampleTranslation": "これらの機器は性能の観点で似ている。",
+      "exampleTranslation": "これらの機器は性能面では似ている。",
       "prompt": "例文で使われている「in terms of」の意味として最も適切なものを選んでください。",
       "options": [
         {
           "optionId": "o3",
-          "text": "～に関して"
+          "text": "その間に"
         },
         {
           "optionId": "o4",
@@ -15578,7 +15578,7 @@
         "incorrect": {
           "o1": "「～の結果として」は as a result of の意味です。比較・判断する観点を示す表現。",
           "o2": "「～を目的として」は for the purpose of の意味です。比較・判断する観点を示す表現。",
-          "o3": "「～に関して」は with regard to の意味です。比較・判断する観点を示す表現。"
+          "o3": "「その間に」は in the meantime の意味です。比較・判断する観点を示す表現。"
         }
       },
       "rights": "original",
@@ -15606,7 +15606,7 @@
         },
         {
           "optionId": "o2",
-          "text": "事業部門"
+          "text": "予約"
         },
         {
           "optionId": "o3",
@@ -15617,7 +15617,7 @@
       "explanation": {
         "correct": "会社などで特定の業務を担当する部門。",
         "incorrect": {
-          "o2": "「事業部門」は division の意味です。会社などで特定の業務を担当する部門。",
+          "o2": "「予約」は reservation の意味です。会社などで特定の業務を担当する部門。",
           "o3": "「施設」は facility の意味です。会社などで特定の業務を担当する部門。",
           "o4": "「敷地・事業所構内」は premises の意味です。会社などで特定の業務を担当する部門。"
         }
@@ -15643,7 +15643,7 @@
         },
         {
           "optionId": "o1",
-          "text": "部署"
+          "text": "旅程表"
         },
         {
           "optionId": "o2",
@@ -15658,7 +15658,7 @@
       "explanation": {
         "correct": "企業の事業分野別の部門を指す。",
         "incorrect": {
-          "o1": "「部署」は department の意味です。企業の事業分野別の部門を指す。",
+          "o1": "「旅程表」は itinerary の意味です。企業の事業分野別の部門を指す。",
           "o3": "「施設」は facility の意味です。企業の事業分野別の部門を指す。",
           "o4": "「敷地・事業所構内」は premises の意味です。企業の事業分野別の部門を指す。"
         }
@@ -15680,7 +15680,7 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "敷地・事業所構内"
+          "text": "文書"
         },
         {
           "optionId": "o1",
@@ -15701,7 +15701,7 @@
         "incorrect": {
           "o1": "「部署」は department の意味です。特定の目的のための設備を備えた場所。",
           "o2": "「事業部門」は division の意味です。特定の目的のための設備を備えた場所。",
-          "o4": "「敷地・事業所構内」は premises の意味です。特定の目的のための設備を備えた場所。"
+          "o4": "「文書」は document の意味です。特定の目的のための設備を備えた場所。"
         }
       },
       "rights": "original",
@@ -15733,7 +15733,7 @@
         },
         {
           "optionId": "o3",
-          "text": "施設"
+          "text": "パンフレット"
         }
       ],
       "correctOptionId": "o4",
@@ -15742,7 +15742,7 @@
         "incorrect": {
           "o1": "「部署」は department の意味です。on the premises は建物や敷地の範囲内を示す。",
           "o2": "「事業部門」は division の意味です。on the premises は建物や敷地の範囲内を示す。",
-          "o3": "「施設」は facility の意味です。on the premises は建物や敷地の範囲内を示す。"
+          "o3": "「パンフレット」は brochure の意味です。on the premises は建物や敷地の範囲内を示す。"
         }
       },
       "rights": "original",
@@ -15766,7 +15766,7 @@
         },
         {
           "optionId": "o2",
-          "text": "合意・協定"
+          "text": "予算"
         },
         {
           "optionId": "o3",
@@ -15781,7 +15781,7 @@
       "explanation": {
         "correct": "合意した条件を記載した契約を指す。",
         "incorrect": {
-          "o2": "「合意・協定」は agreement の意味です。合意した条件を記載した契約を指す。",
+          "o2": "「予算」は budget の意味です。合意した条件を記載した契約を指す。",
           "o3": "「許可証・利用許諾」は license の意味です。合意した条件を記載した契約を指す。",
           "o4": "「許可証」は permit の意味です。合意した条件を記載した契約を指す。"
         }
@@ -15803,7 +15803,7 @@
       "options": [
         {
           "optionId": "o1",
-          "text": "契約書"
+          "text": "売上高・収入"
         },
         {
           "optionId": "o2",
@@ -15822,7 +15822,7 @@
       "explanation": {
         "correct": "reach an agreement は当事者間で合意する表現。",
         "incorrect": {
-          "o1": "「契約書」は contract の意味です。reach an agreement は当事者間で合意する表現。",
+          "o1": "「売上高・収入」は revenue の意味です。reach an agreement は当事者間で合意する表現。",
           "o3": "「許可証・利用許諾」は license の意味です。reach an agreement は当事者間で合意する表現。",
           "o4": "「許可証」は permit の意味です。reach an agreement は当事者間で合意する表現。"
         }
@@ -15856,7 +15856,7 @@
         },
         {
           "optionId": "o4",
-          "text": "許可証"
+          "text": "残高"
         }
       ],
       "correctOptionId": "o3",
@@ -15865,7 +15865,7 @@
         "incorrect": {
           "o1": "「契約書」は contract の意味です。特定の使用を認める正式な許諾。",
           "o2": "「合意・協定」は agreement の意味です。特定の使用を認める正式な許諾。",
-          "o4": "「許可証」は permit の意味です。特定の使用を認める正式な許諾。"
+          "o4": "「残高」は balance の意味です。特定の使用を認める正式な許諾。"
         }
       },
       "rights": "original",
@@ -15893,7 +15893,7 @@
         },
         {
           "optionId": "o3",
-          "text": "許可証・利用許諾"
+          "text": "手数料・料金"
         },
         {
           "optionId": "o4",
@@ -15906,7 +15906,7 @@
         "incorrect": {
           "o1": "「契約書」は contract の意味です。特定の行為を許可する証明書。",
           "o2": "「合意・協定」は agreement の意味です。特定の行為を許可する証明書。",
-          "o3": "「許可証・利用許諾」は license の意味です。特定の行為を許可する証明書。"
+          "o3": "「手数料・料金」は fee の意味です。特定の行為を許可する証明書。"
         }
       },
       "rights": "original",
@@ -16084,8 +16084,8 @@
       "headword": "price",
       "partOfSpeech": "名詞",
       "meaning": "価格",
-      "example": "The price includes delivery and installation.",
-      "exampleTranslation": "価格には配送と設置が含まれる。",
+      "example": "The listed price of the desk is eighty dollars.",
+      "exampleTranslation": "その机の表示価格は80ドルだ。",
       "prompt": "例文で使われている「price」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -16094,7 +16094,7 @@
         },
         {
           "optionId": "o4",
-          "text": "額・量"
+          "text": "欠員・空き職"
         },
         {
           "optionId": "o1",
@@ -16102,16 +16102,16 @@
         },
         {
           "optionId": "o2",
-          "text": "率・単位当たり料金"
+          "text": "給与"
         }
       ],
       "correctOptionId": "o1",
       "explanation": {
         "correct": "購入のために支払う金額。",
         "incorrect": {
-          "o2": "「率・単位当たり料金」は rate の意味です。購入のために支払う金額。",
+          "o2": "「給与」は salary の意味です。購入のために支払う金額。",
           "o3": "「合計」は total の意味です。購入のために支払う金額。",
-          "o4": "「額・量」は amount の意味です。購入のために支払う金額。"
+          "o4": "「欠員・空き職」は vacancy の意味です。購入のために支払う金額。"
         }
       },
       "rights": "original",
@@ -16124,9 +16124,9 @@
       "difficulty": "標準",
       "headword": "rate",
       "partOfSpeech": "名詞",
-      "meaning": "率・単位当たり料金",
-      "example": "The hotel offers a special rate for business travelers.",
-      "exampleTranslation": "ホテルは出張客向けの特別料金を提供する。",
+      "meaning": "率・一定の単位に対する料金",
+      "example": "The hotel charges a nightly rate of ninety dollars.",
+      "exampleTranslation": "ホテルは1泊90ドルの料金を請求する。",
       "prompt": "例文で使われている「rate」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -16135,24 +16135,24 @@
         },
         {
           "optionId": "o4",
-          "text": "額・量"
+          "text": "製造業者"
         },
         {
           "optionId": "o1",
-          "text": "価格"
+          "text": "福利厚生・給付"
         },
         {
           "optionId": "o2",
-          "text": "率・単位当たり料金"
+          "text": "率・一定の単位に対する料金"
         }
       ],
       "correctOptionId": "o2",
       "explanation": {
-        "correct": "特定の区分で適用される料金。",
+        "correct": "nightly rate は1泊当たりの料金。rate は単位当たりの値や割合を表す。",
         "incorrect": {
-          "o1": "「価格」は price の意味です。特定の区分で適用される料金。",
-          "o3": "「合計」は total の意味です。特定の区分で適用される料金。",
-          "o4": "「額・量」は amount の意味です。特定の区分で適用される料金。"
+          "o1": "「福利厚生・給付」は benefit の意味です。nightly rate は1泊当たりの料金。rate は単位当たりの値や割合を表す。",
+          "o3": "「合計」は total の意味です。nightly rate は1泊当たりの料金。rate は単位当たりの値や割合を表す。",
+          "o4": "「製造業者」は manufacturer の意味です。nightly rate は1泊当たりの料金。rate は単位当たりの値や割合を表す。"
         }
       },
       "rights": "original",
@@ -16176,7 +16176,7 @@
         },
         {
           "optionId": "o4",
-          "text": "額・量"
+          "text": "数量"
         },
         {
           "optionId": "o1",
@@ -16184,7 +16184,7 @@
         },
         {
           "optionId": "o2",
-          "text": "率・単位当たり料金"
+          "text": "率・一定の単位に対する料金"
         }
       ],
       "correctOptionId": "o3",
@@ -16192,8 +16192,8 @@
         "correct": "複数の金額を足した結果。",
         "incorrect": {
           "o1": "「価格」は price の意味です。複数の金額を足した結果。",
-          "o2": "「率・単位当たり料金」は rate の意味です。複数の金額を足した結果。",
-          "o4": "「額・量」は amount の意味です。複数の金額を足した結果。"
+          "o2": "「率・一定の単位に対する料金」は rate の意味です。複数の金額を足した結果。",
+          "o4": "「数量」は quantity の意味です。複数の金額を足した結果。"
         }
       },
       "rights": "original",
@@ -16213,7 +16213,7 @@
       "options": [
         {
           "optionId": "o3",
-          "text": "合計"
+          "text": "容器・コンテナ"
         },
         {
           "optionId": "o4",
@@ -16221,20 +16221,20 @@
         },
         {
           "optionId": "o1",
-          "text": "価格"
+          "text": "資格・必要条件"
         },
         {
           "optionId": "o2",
-          "text": "率・単位当たり料金"
+          "text": "販売代理店・流通業者"
         }
       ],
       "correctOptionId": "o4",
       "explanation": {
         "correct": "対象となる数値や金額を指す。",
         "incorrect": {
-          "o1": "「価格」は price の意味です。対象となる数値や金額を指す。",
-          "o2": "「率・単位当たり料金」は rate の意味です。対象となる数値や金額を指す。",
-          "o3": "「合計」は total の意味です。対象となる数値や金額を指す。"
+          "o1": "「資格・必要条件」は qualification の意味です。対象となる数値や金額を指す。",
+          "o2": "「販売代理店・流通業者」は distributor の意味です。対象となる数値や金額を指す。",
+          "o3": "「容器・コンテナ」は container の意味です。対象となる数値や金額を指す。"
         }
       },
       "rights": "original",
@@ -16372,7 +16372,7 @@
       "partOfSpeech": "名詞",
       "meaning": "罰金・違約金",
       "example": "A late payment penalty is added after the due date.",
-      "exampleTranslation": "支払期限を過ぎると遅延の違約金が加算される。",
+      "exampleTranslation": "支払期限を過ぎると遅延料が加算される。",
       "prompt": "例文で使われている「penalty」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -16536,7 +16536,7 @@
       "partOfSpeech": "名詞",
       "meaning": "赤字・不足額",
       "example": "The department reported a budget deficit.",
-      "exampleTranslation": "その部署は予算の赤字を報告した。",
+      "exampleTranslation": "その部署は予算不足を報告した。",
       "prompt": "例文で使われている「deficit」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -16586,11 +16586,11 @@
         },
         {
           "optionId": "o3",
-          "text": "委員会"
+          "text": "給与"
         },
         {
           "optionId": "o4",
-          "text": "審査員団"
+          "text": "欠員・空き職"
         },
         {
           "optionId": "o1",
@@ -16602,8 +16602,8 @@
         "correct": "共通の仕事に取り組む集団。",
         "incorrect": {
           "o2": "「聴衆」は audience の意味です。共通の仕事に取り組む集団。",
-          "o3": "「委員会」は committee の意味です。共通の仕事に取り組む集団。",
-          "o4": "「審査員団」は panel の意味です。共通の仕事に取り組む集団。"
+          "o3": "「給与」は salary の意味です。共通の仕事に取り組む集団。",
+          "o4": "「欠員・空き職」は vacancy の意味です。共通の仕事に取り組む集団。"
         }
       },
       "rights": "original",
@@ -16672,20 +16672,20 @@
         },
         {
           "optionId": "o4",
-          "text": "審査員団"
+          "text": "数量"
         },
         {
           "optionId": "o1",
-          "text": "チーム"
+          "text": "福利厚生・給付"
         }
       ],
       "correctOptionId": "o3",
       "explanation": {
         "correct": "特定の事項を審議するために組織された集団。",
         "incorrect": {
-          "o1": "「チーム」は team の意味です。特定の事項を審議するために組織された集団。",
+          "o1": "「福利厚生・給付」は benefit の意味です。特定の事項を審議するために組織された集団。",
           "o2": "「聴衆」は audience の意味です。特定の事項を審議するために組織された集団。",
-          "o4": "「審査員団」は panel の意味です。特定の事項を審議するために組織された集団。"
+          "o4": "「数量」は quantity の意味です。特定の事項を審議するために組織された集団。"
         }
       },
       "rights": "original",
@@ -16709,7 +16709,7 @@
         },
         {
           "optionId": "o3",
-          "text": "委員会"
+          "text": "容器・コンテナ"
         },
         {
           "optionId": "o4",
@@ -16717,16 +16717,16 @@
         },
         {
           "optionId": "o1",
-          "text": "チーム"
+          "text": "資格・必要条件"
         }
       ],
       "correctOptionId": "o4",
       "explanation": {
         "correct": "特定の議論・審査を担当する人の集まり。",
         "incorrect": {
-          "o1": "「チーム」は team の意味です。特定の議論・審査を担当する人の集まり。",
+          "o1": "「資格・必要条件」は qualification の意味です。特定の議論・審査を担当する人の集まり。",
           "o2": "「聴衆」は audience の意味です。特定の議論・審査を担当する人の集まり。",
-          "o3": "「委員会」は committee の意味です。特定の議論・審査を担当する人の集まり。"
+          "o3": "「容器・コンテナ」は container の意味です。特定の議論・審査を担当する人の集まり。"
         }
       },
       "rights": "original",
@@ -16758,14 +16758,14 @@
         },
         {
           "optionId": "o2",
-          "text": "業績・遂行能力"
+          "text": "残高"
         }
       ],
       "correctOptionId": "o1",
       "explanation": {
         "correct": "習得して使うことができる技能を指す。",
         "incorrect": {
-          "o2": "「業績・遂行能力」は performance の意味です。習得して使うことができる技能を指す。",
+          "o2": "「残高」は balance の意味です。習得して使うことができる技能を指す。",
           "o3": "「昇進」は promotion の意味です。習得して使うことができる技能を指す。",
           "o4": "「称賛・評価」は recognition の意味です。習得して使うことができる技能を指す。"
         }
@@ -16780,9 +16780,9 @@
       "difficulty": "標準",
       "headword": "performance",
       "partOfSpeech": "名詞",
-      "meaning": "業績・遂行能力",
+      "meaning": "成績・仕事ぶり",
       "example": "The manager discussed her performance during the review.",
-      "exampleTranslation": "管理者は面談で彼女の業績について話し合った。",
+      "exampleTranslation": "管理者は面談で彼女の仕事ぶりについて話し合った。",
       "prompt": "例文で使われている「performance」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -16791,24 +16791,24 @@
         },
         {
           "optionId": "o4",
-          "text": "称賛・評価"
+          "text": "値引き"
         },
         {
           "optionId": "o1",
-          "text": "技能"
+          "text": "手数料・料金"
         },
         {
           "optionId": "o2",
-          "text": "業績・遂行能力"
+          "text": "成績・仕事ぶり"
         }
       ],
       "correctOptionId": "o2",
       "explanation": {
         "correct": "仕事などで発揮された成果や遂行状況。",
         "incorrect": {
-          "o1": "「技能」は skill の意味です。仕事などで発揮された成果や遂行状況。",
+          "o1": "「手数料・料金」は fee の意味です。仕事などで発揮された成果や遂行状況。",
           "o3": "「昇進」は promotion の意味です。仕事などで発揮された成果や遂行状況。",
-          "o4": "「称賛・評価」は recognition の意味です。仕事などで発揮された成果や遂行状況。"
+          "o4": "「値引き」は discount の意味です。仕事などで発揮された成果や遂行状況。"
         }
       },
       "rights": "original",
@@ -16840,7 +16840,7 @@
         },
         {
           "optionId": "o2",
-          "text": "業績・遂行能力"
+          "text": "成績・仕事ぶり"
         }
       ],
       "correctOptionId": "o3",
@@ -16848,7 +16848,7 @@
         "correct": "より上位の役職に就くこと。",
         "incorrect": {
           "o1": "「技能」は skill の意味です。より上位の役職に就くこと。",
-          "o2": "「業績・遂行能力」は performance の意味です。より上位の役職に就くこと。",
+          "o2": "「成績・仕事ぶり」は performance の意味です。より上位の役職に就くこと。",
           "o4": "「称賛・評価」は recognition の意味です。より上位の役職に就くこと。"
         }
       },
@@ -16881,7 +16881,7 @@
         },
         {
           "optionId": "o2",
-          "text": "業績・遂行能力"
+          "text": "分割払いの1回分"
         }
       ],
       "correctOptionId": "o4",
@@ -16889,7 +16889,7 @@
         "correct": "功績を認め評価されること。",
         "incorrect": {
           "o1": "「技能」は skill の意味です。功績を認め評価されること。",
-          "o2": "「業績・遂行能力」は performance の意味です。功績を認め評価されること。",
+          "o2": "「分割払いの1回分」は installment の意味です。功績を認め評価されること。",
           "o3": "「昇進」は promotion の意味です。功績を認め評価されること。"
         }
       },
@@ -17082,7 +17082,7 @@
         },
         {
           "optionId": "o3",
-          "text": "装置"
+          "text": "予算"
         },
         {
           "optionId": "o4",
@@ -17094,7 +17094,7 @@
         "correct": "動力などで特定の作業を行う装置。",
         "incorrect": {
           "o2": "「工具」は tool の意味です。動力などで特定の作業を行う装置。",
-          "o3": "「装置」は device の意味です。動力などで特定の作業を行う装置。",
+          "o3": "「予算」は budget の意味です。動力などで特定の作業を行う装置。",
           "o4": "「車両」は vehicle の意味です。動力などで特定の作業を行う装置。"
         }
       },
@@ -17123,7 +17123,7 @@
         },
         {
           "optionId": "o3",
-          "text": "装置"
+          "text": "費用"
         },
         {
           "optionId": "o4",
@@ -17135,7 +17135,7 @@
         "correct": "作業を行うために使う道具。",
         "incorrect": {
           "o1": "「機械」は machine の意味です。作業を行うために使う道具。",
-          "o3": "「装置」は device の意味です。作業を行うために使う道具。",
+          "o3": "「費用」は expense の意味です。作業を行うために使う道具。",
           "o4": "「車両」は vehicle の意味です。作業を行うために使う道具。"
         }
       },
@@ -17156,11 +17156,11 @@
       "options": [
         {
           "optionId": "o1",
-          "text": "機械"
+          "text": "売上高・収入"
         },
         {
           "optionId": "o2",
-          "text": "工具"
+          "text": "利益"
         },
         {
           "optionId": "o3",
@@ -17175,8 +17175,8 @@
       "explanation": {
         "correct": "特定機能を備えた装置。",
         "incorrect": {
-          "o1": "「機械」は machine の意味です。特定機能を備えた装置。",
-          "o2": "「工具」は tool の意味です。特定機能を備えた装置。",
+          "o1": "「売上高・収入」は revenue の意味です。特定機能を備えた装置。",
+          "o2": "「利益」は profit の意味です。特定機能を備えた装置。",
           "o4": "「車両」は vehicle の意味です。特定機能を備えた装置。"
         }
       },
@@ -17414,14 +17414,14 @@
         },
         {
           "optionId": "o2",
-          "text": "壊れやすい"
+          "text": "便利な"
         }
       ],
       "correctOptionId": "o1",
       "explanation": {
         "correct": "物理的な損傷を受けた状態。",
         "incorrect": {
-          "o2": "「壊れやすい」は fragile の意味です。物理的な損傷を受けた状態。",
+          "o2": "「便利な」は convenient の意味です。物理的な損傷を受けた状態。",
           "o3": "「規定より大きい」は oversized の意味です。物理的な損傷を受けた状態。",
           "o4": "「傷みやすい」は perishable の意味です。物理的な損傷を受けた状態。"
         }
@@ -17447,11 +17447,11 @@
         },
         {
           "optionId": "o4",
-          "text": "傷みやすい"
+          "text": "手頃な価格の"
         },
         {
           "optionId": "o1",
-          "text": "破損した"
+          "text": "信頼できる"
         },
         {
           "optionId": "o2",
@@ -17462,9 +17462,9 @@
       "explanation": {
         "correct": "衝撃などで簡単に壊れること。",
         "incorrect": {
-          "o1": "「破損した」は damaged の意味です。衝撃などで簡単に壊れること。",
+          "o1": "「信頼できる」は reliable の意味です。衝撃などで簡単に壊れること。",
           "o3": "「規定より大きい」は oversized の意味です。衝撃などで簡単に壊れること。",
-          "o4": "「傷みやすい」は perishable の意味です。衝撃などで簡単に壊れること。"
+          "o4": "「手頃な価格の」は affordable の意味です。衝撃などで簡単に壊れること。"
         }
       },
       "rights": "original",
@@ -17537,7 +17537,7 @@
         },
         {
           "optionId": "o2",
-          "text": "壊れやすい"
+          "text": "耐久性のある"
         }
       ],
       "correctOptionId": "o4",
@@ -17545,7 +17545,7 @@
         "correct": "食品などが短期間で腐敗・劣化しやすいこと。",
         "incorrect": {
           "o1": "「破損した」は damaged の意味です。食品などが短期間で腐敗・劣化しやすいこと。",
-          "o2": "「壊れやすい」は fragile の意味です。食品などが短期間で腐敗・劣化しやすいこと。",
+          "o2": "「耐久性のある」は durable の意味です。食品などが短期間で腐敗・劣化しやすいこと。",
           "o3": "「規定より大きい」は oversized の意味です。食品などが短期間で腐敗・劣化しやすいこと。"
         }
       },
@@ -17738,7 +17738,7 @@
         },
         {
           "optionId": "o3",
-          "text": "旅程・移動"
+          "text": "道のり・移動の過程"
         },
         {
           "optionId": "o4",
@@ -17750,7 +17750,7 @@
         "correct": "決まった区間を往復する交通サービス。",
         "incorrect": {
           "o2": "「航空便」は flight の意味です。決まった区間を往復する交通サービス。",
-          "o3": "「旅程・移動」は journey の意味です。決まった区間を往復する交通サービス。",
+          "o3": "「道のり・移動の過程」は journey の意味です。決まった区間を往復する交通サービス。",
           "o4": "「旅行・出張」は trip の意味です。決まった区間を往復する交通サービス。"
         }
       },
@@ -17779,7 +17779,7 @@
         },
         {
           "optionId": "o3",
-          "text": "旅程・移動"
+          "text": "道のり・移動の過程"
         },
         {
           "optionId": "o4",
@@ -17791,7 +17791,7 @@
         "correct": "飛行機での移動便を指す。",
         "incorrect": {
           "o1": "「シャトル便」は shuttle の意味です。飛行機での移動便を指す。",
-          "o3": "「旅程・移動」は journey の意味です。飛行機での移動便を指す。",
+          "o3": "「道のり・移動の過程」は journey の意味です。飛行機での移動便を指す。",
           "o4": "「旅行・出張」は trip の意味です。飛行機での移動便を指す。"
         }
       },
@@ -17805,7 +17805,7 @@
       "difficulty": "標準",
       "headword": "journey",
       "partOfSpeech": "名詞",
-      "meaning": "旅程・移動",
+      "meaning": "道のり・移動の過程",
       "example": "The journey by train took three hours.",
       "exampleTranslation": "列車での移動には3時間かかった。",
       "prompt": "例文で使われている「journey」の意味として最も適切なものを選んでください。",
@@ -17820,20 +17820,20 @@
         },
         {
           "optionId": "o3",
-          "text": "旅程・移動"
+          "text": "道のり・移動の過程"
         },
         {
           "optionId": "o4",
-          "text": "旅行・出張"
+          "text": "予算"
         }
       ],
       "correctOptionId": "o3",
       "explanation": {
-        "correct": "ある地点から目的地までの移動過程。",
+        "correct": "出発地点から目的地まで移動する過程。予定をまとめた itinerary とは異なる。",
         "incorrect": {
-          "o1": "「シャトル便」は shuttle の意味です。ある地点から目的地までの移動過程。",
-          "o2": "「航空便」は flight の意味です。ある地点から目的地までの移動過程。",
-          "o4": "「旅行・出張」は trip の意味です。ある地点から目的地までの移動過程。"
+          "o1": "「シャトル便」は shuttle の意味です。出発地点から目的地まで移動する過程。予定をまとめた itinerary とは異なる。",
+          "o2": "「航空便」は flight の意味です。出発地点から目的地まで移動する過程。予定をまとめた itinerary とは異なる。",
+          "o4": "「予算」は budget の意味です。出発地点から目的地まで移動する過程。予定をまとめた itinerary とは異なる。"
         }
       },
       "rights": "original",
@@ -17861,7 +17861,7 @@
         },
         {
           "optionId": "o3",
-          "text": "旅程・移動"
+          "text": "売上高・収入"
         },
         {
           "optionId": "o4",
@@ -17870,11 +17870,11 @@
       ],
       "correctOptionId": "o4",
       "explanation": {
-        "correct": "目的地へ行って戻る旅行や出張を表す。",
+        "correct": "ある目的で出かける旅行や短期の外出。business trip は出張。",
         "incorrect": {
-          "o1": "「シャトル便」は shuttle の意味です。目的地へ行って戻る旅行や出張を表す。",
-          "o2": "「航空便」は flight の意味です。目的地へ行って戻る旅行や出張を表す。",
-          "o3": "「旅程・移動」は journey の意味です。目的地へ行って戻る旅行や出張を表す。"
+          "o1": "「シャトル便」は shuttle の意味です。ある目的で出かける旅行や短期の外出。business trip は出張。",
+          "o2": "「航空便」は flight の意味です。ある目的で出かける旅行や短期の外出。business trip は出張。",
+          "o3": "「売上高・収入」は revenue の意味です。ある目的で出かける旅行や短期の外出。business trip は出張。"
         }
       },
       "rights": "original",
@@ -17888,8 +17888,8 @@
       "headword": "sightseeing",
       "partOfSpeech": "名詞",
       "meaning": "観光",
-      "example": "The visitors spent the afternoon sightseeing.",
-      "exampleTranslation": "訪問者は午後を観光に費やした。",
+      "example": "The tour includes two hours of sightseeing.",
+      "exampleTranslation": "ツアーには2時間の観光が含まれている。",
       "prompt": "例文で使われている「sightseeing」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -17902,7 +17902,7 @@
         },
         {
           "optionId": "o4",
-          "text": "同行・付き添い"
+          "text": "伴奏"
         },
         {
           "optionId": "o1",
@@ -17915,7 +17915,7 @@
         "incorrect": {
           "o2": "「入場・入場料」は admission の意味です。名所などを見て回る活動を指す。",
           "o3": "「観光名所」は attraction の意味です。名所などを見て回る活動を指す。",
-          "o4": "「同行・付き添い」は accompaniment の意味です。名所などを見て回る活動を指す。"
+          "o4": "「伴奏」は accompaniment の意味です。名所などを見て回る活動を指す。"
         }
       },
       "rights": "original",
@@ -17943,7 +17943,7 @@
         },
         {
           "optionId": "o4",
-          "text": "同行・付き添い"
+          "text": "伴奏"
         },
         {
           "optionId": "o1",
@@ -17956,7 +17956,7 @@
         "incorrect": {
           "o1": "「観光」は sightseeing の意味です。施設などへの入場を指す。",
           "o3": "「観光名所」は attraction の意味です。施設などへの入場を指す。",
-          "o4": "「同行・付き添い」は accompaniment の意味です。施設などへの入場を指す。"
+          "o4": "「伴奏」は accompaniment の意味です。施設などへの入場を指す。"
         }
       },
       "rights": "original",
@@ -17984,7 +17984,7 @@
         },
         {
           "optionId": "o4",
-          "text": "同行・付き添い"
+          "text": "伴奏"
         },
         {
           "optionId": "o1",
@@ -17997,7 +17997,7 @@
         "incorrect": {
           "o1": "「観光」は sightseeing の意味です。観光客を引きつける場所や催し。",
           "o2": "「入場・入場料」は admission の意味です。観光客を引きつける場所や催し。",
-          "o4": "「同行・付き添い」は accompaniment の意味です。観光客を引きつける場所や催し。"
+          "o4": "「伴奏」は accompaniment の意味です。観光客を引きつける場所や催し。"
         }
       },
       "rights": "original",
@@ -18010,9 +18010,9 @@
       "difficulty": "標準",
       "headword": "accompaniment",
       "partOfSpeech": "名詞",
-      "meaning": "同行・付き添い",
-      "example": "Children may enter the facility only with adult accompaniment.",
-      "exampleTranslation": "子どもは大人の付き添いがある場合のみ施設に入れる。",
+      "meaning": "伴奏",
+      "example": "The hotel restaurant offers live piano accompaniment during dinner.",
+      "exampleTranslation": "ホテルのレストランは夕食時にピアノの生演奏による伴奏を提供する。",
       "prompt": "例文で使われている「accompaniment」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -18025,7 +18025,7 @@
         },
         {
           "optionId": "o4",
-          "text": "同行・付き添い"
+          "text": "伴奏"
         },
         {
           "optionId": "o1",
@@ -18034,11 +18034,11 @@
       ],
       "correctOptionId": "o4",
       "explanation": {
-        "correct": "人が一緒に同行することを指す。",
+        "correct": "音楽で主旋律や場の演出を支える伴奏を指す。accompaniment は付随するものという意味でも使う。",
         "incorrect": {
-          "o1": "「観光」は sightseeing の意味です。人が一緒に同行することを指す。",
-          "o2": "「入場・入場料」は admission の意味です。人が一緒に同行することを指す。",
-          "o3": "「観光名所」は attraction の意味です。人が一緒に同行することを指す。"
+          "o1": "「観光」は sightseeing の意味です。音楽で主旋律や場の演出を支える伴奏を指す。accompaniment は付随するものという意味でも使う。",
+          "o2": "「入場・入場料」は admission の意味です。音楽で主旋律や場の演出を支える伴奏を指す。accompaniment は付随するものという意味でも使う。",
+          "o3": "「観光名所」は attraction の意味です。音楽で主旋律や場の演出を支える伴奏を指す。accompaniment は付随するものという意味でも使う。"
         }
       },
       "rights": "original",
@@ -18062,7 +18062,7 @@
         },
         {
           "optionId": "o4",
-          "text": "変更する"
+          "text": "乗車・搭乗する"
         },
         {
           "optionId": "o1",
@@ -18079,7 +18079,7 @@
         "incorrect": {
           "o2": "「調整する」は adjust の意味です。数量や規模を大きくする意味。",
           "o3": "「復旧・復元する」は restore の意味です。数量や規模を大きくする意味。",
-          "o4": "「変更する」は modify の意味です。数量や規模を大きくする意味。"
+          "o4": "「乗車・搭乗する」は board の意味です。数量や規模を大きくする意味。"
         }
       },
       "rights": "original",
@@ -18103,7 +18103,7 @@
         },
         {
           "optionId": "o4",
-          "text": "変更する"
+          "text": "延長する"
         },
         {
           "optionId": "o1",
@@ -18120,7 +18120,7 @@
         "incorrect": {
           "o1": "「増やす」は increase の意味です。条件に合うよう値や状態を少し変えること。",
           "o3": "「復旧・復元する」は restore の意味です。条件に合うよう値や状態を少し変えること。",
-          "o4": "「変更する」は modify の意味です。条件に合うよう値や状態を少し変えること。"
+          "o4": "「延長する」は extend の意味です。条件に合うよう値や状態を少し変えること。"
         }
       },
       "rights": "original",
@@ -18189,19 +18189,19 @@
         },
         {
           "optionId": "o1",
-          "text": "増やす"
+          "text": "取り消す"
         },
         {
           "optionId": "o2",
-          "text": "調整する"
+          "text": "予約する"
         }
       ],
       "correctOptionId": "o4",
       "explanation": {
         "correct": "既存の内容に必要な変更を加える意味。",
         "incorrect": {
-          "o1": "「増やす」は increase の意味です。既存の内容に必要な変更を加える意味。",
-          "o2": "「調整する」は adjust の意味です。既存の内容に必要な変更を加える意味。",
+          "o1": "「取り消す」は cancel の意味です。既存の内容に必要な変更を加える意味。",
+          "o2": "「予約する」は reserve の意味です。既存の内容に必要な変更を加える意味。",
           "o3": "「復旧・復元する」は restore の意味です。既存の内容に必要な変更を加える意味。"
         }
       },
@@ -18234,7 +18234,7 @@
         },
         {
           "optionId": "o3",
-          "text": "協力する"
+          "text": "提出する"
         }
       ],
       "correctOptionId": "o1",
@@ -18242,7 +18242,7 @@
         "correct": "資金などの資源を目的別に割り当てる意味。",
         "incorrect": {
           "o2": "「参加する」は participate の意味です。資金などの資源を目的別に割り当てる意味。",
-          "o3": "「協力する」は collaborate の意味です。資金などの資源を目的別に割り当てる意味。",
+          "o3": "「提出する」は submit の意味です。資金などの資源を目的別に割り当てる意味。",
           "o4": "「相談する」は consult の意味です。資金などの資源を目的別に割り当てる意味。"
         }
       },
@@ -18308,7 +18308,7 @@
         },
         {
           "optionId": "o1",
-          "text": "配分する"
+          "text": "精査する・見直す"
         },
         {
           "optionId": "o2",
@@ -18323,7 +18323,7 @@
       "explanation": {
         "correct": "同じ目的のため共同で作業する意味。",
         "incorrect": {
-          "o1": "「配分する」は allocate の意味です。同じ目的のため共同で作業する意味。",
+          "o1": "「精査する・見直す」は review の意味です。同じ目的のため共同で作業する意味。",
           "o2": "「参加する」は participate の意味です。同じ目的のため共同で作業する意味。",
           "o4": "「相談する」は consult の意味です。同じ目的のため共同で作業する意味。"
         }
@@ -18398,7 +18398,7 @@
         },
         {
           "optionId": "o4",
-          "text": "開始・発表する"
+          "text": "開始する・発売する"
         }
       ],
       "correctOptionId": "o1",
@@ -18407,7 +18407,7 @@
         "incorrect": {
           "o2": "「実施する」は conduct の意味です。必要なものや許可を手に入れる意味。",
           "o3": "「報告する」は report の意味です。必要なものや許可を手に入れる意味。",
-          "o4": "「開始・発表する」は launch の意味です。必要なものや許可を手に入れる意味。"
+          "o4": "「開始する・発売する」は launch の意味です。必要なものや許可を手に入れる意味。"
         }
       },
       "rights": "original",
@@ -18439,7 +18439,7 @@
         },
         {
           "optionId": "o4",
-          "text": "開始・発表する"
+          "text": "開始する・発売する"
         }
       ],
       "correctOptionId": "o2",
@@ -18448,7 +18448,7 @@
         "incorrect": {
           "o1": "「取得する」は obtain の意味です。調査や試験などを行う意味。",
           "o3": "「報告する」は report の意味です。調査や試験などを行う意味。",
-          "o4": "「開始・発表する」は launch の意味です。調査や試験などを行う意味。"
+          "o4": "「開始する・発売する」は launch の意味です。調査や試験などを行う意味。"
         }
       },
       "rights": "original",
@@ -18480,7 +18480,7 @@
         },
         {
           "optionId": "o4",
-          "text": "開始・発表する"
+          "text": "開始する・発売する"
         }
       ],
       "correctOptionId": "o3",
@@ -18489,7 +18489,7 @@
         "incorrect": {
           "o1": "「取得する」は obtain の意味です。事実や状況を知らせること。",
           "o2": "「実施する」は conduct の意味です。事実や状況を知らせること。",
-          "o4": "「開始・発表する」は launch の意味です。事実や状況を知らせること。"
+          "o4": "「開始する・発売する」は launch の意味です。事実や状況を知らせること。"
         }
       },
       "rights": "original",
@@ -18502,7 +18502,7 @@
       "difficulty": "標準",
       "headword": "launch",
       "partOfSpeech": "動詞",
-      "meaning": "開始・発表する",
+      "meaning": "開始する・発売する",
       "example": "The company will launch a new product in June.",
       "exampleTranslation": "会社は6月に新製品を発売する予定だ。",
       "prompt": "例文で使われている「launch」の意味として最も適切なものを選んでください。",
@@ -18521,16 +18521,16 @@
         },
         {
           "optionId": "o4",
-          "text": "開始・発表する"
+          "text": "開始する・発売する"
         }
       ],
       "correctOptionId": "o4",
       "explanation": {
-        "correct": "新事業・製品・サービスを開始する意味。",
+        "correct": "新製品やサービスを市場に出す、または新事業を開始する意味。",
         "incorrect": {
-          "o1": "「取得する」は obtain の意味です。新事業・製品・サービスを開始する意味。",
-          "o2": "「実施する」は conduct の意味です。新事業・製品・サービスを開始する意味。",
-          "o3": "「報告する」は report の意味です。新事業・製品・サービスを開始する意味。"
+          "o1": "「取得する」は obtain の意味です。新製品やサービスを市場に出す、または新事業を開始する意味。",
+          "o2": "「実施する」は conduct の意味です。新製品やサービスを市場に出す、または新事業を開始する意味。",
+          "o3": "「報告する」は report の意味です。新製品やサービスを市場に出す、または新事業を開始する意味。"
         }
       },
       "rights": "original",
@@ -18550,7 +18550,7 @@
       "options": [
         {
           "optionId": "o2",
-          "text": "供給する"
+          "text": "修正する"
         },
         {
           "optionId": "o3",
@@ -18569,7 +18569,7 @@
       "explanation": {
         "correct": "必要な物やサービスを供給すること。",
         "incorrect": {
-          "o2": "「供給する」は supply の意味です。必要な物やサービスを供給すること。",
+          "o2": "「修正する」は revise の意味です。必要な物やサービスを供給すること。",
           "o3": "「補償する」は compensate の意味です。必要な物やサービスを供給すること。",
           "o4": "「修理する」は repair の意味です。必要な物やサービスを供給すること。"
         }
@@ -18603,14 +18603,14 @@
         },
         {
           "optionId": "o1",
-          "text": "提供する"
+          "text": "配布する"
         }
       ],
       "correctOptionId": "o2",
       "explanation": {
         "correct": "必要な品物を継続的に届ける意味。",
         "incorrect": {
-          "o1": "「提供する」は provide の意味です。必要な品物を継続的に届ける意味。",
+          "o1": "「配布する」は distribute の意味です。必要な品物を継続的に届ける意味。",
           "o3": "「補償する」は compensate の意味です。必要な品物を継続的に届ける意味。",
           "o4": "「修理する」は repair の意味です。必要な品物を継続的に届ける意味。"
         }
@@ -18627,7 +18627,7 @@
       "partOfSpeech": "動詞",
       "meaning": "補償する",
       "example": "The airline compensated passengers for the lost luggage.",
-      "exampleTranslation": "航空会社は紛失した手荷物について乗客を補償した。",
+      "exampleTranslation": "航空会社は手荷物の紛失について乗客に補償した。",
       "prompt": "例文で使われている「compensate」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -18871,9 +18871,9 @@
       "difficulty": "標準",
       "headword": "loyalty",
       "partOfSpeech": "名詞",
-      "meaning": "忠誠心・愛顧",
+      "meaning": "忠誠心・継続的な支持",
       "example": "The rewards program aims to increase customer loyalty.",
-      "exampleTranslation": "特典制度は顧客の継続的な愛顧を高めることを目的としている。",
+      "exampleTranslation": "特典制度は顧客の継続利用を促すことを目的としている。",
       "prompt": "例文で使われている「loyalty」の意味として最も適切なものを選んでください。",
       "options": [
         {
@@ -18882,7 +18882,7 @@
         },
         {
           "optionId": "o1",
-          "text": "忠誠心・愛顧"
+          "text": "忠誠心・継続的な支持"
         },
         {
           "optionId": "o2",
@@ -18895,11 +18895,11 @@
       ],
       "correctOptionId": "o1",
       "explanation": {
-        "correct": "同じ企業や商品を継続して選ぶ傾向を示す。",
+        "correct": "customer loyalty は顧客が同じ企業や商品を継続して選ぶ傾向。",
         "incorrect": {
-          "o2": "「好み・選好」は preference の意味です。同じ企業や商品を継続して選ぶ傾向を示す。",
-          "o3": "「期待」は expectation の意味です。同じ企業や商品を継続して選ぶ傾向を示す。",
-          "o4": "「需要」は demand の意味です。同じ企業や商品を継続して選ぶ傾向を示す。"
+          "o2": "「好み・選好」は preference の意味です。customer loyalty は顧客が同じ企業や商品を継続して選ぶ傾向。",
+          "o3": "「期待」は expectation の意味です。customer loyalty は顧客が同じ企業や商品を継続して選ぶ傾向。",
+          "o4": "「需要」は demand の意味です。customer loyalty は顧客が同じ企業や商品を継続して選ぶ傾向。"
         }
       },
       "rights": "original",
@@ -18923,7 +18923,7 @@
         },
         {
           "optionId": "o1",
-          "text": "忠誠心・愛顧"
+          "text": "忠誠心・継続的な支持"
         },
         {
           "optionId": "o2",
@@ -18938,7 +18938,7 @@
       "explanation": {
         "correct": "複数の選択肢のうち好むもの。",
         "incorrect": {
-          "o1": "「忠誠心・愛顧」は loyalty の意味です。複数の選択肢のうち好むもの。",
+          "o1": "「忠誠心・継続的な支持」は loyalty の意味です。複数の選択肢のうち好むもの。",
           "o3": "「期待」は expectation の意味です。複数の選択肢のうち好むもの。",
           "o4": "「需要」は demand の意味です。複数の選択肢のうち好むもの。"
         }
@@ -18964,7 +18964,7 @@
         },
         {
           "optionId": "o1",
-          "text": "忠誠心・愛顧"
+          "text": "忠誠心・継続的な支持"
         },
         {
           "optionId": "o2",
@@ -18979,7 +18979,7 @@
       "explanation": {
         "correct": "事前に予想し期待していた水準を指す。",
         "incorrect": {
-          "o1": "「忠誠心・愛顧」は loyalty の意味です。事前に予想し期待していた水準を指す。",
+          "o1": "「忠誠心・継続的な支持」は loyalty の意味です。事前に予想し期待していた水準を指す。",
           "o2": "「好み・選好」は preference の意味です。事前に予想し期待していた水準を指す。",
           "o4": "「需要」は demand の意味です。事前に予想し期待していた水準を指す。"
         }
@@ -19005,7 +19005,7 @@
         },
         {
           "optionId": "o1",
-          "text": "忠誠心・愛顧"
+          "text": "忠誠心・継続的な支持"
         },
         {
           "optionId": "o2",
@@ -19020,7 +19020,7 @@
       "explanation": {
         "correct": "商品やサービスを購入・利用したいという需要。",
         "incorrect": {
-          "o1": "「忠誠心・愛顧」は loyalty の意味です。商品やサービスを購入・利用したいという需要。",
+          "o1": "「忠誠心・継続的な支持」は loyalty の意味です。商品やサービスを購入・利用したいという需要。",
           "o2": "「好み・選好」は preference の意味です。商品やサービスを購入・利用したいという需要。",
           "o3": "「期待」は expectation の意味です。商品やサービスを購入・利用したいという需要。"
         }
@@ -19206,11 +19206,11 @@
       "options": [
         {
           "optionId": "o2",
-          "text": "効率的な"
+          "text": "便利な"
         },
         {
           "optionId": "o3",
-          "text": "実用的な"
+          "text": "手頃な価格の"
         },
         {
           "optionId": "o4",
@@ -19225,8 +19225,8 @@
       "explanation": {
         "correct": "意図した効果を生み出すこと。",
         "incorrect": {
-          "o2": "「効率的な」は efficient の意味です。意図した効果を生み出すこと。",
-          "o3": "「実用的な」は practical の意味です。意図した効果を生み出すこと。",
+          "o2": "「便利な」は convenient の意味です。意図した効果を生み出すこと。",
+          "o3": "「手頃な価格の」は affordable の意味です。意図した効果を生み出すこと。",
           "o4": "「革新的な」は innovative の意味です。意図した効果を生み出すこと。"
         }
       },
@@ -19259,14 +19259,14 @@
         },
         {
           "optionId": "o1",
-          "text": "効果的な・有効な"
+          "text": "信頼できる"
         }
       ],
       "correctOptionId": "o2",
       "explanation": {
         "correct": "時間や資源の無駄を減らせること。",
         "incorrect": {
-          "o1": "「効果的な・有効な」は effective の意味です。時間や資源の無駄を減らせること。",
+          "o1": "「信頼できる」は reliable の意味です。時間や資源の無駄を減らせること。",
           "o3": "「実用的な」は practical の意味です。時間や資源の無駄を減らせること。",
           "o4": "「革新的な」は innovative の意味です。時間や資源の無駄を減らせること。"
         }
@@ -19300,14 +19300,14 @@
         },
         {
           "optionId": "o1",
-          "text": "効果的な・有効な"
+          "text": "耐久性のある"
         }
       ],
       "correctOptionId": "o3",
       "explanation": {
         "correct": "実際の仕事に役立つこと。",
         "incorrect": {
-          "o1": "「効果的な・有効な」は effective の意味です。実際の仕事に役立つこと。",
+          "o1": "「耐久性のある」は durable の意味です。実際の仕事に役立つこと。",
           "o2": "「効率的な」は efficient の意味です。実際の仕事に役立つこと。",
           "o4": "「革新的な」は innovative の意味です。実際の仕事に役立つこと。"
         }
@@ -19382,14 +19382,14 @@
         },
         {
           "optionId": "o2",
-          "text": "詳細な"
+          "text": "一時的な"
         }
       ],
       "correctOptionId": "o1",
       "explanation": {
         "correct": "必要な範囲を広く網羅していること。",
         "incorrect": {
-          "o2": "「詳細な」は detailed の意味です。必要な範囲を広く網羅していること。",
+          "o2": "「一時的な」は temporary の意味です。必要な範囲を広く網羅していること。",
           "o3": "「短い・簡潔な」は brief の意味です。必要な範囲を広く網羅していること。",
           "o4": "「一貫した」は consistent の意味です。必要な範囲を広く網羅していること。"
         }
@@ -19419,7 +19419,7 @@
         },
         {
           "optionId": "o1",
-          "text": "包括的な"
+          "text": "恒久的な・期間の定めがない"
         },
         {
           "optionId": "o2",
@@ -19430,7 +19430,7 @@
       "explanation": {
         "correct": "具体的な細部まで記載されていること。",
         "incorrect": {
-          "o1": "「包括的な」は comprehensive の意味です。具体的な細部まで記載されていること。",
+          "o1": "「恒久的な・期間の定めがない」は permanent の意味です。具体的な細部まで記載されていること。",
           "o3": "「短い・簡潔な」は brief の意味です。具体的な細部まで記載されていること。",
           "o4": "「一貫した」は consistent の意味です。具体的な細部まで記載されていること。"
         }
@@ -19527,7 +19527,7 @@
       "difficulty": "標準",
       "headword": "conveniently",
       "partOfSpeech": "副詞",
-      "meaning": "便利なことに・便利な場所に",
+      "meaning": "便利に・便利な場所に",
       "example": "The hotel is conveniently located near the station.",
       "exampleTranslation": "ホテルは駅の近くの便利な場所にある。",
       "prompt": "例文で使われている「conveniently」の意味として最も適切なものを選んでください。",
@@ -19538,7 +19538,7 @@
         },
         {
           "optionId": "o1",
-          "text": "便利なことに・便利な場所に"
+          "text": "便利に・便利な場所に"
         },
         {
           "optionId": "o2",
@@ -19579,7 +19579,7 @@
         },
         {
           "optionId": "o1",
-          "text": "便利なことに・便利な場所に"
+          "text": "便利に・便利な場所に"
         },
         {
           "optionId": "o2",
@@ -19594,7 +19594,7 @@
       "explanation": {
         "correct": "例外を許さず厳しく管理する程度を示す。",
         "incorrect": {
-          "o1": "「便利なことに・便利な場所に」は conveniently の意味です。例外を許さず厳しく管理する程度を示す。",
+          "o1": "「便利に・便利な場所に」は conveniently の意味です。例外を許さず厳しく管理する程度を示す。",
           "o3": "「綿密に・密接に」は closely の意味です。例外を許さず厳しく管理する程度を示す。",
           "o4": "「しっかりと」は firmly の意味です。例外を許さず厳しく管理する程度を示す。"
         }
@@ -19616,11 +19616,11 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "しっかりと"
+          "text": "速やかに"
         },
         {
           "optionId": "o1",
-          "text": "便利なことに・便利な場所に"
+          "text": "便利に・便利な場所に"
         },
         {
           "optionId": "o2",
@@ -19635,9 +19635,9 @@
       "explanation": {
         "correct": "連携や関係が密であることを示す。",
         "incorrect": {
-          "o1": "「便利なことに・便利な場所に」は conveniently の意味です。連携や関係が密であることを示す。",
+          "o1": "「便利に・便利な場所に」は conveniently の意味です。連携や関係が密であることを示す。",
           "o2": "「厳格に」は strictly の意味です。連携や関係が密であることを示す。",
-          "o4": "「しっかりと」は firmly の意味です。連携や関係が密であることを示す。"
+          "o4": "「速やかに」は promptly の意味です。連携や関係が密であることを示す。"
         }
       },
       "rights": "original",
@@ -19661,7 +19661,7 @@
         },
         {
           "optionId": "o1",
-          "text": "便利なことに・便利な場所に"
+          "text": "便利に・便利な場所に"
         },
         {
           "optionId": "o2",
@@ -19669,16 +19669,16 @@
         },
         {
           "optionId": "o3",
-          "text": "綿密に・密接に"
+          "text": "およそ"
         }
       ],
       "correctOptionId": "o4",
       "explanation": {
         "correct": "緩まないよう強く固定する方法を示す。",
         "incorrect": {
-          "o1": "「便利なことに・便利な場所に」は conveniently の意味です。緩まないよう強く固定する方法を示す。",
+          "o1": "「便利に・便利な場所に」は conveniently の意味です。緩まないよう強く固定する方法を示す。",
           "o2": "「厳格に」は strictly の意味です。緩まないよう強く固定する方法を示す。",
-          "o3": "「綿密に・密接に」は closely の意味です。緩まないよう強く固定する方法を示す。"
+          "o3": "「およそ」は approximately の意味です。緩まないよう強く固定する方法を示す。"
         }
       },
       "rights": "original",
@@ -20043,11 +20043,11 @@
       ],
       "correctOptionId": "o1",
       "explanation": {
-        "correct": "約束された時刻どおりであること。",
+        "correct": "予定時刻ちょうどに、または遅れずに。in time は目的に間に合うことに重点を置く。",
         "incorrect": {
-          "o2": "「間に合って」は in time の意味です。約束された時刻どおりであること。",
-          "o3": "「予定より早く」は ahead of schedule の意味です。約束された時刻どおりであること。",
-          "o4": "「予定より遅れて」は behind schedule の意味です。約束された時刻どおりであること。"
+          "o2": "「間に合って」は in time の意味です。予定時刻ちょうどに、または遅れずに。in time は目的に間に合うことに重点を置く。",
+          "o3": "「予定より早く」は ahead of schedule の意味です。予定時刻ちょうどに、または遅れずに。in time は目的に間に合うことに重点を置く。",
+          "o4": "「予定より遅れて」は behind schedule の意味です。予定時刻ちょうどに、または遅れずに。in time は目的に間に合うことに重点を置く。"
         }
       },
       "rights": "original",
@@ -20084,11 +20084,11 @@
       ],
       "correctOptionId": "o2",
       "explanation": {
-        "correct": "目的に間に合う時点までに行う意味。",
+        "correct": "目的に間に合うこと。in time to catch は乗り遅れないうちに、という意味。予定時刻どおりかは問わない。",
         "incorrect": {
-          "o1": "「予定時刻どおりに」は on time の意味です。目的に間に合う時点までに行う意味。",
-          "o3": "「予定より早く」は ahead of schedule の意味です。目的に間に合う時点までに行う意味。",
-          "o4": "「予定より遅れて」は behind schedule の意味です。目的に間に合う時点までに行う意味。"
+          "o1": "「予定時刻どおりに」は on time の意味です。目的に間に合うこと。in time to catch は乗り遅れないうちに、という意味。予定時刻どおりかは問わない。",
+          "o3": "「予定より早く」は ahead of schedule の意味です。目的に間に合うこと。in time to catch は乗り遅れないうちに、という意味。予定時刻どおりかは問わない。",
+          "o4": "「予定より遅れて」は behind schedule の意味です。目的に間に合うこと。in time to catch は乗り遅れないうちに、という意味。予定時刻どおりかは問わない。"
         }
       },
       "rights": "original",
