@@ -1647,11 +1647,11 @@
       "options": [
         {
           "optionId": "o4",
-          "text": "previously"
+          "text": "slightly"
         },
         {
           "optionId": "o2",
-          "text": "locally"
+          "text": "marginally"
         },
         {
           "optionId": "o1",
@@ -1659,16 +1659,16 @@
         },
         {
           "optionId": "o3",
-          "text": "weekly"
+          "text": "minimally"
         }
       ],
       "correctOptionId": "o1",
       "explanation": {
         "correct": "大きな削減を示す significantly。",
         "incorrect": {
-          "o4": "以前にという意味で削減程度を示さない。",
-          "o2": "地元でという意味で変更程度を示さない。",
-          "o3": "毎週という頻度は今回の削減の大きさを示さない。"
+          "o4": "わずかにという意味で、必要書類が10種類から2種類に減った大きな変更と合わない。",
+          "o2": "ごくわずかにという意味で、8種類もの削減を表すには不適切。",
+          "o3": "最小限にという意味で、今回の大幅な簡素化と合わない。"
         },
         "translation": "申請手続きが大幅に簡素化され、必要書類が10種類から2種類に減った。",
         "completedSentence": "The application process has been significantly simplified, reducing the number of required forms from ten to two."
@@ -4167,7 +4167,7 @@
         },
         {
           "optionId": "o4",
-          "text": "to"
+          "text": "at"
         }
       ],
       "correctOptionId": "o2",
@@ -4176,7 +4176,7 @@
         "incorrect": {
           "o3": "on はこの目的で使わない。",
           "o1": "with は応募対象を示さない。",
-          "o4": "apply to は組織などへの応募、規則の適用を表すが position への応募には for。"
+          "o4": "apply at the open position という語法では役職への応募を表せない。"
         },
         "translation": "候補者は財務部門の空き職に応募した。",
         "completedSentence": "The candidate applied for the open position in the finance department."
@@ -4687,7 +4687,7 @@
       "options": [
         {
           "optionId": "o3",
-          "text": "In"
+          "text": "By"
         },
         {
           "optionId": "o4",
@@ -4706,7 +4706,7 @@
       "explanation": {
         "correct": "on behalf of は代表してという熟語。",
         "incorrect": {
-          "o3": "in behalf of は一部の用法で利益のためを意味するが代表の定型は on behalf of。",
+          "o3": "by behalf of は代表してという定型表現ではない。",
           "o4": "at behalf of という熟語はない。",
           "o2": "for behalf of とは通常言わない。"
         },

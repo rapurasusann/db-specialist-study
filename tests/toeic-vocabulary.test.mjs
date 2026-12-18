@@ -23,3 +23,11 @@ test('review coverage and distractor explanation correspondence',()=>{
   }
  }
 });
+
+test('answer positions do not follow short repeating patterns',()=>{
+ const positions=data.questions.map(q=>q.options.findIndex(o=>o.optionId===q.correctOptionId));
+ for(let lag=1;lag<=8;lag++){
+  const match=positions.slice(lag).filter((x,i)=>x===positions[i]).length/(positions.length-lag);
+  assert.ok(match>=0.12&&match<=0.40,'predictable answer placement at lag '+lag+': '+match);
+ }
+});

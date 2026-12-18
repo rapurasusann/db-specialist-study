@@ -16,16 +16,16 @@
           "text": "politely"
         },
         {
-          "optionId": "o2",
-          "text": "polite"
+          "optionId": "o4",
+          "text": "politer"
         },
         {
           "optionId": "o3",
           "text": "politeness"
         },
         {
-          "optionId": "o4",
-          "text": "politer"
+          "optionId": "o2",
+          "text": "polite"
         }
       ],
       "correctOptionId": "o1",
@@ -50,8 +50,8 @@
       "prompt": "The technician checked the machine for ___ before the demonstration.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "safely"
+          "optionId": "o3",
+          "text": "safer"
         },
         {
           "optionId": "o4",
@@ -62,8 +62,8 @@
           "text": "safe"
         },
         {
-          "optionId": "o3",
-          "text": "safer"
+          "optionId": "o1",
+          "text": "safely"
         }
       ],
       "correctOptionId": "o4",
@@ -88,16 +88,16 @@
       "prompt": "Our team reached an ___ after several meetings.",
       "options": [
         {
+          "optionId": "o3",
+          "text": "agreement"
+        },
+        {
           "optionId": "o1",
           "text": "agree"
         },
         {
           "optionId": "o2",
           "text": "agreed"
-        },
-        {
-          "optionId": "o3",
-          "text": "agreement"
         },
         {
           "optionId": "o4",
@@ -126,6 +126,10 @@
       "prompt": "The new software makes it ___ to track orders.",
       "options": [
         {
+          "optionId": "o2",
+          "text": "easier"
+        },
+        {
           "optionId": "o1",
           "text": "easily"
         },
@@ -136,10 +140,6 @@
         {
           "optionId": "o4",
           "text": "more easily"
-        },
-        {
-          "optionId": "o2",
-          "text": "easier"
         }
       ],
       "correctOptionId": "o2",
@@ -164,8 +164,8 @@
       "prompt": "We appreciate your ___ during the repairs.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "patient"
+          "optionId": "o4",
+          "text": "impatiently"
         },
         {
           "optionId": "o1",
@@ -176,8 +176,8 @@
           "text": "patiently"
         },
         {
-          "optionId": "o4",
-          "text": "impatiently"
+          "optionId": "o2",
+          "text": "patient"
         }
       ],
       "correctOptionId": "o1",
@@ -206,16 +206,16 @@
           "text": "significant"
         },
         {
+          "optionId": "o3",
+          "text": "signify"
+        },
+        {
           "optionId": "o2",
           "text": "significance"
         },
         {
           "optionId": "o4",
           "text": "significantly"
-        },
-        {
-          "optionId": "o3",
-          "text": "signify"
         }
       ],
       "correctOptionId": "o4",
@@ -240,16 +240,16 @@
       "prompt": "The company offers a ___ range of training courses.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "widely"
-        },
-        {
           "optionId": "o2",
           "text": "widen"
         },
         {
           "optionId": "o4",
           "text": "width"
+        },
+        {
+          "optionId": "o1",
+          "text": "widely"
         },
         {
           "optionId": "o3",
@@ -278,20 +278,20 @@
       "prompt": "Please check the ___ of the information before publishing it.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "accuracy"
+          "optionId": "o4",
+          "text": "accurate of"
         },
         {
-          "optionId": "o1",
-          "text": "accurate"
+          "optionId": "o2",
+          "text": "accuracy"
         },
         {
           "optionId": "o3",
           "text": "accurately"
         },
         {
-          "optionId": "o4",
-          "text": "accurate of"
+          "optionId": "o1",
+          "text": "accurate"
         }
       ],
       "correctOptionId": "o2",
@@ -316,20 +316,20 @@
       "prompt": "The revised design is ___ to manufacture than the original.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "cheaply"
-        },
-        {
-          "optionId": "o3",
-          "text": "cheapness"
+          "optionId": "o4",
+          "text": "cheapest"
         },
         {
           "optionId": "o1",
           "text": "cheaper"
         },
         {
-          "optionId": "o4",
-          "text": "cheapest"
+          "optionId": "o2",
+          "text": "cheaply"
+        },
+        {
+          "optionId": "o3",
+          "text": "cheapness"
         }
       ],
       "correctOptionId": "o1",
@@ -354,16 +354,16 @@
       "prompt": "The technician explained the problem ___.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "clearance"
-        },
-        {
           "optionId": "o2",
           "text": "clearest"
         },
         {
           "optionId": "o3",
           "text": "clearness"
+        },
+        {
+          "optionId": "o1",
+          "text": "clearance"
         },
         {
           "optionId": "o4",
@@ -392,20 +392,20 @@
       "prompt": "The manager gave the new employee ___.",
       "options": [
         {
-          "optionId": "o4",
-          "text": "a handbook"
+          "optionId": "o3",
+          "text": "giving a handbook"
         },
         {
-          "optionId": "o1",
-          "text": "to a handbook"
+          "optionId": "o4",
+          "text": "a handbook"
         },
         {
           "optionId": "o2",
           "text": "handbooks to"
         },
         {
-          "optionId": "o3",
-          "text": "giving a handbook"
+          "optionId": "o1",
+          "text": "to a handbook"
         }
       ],
       "correctOptionId": "o4",
@@ -430,20 +430,20 @@
       "prompt": "The announcement made the employees ___.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "happily"
-        },
-        {
           "optionId": "o3",
           "text": "happy"
         },
         {
-          "optionId": "o2",
-          "text": "happiness"
+          "optionId": "o1",
+          "text": "happily"
         },
         {
           "optionId": "o4",
           "text": "to happy"
+        },
+        {
+          "optionId": "o2",
+          "text": "happiness"
         }
       ],
       "correctOptionId": "o3",
@@ -468,20 +468,20 @@
       "prompt": "The soup tastes ___.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "deliciously"
+          "optionId": "o4",
+          "text": "delighted"
         },
         {
           "optionId": "o3",
           "text": "deliciousness"
         },
         {
-          "optionId": "o4",
-          "text": "delighted"
-        },
-        {
           "optionId": "o2",
           "text": "delicious"
+        },
+        {
+          "optionId": "o1",
+          "text": "deliciously"
         }
       ],
       "correctOptionId": "o2",
@@ -506,20 +506,20 @@
       "prompt": "We consider this proposal ___.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "feasible"
+          "optionId": "o4",
+          "text": "to feasibility"
         },
         {
           "optionId": "o2",
           "text": "feasibly"
         },
         {
-          "optionId": "o3",
-          "text": "feasibility"
+          "optionId": "o1",
+          "text": "feasible"
         },
         {
-          "optionId": "o4",
-          "text": "to feasibility"
+          "optionId": "o3",
+          "text": "feasibility"
         }
       ],
       "correctOptionId": "o1",
@@ -544,10 +544,6 @@
       "prompt": "There ___ two chairs left in the meeting room.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "is"
-        },
-        {
           "optionId": "o4",
           "text": "are"
         },
@@ -558,6 +554,10 @@
         {
           "optionId": "o3",
           "text": "was"
+        },
+        {
+          "optionId": "o1",
+          "text": "is"
         }
       ],
       "correctOptionId": "o4",
@@ -582,20 +582,20 @@
       "prompt": "She explained the procedure ___ the new assistant.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "from"
-        },
-        {
           "optionId": "o2",
           "text": "by"
+        },
+        {
+          "optionId": "o4",
+          "text": "at"
         },
         {
           "optionId": "o3",
           "text": "to"
         },
         {
-          "optionId": "o4",
-          "text": "at"
+          "optionId": "o1",
+          "text": "from"
         }
       ],
       "correctOptionId": "o3",
@@ -628,12 +628,12 @@
           "text": "chairing"
         },
         {
-          "optionId": "o3",
-          "text": "to chairperson"
-        },
-        {
           "optionId": "o4",
           "text": "being elected chairperson"
+        },
+        {
+          "optionId": "o3",
+          "text": "to chairperson"
         }
       ],
       "correctOptionId": "o2",
@@ -658,20 +658,20 @@
       "prompt": "It is important ___ the receipt.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "keep"
-        },
-        {
-          "optionId": "o1",
-          "text": "to keep"
-        },
-        {
           "optionId": "o3",
           "text": "kept"
         },
         {
           "optionId": "o4",
           "text": "to keeping"
+        },
+        {
+          "optionId": "o2",
+          "text": "keep"
+        },
+        {
+          "optionId": "o1",
+          "text": "to keep"
         }
       ],
       "correctOptionId": "o1",
@@ -696,6 +696,10 @@
       "prompt": "The factory remained ___ during the holiday.",
       "options": [
         {
+          "optionId": "o3",
+          "text": "close it"
+        },
+        {
           "optionId": "o1",
           "text": "closely"
         },
@@ -706,10 +710,6 @@
         {
           "optionId": "o4",
           "text": "closed"
-        },
-        {
-          "optionId": "o3",
-          "text": "close it"
         }
       ],
       "correctOptionId": "o4",
@@ -734,20 +734,20 @@
       "prompt": "Please let the staff ___ when you arrive.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "to know"
-        },
-        {
-          "optionId": "o2",
-          "text": "knows"
-        },
-        {
           "optionId": "o4",
           "text": "knowing"
         },
         {
+          "optionId": "o1",
+          "text": "to know"
+        },
+        {
           "optionId": "o3",
           "text": "know"
+        },
+        {
+          "optionId": "o2",
+          "text": "knows"
         }
       ],
       "correctOptionId": "o3",
@@ -776,16 +776,16 @@
           "text": "opened"
         },
         {
-          "optionId": "o3",
-          "text": "opens"
+          "optionId": "o4",
+          "text": "has opened"
         },
         {
           "optionId": "o2",
           "text": "is opening"
         },
         {
-          "optionId": "o4",
-          "text": "has opened"
+          "optionId": "o3",
+          "text": "opens"
         }
       ],
       "correctOptionId": "o3",
@@ -810,10 +810,6 @@
       "prompt": "We ___ the order yesterday.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "receive"
-        },
-        {
           "optionId": "o3",
           "text": "have received"
         },
@@ -824,6 +820,10 @@
         {
           "optionId": "o4",
           "text": "are receiving"
+        },
+        {
+          "optionId": "o1",
+          "text": "receive"
         }
       ],
       "correctOptionId": "o2",
@@ -852,16 +852,16 @@
           "text": "arrive"
         },
         {
-          "optionId": "o3",
-          "text": "had arrived"
+          "optionId": "o1",
+          "text": "is arriving"
         },
         {
           "optionId": "o4",
           "text": "will have arrived"
         },
         {
-          "optionId": "o1",
-          "text": "is arriving"
+          "optionId": "o3",
+          "text": "had arrived"
         }
       ],
       "correctOptionId": "o1",
@@ -886,20 +886,20 @@
       "prompt": "She ___ in this office since 2022 and still works here.",
       "options": [
         {
-          "optionId": "o4",
-          "text": "has worked"
-        },
-        {
-          "optionId": "o1",
-          "text": "worked"
+          "optionId": "o3",
+          "text": "will work"
         },
         {
           "optionId": "o2",
           "text": "works"
         },
         {
-          "optionId": "o3",
-          "text": "will work"
+          "optionId": "o4",
+          "text": "has worked"
+        },
+        {
+          "optionId": "o1",
+          "text": "worked"
         }
       ],
       "correctOptionId": "o4",
@@ -924,20 +924,20 @@
       "prompt": "By the time the guests arrived, the staff ___ the room.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "have prepared"
-        },
-        {
           "optionId": "o2",
           "text": "prepare"
         },
         {
-          "optionId": "o3",
-          "text": "had prepared"
+          "optionId": "o1",
+          "text": "have prepared"
         },
         {
           "optionId": "o4",
           "text": "will prepare"
+        },
+        {
+          "optionId": "o3",
+          "text": "had prepared"
         }
       ],
       "correctOptionId": "o3",
@@ -966,16 +966,16 @@
           "text": "flew"
         },
         {
-          "optionId": "o3",
-          "text": "have flown"
-        },
-        {
           "optionId": "o4",
           "text": "are flown"
         },
         {
           "optionId": "o2",
           "text": "will be flying"
+        },
+        {
+          "optionId": "o3",
+          "text": "have flown"
         }
       ],
       "correctOptionId": "o2",
@@ -1008,12 +1008,12 @@
           "text": "completed"
         },
         {
-          "optionId": "o3",
-          "text": "had completed"
-        },
-        {
           "optionId": "o4",
           "text": "has been completed"
+        },
+        {
+          "optionId": "o3",
+          "text": "had completed"
         }
       ],
       "correctOptionId": "o1",
@@ -1076,10 +1076,6 @@
       "prompt": "The technician ___ the printer for two hours and is still working on it.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "repairs"
-        },
-        {
           "optionId": "o2",
           "text": "had repaired"
         },
@@ -1090,6 +1086,10 @@
         {
           "optionId": "o3",
           "text": "has been repairing"
+        },
+        {
+          "optionId": "o1",
+          "text": "repairs"
         }
       ],
       "correctOptionId": "o3",
@@ -1114,10 +1114,6 @@
       "prompt": "We will call you as soon as the package ___.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "arrives"
-        },
-        {
           "optionId": "o1",
           "text": "arrived"
         },
@@ -1128,6 +1124,10 @@
         {
           "optionId": "o4",
           "text": "would arrive"
+        },
+        {
+          "optionId": "o2",
+          "text": "arrives"
         }
       ],
       "correctOptionId": "o2",
@@ -1156,16 +1156,16 @@
           "text": "delivered"
         },
         {
-          "optionId": "o2",
-          "text": "was delivered"
-        },
-        {
           "optionId": "o3",
           "text": "is delivering"
         },
         {
           "optionId": "o4",
           "text": "has delivered"
+        },
+        {
+          "optionId": "o2",
+          "text": "was delivered"
         }
       ],
       "correctOptionId": "o2",
@@ -1194,16 +1194,16 @@
           "text": "submit"
         },
         {
+          "optionId": "o4",
+          "text": "being submitted"
+        },
+        {
           "optionId": "o3",
           "text": "submitted"
         },
         {
           "optionId": "o1",
           "text": "be submitted"
-        },
-        {
-          "optionId": "o4",
-          "text": "being submitted"
         }
       ],
       "correctOptionId": "o1",
@@ -1228,16 +1228,16 @@
       "prompt": "The conference room ___ at the moment, so please use another one.",
       "options": [
         {
-          "optionId": "o4",
-          "text": "is being cleaned"
+          "optionId": "o2",
+          "text": "was cleaned"
         },
         {
           "optionId": "o1",
           "text": "cleans"
         },
         {
-          "optionId": "o2",
-          "text": "was cleaned"
+          "optionId": "o4",
+          "text": "is being cleaned"
         },
         {
           "optionId": "o3",
@@ -1266,16 +1266,16 @@
       "prompt": "The invitations ___ already been sent to all participants.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "has"
+          "optionId": "o2",
+          "text": "are"
         },
         {
           "optionId": "o3",
           "text": "have"
         },
         {
-          "optionId": "o2",
-          "text": "are"
+          "optionId": "o1",
+          "text": "has"
         },
         {
           "optionId": "o4",
@@ -1304,16 +1304,16 @@
       "prompt": "The equipment ___ by a specialist next Monday.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "will inspect"
+          "optionId": "o2",
+          "text": "will be inspected"
         },
         {
           "optionId": "o3",
           "text": "inspect"
         },
         {
-          "optionId": "o2",
-          "text": "will be inspected"
+          "optionId": "o1",
+          "text": "will inspect"
         },
         {
           "optionId": "o4",
@@ -1342,16 +1342,16 @@
       "prompt": "The report was ___ by the finance department.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "preparing"
+          "optionId": "o4",
+          "text": "prepares"
         },
         {
           "optionId": "o3",
           "text": "prepare"
         },
         {
-          "optionId": "o4",
-          "text": "prepares"
+          "optionId": "o2",
+          "text": "preparing"
         },
         {
           "optionId": "o1",
@@ -1380,20 +1380,20 @@
       "prompt": "The company ___ its website every month.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "is updated"
-        },
-        {
           "optionId": "o4",
           "text": "updates"
         },
         {
-          "optionId": "o2",
-          "text": "are updated"
+          "optionId": "o1",
+          "text": "is updated"
         },
         {
           "optionId": "o3",
           "text": "being updated"
+        },
+        {
+          "optionId": "o2",
+          "text": "are updated"
         }
       ],
       "correctOptionId": "o4",
@@ -1418,20 +1418,20 @@
       "prompt": "The new system is expected ___ operating costs.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "reduce"
+          "optionId": "o4",
+          "text": "to reducing"
         },
         {
           "optionId": "o2",
           "text": "reducing"
         },
         {
-          "optionId": "o3",
-          "text": "to reduce"
+          "optionId": "o1",
+          "text": "reduce"
         },
         {
-          "optionId": "o4",
-          "text": "to reducing"
+          "optionId": "o3",
+          "text": "to reduce"
         }
       ],
       "correctOptionId": "o3",
@@ -1456,20 +1456,20 @@
       "prompt": "These documents need to ___ before the audit.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "review"
-        },
-        {
-          "optionId": "o3",
-          "text": "reviewing"
-        },
-        {
           "optionId": "o4",
           "text": "been reviewed"
         },
         {
+          "optionId": "o1",
+          "text": "review"
+        },
+        {
           "optionId": "o2",
           "text": "be reviewed"
+        },
+        {
+          "optionId": "o3",
+          "text": "reviewing"
         }
       ],
       "correctOptionId": "o2",
@@ -1494,20 +1494,20 @@
       "prompt": "The problem could have ___ earlier with regular inspections.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "been detected"
-        },
-        {
-          "optionId": "o2",
-          "text": "detected"
-        },
-        {
           "optionId": "o3",
           "text": "being detected"
         },
         {
           "optionId": "o4",
           "text": "detect"
+        },
+        {
+          "optionId": "o2",
+          "text": "detected"
+        },
+        {
+          "optionId": "o1",
+          "text": "been detected"
         }
       ],
       "correctOptionId": "o1",
@@ -1532,12 +1532,12 @@
       "prompt": "Each of the participants ___ a name badge.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "receive"
-        },
-        {
           "optionId": "o3",
           "text": "are receiving"
+        },
+        {
+          "optionId": "o2",
+          "text": "receive"
         },
         {
           "optionId": "o1",
@@ -1570,20 +1570,20 @@
       "prompt": "The list of required materials ___ on the first page.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "are"
-        },
-        {
-          "optionId": "o2",
-          "text": "were"
-        },
-        {
           "optionId": "o3",
           "text": "have been"
         },
         {
           "optionId": "o4",
           "text": "is"
+        },
+        {
+          "optionId": "o2",
+          "text": "were"
+        },
+        {
+          "optionId": "o1",
+          "text": "are"
         }
       ],
       "correctOptionId": "o4",
@@ -1608,12 +1608,12 @@
       "prompt": "Both elevators ___ out of service today.",
       "options": [
         {
-          "optionId": "o3",
-          "text": "are"
-        },
-        {
           "optionId": "o1",
           "text": "is"
+        },
+        {
+          "optionId": "o3",
+          "text": "are"
         },
         {
           "optionId": "o2",
@@ -1684,20 +1684,20 @@
       "prompt": "A number of employees ___ requested additional training.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "has"
-        },
-        {
           "optionId": "o3",
           "text": "is"
         },
         {
-          "optionId": "o4",
-          "text": "was"
+          "optionId": "o2",
+          "text": "has"
         },
         {
           "optionId": "o1",
           "text": "have"
+        },
+        {
+          "optionId": "o4",
+          "text": "was"
         }
       ],
       "correctOptionId": "o1",
@@ -1726,16 +1726,16 @@
           "text": "is"
         },
         {
+          "optionId": "o3",
+          "text": "have been"
+        },
+        {
           "optionId": "o1",
           "text": "are"
         },
         {
           "optionId": "o2",
           "text": "were"
-        },
-        {
-          "optionId": "o3",
-          "text": "have been"
         }
       ],
       "correctOptionId": "o4",
@@ -1760,20 +1760,20 @@
       "prompt": "Neither of the two proposals ___ acceptable.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "are being"
-        },
-        {
           "optionId": "o3",
           "text": "is"
+        },
+        {
+          "optionId": "o4",
+          "text": "were being"
         },
         {
           "optionId": "o2",
           "text": "have been"
         },
         {
-          "optionId": "o4",
-          "text": "were being"
+          "optionId": "o1",
+          "text": "are being"
         }
       ],
       "correctOptionId": "o3",
@@ -1798,20 +1798,20 @@
       "prompt": "The manager, along with two assistants, ___ attending the meeting.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "are"
-        },
-        {
           "optionId": "o3",
           "text": "have been"
         },
         {
-          "optionId": "o2",
-          "text": "is"
-        },
-        {
           "optionId": "o4",
           "text": "were"
+        },
+        {
+          "optionId": "o1",
+          "text": "are"
+        },
+        {
+          "optionId": "o2",
+          "text": "is"
         }
       ],
       "correctOptionId": "o2",
@@ -1836,16 +1836,16 @@
       "prompt": "Every chair and table ___ been inspected.",
       "options": [
         {
+          "optionId": "o3",
+          "text": "are"
+        },
+        {
           "optionId": "o1",
           "text": "has"
         },
         {
           "optionId": "o2",
           "text": "have"
-        },
-        {
-          "optionId": "o3",
-          "text": "are"
         },
         {
           "optionId": "o4",
@@ -1874,20 +1874,20 @@
       "prompt": "Five kilometers ___ too far to walk in this heat.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "are"
-        },
-        {
-          "optionId": "o4",
-          "text": "is"
-        },
-        {
           "optionId": "o2",
           "text": "have been"
         },
         {
           "optionId": "o3",
           "text": "were"
+        },
+        {
+          "optionId": "o1",
+          "text": "are"
+        },
+        {
+          "optionId": "o4",
+          "text": "is"
         }
       ],
       "correctOptionId": "o4",
@@ -1912,20 +1912,20 @@
       "prompt": "Ms. Lopez forgot ___ identification badge.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "she"
-        },
-        {
-          "optionId": "o2",
-          "text": "hers"
-        },
-        {
           "optionId": "o4",
           "text": "her"
         },
         {
           "optionId": "o3",
           "text": "herself"
+        },
+        {
+          "optionId": "o1",
+          "text": "she"
+        },
+        {
+          "optionId": "o2",
+          "text": "hers"
         }
       ],
       "correctOptionId": "o4",
@@ -1950,20 +1950,20 @@
       "prompt": "The report belongs to ___.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "we"
+          "optionId": "o3",
+          "text": "us"
         },
         {
-          "optionId": "o2",
-          "text": "our"
+          "optionId": "o1",
+          "text": "we"
         },
         {
           "optionId": "o4",
           "text": "ourselves"
         },
         {
-          "optionId": "o3",
-          "text": "us"
+          "optionId": "o2",
+          "text": "our"
         }
       ],
       "correctOptionId": "o3",
@@ -1988,16 +1988,16 @@
       "prompt": "The printer switches ___ off after ten minutes of inactivity.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "it"
+          "optionId": "o3",
+          "text": "its"
         },
         {
           "optionId": "o2",
           "text": "itself"
         },
         {
-          "optionId": "o3",
-          "text": "its"
+          "optionId": "o1",
+          "text": "it"
         },
         {
           "optionId": "o4",
@@ -2026,10 +2026,6 @@
       "prompt": "We do not have ___ information about the delay so far.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "many"
-        },
-        {
           "optionId": "o3",
           "text": "a"
         },
@@ -2040,6 +2036,10 @@
         {
           "optionId": "o4",
           "text": "few"
+        },
+        {
+          "optionId": "o2",
+          "text": "many"
         }
       ],
       "correctOptionId": "o1",
@@ -2064,6 +2064,10 @@
       "prompt": "The store has ___ new products on display.",
       "options": [
         {
+          "optionId": "o4",
+          "text": "several"
+        },
+        {
           "optionId": "o1",
           "text": "much"
         },
@@ -2074,10 +2078,6 @@
         {
           "optionId": "o3",
           "text": "a"
-        },
-        {
-          "optionId": "o4",
-          "text": "several"
         }
       ],
       "correctOptionId": "o4",
@@ -2102,20 +2102,20 @@
       "prompt": "We have two meeting rooms; one is occupied and ___ is available.",
       "options": [
         {
-          "optionId": "o3",
-          "text": "the other"
-        },
-        {
-          "optionId": "o1",
-          "text": "another"
-        },
-        {
           "optionId": "o2",
           "text": "others"
         },
         {
           "optionId": "o4",
           "text": "other"
+        },
+        {
+          "optionId": "o3",
+          "text": "the other"
+        },
+        {
+          "optionId": "o1",
+          "text": "another"
         }
       ],
       "correctOptionId": "o3",
@@ -2140,20 +2140,20 @@
       "prompt": "___ applicant must provide a valid form of identification.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "All"
+          "optionId": "o2",
+          "text": "Every"
         },
         {
           "optionId": "o3",
           "text": "Both"
         },
         {
-          "optionId": "o2",
-          "text": "Every"
-        },
-        {
           "optionId": "o4",
           "text": "Many"
+        },
+        {
+          "optionId": "o1",
+          "text": "All"
         }
       ],
       "correctOptionId": "o2",
@@ -2178,6 +2178,10 @@
       "prompt": "There is very ___ time left before the deadline.",
       "options": [
         {
+          "optionId": "o1",
+          "text": "little"
+        },
+        {
           "optionId": "o2",
           "text": "few"
         },
@@ -2188,10 +2192,6 @@
         {
           "optionId": "o4",
           "text": "several"
-        },
-        {
-          "optionId": "o1",
-          "text": "little"
         }
       ],
       "correctOptionId": "o1",
@@ -2216,20 +2216,20 @@
       "prompt": "Please take ___ umbrella; it may rain later.",
       "options": [
         {
-          "optionId": "o4",
-          "text": "an"
+          "optionId": "o3",
+          "text": "few"
         },
         {
-          "optionId": "o1",
-          "text": "a"
+          "optionId": "o4",
+          "text": "an"
         },
         {
           "optionId": "o2",
           "text": "many"
         },
         {
-          "optionId": "o3",
-          "text": "few"
+          "optionId": "o1",
+          "text": "a"
         }
       ],
       "correctOptionId": "o4",
@@ -2258,16 +2258,16 @@
           "text": "they"
         },
         {
-          "optionId": "o3",
-          "text": "their"
+          "optionId": "o4",
+          "text": "theirs"
         },
         {
           "optionId": "o2",
           "text": "them"
         },
         {
-          "optionId": "o4",
-          "text": "theirs"
+          "optionId": "o3",
+          "text": "their"
         }
       ],
       "correctOptionId": "o3",
@@ -2292,20 +2292,20 @@
       "prompt": "The seminar begins ___ 10 a.m.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "in"
-        },
-        {
-          "optionId": "o2",
-          "text": "on"
-        },
-        {
           "optionId": "o4",
           "text": "to"
         },
         {
           "optionId": "o3",
           "text": "at"
+        },
+        {
+          "optionId": "o1",
+          "text": "in"
+        },
+        {
+          "optionId": "o2",
+          "text": "on"
         }
       ],
       "correctOptionId": "o3",
@@ -2330,20 +2330,20 @@
       "prompt": "The shipment arrived ___ Monday.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "on"
-        },
-        {
-          "optionId": "o1",
-          "text": "at"
-        },
-        {
           "optionId": "o3",
           "text": "in"
         },
         {
           "optionId": "o4",
           "text": "from"
+        },
+        {
+          "optionId": "o1",
+          "text": "at"
+        },
+        {
+          "optionId": "o2",
+          "text": "on"
         }
       ],
       "correctOptionId": "o2",
@@ -2372,16 +2372,16 @@
           "text": "since"
         },
         {
-          "optionId": "o1",
-          "text": "by"
-        },
-        {
           "optionId": "o3",
           "text": "for"
         },
         {
           "optionId": "o4",
           "text": "during"
+        },
+        {
+          "optionId": "o1",
+          "text": "by"
         }
       ],
       "correctOptionId": "o1",
@@ -2406,20 +2406,20 @@
       "prompt": "The flight was canceled ___ heavy snow.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "because"
-        },
-        {
           "optionId": "o2",
           "text": "although"
         },
         {
-          "optionId": "o4",
-          "text": "because of"
+          "optionId": "o1",
+          "text": "because"
         },
         {
           "optionId": "o3",
           "text": "since"
+        },
+        {
+          "optionId": "o4",
+          "text": "because of"
         }
       ],
       "correctOptionId": "o4",
@@ -2452,12 +2452,12 @@
           "text": "Despite"
         },
         {
-          "optionId": "o2",
-          "text": "During"
-        },
-        {
           "optionId": "o4",
           "text": "Because of"
+        },
+        {
+          "optionId": "o2",
+          "text": "During"
         }
       ],
       "correctOptionId": "o3",
@@ -2520,8 +2520,8 @@
       "prompt": "Please contact us ___ you have any questions.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "during"
+          "optionId": "o4",
+          "text": "because of"
         },
         {
           "optionId": "o3",
@@ -2532,8 +2532,8 @@
           "text": "if"
         },
         {
-          "optionId": "o4",
-          "text": "because of"
+          "optionId": "o2",
+          "text": "during"
         }
       ],
       "correctOptionId": "o1",
@@ -2562,16 +2562,16 @@
           "text": "during"
         },
         {
+          "optionId": "o4",
+          "text": "once"
+        },
+        {
           "optionId": "o2",
           "text": "because of"
         },
         {
           "optionId": "o3",
           "text": "despite"
-        },
-        {
-          "optionId": "o4",
-          "text": "once"
         }
       ],
       "correctOptionId": "o4",
@@ -2600,16 +2600,16 @@
           "text": "during"
         },
         {
-          "optionId": "o3",
-          "text": "until"
+          "optionId": "o4",
+          "text": "despite"
         },
         {
           "optionId": "o2",
           "text": "because of"
         },
         {
-          "optionId": "o4",
-          "text": "despite"
+          "optionId": "o3",
+          "text": "until"
         }
       ],
       "correctOptionId": "o3",
@@ -2634,8 +2634,8 @@
       "prompt": "The new system is faster; ___, it uses less electricity.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "although"
+          "optionId": "o4",
+          "text": "whereas"
         },
         {
           "optionId": "o3",
@@ -2646,8 +2646,8 @@
           "text": "moreover"
         },
         {
-          "optionId": "o4",
-          "text": "whereas"
+          "optionId": "o1",
+          "text": "although"
         }
       ],
       "correctOptionId": "o2",
@@ -2676,16 +2676,16 @@
           "text": "light"
         },
         {
-          "optionId": "o3",
-          "text": "lightest"
-        },
-        {
           "optionId": "o4",
           "text": "as light"
         },
         {
           "optionId": "o2",
           "text": "lighter"
+        },
+        {
+          "optionId": "o3",
+          "text": "lightest"
         }
       ],
       "correctOptionId": "o2",
@@ -2714,16 +2714,16 @@
           "text": "as"
         },
         {
+          "optionId": "o4",
+          "text": "of"
+        },
+        {
           "optionId": "o2",
           "text": "than"
         },
         {
           "optionId": "o3",
           "text": "to"
-        },
-        {
-          "optionId": "o4",
-          "text": "of"
         }
       ],
       "correctOptionId": "o1",
@@ -2752,16 +2752,16 @@
           "text": "shorter"
         },
         {
+          "optionId": "o3",
+          "text": "as short"
+        },
+        {
           "optionId": "o2",
           "text": "short"
         },
         {
           "optionId": "o4",
           "text": "shortest"
-        },
-        {
-          "optionId": "o3",
-          "text": "as short"
         }
       ],
       "correctOptionId": "o4",
@@ -2786,10 +2786,6 @@
       "prompt": "The new equipment uses ___ less energy than the old model.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "many"
-        },
-        {
           "optionId": "o2",
           "text": "very"
         },
@@ -2800,6 +2796,10 @@
         {
           "optionId": "o3",
           "text": "much"
+        },
+        {
+          "optionId": "o1",
+          "text": "many"
         }
       ],
       "correctOptionId": "o3",
@@ -2824,20 +2824,20 @@
       "prompt": "The more carefully you check the data, the ___ errors you will make.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "fewer"
-        },
-        {
-          "optionId": "o1",
-          "text": "few"
+          "optionId": "o4",
+          "text": "much"
         },
         {
           "optionId": "o3",
           "text": "less"
         },
         {
-          "optionId": "o4",
-          "text": "much"
+          "optionId": "o1",
+          "text": "few"
+        },
+        {
+          "optionId": "o2",
+          "text": "fewer"
         }
       ],
       "correctOptionId": "o2",
@@ -2866,16 +2866,16 @@
           "text": "popularity"
         },
         {
+          "optionId": "o4",
+          "text": "as popular"
+        },
+        {
           "optionId": "o1",
           "text": "most popular"
         },
         {
           "optionId": "o3",
           "text": "popularly"
-        },
-        {
-          "optionId": "o4",
-          "text": "as popular"
         }
       ],
       "correctOptionId": "o1",
@@ -2904,16 +2904,16 @@
           "text": "than"
         },
         {
+          "optionId": "o4",
+          "text": "as"
+        },
+        {
           "optionId": "o2",
           "text": "more"
         },
         {
           "optionId": "o3",
           "text": "so that"
-        },
-        {
-          "optionId": "o4",
-          "text": "as"
         }
       ],
       "correctOptionId": "o4",
@@ -2946,12 +2946,12 @@
           "text": "shortest"
         },
         {
-          "optionId": "o2",
-          "text": "as short"
-        },
-        {
           "optionId": "o4",
           "text": "short"
+        },
+        {
+          "optionId": "o2",
+          "text": "as short"
         }
       ],
       "correctOptionId": "o3",
@@ -2980,16 +2980,16 @@
           "text": "than"
         },
         {
+          "optionId": "o4",
+          "text": "with"
+        },
+        {
           "optionId": "o2",
           "text": "as"
         },
         {
           "optionId": "o3",
           "text": "like"
-        },
-        {
-          "optionId": "o4",
-          "text": "with"
         }
       ],
       "correctOptionId": "o2",
@@ -3014,20 +3014,20 @@
       "prompt": "Of the three candidates, she has the ___ experience.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "more"
+          "optionId": "o4",
+          "text": "many"
         },
         {
-          "optionId": "o3",
-          "text": "much"
+          "optionId": "o2",
+          "text": "more"
         },
         {
           "optionId": "o1",
           "text": "most"
         },
         {
-          "optionId": "o4",
-          "text": "many"
+          "optionId": "o3",
+          "text": "much"
         }
       ],
       "correctOptionId": "o1",
@@ -3052,6 +3052,10 @@
       "prompt": "We decided ___ the meeting until Thursday.",
       "options": [
         {
+          "optionId": "o4",
+          "text": "postponed"
+        },
+        {
           "optionId": "o1",
           "text": "to postpone"
         },
@@ -3062,10 +3066,6 @@
         {
           "optionId": "o3",
           "text": "postpone"
-        },
-        {
-          "optionId": "o4",
-          "text": "postponed"
         }
       ],
       "correctOptionId": "o1",
@@ -3090,12 +3090,12 @@
       "prompt": "She enjoys ___ new languages.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "to learn"
-        },
-        {
           "optionId": "o4",
           "text": "learning"
+        },
+        {
+          "optionId": "o1",
+          "text": "to learn"
         },
         {
           "optionId": "o2",
@@ -3128,8 +3128,8 @@
       "prompt": "Please avoid ___ personal information in public documents.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "to include"
+          "optionId": "o4",
+          "text": "included"
         },
         {
           "optionId": "o2",
@@ -3140,8 +3140,8 @@
           "text": "including"
         },
         {
-          "optionId": "o4",
-          "text": "included"
+          "optionId": "o1",
+          "text": "to include"
         }
       ],
       "correctOptionId": "o3",
@@ -3166,20 +3166,20 @@
       "prompt": "We look forward to ___ your application.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "receive"
+          "optionId": "o2",
+          "text": "receiving"
         },
         {
           "optionId": "o3",
           "text": "received"
         },
         {
-          "optionId": "o4",
-          "text": "be receiving"
+          "optionId": "o1",
+          "text": "receive"
         },
         {
-          "optionId": "o2",
-          "text": "receiving"
+          "optionId": "o4",
+          "text": "be receiving"
         }
       ],
       "correctOptionId": "o2",
@@ -3204,20 +3204,20 @@
       "prompt": "The manager asked the staff ___ the lights before leaving.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "turn off"
-        },
-        {
-          "optionId": "o1",
-          "text": "to turn off"
-        },
-        {
           "optionId": "o3",
           "text": "turning off"
         },
         {
           "optionId": "o4",
           "text": "turned off"
+        },
+        {
+          "optionId": "o1",
+          "text": "to turn off"
+        },
+        {
+          "optionId": "o2",
+          "text": "turn off"
         }
       ],
       "correctOptionId": "o1",
@@ -3242,8 +3242,8 @@
       "prompt": "She finished ___ the report just before noon.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "to write"
+          "optionId": "o3",
+          "text": "written"
         },
         {
           "optionId": "o2",
@@ -3254,8 +3254,8 @@
           "text": "writing"
         },
         {
-          "optionId": "o3",
-          "text": "written"
+          "optionId": "o1",
+          "text": "to write"
         }
       ],
       "correctOptionId": "o4",
@@ -3280,10 +3280,6 @@
       "prompt": "The staff member ___ at the reception desk will assist you.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "stands"
-        },
-        {
           "optionId": "o2",
           "text": "stand"
         },
@@ -3294,6 +3290,10 @@
         {
           "optionId": "o3",
           "text": "standing"
+        },
+        {
+          "optionId": "o1",
+          "text": "stands"
         }
       ],
       "correctOptionId": "o3",
@@ -3318,20 +3318,20 @@
       "prompt": "The documents ___ yesterday are on your desk.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "signed"
-        },
-        {
           "optionId": "o1",
           "text": "signing"
         },
         {
-          "optionId": "o3",
-          "text": "sign"
+          "optionId": "o2",
+          "text": "signed"
         },
         {
           "optionId": "o4",
           "text": "will sign"
+        },
+        {
+          "optionId": "o3",
+          "text": "sign"
         }
       ],
       "correctOptionId": "o2",
@@ -3394,12 +3394,12 @@
       "prompt": "We are interested in ___ the partnership.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "extend"
-        },
-        {
           "optionId": "o2",
           "text": "extended"
+        },
+        {
+          "optionId": "o1",
+          "text": "extend"
         },
         {
           "optionId": "o3",
@@ -3432,8 +3432,8 @@
       "prompt": "The employee ___ designed the brochure won an award.",
       "options": [
         {
-          "optionId": "o4",
-          "text": "who"
+          "optionId": "o3",
+          "text": "where"
         },
         {
           "optionId": "o1",
@@ -3444,8 +3444,8 @@
           "text": "whose"
         },
         {
-          "optionId": "o3",
-          "text": "where"
+          "optionId": "o4",
+          "text": "who"
         }
       ],
       "correctOptionId": "o4",
@@ -3474,16 +3474,16 @@
           "text": "who"
         },
         {
-          "optionId": "o3",
-          "text": "which"
+          "optionId": "o4",
+          "text": "where"
         },
         {
           "optionId": "o2",
           "text": "whose"
         },
         {
-          "optionId": "o4",
-          "text": "where"
+          "optionId": "o3",
+          "text": "which"
         }
       ],
       "correctOptionId": "o3",
@@ -3516,12 +3516,12 @@
           "text": "whom"
         },
         {
-          "optionId": "o4",
-          "text": "which"
-        },
-        {
           "optionId": "o2",
           "text": "whose"
+        },
+        {
+          "optionId": "o4",
+          "text": "which"
         }
       ],
       "correctOptionId": "o2",
@@ -3550,16 +3550,16 @@
           "text": "where"
         },
         {
-          "optionId": "o2",
-          "text": "which"
+          "optionId": "o4",
+          "text": "whose"
         },
         {
           "optionId": "o3",
           "text": "who"
         },
         {
-          "optionId": "o4",
-          "text": "whose"
+          "optionId": "o2",
+          "text": "which"
         }
       ],
       "correctOptionId": "o1",
@@ -3584,20 +3584,20 @@
       "prompt": "The day ___ we move to the new office is approaching.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "which"
+          "optionId": "o3",
+          "text": "whose"
         },
         {
           "optionId": "o4",
           "text": "when"
         },
         {
-          "optionId": "o2",
-          "text": "who"
+          "optionId": "o1",
+          "text": "which"
         },
         {
-          "optionId": "o3",
-          "text": "whose"
+          "optionId": "o2",
+          "text": "who"
         }
       ],
       "correctOptionId": "o4",
@@ -3622,20 +3622,20 @@
       "prompt": "The consultant to ___ we spoke sent a proposal.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "who"
-        },
-        {
-          "optionId": "o2",
-          "text": "which"
-        },
-        {
           "optionId": "o3",
           "text": "whom"
         },
         {
           "optionId": "o4",
           "text": "whose"
+        },
+        {
+          "optionId": "o1",
+          "text": "who"
+        },
+        {
+          "optionId": "o2",
+          "text": "which"
         }
       ],
       "correctOptionId": "o3",
@@ -3664,16 +3664,16 @@
           "text": "which"
         },
         {
-          "optionId": "o1",
-          "text": "that"
-        },
-        {
           "optionId": "o3",
           "text": "who"
         },
         {
           "optionId": "o4",
           "text": "where"
+        },
+        {
+          "optionId": "o1",
+          "text": "that"
         }
       ],
       "correctOptionId": "o2",
@@ -3698,10 +3698,6 @@
       "prompt": "The participants ___ names are on this list may enter first.",
       "options": [
         {
-          "optionId": "o2",
-          "text": "who"
-        },
-        {
           "optionId": "o1",
           "text": "whose"
         },
@@ -3712,6 +3708,10 @@
         {
           "optionId": "o4",
           "text": "where"
+        },
+        {
+          "optionId": "o2",
+          "text": "who"
         }
       ],
       "correctOptionId": "o1",
@@ -3736,20 +3736,20 @@
       "prompt": "The manager explained ___ the project had been delayed.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "which"
-        },
-        {
-          "optionId": "o2",
-          "text": "whose"
+          "optionId": "o3",
+          "text": "whom"
         },
         {
           "optionId": "o4",
           "text": "why"
         },
         {
-          "optionId": "o3",
-          "text": "whom"
+          "optionId": "o1",
+          "text": "which"
+        },
+        {
+          "optionId": "o2",
+          "text": "whose"
         }
       ],
       "correctOptionId": "o4",
@@ -3774,20 +3774,20 @@
       "prompt": "Please tell us ___ you need for the presentation.",
       "options": [
         {
-          "optionId": "o1",
-          "text": "that"
-        },
-        {
-          "optionId": "o2",
-          "text": "where"
-        },
-        {
           "optionId": "o4",
           "text": "when"
         },
         {
           "optionId": "o3",
           "text": "what"
+        },
+        {
+          "optionId": "o2",
+          "text": "where"
+        },
+        {
+          "optionId": "o1",
+          "text": "that"
         }
       ],
       "correctOptionId": "o3",

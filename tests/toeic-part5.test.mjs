@@ -72,3 +72,12 @@ test('all correct from initial attempt and small pool shortage',()=>{
  assert.equal(s.finish().correct,3);assert.ok(s.newRound());assert.equal(s.overlap,3);assert.equal(s.count,3);
  const empty=createChallenge([]);assert.equal(empty.count,0);assert.equal(empty.finish(),null);assert.equal(empty.retryMissed(),false);
 });
+
+test('pre-release ambiguity corrections retain answer identity',()=>{
+ const question=id=>qs.find(q=>q.questionId===id);
+ const expected=[['p5-0044','o1','significantly',['slightly','marginally','minimally']],['p5-0110','o2','for',['on','with','at']],['p5-0124','o1','On',['By','At','For']]];
+ for(const [id,correct,answer,distractors] of expected){
+  const q=question(id);assert.equal(q.correctOptionId,correct);assert.equal(q.options.find(o=>o.optionId===correct).text,answer);
+  assert.deepEqual(new Set(q.options.filter(o=>o.optionId!==correct).map(o=>o.text)),new Set(distractors));
+ }
+});
