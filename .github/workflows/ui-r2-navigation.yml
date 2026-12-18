@@ -16,3 +16,6 @@ jobs:
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser/independent-study-panes.mjs
+      - run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 &
+          node tests/portal-browser.test.mjs
