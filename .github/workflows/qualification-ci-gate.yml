@@ -1,0 +1,50 @@
+name: Qualification CI Gate
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qualification-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  gate:
+    name: qualification-ci-required
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - name: Core and DB regression
+        run: node --test tests/qualification-core.test.mjs tests/learning-report.test.mjs tests/am2-25-challenge.test.mjs tests/am2-25-challenge-skips.test.mjs tests/mastery-engine.test.mjs tests/mastery-migration.test.mjs tests/mastery-storage.test.mjs tests/mastery-sampling.test.mjs tests/mastery-session.test.mjs tests/mastery-summary.test.mjs tests/am2-archive-grading.test.mjs tests/am2-q8-auto-grade-navigation.test.js tests/term-understanding.test.mjs tests/am2-25-standalone-ui.test.mjs
+      - name: Report regression
+        run: node --test report-worker/intake.test.mjs report-admin/admin.test.mjs
+      - name: Install browser dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Portal and learning browser regression
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8766 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8766/index.html >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8766/index.html >/dev/null
+          export TEST_ROOT=http://127.0.0.1:8766/
+          node tests/portal-browser.test.mjs
+          node tests/learning-report-browser.test.mjs
+          node tests/mastery-browser.test.mjs
+      - name: UI regression
+        run: |
+          set -euo pipefail
+          for test in independent-study-panes learning-assistance-toggle study-menu study-visual-spacing study-progress-display study-resume cross-year-navigation all-year-filter year-list-collapse related-term-navigation afternoon-pause; do
+            node "tests/browser/$test.mjs"
+          done
+      - name: Report admin browser regression
+        run: node report-admin/admin.browser.mjs
