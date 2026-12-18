@@ -39,3 +39,28 @@ export function summarizeMastery(progress,materials){
   return {materialId,label,total,answered:available?answered:null,mastered:available?mastered:null,coverage:available&&total?Math.round(answered/total*1000)/10:null,retention:available&&total?displayMastery(Math.min(MASTERY_CAP,sum/total)):null};
  });
 }
+
+export function priorityWeight(state){
+ const score=state?.score??0;
+ if(!Number.isFinite(score)||score<0||score>MASTERY_CAP)throw new TypeError('Invalid score');
+ return (1+99*(1-score/100)**2)*(state?1:1.25);
+}
+export function selectPriority(refs,states,count,{exclude=new Set(),random=Math.random}={}){
+ if(!Number.isSafeInteger(count)||count<0)throw new TypeError('Invalid count');
+ const unique=new Map();
+ for(const ref of refs){
+  if(ref.qualificationId!=='toeic-lr')throw new TypeError('Foreign qualification');
+  const key=questionKey(ref);
+  if(!exclude.has(key)&&!unique.has(key))unique.set(key,{ref,weight:priorityWeight(states.get(key))});
+ }
+ const pool=[...unique.values()],selected=[];
+ while(pool.length&&selected.length<count){
+  const r=random();
+  if(!Number.isFinite(r)||r<0||r>=1)throw new TypeError('Invalid random value');
+  let ticket=r*pool.reduce((sum,item)=>sum+item.weight,0);
+  let index=pool.findIndex(item=>(ticket-=item.weight)<0);
+  if(index<0)index=pool.length-1;
+  selected.push(pool.splice(index,1)[0].ref);
+ }
+ return selected;
+}

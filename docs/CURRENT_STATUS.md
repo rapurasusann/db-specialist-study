@@ -308,4 +308,6 @@
 - R2-06-06 総合回帰・受入完了：対象 666c7cab3a451498241ad0d54abfc6c802333711、[run 50212288966](https://github.com/rapurasusann/db-specialist-study/actions/runs/50212288966) / job 154859504040 success。TOEIC・共通単体、DB対象回帰、TOEICブラウザ、portal・backupブラウザ全step success。初回 run 50211612787 はDB試験fixtureのmasteryPresentations未定義で失敗、製品コード不変でfixture修正・記録検証追加。R2-06 CLOSED（6/6）。厳密な複数タブ排他、チャレンジ途中復元、ブラウザ完全終了後の復元、設定キー、本番公開、DevProgress同期は未確認または未実装。R2-09最終受入は別途。次はR2-07 習熟度・優先出題・復習。
 
 ### R2-07 習熟度・優先出題・復習
-- R2-07-01 完了：ce0066a6555b1cf9a6eca820f01affd52ba3a704、TOEIC run 50212979184、portal run 50212979155 success。履歴登録順から計算、追加保存なし、単体5件。R2-07-02 集計実装・試験待ち。全体6/10維持。本番未反映。
+- R2-07-01 完了：ce0066a6555b1cf9a6eca820f01affd52ba3a704、TOEIC run 50212979184、portal run 50212979155 success。履歴登録順から計算、追加保存なし、単体5件。R2-07-02 完了：ee6492244eb1d35535a9ea99d9694390e06c21e1、TOEIC run 50213315670、portal run 50213315615 success。固定教材母集団、未回答0含む平均、範囲外ID除外。全体6/10維持。本番未反映。
+
+- R2-07-03 重み付き非復元抽選基盤・単体試験追加。画面接続は後続、試験待ち。

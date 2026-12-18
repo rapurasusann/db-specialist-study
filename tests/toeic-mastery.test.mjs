@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {nextMastery,displayMastery,buildMastery,masteryLevel,summarizeMastery} from '../src/qualifications/toeic/mastery.mjs';
+import {nextMastery,displayMastery,buildMastery,masteryLevel,summarizeMastery,priorityWeight,selectPriority} from '../src/qualifications/toeic/mastery.mjs';
 import {questionKey} from '../src/core/question-ref.mjs';
 const ref=(materialId='vocabulary',questionId='v-0001')=>({qualificationId:'toeic-lr',materialId,questionId});
 const event=(id,correct,questionRef=ref())=>({id,presentationId:'p'+id,questionRef,correct,answerSeen:false,materialVersion:'v1',at:'2026-12-18T00:00:00Z'});
@@ -31,4 +31,17 @@ test('summary includes unanswered units and excludes out-of-catalog IDs',()=>{
  assert.equal(v.answered,1);assert.equal(v.coverage,50);assert.equal(v.retention,15);assert.equal(g.retention,0);
  assert.equal(summarizeMastery({status:'invalid'},materials)[0].retention,null);
  assert.equal(summarizeMastery({status:'missing'},materials)[0].coverage,0);
+});
+
+test('priority weights favor unanswered and weak while mastered remain eligible',()=>{
+ assert.equal(priorityWeight(undefined),125);assert.equal(priorityWeight({score:0}),100);
+ assert.ok(priorityWeight({score:30})>priorityWeight({score:90}));
+ assert.ok(priorityWeight({score:99.9})>0);
+});
+test('weighted selection is unique, respects exclusions and shortage',()=>{
+ const a=ref(),b=ref('vocabulary','v-0002'),c=ref('vocabulary','v-0003');
+ const states=new Map([[questionKey(a),{score:99.9}]]);
+ assert.deepEqual(selectPriority([a,b,b,c],states,30,{exclude:new Set([questionKey(c)]),random:()=>0.5}),[b,a]);
+ assert.deepEqual(selectPriority([a],states,0),[]);
+ assert.throws(()=>selectPriority([a],states,1,{random:()=>1}));
 });
