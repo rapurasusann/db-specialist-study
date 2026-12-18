@@ -304,4 +304,5 @@
 - R2-06-02 回答履歴の画面接続・試験完了。通常学習3画面と30問チャレンジの採点時保存、未回答・解説のみ除外、保存失敗警告。試験対象 89d7b6387418ef74b3d1fc66ec47ac180bfe15f2、[run 50207384746](https://github.com/rapurasusann/db-specialist-study/actions/runs/50207384746) success（Node単体試験step、3ブラウザ試験step、各1440/390幅）。旧仕様の保存なし判定を新仕様へ更新。厳密な複数タブ排他・DB全体回帰・本番公開は未実施。
 - R2-06-03 通常学習の教材別位置・カテゴリ保存復元を実装し、単体5項目と既存TOEICブラウザ試験3本（各1440/390幅）成功。試験対象 4d08759f5cc9afe55f4c63f4cc73a1f47a8f70e7、[run 50208452881](https://github.com/rapurasusann/db-specialist-study/actions/runs/50208452881)。ブラウザ完全終了後の復元、チャレンジ途中回答の復元、DB全体回帰、本番公開は未実施。
 - R2-06-04 資格選択・復元、DB/TOEICアダプター、共通ホーム接続を実装。隔離ブラウザで公開フラグのみ一時変更し切替試験、既存ポータル回帰CI成功。[run 50209377293](https://github.com/rapurasusann/db-specialist-study/actions/runs/50209377293)、対象 16a7bd2ece0d06d909cbf5c379e0a2df3b616d3b。正式公開フラグは無効維持。
-- 次はR2-06-05 バックアップ・復元。後続：06回帰・受入。R2-06全体は未完了。
+- R2-06-05 完了：資格別・全資格バックアップ、TOEIC回答履歴・通常学習位置、旧形式互換、許可キー検証、ロールバック、画面接続。単体・隔離ブラウザ・既存回帰CI成功 [run 50211158476](https://github.com/rapurasusann/db-specialist-study/actions/runs/50211158476) 対象 cf0ac2b7f3200503bb93e9f6f11dc814df5df083。設定キー未実装、習熟度はR2-07。先行失敗ログ未精査。
+- 次はR2-06-06 総合回帰・受入。R2-06全体は未完了。
