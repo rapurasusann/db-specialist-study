@@ -325,3 +325,14 @@
 - UX-R2-04 公開候補受入（2026-12-18 JST）：SHA e7dafe760df694aa849d3985580536fd448a0c42、[run 50242877494](https://github.com/rapurasusann/db-specialist-study/actions/runs/50242877494) job 154959426187 全step SUCCESS（基盤、各UI回帰、学習履歴、報告、追加習熟度平均検証）。2025年度午前Ⅱ初回正解30%→25問平均1.2%、午前Ⅰ平均0.0%、55登録枠平均0.5%を確認。artifact 17202667522のPC1440×900・スマホ390×844ダッシュボードを目視、旧自己評価表示解消と科目別習熟度自動判定表示確認。先行画面目視と併せ公開候補受入GO。main統合・実配信確認・DevProgress同期/TOEIC隔離開発への統合は未実施。
 
 - UX-R2-04 main統合・公開確認（2026-12-18 JST）：PR [#219](https://github.com/rapurasusann/db-specialist-study/pull/219) main統合 950006bddf2bd5be35c41350798927144e11f15d、受入済み文書込みブランチHEAD 617898f61e43cf374d36e687530171617e7acc55 と tree 2ecdcb74747f077ad5e11df92396f65ccee16acc 一致。公開URLを独立ブラウザで確認：資格カードは公開DBのみ、選択から学習状況へ直接遷移、習熟度（自動判定）・科目別集計、午前Ⅰ30/午前Ⅱ224/用語70の共通ID基準、年度選択と学習入口、2025年度午前Ⅱ問1の表示、解答判定/解答参照/前後移動を回答操作領域で確認、用語解説ON。公開版での採点・スマホ実機試験は未実施（PC/390pxの差分自動試験および撮影目視は前記受入証拠）。UX-R2 01〜04 CLOSED（4/4、100%）。DevProgressへの反映は未確認、TOEIC隔離ブランチに本改善をまだ取り込んでいない。本コミットは工程記録のみ。
+
+
+## GitHubセキュリティ監査・CI必須化（2026-12-19 JST）
+- 初回リリース優先の最小CI導入を採用。GitHub MFA、Secret Scanning、Push Protection、Dependabot Alerts/Security Updates、main保護を確認。
+- main保護ruleset 27029006：削除禁止、強制push禁止、PR必須、qualification-ci-required必須、最新mainとの整合必須、bypassなし。
+- 正常系：Actions run 50337001049 / job 155279287896 SUCCESS。単体16ファイル・ブラウザ15ファイルの回帰試験成功。
+- 異常系：PR #222 / run 50338123686で意図的失敗を検出し、必須チェック失敗・マージBLOCKEDを確認。試験PRは未統合で閉鎖し、試験ブランチ削除済み。
+- PR #221をmainへ統合済み。統合SHA f41ff60d0c2510cc677ff09ce50165a3cf6cd510。製品実行コードの変更なし。
+- 高度なCI最適化は延期。変更別試験選択、重複排除、全試験登録、TOEIC必須試験接続、非公開午後試験、Actions更新、依存関係固定を後続工程として保持。
+- 高度CIの途中成果はローカルarchive/qualification-ci-full-20261219（e8ab5a5）に保存。遠隔保存未実施。
+- 最小CI導入完了。全機能・全セキュリティの保証やTOEIC公開判定を意味しない。DevProgress同期は未確認。
