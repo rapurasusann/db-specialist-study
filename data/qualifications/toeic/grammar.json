@@ -1,0 +1,3808 @@
+{
+  "qualificationId": "toeic-lr",
+  "materialId": "grammar",
+  "version": "v1",
+  "published": false,
+  "questions": [
+    {
+      "questionId": "g-0001",
+      "version": "v1",
+      "category": "pos",
+      "difficulty": "基礎",
+      "prompt": "The receptionist greeted the visitors ___.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "politely"
+        },
+        {
+          "optionId": "o2",
+          "text": "polite"
+        },
+        {
+          "optionId": "o3",
+          "text": "politeness"
+        },
+        {
+          "optionId": "o4",
+          "text": "politer"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "greeted という動作を修飾する副詞 politely が必要。",
+        "incorrect": {
+          "o2": "形容詞で動詞 greeted を直接修飾できない。",
+          "o3": "名詞で動作の様態を表せない。",
+          "o4": "比較級の形容詞で、副詞の位置には置けない。"
+        },
+        "translation": "受付係は訪問者に丁寧に挨拶した。",
+        "completedSentence": "The receptionist greeted the visitors politely."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0002",
+      "version": "v1",
+      "category": "pos",
+      "difficulty": "基礎",
+      "prompt": "The technician checked the machine for ___ before the demonstration.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "safely"
+        },
+        {
+          "optionId": "o4",
+          "text": "safety"
+        },
+        {
+          "optionId": "o2",
+          "text": "safe"
+        },
+        {
+          "optionId": "o3",
+          "text": "safer"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "前置詞 for の目的語として、安全性を意味する名詞 safety が必要。",
+        "incorrect": {
+          "o1": "副詞 safely は前置詞の目的語にならない。",
+          "o2": "形容詞 safe はここでは安全性という名詞の役割を果たさない。",
+          "o3": "比較級の形容詞であり前置詞の目的語にはならない。"
+        },
+        "translation": "技術者は実演前に機械の安全性を確認した。",
+        "completedSentence": "The technician checked the machine for safety before the demonstration."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0003",
+      "version": "v1",
+      "category": "pos",
+      "difficulty": "標準",
+      "prompt": "Our team reached an ___ after several meetings.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "agree"
+        },
+        {
+          "optionId": "o2",
+          "text": "agreed"
+        },
+        {
+          "optionId": "o3",
+          "text": "agreement"
+        },
+        {
+          "optionId": "o4",
+          "text": "agreeable"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "an の後は可算名詞の単数形。reach an agreement は合意に達するという語法。",
+        "incorrect": {
+          "o1": "動詞の原形であり、an の直後には置けない。",
+          "o2": "過去形・過去分詞であり an の後に必要な名詞ではない。",
+          "o4": "形容詞のみで名詞句を完成できない。"
+        },
+        "translation": "チームは数回の会議を経て合意した。",
+        "completedSentence": "Our team reached an agreement after several meetings."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0004",
+      "version": "v1",
+      "category": "pos",
+      "difficulty": "基礎",
+      "prompt": "The new software makes it ___ to track orders.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "easily"
+        },
+        {
+          "optionId": "o3",
+          "text": "ease"
+        },
+        {
+          "optionId": "o4",
+          "text": "more easily"
+        },
+        {
+          "optionId": "o2",
+          "text": "easier"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "make it + 形容詞 + to 不定詞の構文。easier は従来との比較。",
+        "incorrect": {
+          "o1": "副詞で目的語 it の状態を表す補語になれない。",
+          "o3": "名詞または動詞であり、この構文の形容詞補語にならない。",
+          "o4": "比較級の副詞で、it の状態を表す形容詞補語にならない。"
+        },
+        "translation": "新しいソフトウェアによって注文を追跡しやすくなる。",
+        "completedSentence": "The new software makes it easier to track orders."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0005",
+      "version": "v1",
+      "category": "pos",
+      "difficulty": "基礎",
+      "prompt": "We appreciate your ___ during the repairs.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "patient"
+        },
+        {
+          "optionId": "o1",
+          "text": "patience"
+        },
+        {
+          "optionId": "o3",
+          "text": "patiently"
+        },
+        {
+          "optionId": "o4",
+          "text": "impatiently"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "所有格 your に続き、appreciate の目的語になる名詞 patience が必要。",
+        "incorrect": {
+          "o2": "形容詞または患者を示す可算名詞で、この文脈の辛抱を表さない。",
+          "o3": "副詞は所有格に続く名詞の役割を果たさない。",
+          "o4": "副詞で所有格に続く名詞の役割を果たせない。"
+        },
+        "translation": "修理中のご辛抱に感謝いたします。",
+        "completedSentence": "We appreciate your patience during the repairs."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0006",
+      "version": "v1",
+      "category": "pos",
+      "difficulty": "標準",
+      "prompt": "The results were ___ different from our expectations.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "significant"
+        },
+        {
+          "optionId": "o2",
+          "text": "significance"
+        },
+        {
+          "optionId": "o4",
+          "text": "significantly"
+        },
+        {
+          "optionId": "o3",
+          "text": "signify"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "形容詞 different を修飾する副詞 significantly が適切。",
+        "incorrect": {
+          "o1": "形容詞をそのまま different の前に置いて程度を修飾できない。",
+          "o2": "名詞は程度を修飾できない。",
+          "o3": "動詞の原形で、were と different の間に置く副詞ではない。"
+        },
+        "translation": "結果は私たちの予想と大幅に異なっていた。",
+        "completedSentence": "The results were significantly different from our expectations."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0007",
+      "version": "v1",
+      "category": "pos",
+      "difficulty": "基礎",
+      "prompt": "The company offers a ___ range of training courses.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "widely"
+        },
+        {
+          "optionId": "o2",
+          "text": "widen"
+        },
+        {
+          "optionId": "o4",
+          "text": "width"
+        },
+        {
+          "optionId": "o3",
+          "text": "wide"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "名詞 range を修飾する形容詞 wide を用いる。",
+        "incorrect": {
+          "o1": "副詞で名詞 range を直接修飾できない。",
+          "o2": "動詞の原形であり、a と range の間の形容詞にならない。",
+          "o4": "幅という名詞で、a wide range の意味にはならない。"
+        },
+        "translation": "会社は幅広い研修講座を提供している。",
+        "completedSentence": "The company offers a wide range of training courses."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0008",
+      "version": "v1",
+      "category": "pos",
+      "difficulty": "標準",
+      "prompt": "Please check the ___ of the information before publishing it.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "accuracy"
+        },
+        {
+          "optionId": "o1",
+          "text": "accurate"
+        },
+        {
+          "optionId": "o3",
+          "text": "accurately"
+        },
+        {
+          "optionId": "o4",
+          "text": "accurate of"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "the ___ of the information は名詞句。accuracy は正確性を表す名詞。",
+        "incorrect": {
+          "o1": "形容詞だけではこの名詞句の中心になれない。",
+          "o3": "副詞は check の目的語になる名詞句を構成できない。",
+          "o4": "of が重複し、形容詞の用法としても不適切。"
+        },
+        "translation": "公開前に情報の正確性を確認してください。",
+        "completedSentence": "Please check the accuracy of the information before publishing it."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0009",
+      "version": "v1",
+      "category": "pos",
+      "difficulty": "標準",
+      "prompt": "The revised design is ___ to manufacture than the original.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "cheaply"
+        },
+        {
+          "optionId": "o3",
+          "text": "cheapness"
+        },
+        {
+          "optionId": "o1",
+          "text": "cheaper"
+        },
+        {
+          "optionId": "o4",
+          "text": "cheapest"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "than に対応する形容詞の比較級 cheaper を使う。",
+        "incorrect": {
+          "o2": "副詞の原級で than に対応する比較級ではない。",
+          "o3": "名詞で設計の性質を比較する補語にはならない。",
+          "o4": "最上級で、than による二者比較には適さない。"
+        },
+        "translation": "改訂した設計は元の設計より製造コストが安い。",
+        "completedSentence": "The revised design is cheaper to manufacture than the original."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0010",
+      "version": "v1",
+      "category": "pos",
+      "difficulty": "標準",
+      "prompt": "The technician explained the problem ___.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "clearance"
+        },
+        {
+          "optionId": "o2",
+          "text": "clearest"
+        },
+        {
+          "optionId": "o3",
+          "text": "clearness"
+        },
+        {
+          "optionId": "o4",
+          "text": "clearly"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "explained の方法を表す副詞 clearly が必要。",
+        "incorrect": {
+          "o1": "名詞で説明の仕方を修飾できない。",
+          "o2": "最上級の形容詞で、ここでは動作の様態を表せない。",
+          "o3": "明瞭さを意味する名詞で、動作の様態を表す副詞ではない。"
+        },
+        "translation": "技術者はその問題を明確に説明した。",
+        "completedSentence": "The technician explained the problem clearly."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0011",
+      "version": "v1",
+      "category": "patterns",
+      "difficulty": "基礎",
+      "prompt": "The manager gave the new employee ___.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "a handbook"
+        },
+        {
+          "optionId": "o1",
+          "text": "to a handbook"
+        },
+        {
+          "optionId": "o2",
+          "text": "handbooks to"
+        },
+        {
+          "optionId": "o3",
+          "text": "giving a handbook"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "give + 人 + 物の第4文型。employee の後は渡す物を表す名詞句。",
+        "incorrect": {
+          "o1": "すでに社員が間接目的語なので、物を to で導かない。",
+          "o2": "to の後ろに相手がなく、すでに new employee が間接目的語になっている。",
+          "o3": "gave と giving が重なり、渡す物の名詞句にならない。"
+        },
+        "translation": "管理者は新入社員に手引書を渡した。",
+        "completedSentence": "The manager gave the new employee a handbook."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0012",
+      "version": "v1",
+      "category": "patterns",
+      "difficulty": "標準",
+      "prompt": "The announcement made the employees ___.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "happily"
+        },
+        {
+          "optionId": "o3",
+          "text": "happy"
+        },
+        {
+          "optionId": "o2",
+          "text": "happiness"
+        },
+        {
+          "optionId": "o4",
+          "text": "to happy"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "make + 目的語 + 形容詞で目的語の状態を表す。",
+        "incorrect": {
+          "o1": "副詞で employees の状態を表す補語ではない。",
+          "o2": "抽象名詞で従業員の状態を示す形容詞補語にならない。",
+          "o4": "happy は形容詞なので to 不定詞にできない。"
+        },
+        "translation": "その発表で従業員は喜んだ。",
+        "completedSentence": "The announcement made the employees happy."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0013",
+      "version": "v1",
+      "category": "patterns",
+      "difficulty": "基礎",
+      "prompt": "The soup tastes ___.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "deliciously"
+        },
+        {
+          "optionId": "o3",
+          "text": "deliciousness"
+        },
+        {
+          "optionId": "o4",
+          "text": "delighted"
+        },
+        {
+          "optionId": "o2",
+          "text": "delicious"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "taste は感覚を表す連結動詞で、主語を説明する形容詞が続く。",
+        "incorrect": {
+          "o1": "副詞はスープそのものの味の性質を表す補語に適さない。",
+          "o3": "抽象名詞で味を示す補語として不自然。",
+          "o4": "delighted は人が喜んでいる状態を表す形容詞で、スープの味を表さない。"
+        },
+        "translation": "そのスープはおいしい。",
+        "completedSentence": "The soup tastes delicious."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0014",
+      "version": "v1",
+      "category": "patterns",
+      "difficulty": "標準",
+      "prompt": "We consider this proposal ___.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "feasible"
+        },
+        {
+          "optionId": "o2",
+          "text": "feasibly"
+        },
+        {
+          "optionId": "o3",
+          "text": "feasibility"
+        },
+        {
+          "optionId": "o4",
+          "text": "to feasibility"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "consider + 目的語 + 形容詞で判断した性質を表す。",
+        "incorrect": {
+          "o2": "副詞は目的語の性質を表す補語ではない。",
+          "o3": "抽象名詞で proposal の性質を直接述べられない。",
+          "o4": "to feasibility は目的格補語にならない。"
+        },
+        "translation": "私たちはこの提案を実現可能だと考えている。",
+        "completedSentence": "We consider this proposal feasible."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0015",
+      "version": "v1",
+      "category": "patterns",
+      "difficulty": "基礎",
+      "prompt": "There ___ two chairs left in the meeting room.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "is"
+        },
+        {
+          "optionId": "o4",
+          "text": "are"
+        },
+        {
+          "optionId": "o2",
+          "text": "be"
+        },
+        {
+          "optionId": "o3",
+          "text": "was"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "There 構文の実質的な主語 two chairs が複数なので are。",
+        "incorrect": {
+          "o1": "単数形は two chairs と一致しない。",
+          "o2": "助動詞なしで be の原形を述語にできない。",
+          "o3": "過去形かつ単数形で、two chairs とは一致しない。"
+        },
+        "translation": "会議室には椅子が2脚残っている。",
+        "completedSentence": "There are two chairs left in the meeting room."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0016",
+      "version": "v1",
+      "category": "patterns",
+      "difficulty": "標準",
+      "prompt": "She explained the procedure ___ the new assistant.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "from"
+        },
+        {
+          "optionId": "o2",
+          "text": "by"
+        },
+        {
+          "optionId": "o3",
+          "text": "to"
+        },
+        {
+          "optionId": "o4",
+          "text": "at"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "explain + 物事 + to + 人が標準的な語順。",
+        "incorrect": {
+          "o1": "from は起点を表し説明を受ける相手の前置詞ではない。",
+          "o2": "by は受動態で動作主を表すなどの用法があるが、この能動文の説明相手を表さない。",
+          "o4": "at は地点や方向を表すが explain の説明相手には to を使う。"
+        },
+        "translation": "彼女は新しいアシスタントに手順を説明した。",
+        "completedSentence": "She explained the procedure to the new assistant."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0017",
+      "version": "v1",
+      "category": "patterns",
+      "difficulty": "標準",
+      "prompt": "The committee elected Ms. Evans ___ of the board.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "chairperson"
+        },
+        {
+          "optionId": "o1",
+          "text": "chairing"
+        },
+        {
+          "optionId": "o3",
+          "text": "to chairperson"
+        },
+        {
+          "optionId": "o4",
+          "text": "being elected chairperson"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "elect + 人 + 役職で目的格補語を置く。役職名は無冠詞でもよい。",
+        "incorrect": {
+          "o1": "現在分詞では選出された役職を表す補語にならない。",
+          "o3": "chairperson は名詞の役職で、to を挟まず直接補語にする。",
+          "o4": "elected が重複し役職を表す補語にならない。"
+        },
+        "translation": "委員会はエバンスさんを理事会の議長に選出した。",
+        "completedSentence": "The committee elected Ms. Evans chairperson of the board."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0018",
+      "version": "v1",
+      "category": "patterns",
+      "difficulty": "基礎",
+      "prompt": "It is important ___ the receipt.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "keep"
+        },
+        {
+          "optionId": "o1",
+          "text": "to keep"
+        },
+        {
+          "optionId": "o3",
+          "text": "kept"
+        },
+        {
+          "optionId": "o4",
+          "text": "to keeping"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "形式主語 It is + 形容詞 + to 不定詞で真主語を後置する。",
+        "incorrect": {
+          "o2": "原形を直接 is important に続けられない。",
+          "o3": "過去形・過去分詞は真主語の形を構成しない。",
+          "o4": "不定詞の to に動名詞を続けられない。"
+        },
+        "translation": "領収書を保管することが重要だ。",
+        "completedSentence": "It is important to keep the receipt."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0019",
+      "version": "v1",
+      "category": "patterns",
+      "difficulty": "標準",
+      "prompt": "The factory remained ___ during the holiday.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "closely"
+        },
+        {
+          "optionId": "o2",
+          "text": "closure"
+        },
+        {
+          "optionId": "o4",
+          "text": "closed"
+        },
+        {
+          "optionId": "o3",
+          "text": "close it"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "remain は状態を表す連結動詞。closed が補語となる。",
+        "incorrect": {
+          "o1": "副詞 closely では工場の開閉状態を表せない。",
+          "o2": "名詞 closure は工場の状態を述べる形容詞補語ではない。",
+          "o3": "close it は動詞と目的語の組で remain の補語にならない。"
+        },
+        "translation": "工場は休日期間中、閉鎖されたままだった。",
+        "completedSentence": "The factory remained closed during the holiday."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0020",
+      "version": "v1",
+      "category": "patterns",
+      "difficulty": "標準",
+      "prompt": "Please let the staff ___ when you arrive.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "to know"
+        },
+        {
+          "optionId": "o2",
+          "text": "knows"
+        },
+        {
+          "optionId": "o4",
+          "text": "knowing"
+        },
+        {
+          "optionId": "o3",
+          "text": "know"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "let + 人 + 動詞原形（使役）の構文。",
+        "incorrect": {
+          "o1": "let の後の目的格補語は to 不定詞ではない。",
+          "o2": "三人称単数形ではなく原形を使う。",
+          "o4": "現在分詞ではなく原形を使う。"
+        },
+        "translation": "到着したらスタッフに知らせてください。",
+        "completedSentence": "Please let the staff know when you arrive."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0021",
+      "version": "v1",
+      "category": "tense",
+      "difficulty": "基礎",
+      "prompt": "The store ___ at nine every morning.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "opened"
+        },
+        {
+          "optionId": "o3",
+          "text": "opens"
+        },
+        {
+          "optionId": "o2",
+          "text": "is opening"
+        },
+        {
+          "optionId": "o4",
+          "text": "has opened"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "every morning が習慣を表すので現在形。",
+        "incorrect": {
+          "o1": "過去の習慣を示す時点がなく現在の営業習慣に合わない。",
+          "o2": "現在進行形は一時的な進行中の動作を示し、通常の営業時間には現在形が適切。",
+          "o4": "現在完了は過去から現在への関連を表し、毎日の一般的な営業時間には適さない。"
+        },
+        "translation": "その店は毎朝9時に開店する。",
+        "completedSentence": "The store opens at nine every morning."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0022",
+      "version": "v1",
+      "category": "tense",
+      "difficulty": "基礎",
+      "prompt": "We ___ the order yesterday.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "receive"
+        },
+        {
+          "optionId": "o3",
+          "text": "have received"
+        },
+        {
+          "optionId": "o2",
+          "text": "received"
+        },
+        {
+          "optionId": "o4",
+          "text": "are receiving"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "yesterday は完了した過去の時点なので過去形。",
+        "incorrect": {
+          "o1": "現在形は昨日という過去の時点に合わない。",
+          "o3": "現在完了と明確に終了した過去の時点 yesterday は通常併用しない。",
+          "o4": "現在進行形は昨日の完了した出来事を表せない。"
+        },
+        "translation": "昨日注文を受け取った。",
+        "completedSentence": "We received the order yesterday."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0023",
+      "version": "v1",
+      "category": "tense",
+      "difficulty": "基礎",
+      "prompt": "Look! The delivery truck ___ outside the warehouse.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "arrive"
+        },
+        {
+          "optionId": "o3",
+          "text": "had arrived"
+        },
+        {
+          "optionId": "o4",
+          "text": "will have arrived"
+        },
+        {
+          "optionId": "o1",
+          "text": "is arriving"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "Look! は目の前で進行中の動作を示すので現在進行形。",
+        "incorrect": {
+          "o2": "主語が単数なのに動詞が原形。",
+          "o3": "過去完了を基準とする過去の時点がない。",
+          "o4": "未来完了を基準とする未来の時点がない。"
+        },
+        "translation": "見てください。配送トラックが倉庫の外に到着するところです。",
+        "completedSentence": "Look! The delivery truck is arriving outside the warehouse."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0024",
+      "version": "v1",
+      "category": "tense",
+      "difficulty": "標準",
+      "prompt": "She ___ in this office since 2022 and still works here.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "has worked"
+        },
+        {
+          "optionId": "o1",
+          "text": "worked"
+        },
+        {
+          "optionId": "o2",
+          "text": "works"
+        },
+        {
+          "optionId": "o3",
+          "text": "will work"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "since 2022 と still が過去から現在までの継続を示すので現在完了。",
+        "incorrect": {
+          "o1": "単純過去だけでは現在までの継続を表さない。",
+          "o2": "現在形は since 2022 で始点を示す継続には不適切。",
+          "o3": "未来形ではすでに始まっている勤務を表せない。"
+        },
+        "translation": "彼女は2022年からこのオフィスで働いており、今も勤務している。",
+        "completedSentence": "She has worked in this office since 2022 and still works here."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0025",
+      "version": "v1",
+      "category": "tense",
+      "difficulty": "標準",
+      "prompt": "By the time the guests arrived, the staff ___ the room.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "have prepared"
+        },
+        {
+          "optionId": "o2",
+          "text": "prepare"
+        },
+        {
+          "optionId": "o3",
+          "text": "had prepared"
+        },
+        {
+          "optionId": "o4",
+          "text": "will prepare"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "過去の到着より前の完了を明示する過去完了。",
+        "incorrect": {
+          "o1": "現在を基準にした完了で過去の到着を基準にできない。",
+          "o2": "現在形は過去の到着と時制が合わない。",
+          "o4": "未来形は過去の到着以前の完了を表せない。"
+        },
+        "translation": "来客が到着するまでにスタッフは部屋を準備していた。",
+        "completedSentence": "By the time the guests arrived, the staff had prepared the room."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0026",
+      "version": "v1",
+      "category": "tense",
+      "difficulty": "標準",
+      "prompt": "This time tomorrow, we ___ to Singapore.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "flew"
+        },
+        {
+          "optionId": "o3",
+          "text": "have flown"
+        },
+        {
+          "optionId": "o4",
+          "text": "are flown"
+        },
+        {
+          "optionId": "o2",
+          "text": "will be flying"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "未来の特定の時点で進行中の動作を表す未来進行形。",
+        "incorrect": {
+          "o1": "過去形で tomorrow と整合しない。",
+          "o3": "現在完了は明日の進行中の動作を示さない。",
+          "o4": "受動態で時制も意味も異なる。"
+        },
+        "translation": "明日の今頃はシンガポールへ飛行中だろう。",
+        "completedSentence": "This time tomorrow, we will be flying to Singapore."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0027",
+      "version": "v1",
+      "category": "tense",
+      "difficulty": "標準",
+      "prompt": "By next Friday, the team ___ all three reports.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "will have completed"
+        },
+        {
+          "optionId": "o2",
+          "text": "completed"
+        },
+        {
+          "optionId": "o3",
+          "text": "had completed"
+        },
+        {
+          "optionId": "o4",
+          "text": "has been completed"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "未来の期限までに完了していることを未来完了で表す。",
+        "incorrect": {
+          "o2": "過去形では来週金曜日を基準とする完了を表せない。",
+          "o3": "過去完了は過去の基準時点より前を示す。",
+          "o4": "現在完了の受動態で team が動作の受け手になり不適切。"
+        },
+        "translation": "来週金曜日までにはチームは3件の報告書をすべて完成させているだろう。",
+        "completedSentence": "By next Friday, the team will have completed all three reports."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0028",
+      "version": "v1",
+      "category": "tense",
+      "difficulty": "基礎",
+      "prompt": "While I ___ the documents, the phone rang.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "check"
+        },
+        {
+          "optionId": "o4",
+          "text": "was checking"
+        },
+        {
+          "optionId": "o2",
+          "text": "have checked"
+        },
+        {
+          "optionId": "o3",
+          "text": "will check"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "過去の進行中の行為を背景に別の出来事が発生したため過去進行形。",
+        "incorrect": {
+          "o1": "現在形は過去の電話が鳴った場面に合わない。",
+          "o2": "現在完了は過去の同時進行を表さない。",
+          "o3": "未来形は過去の出来事と合わない。"
+        },
+        "translation": "私が書類を確認している間に電話が鳴った。",
+        "completedSentence": "While I was checking the documents, the phone rang."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0029",
+      "version": "v1",
+      "category": "tense",
+      "difficulty": "標準",
+      "prompt": "The technician ___ the printer for two hours and is still working on it.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "repairs"
+        },
+        {
+          "optionId": "o2",
+          "text": "had repaired"
+        },
+        {
+          "optionId": "o4",
+          "text": "will repair"
+        },
+        {
+          "optionId": "o3",
+          "text": "has been repairing"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "for two hours と still working が現在まで継続する動作を示す。",
+        "incorrect": {
+          "o1": "現在形だけでは過去からの継続を示せない。",
+          "o2": "過去完了は過去の基準時点までの完了で現在の進行と合わない。",
+          "o4": "未来形は既に始まった作業を表さない。"
+        },
+        "translation": "技術者は2時間プリンターを修理し続けており、今も作業中だ。",
+        "completedSentence": "The technician has been repairing the printer for two hours and is still working on it."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0030",
+      "version": "v1",
+      "category": "tense",
+      "difficulty": "標準",
+      "prompt": "We will call you as soon as the package ___.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "arrives"
+        },
+        {
+          "optionId": "o1",
+          "text": "arrived"
+        },
+        {
+          "optionId": "o3",
+          "text": "will arrive"
+        },
+        {
+          "optionId": "o4",
+          "text": "would arrive"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "時を表す副詞節 as soon as では未来のことも現在形で表す。",
+        "incorrect": {
+          "o1": "過去形は未来の到着を表せない。",
+          "o3": "未来の時を表す副詞節では通常 will を使わない。",
+          "o4": "過去から見た未来や仮定を表す would はこの確実な予定に合わない。"
+        },
+        "translation": "荷物が到着し次第お電話します。",
+        "completedSentence": "We will call you as soon as the package arrives."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0031",
+      "version": "v1",
+      "category": "voice",
+      "difficulty": "基礎",
+      "prompt": "The parcel ___ to the customer yesterday.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "delivered"
+        },
+        {
+          "optionId": "o2",
+          "text": "was delivered"
+        },
+        {
+          "optionId": "o3",
+          "text": "is delivering"
+        },
+        {
+          "optionId": "o4",
+          "text": "has delivered"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "parcel は配達される側で、yesterday なので過去の受動態。",
+        "incorrect": {
+          "o1": "能動態では荷物自身が配達することになる。",
+          "o3": "現在進行の能動態で意味と時制が違う。",
+          "o4": "現在完了の能動態で、荷物が配達した意味になる。"
+        },
+        "translation": "荷物は昨日顧客に配達された。",
+        "completedSentence": "The parcel was delivered to the customer yesterday."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0032",
+      "version": "v1",
+      "category": "voice",
+      "difficulty": "基礎",
+      "prompt": "All applications must ___ by Friday.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "submit"
+        },
+        {
+          "optionId": "o3",
+          "text": "submitted"
+        },
+        {
+          "optionId": "o1",
+          "text": "be submitted"
+        },
+        {
+          "optionId": "o4",
+          "text": "being submitted"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "must + be + 過去分詞で助動詞付き受動態。",
+        "incorrect": {
+          "o2": "能動態になり申請書が何かを提出する意味になる。",
+          "o3": "must の後には原形 be が必要。",
+          "o4": "must の後に being は直接置けない。"
+        },
+        "translation": "すべての申請書は金曜日までに提出されなければならない。",
+        "completedSentence": "All applications must be submitted by Friday."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0033",
+      "version": "v1",
+      "category": "voice",
+      "difficulty": "標準",
+      "prompt": "The conference room ___ at the moment, so please use another one.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "is being cleaned"
+        },
+        {
+          "optionId": "o1",
+          "text": "cleans"
+        },
+        {
+          "optionId": "o2",
+          "text": "was cleaned"
+        },
+        {
+          "optionId": "o3",
+          "text": "has cleaning"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "進行中の受動態 is being + 過去分詞を用いる。",
+        "incorrect": {
+          "o1": "能動態で会議室自体が掃除する意味になる。",
+          "o2": "過去の完了で、at the moment の進行中の意味と合わない。",
+          "o3": "has の後に現在分詞を直接置くこの形は不適切。"
+        },
+        "translation": "会議室は現在清掃中なので別の部屋を使用してください。",
+        "completedSentence": "The conference room is being cleaned at the moment, so please use another one."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0034",
+      "version": "v1",
+      "category": "voice",
+      "difficulty": "標準",
+      "prompt": "The invitations ___ already been sent to all participants.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "has"
+        },
+        {
+          "optionId": "o3",
+          "text": "have"
+        },
+        {
+          "optionId": "o2",
+          "text": "are"
+        },
+        {
+          "optionId": "o4",
+          "text": "were"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "複数主語 invitations に現在完了受動態 have been sent。",
+        "incorrect": {
+          "o1": "has は単数主語に対応する。",
+          "o2": "are been という受動態は作れない。",
+          "o4": "were been という受動態は作れない。"
+        },
+        "translation": "招待状はすでに全参加者に送付されている。",
+        "completedSentence": "The invitations have already been sent to all participants."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0035",
+      "version": "v1",
+      "category": "voice",
+      "difficulty": "基礎",
+      "prompt": "The equipment ___ by a specialist next Monday.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "will inspect"
+        },
+        {
+          "optionId": "o3",
+          "text": "inspect"
+        },
+        {
+          "optionId": "o2",
+          "text": "will be inspected"
+        },
+        {
+          "optionId": "o4",
+          "text": "will inspecting"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "未来の受動態 will be + 過去分詞。",
+        "incorrect": {
+          "o1": "能動態で機器が検査する意味になる。",
+          "o3": "主語 equipment は不可算単数扱いで、時制と態も不適切。",
+          "o4": "will の後に現在分詞を直接置けない。"
+        },
+        "translation": "機器は来週月曜日に専門家によって検査される。",
+        "completedSentence": "The equipment will be inspected by a specialist next Monday."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0036",
+      "version": "v1",
+      "category": "voice",
+      "difficulty": "標準",
+      "prompt": "The report was ___ by the finance department.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "preparing"
+        },
+        {
+          "optionId": "o3",
+          "text": "prepare"
+        },
+        {
+          "optionId": "o4",
+          "text": "prepares"
+        },
+        {
+          "optionId": "o1",
+          "text": "prepared"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "was と動作主 by がある受動態なので過去分詞 prepared。",
+        "incorrect": {
+          "o2": "進行形の能動態で報告書自身が準備する意味になる。",
+          "o3": "be 動詞の後に原形は置けない。",
+          "o4": "be 動詞の後に三人称単数現在形は置けない。"
+        },
+        "translation": "報告書は財務部門により作成された。",
+        "completedSentence": "The report was prepared by the finance department."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0037",
+      "version": "v1",
+      "category": "voice",
+      "difficulty": "基礎",
+      "prompt": "The company ___ its website every month.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "is updated"
+        },
+        {
+          "optionId": "o4",
+          "text": "updates"
+        },
+        {
+          "optionId": "o2",
+          "text": "are updated"
+        },
+        {
+          "optionId": "o3",
+          "text": "being updated"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "company が動作主で website が目的語なので能動態の現在形。",
+        "incorrect": {
+          "o1": "受動態では company が更新される意味となり目的語を取れない。",
+          "o2": "単数主語と一致せず受動態の意味も違う。",
+          "o3": "定形動詞がなく文が完結しない。"
+        },
+        "translation": "会社は毎月ウェブサイトを更新する。",
+        "completedSentence": "The company updates its website every month."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0038",
+      "version": "v1",
+      "category": "voice",
+      "difficulty": "標準",
+      "prompt": "The new system is expected ___ operating costs.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "reduce"
+        },
+        {
+          "optionId": "o2",
+          "text": "reducing"
+        },
+        {
+          "optionId": "o3",
+          "text": "to reduce"
+        },
+        {
+          "optionId": "o4",
+          "text": "to reducing"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "expect + 目的語 + to 不定詞の受動形 is expected to。",
+        "incorrect": {
+          "o1": "expected の後に原形を直接置けない。",
+          "o2": "受動形の expect にこの現在分詞を続けるのは不適切。",
+          "o4": "不定詞 to の後に動名詞を置けない。"
+        },
+        "translation": "新システムは運用費削減に役立つと期待されている。",
+        "completedSentence": "The new system is expected to reduce operating costs."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0039",
+      "version": "v1",
+      "category": "voice",
+      "difficulty": "標準",
+      "prompt": "These documents need to ___ before the audit.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "review"
+        },
+        {
+          "optionId": "o3",
+          "text": "reviewing"
+        },
+        {
+          "optionId": "o4",
+          "text": "been reviewed"
+        },
+        {
+          "optionId": "o2",
+          "text": "be reviewed"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "文書は見直される対象なので need to be reviewed。",
+        "incorrect": {
+          "o1": "能動態では文書が見直しをする意味になる。",
+          "o3": "to の後に動名詞を直接置けない。",
+          "o4": "to の後に過去分詞 been を直接置けない。"
+        },
+        "translation": "これらの文書は監査前に見直される必要がある。",
+        "completedSentence": "These documents need to be reviewed before the audit."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0040",
+      "version": "v1",
+      "category": "voice",
+      "difficulty": "標準",
+      "prompt": "The problem could have ___ earlier with regular inspections.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "been detected"
+        },
+        {
+          "optionId": "o2",
+          "text": "detected"
+        },
+        {
+          "optionId": "o3",
+          "text": "being detected"
+        },
+        {
+          "optionId": "o4",
+          "text": "detect"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "could have been + 過去分詞で過去の可能性を表す受動態。",
+        "incorrect": {
+          "o2": "能動態で問題自体が発見する意味になる。",
+          "o3": "have の直後に being を置いて完了形を作れない。",
+          "o4": "have の後に原形は置けない。"
+        },
+        "translation": "定期点検を行っていれば問題はもっと早く発見できた可能性がある。",
+        "completedSentence": "The problem could have been detected earlier with regular inspections."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0041",
+      "version": "v1",
+      "category": "agreement",
+      "difficulty": "基礎",
+      "prompt": "Each of the participants ___ a name badge.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "receive"
+        },
+        {
+          "optionId": "o3",
+          "text": "are receiving"
+        },
+        {
+          "optionId": "o1",
+          "text": "receives"
+        },
+        {
+          "optionId": "o4",
+          "text": "have received"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "主語の中心 each は単数扱い。",
+        "incorrect": {
+          "o2": "複数形 participants を主語と誤認している。",
+          "o3": "are は each と一致しない。",
+          "o4": "have は each と一致しない。"
+        },
+        "translation": "参加者はそれぞれ名札を受け取る。",
+        "completedSentence": "Each of the participants receives a name badge."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0042",
+      "version": "v1",
+      "category": "agreement",
+      "difficulty": "基礎",
+      "prompt": "The list of required materials ___ on the first page.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "are"
+        },
+        {
+          "optionId": "o2",
+          "text": "were"
+        },
+        {
+          "optionId": "o3",
+          "text": "have been"
+        },
+        {
+          "optionId": "o4",
+          "text": "is"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "主語は list であり materials ではない。",
+        "incorrect": {
+          "o1": "複数主語用の形で list と一致しない。",
+          "o2": "過去の複数形で list と一致しない。",
+          "o3": "have は単数の list に使えない。"
+        },
+        "translation": "必要な資材の一覧は最初のページにある。",
+        "completedSentence": "The list of required materials is on the first page."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0043",
+      "version": "v1",
+      "category": "agreement",
+      "difficulty": "基礎",
+      "prompt": "Both elevators ___ out of service today.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "are"
+        },
+        {
+          "optionId": "o1",
+          "text": "is"
+        },
+        {
+          "optionId": "o2",
+          "text": "was"
+        },
+        {
+          "optionId": "o4",
+          "text": "has been"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "both が2つを指し elevators は複数。",
+        "incorrect": {
+          "o1": "単数形なので elevators と一致しない。",
+          "o2": "過去の単数形で主語と一致しない。",
+          "o4": "has は複数主語と一致しない。"
+        },
+        "translation": "今日は2基のエレベーターとも使用できない。",
+        "completedSentence": "Both elevators are out of service today."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0044",
+      "version": "v1",
+      "category": "agreement",
+      "difficulty": "標準",
+      "prompt": "The number of visitors ___ increasing steadily.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "are"
+        },
+        {
+          "optionId": "o2",
+          "text": "is"
+        },
+        {
+          "optionId": "o3",
+          "text": "have been"
+        },
+        {
+          "optionId": "o4",
+          "text": "were"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "the number of は数自体を主語にするため単数扱い。",
+        "incorrect": {
+          "o1": "visitors の複数形に引きずられている。",
+          "o3": "have は単数主語と一致しない。",
+          "o4": "were は単数主語と一致しない。"
+        },
+        "translation": "訪問者数は着実に増えている。",
+        "completedSentence": "The number of visitors is increasing steadily."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0045",
+      "version": "v1",
+      "category": "agreement",
+      "difficulty": "標準",
+      "prompt": "A number of employees ___ requested additional training.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "has"
+        },
+        {
+          "optionId": "o3",
+          "text": "is"
+        },
+        {
+          "optionId": "o4",
+          "text": "was"
+        },
+        {
+          "optionId": "o1",
+          "text": "have"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "a number of は複数の人や物を表すので have。",
+        "incorrect": {
+          "o2": "has は単数主語用。",
+          "o3": "is requested では複数との一致と能動の意味が違う。",
+          "o4": "was requested でも主語と態が合わない。"
+        },
+        "translation": "多くの従業員が追加研修を要望している。",
+        "completedSentence": "A number of employees have requested additional training."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0046",
+      "version": "v1",
+      "category": "agreement",
+      "difficulty": "基礎",
+      "prompt": "The information you provided ___ very useful.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "is"
+        },
+        {
+          "optionId": "o1",
+          "text": "are"
+        },
+        {
+          "optionId": "o2",
+          "text": "were"
+        },
+        {
+          "optionId": "o3",
+          "text": "have been"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "information は不可算名詞で単数扱い。",
+        "incorrect": {
+          "o1": "複数形の動詞は不可算単数の主語と一致しない。",
+          "o2": "were はこの単数主語には不適切。",
+          "o3": "have は単数主語と一致しない。"
+        },
+        "translation": "提供いただいた情報は非常に役立つ。",
+        "completedSentence": "The information you provided is very useful."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0047",
+      "version": "v1",
+      "category": "agreement",
+      "difficulty": "標準",
+      "prompt": "Neither of the two proposals ___ acceptable.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "are being"
+        },
+        {
+          "optionId": "o3",
+          "text": "is"
+        },
+        {
+          "optionId": "o2",
+          "text": "have been"
+        },
+        {
+          "optionId": "o4",
+          "text": "were being"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "正式な書き言葉では neither of は単数扱いの is が標準。",
+        "incorrect": {
+          "o1": "複数形かつ進行形で、提案の一般的な評価に不適切。",
+          "o2": "正式な文法では単数形 has を用いる。",
+          "o4": "過去の複数進行形で現在の状態を表せない。"
+        },
+        "translation": "2つの提案のどちらも容認できない。",
+        "completedSentence": "Neither of the two proposals is acceptable."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0048",
+      "version": "v1",
+      "category": "agreement",
+      "difficulty": "標準",
+      "prompt": "The manager, along with two assistants, ___ attending the meeting.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "are"
+        },
+        {
+          "optionId": "o3",
+          "text": "have been"
+        },
+        {
+          "optionId": "o2",
+          "text": "is"
+        },
+        {
+          "optionId": "o4",
+          "text": "were"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "along with 以下は付加情報。主語 manager は単数。",
+        "incorrect": {
+          "o1": "assistants は主語の中心ではない。",
+          "o3": "have は単数主語と一致しない。",
+          "o4": "were は単数主語と一致しない。"
+        },
+        "translation": "管理者は2人の補佐とともに会議に出席している。",
+        "completedSentence": "The manager, along with two assistants, is attending the meeting."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0049",
+      "version": "v1",
+      "category": "agreement",
+      "difficulty": "標準",
+      "prompt": "Every chair and table ___ been inspected.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "has"
+        },
+        {
+          "optionId": "o2",
+          "text": "have"
+        },
+        {
+          "optionId": "o3",
+          "text": "are"
+        },
+        {
+          "optionId": "o4",
+          "text": "were"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "every が各項目を個別に指すため単数扱い。",
+        "incorrect": {
+          "o2": "have は複数主語用で、この構文に適さない。",
+          "o3": "are been は受動態として誤り。",
+          "o4": "were been は受動態として誤り。"
+        },
+        "translation": "すべての椅子と机は点検済みだ。",
+        "completedSentence": "Every chair and table has been inspected."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0050",
+      "version": "v1",
+      "category": "agreement",
+      "difficulty": "標準",
+      "prompt": "Five kilometers ___ too far to walk in this heat.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "are"
+        },
+        {
+          "optionId": "o4",
+          "text": "is"
+        },
+        {
+          "optionId": "o2",
+          "text": "have been"
+        },
+        {
+          "optionId": "o3",
+          "text": "were"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "距離は一まとまりの量なので単数扱い。",
+        "incorrect": {
+          "o1": "個別のキロメートルではなく距離全体を述べている。",
+          "o2": "have は一まとまりの量を表す主語に不適切。",
+          "o3": "were も単数の距離に対する一致が不適切。"
+        },
+        "translation": "この暑さの中では5キロは歩くには遠すぎる。",
+        "completedSentence": "Five kilometers is too far to walk in this heat."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0051",
+      "version": "v1",
+      "category": "pronouns",
+      "difficulty": "基礎",
+      "prompt": "Ms. Lopez forgot ___ identification badge.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "she"
+        },
+        {
+          "optionId": "o2",
+          "text": "hers"
+        },
+        {
+          "optionId": "o4",
+          "text": "her"
+        },
+        {
+          "optionId": "o3",
+          "text": "herself"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "名詞 identification badge の前には所有限定詞 her。",
+        "incorrect": {
+          "o1": "主格で所有を表せない。",
+          "o2": "独立所有代名詞で、その直後に名詞を置けない。",
+          "o3": "再帰代名詞は名詞を所有の意味で修飾しない。"
+        },
+        "translation": "ロペスさんは自分の身分証を忘れた。",
+        "completedSentence": "Ms. Lopez forgot her identification badge."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0052",
+      "version": "v1",
+      "category": "pronouns",
+      "difficulty": "基礎",
+      "prompt": "The report belongs to ___.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "we"
+        },
+        {
+          "optionId": "o2",
+          "text": "our"
+        },
+        {
+          "optionId": "o4",
+          "text": "ourselves"
+        },
+        {
+          "optionId": "o3",
+          "text": "us"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "前置詞 to の目的語なので目的格 us。",
+        "incorrect": {
+          "o1": "主格は前置詞の目的語にならない。",
+          "o2": "所有限定詞には後ろに名詞が必要。",
+          "o4": "主語 report と私たちは同一ではなく再帰代名詞は不適切。"
+        },
+        "translation": "その報告書は私たちのものだ。",
+        "completedSentence": "The report belongs to us."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0053",
+      "version": "v1",
+      "category": "pronouns",
+      "difficulty": "標準",
+      "prompt": "The printer switches ___ off after ten minutes of inactivity.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "it"
+        },
+        {
+          "optionId": "o2",
+          "text": "itself"
+        },
+        {
+          "optionId": "o3",
+          "text": "its"
+        },
+        {
+          "optionId": "o4",
+          "text": "its own"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "主語 printer と off にする対象が同じなので再帰代名詞 itself。",
+        "incorrect": {
+          "o1": "同じ対象を指す直接目的語には再帰代名詞が必要。",
+          "o3": "所有限定詞で目的語にならない。",
+          "o4": "its own は通常後ろに名詞を必要とする。"
+        },
+        "translation": "プリンターは10分間操作がないと自動的に電源が切れる。",
+        "completedSentence": "The printer switches itself off after ten minutes of inactivity."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0054",
+      "version": "v1",
+      "category": "pronouns",
+      "difficulty": "基礎",
+      "prompt": "We do not have ___ information about the delay so far.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "many"
+        },
+        {
+          "optionId": "o3",
+          "text": "a"
+        },
+        {
+          "optionId": "o1",
+          "text": "any"
+        },
+        {
+          "optionId": "o4",
+          "text": "few"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "否定文で不可算名詞 information を修飾する any。",
+        "incorrect": {
+          "o2": "many は可算名詞の複数形を修飾する。",
+          "o3": "a は可算名詞単数に使う冠詞。",
+          "o4": "few は可算名詞の複数形を修飾する。"
+        },
+        "translation": "今のところ遅延に関する情報は何もない。",
+        "completedSentence": "We do not have any information about the delay so far."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0055",
+      "version": "v1",
+      "category": "pronouns",
+      "difficulty": "基礎",
+      "prompt": "The store has ___ new products on display.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "much"
+        },
+        {
+          "optionId": "o2",
+          "text": "each"
+        },
+        {
+          "optionId": "o3",
+          "text": "a"
+        },
+        {
+          "optionId": "o4",
+          "text": "several"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "several は可算名詞複数形 products に対応する。",
+        "incorrect": {
+          "o1": "much は不可算名詞を修飾する。",
+          "o2": "each は可算名詞単数形に続く。",
+          "o3": "a は可算名詞単数形に使う。"
+        },
+        "translation": "店には複数の新製品が展示されている。",
+        "completedSentence": "The store has several new products on display."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0056",
+      "version": "v1",
+      "category": "pronouns",
+      "difficulty": "標準",
+      "prompt": "We have two meeting rooms; one is occupied and ___ is available.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "the other"
+        },
+        {
+          "optionId": "o1",
+          "text": "another"
+        },
+        {
+          "optionId": "o2",
+          "text": "others"
+        },
+        {
+          "optionId": "o4",
+          "text": "other"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "二者のうち残る特定の一方は the other。",
+        "incorrect": {
+          "o1": "another は不特定のもう一つで、2つのうち残る特定の部屋には the other が適切。",
+          "o2": "複数形なので is と一致しない。",
+          "o4": "単数代名詞として単独で other は通常使わない。"
+        },
+        "translation": "会議室は2つあり、一方は使用中で、もう一方は利用可能だ。",
+        "completedSentence": "We have two meeting rooms; one is occupied and the other is available."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0057",
+      "version": "v1",
+      "category": "pronouns",
+      "difficulty": "標準",
+      "prompt": "___ applicant must provide a valid form of identification.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "All"
+        },
+        {
+          "optionId": "o3",
+          "text": "Both"
+        },
+        {
+          "optionId": "o2",
+          "text": "Every"
+        },
+        {
+          "optionId": "o4",
+          "text": "Many"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "every は可算名詞単数形 applicant に続く。",
+        "incorrect": {
+          "o1": "all は可算名詞なら複数形 applicants を必要とする。",
+          "o3": "both は複数形 applicants を修飾する。",
+          "o4": "many は複数形 applicants を修飾する。"
+        },
+        "translation": "応募者は全員、有効な身分証を提示しなければならない。",
+        "completedSentence": "Every applicant must provide a valid form of identification."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0058",
+      "version": "v1",
+      "category": "pronouns",
+      "difficulty": "標準",
+      "prompt": "There is very ___ time left before the deadline.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "few"
+        },
+        {
+          "optionId": "o3",
+          "text": "many"
+        },
+        {
+          "optionId": "o4",
+          "text": "several"
+        },
+        {
+          "optionId": "o1",
+          "text": "little"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "time はここでは不可算名詞。very little が少なさを表す。",
+        "incorrect": {
+          "o2": "few は可算名詞複数形向け。",
+          "o3": "many は可算名詞複数形向けで意味も多い。",
+          "o4": "several は可算名詞複数形向けで very several とも言わない。"
+        },
+        "translation": "締め切りまで残された時間はほとんどない。",
+        "completedSentence": "There is very little time left before the deadline."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0059",
+      "version": "v1",
+      "category": "pronouns",
+      "difficulty": "標準",
+      "prompt": "Please take ___ umbrella; it may rain later.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "an"
+        },
+        {
+          "optionId": "o1",
+          "text": "a"
+        },
+        {
+          "optionId": "o2",
+          "text": "many"
+        },
+        {
+          "optionId": "o3",
+          "text": "few"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "umbrella は母音で始まる発音の可算名詞単数なので an。",
+        "incorrect": {
+          "o1": "母音で始まる発音の前には a ではなく an。",
+          "o2": "many は複数名詞と組み合わせる。",
+          "o3": "few は複数名詞と組み合わせる。"
+        },
+        "translation": "傘を1本持って行ってください。後で雨が降るかもしれません。",
+        "completedSentence": "Please take an umbrella; it may rain later."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0060",
+      "version": "v1",
+      "category": "pronouns",
+      "difficulty": "標準",
+      "prompt": "The two departments have ___ own budgets.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "they"
+        },
+        {
+          "optionId": "o3",
+          "text": "their"
+        },
+        {
+          "optionId": "o2",
+          "text": "them"
+        },
+        {
+          "optionId": "o4",
+          "text": "theirs"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "their own + 名詞で独自の所有を表す。",
+        "incorrect": {
+          "o1": "主格は own budgets の前の所有限定詞にならない。",
+          "o2": "目的格も名詞を所有の意味で修飾できない。",
+          "o4": "独立所有代名詞で名詞の前には置けない。"
+        },
+        "translation": "2つの部署にはそれぞれ独自の予算がある。",
+        "completedSentence": "The two departments have their own budgets."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0061",
+      "version": "v1",
+      "category": "connectors",
+      "difficulty": "基礎",
+      "prompt": "The seminar begins ___ 10 a.m.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "in"
+        },
+        {
+          "optionId": "o2",
+          "text": "on"
+        },
+        {
+          "optionId": "o4",
+          "text": "to"
+        },
+        {
+          "optionId": "o3",
+          "text": "at"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "時刻には前置詞 at を使う。",
+        "incorrect": {
+          "o1": "in は月・年・期間などに用いる。",
+          "o2": "on は曜日や日付に用いる。",
+          "o4": "to は方向や終点を表し、開始時刻には不適切。"
+        },
+        "translation": "セミナーは午前10時に始まる。",
+        "completedSentence": "The seminar begins at 10 a.m."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0062",
+      "version": "v1",
+      "category": "connectors",
+      "difficulty": "基礎",
+      "prompt": "The shipment arrived ___ Monday.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "on"
+        },
+        {
+          "optionId": "o1",
+          "text": "at"
+        },
+        {
+          "optionId": "o3",
+          "text": "in"
+        },
+        {
+          "optionId": "o4",
+          "text": "from"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "曜日を表す前置詞は on。",
+        "incorrect": {
+          "o1": "at は時刻・地点などに用いる。",
+          "o3": "in は月・年・期間などに用いる。",
+          "o4": "from は起点を表し到着した曜日とは意味が違う。"
+        },
+        "translation": "荷物は月曜日に到着した。",
+        "completedSentence": "The shipment arrived on Monday."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0063",
+      "version": "v1",
+      "category": "connectors",
+      "difficulty": "基礎",
+      "prompt": "Please submit the form ___ Friday at the latest.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "since"
+        },
+        {
+          "optionId": "o1",
+          "text": "by"
+        },
+        {
+          "optionId": "o3",
+          "text": "for"
+        },
+        {
+          "optionId": "o4",
+          "text": "during"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "期限を表す by は at the latest と整合する。",
+        "incorrect": {
+          "o2": "since は開始時点を表す。",
+          "o3": "for は期間の長さ等を表す。",
+          "o4": "during は期間中を表すが提出期限を指定しない。"
+        },
+        "translation": "遅くとも金曜日までに用紙を提出してください。",
+        "completedSentence": "Please submit the form by Friday at the latest."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0064",
+      "version": "v1",
+      "category": "connectors",
+      "difficulty": "標準",
+      "prompt": "The flight was canceled ___ heavy snow.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "because"
+        },
+        {
+          "optionId": "o2",
+          "text": "although"
+        },
+        {
+          "optionId": "o4",
+          "text": "because of"
+        },
+        {
+          "optionId": "o3",
+          "text": "since"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "名詞句 heavy snow の前で理由を表す because of。",
+        "incorrect": {
+          "o1": "because は通常主語と動詞を持つ節を導く。",
+          "o2": "although も節を導き、譲歩の意味。",
+          "o3": "理由の節を導く接続詞であり、名詞句 heavy snow を直接導けない。"
+        },
+        "translation": "大雪のため飛行便は欠航した。",
+        "completedSentence": "The flight was canceled because of heavy snow."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0065",
+      "version": "v1",
+      "category": "connectors",
+      "difficulty": "標準",
+      "prompt": "___ the office was closed, customers could place orders online.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "Although"
+        },
+        {
+          "optionId": "o1",
+          "text": "Despite"
+        },
+        {
+          "optionId": "o2",
+          "text": "During"
+        },
+        {
+          "optionId": "o4",
+          "text": "Because of"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "主語＋動詞の節を導き、主節との対比を表す Although。",
+        "incorrect": {
+          "o1": "Despite は名詞句や動名詞を導く前置詞。",
+          "o2": "During は期間を表す名詞句を導く。",
+          "o4": "Because of は理由の名詞句を導き、ここでは節が続く。"
+        },
+        "translation": "事務所は閉まっていたが、顧客はオンラインで注文できた。",
+        "completedSentence": "Although the office was closed, customers could place orders online."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0066",
+      "version": "v1",
+      "category": "connectors",
+      "difficulty": "標準",
+      "prompt": "The meeting continued ___ the power outage.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "although"
+        },
+        {
+          "optionId": "o2",
+          "text": "despite"
+        },
+        {
+          "optionId": "o3",
+          "text": "even though"
+        },
+        {
+          "optionId": "o4",
+          "text": "because"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "名詞句 the power outage を伴う譲歩の前置詞 despite。",
+        "incorrect": {
+          "o1": "although は節を導く接続詞。",
+          "o3": "even though も節を導く。",
+          "o4": "because は理由の節を導く。"
+        },
+        "translation": "停電にもかかわらず会議は続いた。",
+        "completedSentence": "The meeting continued despite the power outage."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0067",
+      "version": "v1",
+      "category": "connectors",
+      "difficulty": "基礎",
+      "prompt": "Please contact us ___ you have any questions.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "during"
+        },
+        {
+          "optionId": "o3",
+          "text": "despite"
+        },
+        {
+          "optionId": "o1",
+          "text": "if"
+        },
+        {
+          "optionId": "o4",
+          "text": "because of"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "if は条件を表す節を導く。",
+        "incorrect": {
+          "o2": "during は名詞句を導く。",
+          "o3": "despite は譲歩の前置詞で節を直接導かない。",
+          "o4": "because of は理由の前置詞句で節を導かない。"
+        },
+        "translation": "質問があればお問い合わせください。",
+        "completedSentence": "Please contact us if you have any questions."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0068",
+      "version": "v1",
+      "category": "connectors",
+      "difficulty": "標準",
+      "prompt": "We will begin the tour ___ everyone has arrived.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "during"
+        },
+        {
+          "optionId": "o2",
+          "text": "because of"
+        },
+        {
+          "optionId": "o3",
+          "text": "despite"
+        },
+        {
+          "optionId": "o4",
+          "text": "once"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "once は「～するとすぐに」の時の接続詞で、節を導く。",
+        "incorrect": {
+          "o1": "during は名詞句を導く。",
+          "o2": "because of も名詞句を導く。",
+          "o3": "despite は譲歩の前置詞で、everyone has arrived という節を直接導けない。"
+        },
+        "translation": "全員が到着したら見学を開始する。",
+        "completedSentence": "We will begin the tour once everyone has arrived."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0069",
+      "version": "v1",
+      "category": "connectors",
+      "difficulty": "標準",
+      "prompt": "The office will remain open ___ the last customer leaves.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "during"
+        },
+        {
+          "optionId": "o3",
+          "text": "until"
+        },
+        {
+          "optionId": "o2",
+          "text": "because of"
+        },
+        {
+          "optionId": "o4",
+          "text": "despite"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "until は継続する状態の終点を表す節を導く。",
+        "incorrect": {
+          "o1": "during は名詞句を伴う。",
+          "o2": "because of は理由を表し節を直接伴わない。",
+          "o4": "despite は譲歩の前置詞で節を直接伴わない。"
+        },
+        "translation": "最後の顧客が帰るまで事務所は開いている。",
+        "completedSentence": "The office will remain open until the last customer leaves."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0070",
+      "version": "v1",
+      "category": "connectors",
+      "difficulty": "標準",
+      "prompt": "The new system is faster; ___, it uses less electricity.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "although"
+        },
+        {
+          "optionId": "o3",
+          "text": "despite"
+        },
+        {
+          "optionId": "o2",
+          "text": "moreover"
+        },
+        {
+          "optionId": "o4",
+          "text": "whereas"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "セミコロンの後で別の文をつなぎ、情報を追加する接続副詞 moreover。",
+        "incorrect": {
+          "o1": "although は従属節を導くため独立した後半文をこの形では完成できない。",
+          "o3": "despite は前置詞でありこの位置の接続副詞ではない。",
+          "o4": "whereas は対照を表す接続詞で構文と意味が違う。"
+        },
+        "translation": "新システムはより速く、さらに消費電力も少ない。",
+        "completedSentence": "The new system is faster; moreover, it uses less electricity."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0071",
+      "version": "v1",
+      "category": "comparison",
+      "difficulty": "基礎",
+      "prompt": "This model is ___ than the previous one.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "light"
+        },
+        {
+          "optionId": "o3",
+          "text": "lightest"
+        },
+        {
+          "optionId": "o4",
+          "text": "as light"
+        },
+        {
+          "optionId": "o2",
+          "text": "lighter"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "than を伴う比較級 lighter が必要。",
+        "incorrect": {
+          "o1": "原級で than を直接伴えない。",
+          "o3": "最上級で二者比較には不適切。",
+          "o4": "as light は as と組み合わせ、than とは組み合わせない。"
+        },
+        "translation": "このモデルは以前のものより軽い。",
+        "completedSentence": "This model is lighter than the previous one."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0072",
+      "version": "v1",
+      "category": "comparison",
+      "difficulty": "基礎",
+      "prompt": "This room is as large ___ the one upstairs.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "as"
+        },
+        {
+          "optionId": "o2",
+          "text": "than"
+        },
+        {
+          "optionId": "o3",
+          "text": "to"
+        },
+        {
+          "optionId": "o4",
+          "text": "of"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "as + 形容詞原級 + as で同程度を比較する。",
+        "incorrect": {
+          "o2": "than は比較級に続く。",
+          "o3": "to は as ... as の後半にはならない。",
+          "o4": "of は最上級の範囲などに使うがここでは不要。"
+        },
+        "translation": "この部屋は上階の部屋と同じくらい広い。",
+        "completedSentence": "This room is as large as the one upstairs."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0073",
+      "version": "v1",
+      "category": "comparison",
+      "difficulty": "基礎",
+      "prompt": "Of all five routes, this is the ___ route to the airport.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "shorter"
+        },
+        {
+          "optionId": "o2",
+          "text": "short"
+        },
+        {
+          "optionId": "o4",
+          "text": "shortest"
+        },
+        {
+          "optionId": "o3",
+          "text": "as short"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "of all five routes が比較範囲を示すので最上級 shortest。",
+        "incorrect": {
+          "o1": "比較級は二者間の比較に使い、この文の最上級の文脈とは異なる。",
+          "o2": "short は単に短いことを示し最短の意味にならない。",
+          "o3": "as short は比較対象を示す as が続かない。"
+        },
+        "translation": "5つの経路のうち、これは空港への最短経路だ。",
+        "completedSentence": "Of all five routes, this is the shortest route to the airport."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0074",
+      "version": "v1",
+      "category": "comparison",
+      "difficulty": "標準",
+      "prompt": "The new equipment uses ___ less energy than the old model.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "many"
+        },
+        {
+          "optionId": "o2",
+          "text": "very"
+        },
+        {
+          "optionId": "o4",
+          "text": "most"
+        },
+        {
+          "optionId": "o3",
+          "text": "much"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "much は比較級 less を強める。",
+        "incorrect": {
+          "o1": "many は可算名詞複数を修飾し less の強調には使えない。",
+          "o2": "very は通常比較級を直接強めない。",
+          "o4": "most は最上級等を作るが less の強調には使わない。"
+        },
+        "translation": "新しい設備は旧モデルよりはるかに少ない電力を使う。",
+        "completedSentence": "The new equipment uses much less energy than the old model."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0075",
+      "version": "v1",
+      "category": "comparison",
+      "difficulty": "標準",
+      "prompt": "The more carefully you check the data, the ___ errors you will make.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "fewer"
+        },
+        {
+          "optionId": "o1",
+          "text": "few"
+        },
+        {
+          "optionId": "o3",
+          "text": "less"
+        },
+        {
+          "optionId": "o4",
+          "text": "much"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "the 比較級, the 比較級構文で、可算名詞 errors には fewer。",
+        "incorrect": {
+          "o1": "few は原級で後半も比較級にする必要がある。",
+          "o3": "正式な書き言葉では可算名詞複数 errors に fewer を使う。",
+          "o4": "much は不可算名詞向けで比較級ではない。"
+        },
+        "translation": "データを注意深く確認すればするほどミスは少なくなる。",
+        "completedSentence": "The more carefully you check the data, the fewer errors you will make."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0076",
+      "version": "v1",
+      "category": "comparison",
+      "difficulty": "標準",
+      "prompt": "This is one of the ___ restaurants in the city.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "popularity"
+        },
+        {
+          "optionId": "o1",
+          "text": "most popular"
+        },
+        {
+          "optionId": "o3",
+          "text": "popularly"
+        },
+        {
+          "optionId": "o4",
+          "text": "as popular"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "one of the + 最上級 + 複数名詞の構文。",
+        "incorrect": {
+          "o2": "名詞 popularity は restaurants の程度を表す形容詞の最上級ではない。",
+          "o3": "副詞 popularly は名詞 restaurants を直接修飾できない。",
+          "o4": "as popular には対応する as がない。"
+        },
+        "translation": "ここは市内で最も人気のあるレストランの一つだ。",
+        "completedSentence": "This is one of the most popular restaurants in the city."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0077",
+      "version": "v1",
+      "category": "comparison",
+      "difficulty": "標準",
+      "prompt": "The annual fee is twice ___ high as last year's.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "than"
+        },
+        {
+          "optionId": "o2",
+          "text": "more"
+        },
+        {
+          "optionId": "o3",
+          "text": "so that"
+        },
+        {
+          "optionId": "o4",
+          "text": "as"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "twice as + 原級 + as で2倍の程度を表す。",
+        "incorrect": {
+          "o1": "than high as という比較構文はない。",
+          "o2": "more high as は high の比較級の作り方としても構文としても不適切。",
+          "o3": "so that は目的や結果の節を導く。"
+        },
+        "translation": "年会費は昨年の2倍の高さだ。",
+        "completedSentence": "The annual fee is twice as high as last year's."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0078",
+      "version": "v1",
+      "category": "comparison",
+      "difficulty": "標準",
+      "prompt": "Our delivery time is ___ than that of our competitors.",
+      "options": [
+        {
+          "optionId": "o3",
+          "text": "shorter"
+        },
+        {
+          "optionId": "o1",
+          "text": "shortest"
+        },
+        {
+          "optionId": "o2",
+          "text": "as short"
+        },
+        {
+          "optionId": "o4",
+          "text": "short"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "than を伴う二者比較で shorter を使う。",
+        "incorrect": {
+          "o1": "最上級は than で直接比較しない。",
+          "o2": "as short には対応する as が必要。",
+          "o4": "原級 short は than を伴う比較に適さない。"
+        },
+        "translation": "当社の配送時間は競合他社より短い。",
+        "completedSentence": "Our delivery time is shorter than that of our competitors."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0079",
+      "version": "v1",
+      "category": "comparison",
+      "difficulty": "標準",
+      "prompt": "The second proposal is not nearly as expensive ___ the first.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "than"
+        },
+        {
+          "optionId": "o2",
+          "text": "as"
+        },
+        {
+          "optionId": "o3",
+          "text": "like"
+        },
+        {
+          "optionId": "o4",
+          "text": "with"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "not nearly as + 原級 + as は程度が大きく及ばないことを表す。",
+        "incorrect": {
+          "o1": "than は比較級に続く。",
+          "o3": "like は同等比較の as の代わりにはならない。",
+          "o4": "with は比較構文の後半を作れない。"
+        },
+        "translation": "2番目の提案は最初の提案ほど高額ではない。",
+        "completedSentence": "The second proposal is not nearly as expensive as the first."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0080",
+      "version": "v1",
+      "category": "comparison",
+      "difficulty": "標準",
+      "prompt": "Of the three candidates, she has the ___ experience.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "more"
+        },
+        {
+          "optionId": "o3",
+          "text": "much"
+        },
+        {
+          "optionId": "o1",
+          "text": "most"
+        },
+        {
+          "optionId": "o4",
+          "text": "many"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "3人の範囲で経験量を比較する最上級 most。",
+        "incorrect": {
+          "o2": "more は比較級で、ここでは3人のうち最も多いことを示す。",
+          "o3": "much は原級で the much とは通常言わない。",
+          "o4": "many は不可算名詞 experience を修飾できない。"
+        },
+        "translation": "3人の候補者の中で彼女が最も経験豊富だ。",
+        "completedSentence": "Of the three candidates, she has the most experience."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0081",
+      "version": "v1",
+      "category": "nonfinite",
+      "difficulty": "基礎",
+      "prompt": "We decided ___ the meeting until Thursday.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "to postpone"
+        },
+        {
+          "optionId": "o2",
+          "text": "postponing"
+        },
+        {
+          "optionId": "o3",
+          "text": "postpone"
+        },
+        {
+          "optionId": "o4",
+          "text": "postponed"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "decide は目的語に to 不定詞を取る。",
+        "incorrect": {
+          "o2": "decide に動名詞を直接続けるのは通常不適切。",
+          "o3": "動詞原形の前に to が必要。",
+          "o4": "過去形・過去分詞は目的語として不適切。"
+        },
+        "translation": "会議を木曜日まで延期することに決めた。",
+        "completedSentence": "We decided to postpone the meeting until Thursday."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0082",
+      "version": "v1",
+      "category": "nonfinite",
+      "difficulty": "基礎",
+      "prompt": "She enjoys ___ new languages.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "to learn"
+        },
+        {
+          "optionId": "o4",
+          "text": "learning"
+        },
+        {
+          "optionId": "o2",
+          "text": "learn"
+        },
+        {
+          "optionId": "o3",
+          "text": "learned"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "enjoy は目的語に動名詞を取る。",
+        "incorrect": {
+          "o1": "enjoy は通常 to 不定詞を目的語に取らない。",
+          "o2": "原形では目的語にならない。",
+          "o3": "過去形・過去分詞では動作を表す目的語にならない。"
+        },
+        "translation": "彼女は新しい言語を学ぶことを楽しんでいる。",
+        "completedSentence": "She enjoys learning new languages."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0083",
+      "version": "v1",
+      "category": "nonfinite",
+      "difficulty": "標準",
+      "prompt": "Please avoid ___ personal information in public documents.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "to include"
+        },
+        {
+          "optionId": "o2",
+          "text": "include"
+        },
+        {
+          "optionId": "o3",
+          "text": "including"
+        },
+        {
+          "optionId": "o4",
+          "text": "included"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "avoid は目的語に動名詞を取る。",
+        "incorrect": {
+          "o1": "avoid に to 不定詞を目的語として続けない。",
+          "o2": "原形では目的語にならない。",
+          "o4": "過去形・過去分詞は目的語にならない。"
+        },
+        "translation": "公開文書に個人情報を含めるのは避けてください。",
+        "completedSentence": "Please avoid including personal information in public documents."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0084",
+      "version": "v1",
+      "category": "nonfinite",
+      "difficulty": "標準",
+      "prompt": "We look forward to ___ your application.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "receive"
+        },
+        {
+          "optionId": "o3",
+          "text": "received"
+        },
+        {
+          "optionId": "o4",
+          "text": "be receiving"
+        },
+        {
+          "optionId": "o2",
+          "text": "receiving"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "look forward to の to は前置詞なので動名詞が続く。",
+        "incorrect": {
+          "o1": "ここでの to は不定詞の標識ではないので原形は不適切。",
+          "o3": "過去分詞は前置詞の目的語にならない。",
+          "o4": "前置詞 to の後に be の原形は置けない。"
+        },
+        "translation": "ご応募を受け取ることを楽しみにしています。",
+        "completedSentence": "We look forward to receiving your application."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0085",
+      "version": "v1",
+      "category": "nonfinite",
+      "difficulty": "基礎",
+      "prompt": "The manager asked the staff ___ the lights before leaving.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "turn off"
+        },
+        {
+          "optionId": "o1",
+          "text": "to turn off"
+        },
+        {
+          "optionId": "o3",
+          "text": "turning off"
+        },
+        {
+          "optionId": "o4",
+          "text": "turned off"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "ask + 人 + to 不定詞で依頼を表す。",
+        "incorrect": {
+          "o2": "ask はこの構文で原形を直接取らない。",
+          "o3": "現在分詞は依頼内容を示す補語にならない。",
+          "o4": "過去形・過去分詞は依頼内容を示す補語ではない。"
+        },
+        "translation": "管理者は退出前に照明を消すようスタッフに頼んだ。",
+        "completedSentence": "The manager asked the staff to turn off the lights before leaving."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0086",
+      "version": "v1",
+      "category": "nonfinite",
+      "difficulty": "標準",
+      "prompt": "She finished ___ the report just before noon.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "to write"
+        },
+        {
+          "optionId": "o2",
+          "text": "write"
+        },
+        {
+          "optionId": "o4",
+          "text": "writing"
+        },
+        {
+          "optionId": "o3",
+          "text": "written"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "finish は動名詞を目的語に取る。",
+        "incorrect": {
+          "o1": "finish は通常 to 不定詞を目的語に取らない。",
+          "o2": "動詞原形は目的語にならない。",
+          "o3": "過去分詞は終了した行為の目的語にならない。"
+        },
+        "translation": "彼女は正午直前に報告書を書き終えた。",
+        "completedSentence": "She finished writing the report just before noon."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0087",
+      "version": "v1",
+      "category": "nonfinite",
+      "difficulty": "標準",
+      "prompt": "The staff member ___ at the reception desk will assist you.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "stands"
+        },
+        {
+          "optionId": "o2",
+          "text": "stand"
+        },
+        {
+          "optionId": "o4",
+          "text": "stood"
+        },
+        {
+          "optionId": "o3",
+          "text": "standing"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "standing は現在分詞で staff member を能動的な動作により後置修飾する。",
+        "incorrect": {
+          "o1": "定形動詞 stands を置くと will assist と主節の述語が重複する。",
+          "o2": "原形 stand は後置修飾に使えず主語との一致も不適切。",
+          "o4": "過去形 stood を置くと will assist と定形動詞が重複する。"
+        },
+        "translation": "受付に立っているスタッフがお手伝いします。",
+        "completedSentence": "The staff member standing at the reception desk will assist you."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0088",
+      "version": "v1",
+      "category": "nonfinite",
+      "difficulty": "標準",
+      "prompt": "The documents ___ yesterday are on your desk.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "signed"
+        },
+        {
+          "optionId": "o1",
+          "text": "signing"
+        },
+        {
+          "optionId": "o3",
+          "text": "sign"
+        },
+        {
+          "optionId": "o4",
+          "text": "will sign"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "signed は過去分詞で、署名される書類を後置修飾する。",
+        "incorrect": {
+          "o1": "signing は書類自体が署名する能動関係になり不適切。",
+          "o3": "原形 sign は後置修飾に使えない。",
+          "o4": "will sign を置くと are と定形動詞が重複する。"
+        },
+        "translation": "昨日署名された書類は机の上にある。",
+        "completedSentence": "The documents signed yesterday are on your desk."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0089",
+      "version": "v1",
+      "category": "nonfinite",
+      "difficulty": "標準",
+      "prompt": "___ time, the team chose a faster method.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "Save"
+        },
+        {
+          "optionId": "o3",
+          "text": "Saved"
+        },
+        {
+          "optionId": "o1",
+          "text": "To save"
+        },
+        {
+          "optionId": "o4",
+          "text": "To saving"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "文頭の to 不定詞は目的を示す。",
+        "incorrect": {
+          "o2": "原形 Save を単独で置くと命令文となり後半の独立節と不適切につながる。",
+          "o3": "Saved は過去分詞で team が時間を節約する能動関係を表せない。",
+          "o4": "不定詞 to の後は動詞原形。"
+        },
+        "translation": "時間を節約するため、チームはより速い方法を選んだ。",
+        "completedSentence": "To save time, the team chose a faster method."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0090",
+      "version": "v1",
+      "category": "nonfinite",
+      "difficulty": "標準",
+      "prompt": "We are interested in ___ the partnership.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "extend"
+        },
+        {
+          "optionId": "o2",
+          "text": "extended"
+        },
+        {
+          "optionId": "o3",
+          "text": "to extend"
+        },
+        {
+          "optionId": "o4",
+          "text": "extending"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "前置詞 in の後は動名詞 extending。",
+        "incorrect": {
+          "o1": "動詞原形は前置詞の目的語にできない。",
+          "o2": "過去分詞は前置詞の目的語にできない。",
+          "o3": "前置詞 in に to 不定詞を直接続けない。"
+        },
+        "translation": "私たちは提携を延長することに関心がある。",
+        "completedSentence": "We are interested in extending the partnership."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0091",
+      "version": "v1",
+      "category": "relatives",
+      "difficulty": "基礎",
+      "prompt": "The employee ___ designed the brochure won an award.",
+      "options": [
+        {
+          "optionId": "o4",
+          "text": "who"
+        },
+        {
+          "optionId": "o1",
+          "text": "which"
+        },
+        {
+          "optionId": "o2",
+          "text": "whose"
+        },
+        {
+          "optionId": "o3",
+          "text": "where"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "先行詞 employee は人で、関係節内の主語が欠けているため who。",
+        "incorrect": {
+          "o1": "which は人以外を先行詞とする。",
+          "o2": "whose は所有を示すため後ろに名詞が必要。",
+          "o3": "where は場所を表す関係副詞で節の主語にならない。"
+        },
+        "translation": "パンフレットを設計した従業員が賞を受けた。",
+        "completedSentence": "The employee who designed the brochure won an award."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0092",
+      "version": "v1",
+      "category": "relatives",
+      "difficulty": "基礎",
+      "prompt": "The machine ___ was installed yesterday is working well.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "who"
+        },
+        {
+          "optionId": "o3",
+          "text": "which"
+        },
+        {
+          "optionId": "o2",
+          "text": "whose"
+        },
+        {
+          "optionId": "o4",
+          "text": "where"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "先行詞 machine は物で、関係節内の主語となる which。",
+        "incorrect": {
+          "o1": "who は人を先行詞とする。",
+          "o2": "whose は後ろに名詞が必要。",
+          "o4": "where は場所を表すが節の主語にならない。"
+        },
+        "translation": "昨日設置された機械は順調に動作している。",
+        "completedSentence": "The machine which was installed yesterday is working well."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0093",
+      "version": "v1",
+      "category": "relatives",
+      "difficulty": "標準",
+      "prompt": "The applicant ___ résumé impressed the committee was hired.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "who"
+        },
+        {
+          "optionId": "o3",
+          "text": "whom"
+        },
+        {
+          "optionId": "o4",
+          "text": "which"
+        },
+        {
+          "optionId": "o2",
+          "text": "whose"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "先行詞 applicant と résumé の所有関係を示す whose。",
+        "incorrect": {
+          "o1": "who は所有限定詞ではなく résumé を修飾できない。",
+          "o3": "whom は目的格で所有を表せない。",
+          "o4": "which は人を先行詞にできず所有も表せない。"
+        },
+        "translation": "履歴書が委員会に好印象を与えた応募者が採用された。",
+        "completedSentence": "The applicant whose résumé impressed the committee was hired."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0094",
+      "version": "v1",
+      "category": "relatives",
+      "difficulty": "標準",
+      "prompt": "This is the office ___ the accounting team works.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "where"
+        },
+        {
+          "optionId": "o2",
+          "text": "which"
+        },
+        {
+          "optionId": "o3",
+          "text": "who"
+        },
+        {
+          "optionId": "o4",
+          "text": "whose"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "works は主語を伴い節が完結している。場所を示す関係副詞 where。",
+        "incorrect": {
+          "o2": "which を用いる場合は in which など場所の前置詞が必要。",
+          "o3": "who は人を先行詞とし、ここでは主語も既にある。",
+          "o4": "whose は所有を表し後ろに名詞を取るが意味が成立しない。"
+        },
+        "translation": "ここは会計チームが働くオフィスだ。",
+        "completedSentence": "This is the office where the accounting team works."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0095",
+      "version": "v1",
+      "category": "relatives",
+      "difficulty": "標準",
+      "prompt": "The day ___ we move to the new office is approaching.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "which"
+        },
+        {
+          "optionId": "o4",
+          "text": "when"
+        },
+        {
+          "optionId": "o2",
+          "text": "who"
+        },
+        {
+          "optionId": "o3",
+          "text": "whose"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "先行詞 day と完結した節の間に時を示す関係副詞 when。",
+        "incorrect": {
+          "o1": "which 単独は節内の目的語・主語の位置を必要とする。",
+          "o2": "who は人を先行詞とする。",
+          "o3": "whose は所有関係を表す。"
+        },
+        "translation": "新しいオフィスに移転する日が近づいている。",
+        "completedSentence": "The day when we move to the new office is approaching."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0096",
+      "version": "v1",
+      "category": "relatives",
+      "difficulty": "標準",
+      "prompt": "The consultant to ___ we spoke sent a proposal.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "who"
+        },
+        {
+          "optionId": "o2",
+          "text": "which"
+        },
+        {
+          "optionId": "o3",
+          "text": "whom"
+        },
+        {
+          "optionId": "o4",
+          "text": "whose"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "前置詞 to の直後で人を指す正式な目的格 whom。",
+        "incorrect": {
+          "o1": "正式な書き言葉では前置詞直後に目的格 whom を用いる。",
+          "o2": "which は物を指す。",
+          "o4": "whose は所有格で、ここでは名詞が続かない。"
+        },
+        "translation": "私たちが話をしたコンサルタントが提案書を送った。",
+        "completedSentence": "The consultant to whom we spoke sent a proposal."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0097",
+      "version": "v1",
+      "category": "relatives",
+      "difficulty": "標準",
+      "prompt": "The new branch, ___ opened in May, is already profitable.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "which"
+        },
+        {
+          "optionId": "o1",
+          "text": "that"
+        },
+        {
+          "optionId": "o3",
+          "text": "who"
+        },
+        {
+          "optionId": "o4",
+          "text": "where"
+        }
+      ],
+      "correctOptionId": "o2",
+      "explanation": {
+        "correct": "コンマで区切る非制限用法で物の主語を表す which。",
+        "incorrect": {
+          "o1": "that は非制限用法に使えない。",
+          "o3": "who は人を指す。",
+          "o4": "where は場所を示すが opened の主語になれない。"
+        },
+        "translation": "5月に開店した新支店はすでに黒字だ。",
+        "completedSentence": "The new branch, which opened in May, is already profitable."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0098",
+      "version": "v1",
+      "category": "relatives",
+      "difficulty": "標準",
+      "prompt": "The participants ___ names are on this list may enter first.",
+      "options": [
+        {
+          "optionId": "o2",
+          "text": "who"
+        },
+        {
+          "optionId": "o1",
+          "text": "whose"
+        },
+        {
+          "optionId": "o3",
+          "text": "whom"
+        },
+        {
+          "optionId": "o4",
+          "text": "where"
+        }
+      ],
+      "correctOptionId": "o1",
+      "explanation": {
+        "correct": "participants と names の所有関係なので whose。",
+        "incorrect": {
+          "o2": "who は names の所有限定詞にならない。",
+          "o3": "whom は目的格で所有関係を表せない。",
+          "o4": "where は場所を表す。"
+        },
+        "translation": "この一覧に名前がある参加者は先に入場できる。",
+        "completedSentence": "The participants whose names are on this list may enter first."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0099",
+      "version": "v1",
+      "category": "relatives",
+      "difficulty": "標準",
+      "prompt": "The manager explained ___ the project had been delayed.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "which"
+        },
+        {
+          "optionId": "o2",
+          "text": "whose"
+        },
+        {
+          "optionId": "o4",
+          "text": "why"
+        },
+        {
+          "optionId": "o3",
+          "text": "whom"
+        }
+      ],
+      "correctOptionId": "o4",
+      "explanation": {
+        "correct": "explain の目的語で、理由を表す間接疑問の why。",
+        "incorrect": {
+          "o1": "which は選択や物を指し、ここでは節内の不足成分がない。",
+          "o2": "whose は所有を問う語だが後続の名詞句がなく意味が合わない。",
+          "o3": "whom は人を目的格で問う語で、受動節の不足成分にならない。"
+        },
+        "translation": "管理者はプロジェクトが遅れた理由を説明した。",
+        "completedSentence": "The manager explained why the project had been delayed."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    },
+    {
+      "questionId": "g-0100",
+      "version": "v1",
+      "category": "relatives",
+      "difficulty": "標準",
+      "prompt": "Please tell us ___ you need for the presentation.",
+      "options": [
+        {
+          "optionId": "o1",
+          "text": "that"
+        },
+        {
+          "optionId": "o2",
+          "text": "where"
+        },
+        {
+          "optionId": "o4",
+          "text": "when"
+        },
+        {
+          "optionId": "o3",
+          "text": "what"
+        }
+      ],
+      "correctOptionId": "o3",
+      "explanation": {
+        "correct": "need の目的語が欠けており、必要なものを問う what が適切。",
+        "incorrect": {
+          "o1": "that は先行詞なしで必要なものを表す目的語として使えず、接続詞なら need の目的語が欠ける。",
+          "o2": "where は場所を問う副詞で need の目的語を補えない。",
+          "o4": "when は時を問う副詞で need の目的語を補えない。"
+        },
+        "translation": "発表に何が必要か教えてください。",
+        "completedSentence": "Please tell us what you need for the presentation."
+      },
+      "rights": "original",
+      "revisionRef": "v1"
+    }
+  ]
+}
