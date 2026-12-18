@@ -1,3 +1,4 @@
+import {readResume,savePosition,restorePosition} from './resume.mjs';
 import {recordAnswer,showSaveWarning} from './history-ui.mjs';
 import {categories,validateVocabulary,createSession} from './vocabulary.mjs';
 const $=id=>document.getElementById(id);
@@ -13,8 +14,25 @@ try{
  for(const [value,label] of [['all','すべて'],...Object.entries(categories).filter(([key])=>data.questions.some(q=>q.category===key))]){
   const o=node('option',label);o.value=value;$('category').append(o);
  }
+ let resumeFailed=false;
+ function resumeWarning(){
+  let warning=study.querySelector('[data-resume-warning]');
+  if(!warning){warning=node('p','学習位置を保存・復元できませんでした。');warning.dataset.resumeWarning='';warning.setAttribute('role','alert');study.prepend(warning);}
+ }
+ try{
+  const stored=readResume(globalThis.localStorage);
+  if(stored.status==='ok'){
+   const p=stored.value.byMaterial['vocabulary'];
+   if(p){if(restorePosition(session,p,categories))$('category').value=p.filter;else resumeFailed=true;}
+  }else if(stored.status!=='missing')resumeFailed=true;
+ }catch{resumeFailed=true;}
+ if(resumeFailed)resumeWarning();
  function render(){
   const q=session.current;
+  if(q&&!resumeFailed){
+   try{const result=savePosition(globalThis.localStorage,{questionRef:{qualificationId:'toeic-lr',materialId:'vocabulary',questionId:q.questionId},mode:'normal',filter:$('category').value,at:new Date().toISOString()});if(result.status!=='saved')resumeWarning();}
+   catch{resumeWarning();}
+  }
   text('count',session.count+'語');text('position',q?(session.position+1)+' / '+session.count+' ・ '+categories[q.category]+' ・ '+q.difficulty:'対象なし');
   $('questions').replaceChildren();session.list().forEach((item,i)=>{
    const b=node('button',(i+1)+'. '+item.headword);b.type='button';b.setAttribute('aria-current',i===session.position?'true':'false');
