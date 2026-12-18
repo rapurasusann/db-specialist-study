@@ -24,3 +24,32 @@ R2-09-04: 受入証拠と公開条件の照合・R2-10の段階公開/切戻し�
 - .gitignoreを追加（環境ファイル、鍵、DB、バックアップ、ローカル出力等）。TOEIC 5入口HTMLのCSP完全一致・イベント属性/インラインJSなし、関連20モジュールのHTML注入/eval系シンク/外部モジュールimportなし。Node manifest/lockの追跡0（TOEIC静的実行時にnpm依存なし、CIのPlaywright/既存環境・Turnstile等のCVE全件監査は未実施）。
 - [Report admin run 50313746630](https://github.com/rapurasusann/db-specialist-study/actions/runs/50313746630) job 155198357765 SUCCESS: 学習用JSON文字列と報告本文のHTML文字列をPC1440/390の隔離実ブラウザで文字列のまま表示、DOM注入なし。従来受付/管理認可・重複集計回帰維持。[Qualification portal run 50314248332](https://github.com/rapurasusann/db-specialist-study/actions/runs/50314248332) job 155200101199 SUCCESS: 匿名報告ID・同期キーのバックアップ非含有・復元拒否、既存回帰。R1のプライバシー通知は資格/教材/版、報告ID、保存先、国外処理、任意報告、履歴端末保存を記載済み。
 - 公開条件残：GitHubのPush Protection/secret scanning設定、アカウントMFA/main保護・最小権限、CI依存の脆弱性検査、実Cloudflare認証/受付/無料枠・公開配信設定、ライセンス（現行root LICENSE/NOTICE未確認。教材750件original区分と非公式表示は確認済み、第三者権利・商標・ライセンスの独立確認ではない）をR2-09-04/R2-10で照合する。アカウント設定変更・課金・実報告投入・秘密取得はしない。コード/隔離確認の小工程を閉じても本番GOとはしない。
+
+## R2-09-04 公開ゲート照合（2026-12-18 JST、判定 NO-GO／未完了）
+対象候補: 47eca3ae8f74dcace036ab2d52d7458e302858a5（製品試験SHA e8f56930ed6bc11fd96effb6a105ec9f6145724e、以後は台帳追記のみ）。main基準 d298d73a222324ac1c3ec8d92502067e3eccaab0。GitHub APIで public・default main・接続権限adminを取得。候補とmain差分72ファイル、registryのDB true/TOEIC falseを確認。公開リポジトリの候補ブランチはソース自体が一般閲覧可能で、published=falseはアクセス制御ではなくポータル入口と報告送信の制御。2026-12-18 ブラウザで現行 https://rapurasusann.github.io/db-specialist-study/portal/ を取得、資格一覧がDBスペシャリストのみであることを目視確認（配信SHAや実管理API再試験は未確認）。GitHub設定のブラウザ取得は未ログイン404、コネクタは管理設定／警告一覧を返さない。Cloudflare実管理情報を取得できる接続なし。
+
+| ゲート | 判定・根拠 | 次の受入条件 |
+|---|---|---|
+| 教材・機能・回帰 | PASS（隔離試験） | R2-09-01/03の750件、100単体・10ブラウザ・5画面幅の証拠を維持。重要修正後は該当試験＋回帰。スマホ実機未確認、縦スクロールあり。 |
+| 権利・商標 | 要修正／確認 | 教材rights=original、問題別AI校正あり。ETS公式素材・実試験問題を用いない。現5入口HTMLには非公式表記はあるが登録商標記号およびETS非承認・非提携の明確な通知がない。共通資格ホームの公開時表示も対象。ETS公式ガイドラインに沿った表記・ブランド分離・各対象ページの通知、対象URL等の扱い、必要な事前照会の判断・所有者確認。独立権利調査なし。 |
+| リポジトリ利用許諾 | 要方針確認 | LICENSE、LICENSE.md、LICENSE.txt、NOTICE、NOTICE.txt は取得できず。OSS化は任意で、未許諾をOSSとみなさない。公開GitHubでの閲覧/forkと外部素材の権利は別。第三者由来素材の利用条件と権利表示を確認し、勝手にOSSライセンスを付与しない。 |
+| 秘密／アクセス | 隔離PASS・実設定未確認 | 公式secret scanning/未解決alert、Push Protection、GitHub MFA、main保護（PR経由、force push/削除制限等）を設定画面または所有者の読み取り証跡で照合。R1のAccess MFA/認可実証は既存根拠として採用し、設定が維持されていることを確認。秘密値・回復コード・報告本文は取得しない。 |
+| CI依存 | 一部確認・未完了 | 最終受入のplaywright@1.57.0はGHSA-7mvr-c777-76hp（1.55.1未満、修正版1.55.1）の対象外。既存CIに未固定playwrightとv4 Actions/Node20非推奨警告あり。実解決バージョン/推移依存の監査、重大/高リスクの是正または根拠付承認は未実施。製品TOEICは静的JSで追跡npm manifest/lockなし。 |
+| 費用・容量 | 設計上追加固定費0円見込み、実枠未確認 | 既存Pages/受付Worker/D1/管理Worker/Turnstile/Accessを流用。学習/履歴/採点はブラウザ、報告・管理のみWorkers。R1のFree契約証拠(12/14)を再利用するが現在の全アカウント利用量・契約・上限余裕は未確認。実メトリクスを照合、他PJの利用合計を含める。 |
+| 本番受付・復旧 | 計画確定、実操作未実施 | 既存R1実受付/管理MFA/暗号化export/隔離復元証拠を再利用。対象DB/受付・管理Worker現行version/Pages配信SHA、D1のDB350行・TOEIC既存行、backup/bookmark、実Access/Turnstile維持を実行前確認。 |
+
+### 無料枠の基準（2026-12-18公式文書照合。個別契約/使用量ではない）
+- Workers Free: アカウント合計100,000リクエスト/日、HTTP CPU 10ms/回（https://developers.cloudflare.com/workers/platform/limits/）。
+- D1 Free: 日次read 5,000,000行、write 100,000行、総ストレージ5GB、DB10個。index更新もwrite計上（https://developers.cloudflare.com/d1/platform/pricing/）。既存350行に候補750行を追加、期待1,100有効行。750行INSERTだけを全実消費量とみなさず、既存行のUPDATE、index、既存他PJ日次消費を含める。新規DB/Worker作成なし。実メトリクスに基づき余裕を確認し、十分でない場合は公開保留。
+- Turnstile Free: 20 widget、1 widgetあたり10 hostname、チャレンジ回数制限なし（https://developers.cloudflare.com/turnstile/plans/）。Zero Trust Free: 小規模チーム（50ユーザー未満）向け（https://www.cloudflare.com/plans/zero-trust-services/）。R1で構築済みの同じものを使用。
+- GitHub Pages Free: public repoで利用可能、公開サイト1GB以下、帯域のsoft limit 100GB/月。商用SaaSなどを主目的とした無料ホスティングは対象外（https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits）。現在の初回無料/広告OFF方針を維持し、商用化する場合は先に配信方式を見直す。repo API size 12054は配信ファイルサイズ・帯域実績ではない。
+- 運用提案: 日次枠70%超で調査・80%超の継続/急変で報告受付制限の検討、契約変更・課金は別承認。閾値は運用提案、設定済みではない。
+- 権利資料: https://www.ets.org/legal/trademarks.html 、https://www.ets.org/legal/permissions/licensing.html 、https://www.iibc-global.org/toeic/toeic_program/sample_all.html 。GitHubライセンス https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository 。公式Secret scanning https://docs.github.com/en/code-security/how-tos/secure-your-secrets/detect-secret-leaks/enable-secret-scanning 。依存既知アドバイザリ https://github.com/advisories/GHSA-7mvr-c777-76hp 。法的保証ではない。
+
+### R2-10 段階公開と切戻し（計画、個別変更は承認後）
+1. 上表の未確認/要修正を解消し証拠を記録、候補の最終SHA・main基準・変更範囲・PR差分、試験結果・Freeの実余裕を照合。mainの変更・権利/商標未解決・高重大な脆弱性未処理なら停止。R2-09-04は未完了、現時点NO-GO。
+2. 公開承認後、R2-10で対象Cloudflareアカウント・DB・現在のversionと設定を照合、D1の資格別/版別/accepting別件数（報告本文なし）とDB既存許可350行の状態を記録。現行Worker/schema.sqlとの互換性を確認、暗号化export/Time Travel bookmarkを記録。ユーザー認可、無料枠、復旧証拠不足なら書込中止。
+3. 候補の固定SHAで `node report-worker/generate-allowlist.mjs --toeic-candidate` 生成SQLを別ファイルとして検査（対象toeic-lrのみ、v1 500/100/150、既存DB350行/報告/グループ/改訂履歴に変更なし）。対象D1へ追加投入後に資格別件数と旧行不変を確認。新規schema/受付Workerをむやみに再デプロイしない。管理UI変更は既存Access設定とbinding/秘密を維持して対象versionを検証し必要時のみ反映。先にPagesを公開しない。
+4. 受付整合・管理画面・運用証拠OKの後にregistryをtrueにする公開専用PRでmain統合/Pages配信。未公開文言は公開時に整合させる。候補素材そのものはpublic repo上にあり、非公開アクセス制御は提供しない。mainに公開前候補を置く段階が必要なら直URLで教材が見える点を事前に承認する。動作検証用のpublished:false強制アサーションは隔離候補用であり公開後の自動試験との整合を別途確認（本番公開フラグを偽装しない）。
+5. Pages配信SHA、資格ホーム表示、3教材/30問/学習状況/既存DB・バックアップ・報告ダイアログ、Turnstileと受付・管理の実連携を確認。実報告を作る試験は所有者の許可・専用テスト識別子の決定後のみ実施。秘密・報告原文はログ/チャットに載せない。広告OFFのまま監視。公開後24hと7日間の障害/報告受付・無料枠確認を提案。
+6. 切戻し条件: DB学習/履歴破壊・重大セキュリティ事故・TOEICの採点/受付の重大障害・上限超過リスクなどで停止。まずTOEIC限定の受付許可を安全に無効化（事前状態の照合、資格ID厳密条件・DB既存行不変、既存報告削除なし）。PagesはTOEIC公開フラグ/対象PRのrevertで導線を停止、配信SHAとDB既存機能を確認。単なるregistry falseは直URLアクセスの停止を保証しないので、必要ならTOEICページ配信撤去を別承認で行う。管理Worker旧versionはDB互換性確認後のみ、D1全体復元は本番データ消失のおそれがあるため別の明示承認（原則禁止、REPORT_RECOVERY_RUNBOOK準拠）。事故後の無断再公開なし。
