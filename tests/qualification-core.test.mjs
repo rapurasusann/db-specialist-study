@@ -206,3 +206,15 @@ test('TOEIC partial write rollback and recovery',()=>{
  assert.equal(m.getItem(PROGRESS_KEY),'{"version":1,"events":[]}');
  assert.equal(restoreBackup(m,backup).status,'ok');assert.equal(restoreBackup(m,retreat).status,'ok');assert.equal(m.getItem(RESUME_KEY),null);
 });
+
+test('report identity and local credentials never enter backup or restore plans',()=>{
+ const p='qs-report-anonymous-id-v1',secret='fixture-reporter-id',m=memory({[p]:secret,'db-study-cloud-session-v1':'fixture local credential',[PROGRESS_KEY]:'{"version":1,"events":[]}'});
+ const b=exportBackup(m,'all');
+ assert.ok(!JSON.stringify(b).includes(secret));
+ assert.ok(!JSON.stringify(b).includes(p));
+ for(const input of [{format:'qualification-study-backup-v1',scope:'qualification',qualifications:{'toeic-lr':{[p]:secret}}},{format:'qualification-study-local-recovery-v1',values:{[p]:secret}}]){
+  assert.throws(()=>planRestore(input));
+  assert.throws(()=>restoreBackup(m,input));
+  assert.equal(m.getItem(p),secret);
+ }
+});

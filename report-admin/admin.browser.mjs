@@ -141,6 +141,9 @@ try{
      const type={'.html':'text/html','.mjs':'text/javascript','.css':'text/css','.json':'application/json'}[path.extname(file)];
      if(!type)throw Error('unexpected asset');
      let body=readFileSync(file,'utf8');
+     if(url.pathname==='/data/qualifications/toeic/vocabulary.json'){
+      const fixture=JSON.parse(body);fixture.questions[0].example+=' <img src=x onerror="window.__r2Xss=1">';body=JSON.stringify(fixture);
+     }
      if(published&&url.pathname==='/src/core/registry.mjs'){
       assert.ok(body.includes("published:false,entry:'qualifications/toeic/index.html'"));
       body=body.replace("published:false,entry:'qualifications/toeic/index.html'","published:true,entry:'qualifications/toeic/index.html'");
@@ -160,7 +163,11 @@ try{
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   const base=learning+'/qualifications/toeic/';
   const button=page.locator('#word + .qs-report-button'),dialog=page.locator('dialog[open]');
-  await page.goto(base+'index.html');await button.waitFor({state:'visible'});await button.click();
+  await page.goto(base+'index.html');await button.waitFor({state:'visible'});
+  assert.ok((await page.locator('#example').innerText()).includes('<img src=x onerror='));
+  assert.equal(await page.locator('#example img').count(),0);
+  assert.equal(await page.evaluate(()=>window.__r2Xss),undefined);
+  await button.click();
   assert.equal(await dialog.getByRole('button',{name:'送信'}).isDisabled(),true);
   await dialog.getByRole('button',{name:'閉じる'}).click();assert.equal(externalPosts.length,0);
   published=true;await page.reload();await button.waitFor({state:'visible'});
@@ -168,7 +175,7 @@ try{
    await control.click();await dialog.waitFor({state:'visible'});
    assert.equal(await dialog.getByRole('button',{name:'送信'}).isEnabled(),true);
    await dialog.locator('select').selectOption('explanation');
-   await dialog.locator('textarea').fill('隔離試験 '+material+' '+width);
+   await dialog.locator('textarea').fill('隔離試験 '+material+' '+width+(material==='part5'?' <img src=x onerror="window.__r2Xss=1">':''));
    await dialog.getByRole('button',{name:'送信'}).click();
    await dialog.locator('.qs-report-status[data-state=success]').waitFor();
    const last=externalPosts.at(-1);
@@ -201,6 +208,9 @@ try{
   await page.locator('#reports tr[data-report-id] button').first().click();await page.locator('#detail').waitFor({state:'visible'});
   assert.match(await page.locator('#original').innerText(),/TOEIC L&R \/ Part 5/);
   assert.match(await page.locator('#original').innerText(),/隔離試験 part5/);
+  assert.ok((await page.locator('#original').innerText()).includes('<img src=x onerror='));
+  assert.equal(await page.locator('#original img').count(),0);
+  assert.equal(await page.evaluate(()=>window.__r2Xss),undefined);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   assert.deepEqual(blocked,[]);assert.deepEqual(errors,[]);
   await context.close();console.log('PASS R2 TOEIC report end-to-end '+width);
