@@ -1,0 +1,38 @@
+name: TOEIC R2-06 acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/r2-toeic-vocabulary-20261218']
+    paths: ['.github/workflows/toeic-r2-06-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: TOEIC and qualification unit tests
+        run: node --test tests/toeic-vocabulary.test.mjs tests/toeic-grammar.test.mjs tests/toeic-part5.test.mjs tests/toeic-history.test.mjs tests/toeic-resume.test.mjs tests/qualification-core.test.mjs
+      - name: DB targeted regression
+        run: node --test tests/am2-archive-grading.test.mjs tests/am2-q8-auto-grade-navigation.test.js tests/term-understanding.test.mjs tests/am2-25-standalone-ui.test.mjs
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: TOEIC browser regression
+        run: |
+          node tests/toeic-vocabulary-browser.test.mjs
+          node tests/toeic-grammar-browser.test.mjs
+          node tests/toeic-part5-browser.test.mjs
+      - name: Portal and backup browser regression
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8766/index.html >/dev/null && break; sleep 1; done
+          node tests/portal-browser.test.mjs
+          node tests/qualification-switch-browser.test.mjs
+          node tests/learning-report-browser.test.mjs
+          TEST_ROOT=http://127.0.0.1:8766/ node tests/mastery-browser.test.mjs
