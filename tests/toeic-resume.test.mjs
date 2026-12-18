@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {RESUME_KEY,readResume,savePosition,restorePosition} from '../src/qualifications/toeic/resume.mjs';
+import {createSession} from '../src/qualifications/toeic/study-session.mjs';
+const store=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}};
+const p=(materialId='vocabulary',questionId='v-0002',filter='office')=>({questionRef:{qualificationId:'toeic-lr',materialId,questionId},mode:'normal',filter,at:'2026-12-18T00:00:00Z'});
+test('independent material positions and last',()=>{const s=store();assert.equal(readResume(s).status,'missing');assert.equal(savePosition(s,p()).status,'saved');assert.equal(savePosition(s,p('grammar','g-0001','all')).status,'saved');const v=readResume(s).value;assert.deepEqual(v.byMaterial.vocabulary,p());assert.deepEqual(v.last,p('grammar','g-0001','all'));});
+test('restore by stable ID and category',()=>{const s=createSession([{questionId:'v-0003',category:'finance'},{questionId:'v-0001',category:'office'},{questionId:'v-0002',category:'office'}]);assert.equal(restorePosition(s,p(),{office:'Office'}),true);assert.equal(s.current.questionId,'v-0002');assert.equal(s.count,2);});
+test('invalid target leaves session unchanged',()=>{const s=createSession([{questionId:'v-0001',category:'office'}]);assert.equal(restorePosition(s,p(),{office:'Office'}),false);assert.equal(s.current.questionId,'v-0001');});
+test('corrupt storage preserved',()=>{const s=store();s.setItem(RESUME_KEY,'{');assert.equal(savePosition(s,p()).status,'invalid');assert.equal(s.getItem(RESUME_KEY),'{');});
+test('storage errors and invalid input',()=>{assert.equal(savePosition({getItem(){throw Error()}},p()).status,'unavailable');assert.equal(savePosition({getItem(){return null},setItem(){throw Error()}},p()).status,'write-failed');assert.equal(savePosition(store(),p('grammar','v-0002')).status,'invalid-position');});

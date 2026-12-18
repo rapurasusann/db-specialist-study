@@ -59,8 +59,10 @@ try{
   assert.ok(events.every(e=>e.questionRef.qualificationId==='toeic-lr'&&e.questionRef.materialId==='grammar'&&e.answerSeen===false));
   assert.equal(new Set(events.map(e=>e.presentationId)).size,events.length);
   assert.equal(events.filter(e=>!e.correct).length,1);
-  assert.equal(await page.evaluate(()=>localStorage.length),1);
+  assert.equal(await page.evaluate(()=>localStorage.length),2);
+  const before=await page.locator('#position').textContent();const filter=await page.locator('#category').inputValue();
   await page.reload();await page.locator('#study').waitFor({state:'visible'});
+  assert.equal(await page.locator('#position').textContent(),before);assert.equal(await page.locator('#category').inputValue(),filter);
   assert.deepEqual(await history(),events);
   await page.getByRole('link',{name:'英単語・熟語',exact:true}).click();
   await page.locator('#study').waitFor({state:'visible'});

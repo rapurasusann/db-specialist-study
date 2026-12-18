@@ -88,11 +88,11 @@ try{
   assert.ok(events.every(e=>e.questionRef.qualificationId==='toeic-lr'&&e.questionRef.materialId==='part5'&&e.answerSeen===false));
   assert.equal(new Set(events.map(e=>e.presentationId)).size,events.length);
   assert.equal(events.filter(e=>!e.correct).length,1);
-  assert.equal(await page.evaluate(()=>localStorage.length),1);
+  assert.equal(await page.evaluate(()=>localStorage.length),2);
   await page.reload();await page.locator('#challenge').waitFor({state:'visible'});
   assert.deepEqual(await history(),events);
   await page.getByRole('link',{name:'通常学習',exact:true}).click();
-  await page.locator('#study').waitFor({state:'visible'});assert.equal(await page.locator('#questions button').count(),150);
+  await page.locator('#study').waitFor({state:'visible'});assert.equal(await page.locator('#questions button').count(),50);assert.equal(await page.locator('#category').inputValue(),'grammar');
   assert.deepEqual(errors,[]);
   await page.close();console.log('PASS Part 5/challenge browser '+width);
  }
