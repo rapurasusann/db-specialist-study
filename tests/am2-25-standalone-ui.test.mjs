@@ -74,3 +74,6 @@ test('navigation commits a selected answer once, skips unanswered and preserves 
  assert.notEqual(h.masteryRecords[0].presentation,h.masteryRecords[1].presentation);
  assert.ok(h.masteryRecords.every(r=>r.storage===h.localStorage));
 });
+
+
+test('temporary negative gate verification',()=>{assert.fail('INTENTIONAL_CI_GATE_FAILURE')});
