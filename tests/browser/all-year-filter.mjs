@@ -35,7 +35,7 @@ try{
   await filter.selectOption('review');await scope.selectOption('year');
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('db-study-am2-filter-v1')));assert.deepEqual(saved,{scope:'year',filter:'review'});
   await page.reload();await page.locator('#coverageRows').waitFor({state:'visible'});await page.locator('#viewStudy').click();await openList();assert.equal(await scope.inputValue(),'year');assert.equal(await filter.inputValue(),'review');assert.equal(await list.count(),1);
-  await scope.selectOption('all');await page.locator('#questions .qbtn[data-year="2024"]').filter({hasText:/^7$/}).click();await verify(2024,7);
+  await scope.selectOption('all');const group2024=page.locator('#questions details[data-year="2024"]');if(!await group2024.evaluate(e=>e.open))await group2024.locator('summary').click();assert.equal(await group2024.evaluate(e=>e.open),true);await page.locator('#questions .qbtn[data-year="2024"]').filter({hasText:/^7$/}).click();await verify(2024,7);
   const correct=await page.evaluate(()=>course().answers[6]);
   if(width===390){await page.locator('[data-mobile-choice="'+correct+'"]').click();await page.locator('#mobileStudyGrade').click()}else{await page.locator('#choices input[value="'+correct+'"]').check();await page.locator('#grade').click()}
   await verify(2024,7);assert.equal(await list.count(),2);assert.match(await page.locator('#am2FilterInfo').innerText(),/条件外/);await next.click();await verify(2022,15);
