@@ -1,6 +1,6 @@
 import {listQualifications} from '../core/registry.mjs';
 const cards=document.getElementById('qualificationCards');
-const dashboards={'db-specialist':'db-specialist.html'};
+const dashboards={'db-specialist':'../index.html?studyAction=progress'};
 for(const q of listQualifications()){
  if(!q.published||!dashboards[q.qualificationId])continue;
  const a=document.createElement('a');a.href=dashboards[q.qualificationId];a.className='qualificationCard';

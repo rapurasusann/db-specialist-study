@@ -12,6 +12,9 @@ try {
   assert.equal(await page.locator('.qualificationCard').count(),1);
   assert.equal(await page.locator('#summary').count(),0);
   await page.locator('.qualificationCard').click();
+  await page.locator('#coverageRows').waitFor({state:'visible'});
+  assert.match(await page.locator('header h1').innerText(),/データベーススペシャリスト/);
+  await page.locator('header a[href="portal/db-specialist.html"]').click();
   await page.locator('#recommendations a').first().waitFor();
   assert.match(await page.locator('#summary').innerText(),/224問/);
   assert.match(await page.locator('#summary').innerText(),/70問/);
@@ -25,6 +28,7 @@ try {
   await page.locator('#randomStop').click();
   await page.locator('header a[href="portal/"]').click();
   await page.locator('.qualificationCard').click();
+  await page.locator('header a[href="portal/db-specialist.html"]').click();
   await page.locator('#resumeLink').waitFor({state:'visible'});
   await page.locator('#resumeLink').click();
   await page.waitForURL(url=>!url.searchParams.has('studyAction')&&!url.pathname.endsWith('/portal/'));
