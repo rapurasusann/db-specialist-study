@@ -23,6 +23,7 @@ jobs:
 
       - name: Compare visual spacing against unchanged baseline
         run: |
+          git fetch --no-tags --depth=1 origin 44d58552e833677c5c7a2dcef9161782ba9e6760
           git worktree add --detach "$RUNNER_TEMP/ui-baseline" 44d58552e833677c5c7a2dcef9161782ba9e6760
           ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/ui-baseline/node_modules"
           cd "$RUNNER_TEMP/ui-baseline"
