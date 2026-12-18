@@ -1,5 +1,10 @@
 name: Report admin
 on:
+  push:
+    branches: ['feat/r2-toeic-vocabulary-20261218']
+    paths:
+      - 'report-admin/**'
+      - '.github/workflows/report-admin.yml'
   pull_request:
     paths:
       - 'report-admin/**'

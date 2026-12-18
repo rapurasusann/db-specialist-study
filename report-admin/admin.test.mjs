@@ -196,3 +196,57 @@ test('literal search across pages preserves counts and filters',async()=>{
  assert.equal((await send('/api/reports?q='+ 'a'.repeat(101))).status,400);
  assert.equal((await handle(new Request(origin+'/api/reports?q=original'),env,{auth:async()=>null})).status,403);
 });
+
+import {sendReport} from '../src/core/report-client.mjs';
+test('R2 integrated client, intake and admin: qualification isolation, version-aware dedup, revision audit',async()=>{
+ const {sql,env,send}=fixture();
+ const generate=(...args)=>execFileSync(process.execPath,[new URL('../report-worker/generate-allowlist.mjs',import.meta.url).pathname,...args],{encoding:'utf8'});
+ sql.exec(generate());sql.exec(generate('--toeic-candidate'));
+ const publicOrigin='https://rapurasusann.github.io',endpoint='https://receipt.example.test/api/reports';
+ const intakeEnv={...env,DB:{prepare(q){return {bind(...args){return {first:async()=>sql.prepare(q).get(...args),run:async()=>({meta:{changes:Number(sql.prepare(q).run(...args).changes)}})}}}}},LEARNING_ORIGIN:publicOrigin,TURNSTILE_SECRET:'fixture',TURNSTILE_HOSTNAME:'rapurasusann.github.io',REPORT_ID_SECRET:'fixture-secret-not-production-32-characters',REPORT_LIMITER:{limit:async()=>({success:true})}};
+ const fetcher=(url,opts)=>intake(new Request(url,{...opts,headers:{...opts.headers,Origin:publicOrigin,'CF-Connecting-IP':'192.0.2.1'}}),intakeEnv,{verifyToken:async t=>t==='fixture-token'});
+ const ref=(materialId,questionId)=>({qualificationId:'toeic-lr',materialId,questionId});
+ const person=crypto.randomUUID(),v=ref('vocabulary','v-0001');
+ const payload=(r=v,version='v1',reporter=person)=>reportPayload(r,version,'explanation','fixture original',reporter,crypto.randomUUID(),'fixture-token');
+ const submit=p=>sendReport(endpoint,p,fetcher);
+ const before=sql.prepare("SELECT * FROM reports WHERE qualification_id='db-specialist' ORDER BY report_id").all();
+ const a=payload(),first=await submit(a);
+ assert.equal(await submit(a),first);
+ const second=await submit(payload()),third=await submit(payload(v,'v1',crypto.randomUUID()));
+ const grammar=await submit(payload(ref('grammar','g-0001'))),part5=await submit(payload(ref('part5','p5-0001')));
+ const list=async(qualification)=>(await (await send('/api/reports?qualification='+qualification)).json()).reports;
+ assert.equal((await list('toeic-lr')).length,5);assert.equal((await list('db-specialist')).length,3);
+ assert.deepEqual(new Set((await list('toeic-lr')).map(r=>r.material_id)),new Set(['vocabulary','grammar','part5']));
+ const detail=async id=>(await (await send('/api/detail?id='+id)).json());
+ const act=(report_id,action,extra={})=>send('/api/action',{report_id,action,expected_status:'new',expected_group:null,memo:'fixture only',...extra});
+ assert.equal((await detail(first)).candidates.length,2);
+ for(const target_id of [ids[0],grammar,part5])assert.equal((await act(first,'group',{target_id})).status,400);
+ assert.equal((await act(first,'group',{target_id:second})).status,200);
+ assert.equal((await act(third,'group',{target_id:first})).status,200);
+ let x=await detail(first);assert.equal(x.groupCount,3);assert.equal(x.effectiveCount,2);
+ // Mimic an explicitly approved future version in *this SQLite fixture only*.
+ sql.prepare("UPDATE reportable_questions SET accepting=0 WHERE qualification_id='toeic-lr' AND material_id='vocabulary' AND question_id='v-0001'").run();
+ sql.prepare("INSERT INTO reportable_questions VALUES('toeic-lr','vocabulary','v-0001','v2',1)").run();
+ await assert.rejects(()=>submit(payload()),/HTTP 400/);
+ assert.equal(await submit(a),first); // a verified retry does not become a new receipt.
+ const fourth=await submit(payload(v,'v2'));
+ assert.equal((await act(fourth,'group',{target_id:first})).status,200);
+ x=await detail(first);assert.equal(x.groupCount,4);assert.equal(x.effectiveCount,3);
+ assert.equal(x.report.material_version,'v1');assert.equal(x.report.detail,'fixture original');
+ const versionLink={expected_group:x.group.group_id,version:'v2',commit:'b'.repeat(40)};
+ assert.equal((await act(first,'link_revision',versionLink)).status,200);
+ assert.equal((await act(first,'link_revision',versionLink)).status,409);
+ x=await detail(first);assert.equal(x.revisions[0].material_version,'v2');
+ assert.ok(x.history.some(a=>a.action==='link_revision'));
+ assert.equal((await send('/api/action',{action:'group_status',group_id:x.group.group_id,expected_revision:x.group.revision,status:'fixed',memo:'fixture resolution'})).status,200);
+ const after=await detail(first);assert.equal(after.report.status,'fixed');
+ assert.equal((await detail(grammar)).report.status,'new');
+ assert.deepEqual(sql.prepare("SELECT * FROM reports WHERE qualification_id='db-specialist' ORDER BY report_id").all(),before);
+ const exp=await (await send('/api/export')).json();
+ for(const data of [exp,await list('toeic-lr'),after]){
+  assert.ok(!JSON.stringify(data).includes('reporter_hash'));assert.ok(!JSON.stringify(data).includes(person));
+ }
+ for(const path of ['/api/reports?qualification=toeic-lr','/api/detail?id='+first,'/api/export'])assert.equal((await handle(new Request(origin+path),env,{auth:async()=>null})).status,403);
+ assert.equal((await handle(new Request(origin+'/api/action',{method:'POST',headers:{Origin:'https://other.example.test','Content-Type':'application/json'},body:'{}'}),env,{auth:async()=> 'admin'})).status,403);
+ sql.close();
+});
