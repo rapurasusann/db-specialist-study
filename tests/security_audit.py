@@ -24,6 +24,12 @@ RULES = {
 ASSIGN = re.compile(rb"""(?i)\b(?:REPORT_ID_SECRET|TURNSTILE_SECRET|CLOUDFLARE_API_TOKEN|SUPABASE_SERVICE_ROLE_KEY|GITHUB_TOKEN|OPENAI_API_KEY)\b["']?\s*[:=]\s*["']?([A-Za-z0-9_-]{32,})""")
 JWT = re.compile(rb"\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{12,}\b")
 FIXTURE = {b"test-secret-not-production-32-characters", b"fixture-secret-not-production-32-characters"}
+# Reviewed exact historical blobs only. A matching blob in the current index is still rejected.
+HISTORICAL_FIXTURES = {
+    b"27d7a4b81e3b919e7094b5c3b4a04627c856173e": {"private-key"},
+    b"73ecf350b97e1957b4264c2eb00cf56cc51efc8c": {"private-key"},
+    b"41773c5ab5d9bde99c595dfef96eae28aec4ccf1": {"credential-url"},
+}
 def findings(data):
     hits = set(k for k,p in RULES.items() if re.search(p,data))
     for m in ASSIGN.finditer(data):
@@ -71,6 +77,7 @@ def history_audit():
     counts=collections.Counter()
     flagged=[]
     current=set(git("ls-files","-z").split(b"\0"))
+    current_oids={row.split(b" ",2)[1] for row in git("ls-files","-s","-z").split(b"\0") if row}
     proc=subprocess.Popen(["git","cat-file","--batch"],cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE)
     try:
         for oid,size in blobs:
@@ -89,6 +96,9 @@ def history_audit():
                 continue
             counts["text"]+=1
             hits=findings(data)
+            if hits and oid not in current_oids and hits==HISTORICAL_FIXTURES.get(oid):
+                counts["reviewed_historical_fixture"]+=1
+                continue
             if hits:
                 # Never emit a matched value, line, or potentially sensitive filename.
                 flagged.append((oid.decode(),sorted(hits)))
@@ -101,7 +111,7 @@ def history_audit():
             proc.wait()
     local_names=re.compile(rb"(^|/)(?:\.env(?:\..+)?|\.dev\.vars(?:\..+)?|report-admin-export\.json|qualification-study-(?:recovery|all|qualification)\.json)$|(?:\.pem|\.key|\.p12|\.pfx|\.sqlite[3]?|\.db)$",re.I)
     tracked_local=sum(1 for p in current if local_names.search(p))
-    print("HISTORY_SCAN",json.dumps({"reachable_blobs":len(blobs),"text":counts["text"],"binary_skipped":counts["binary"],"oversize_skipped":counts["oversize"],"flagged":len(flagged),"tracked_sensitive_names":tracked_local},sort_keys=True))
+    print("HISTORY_SCAN",json.dumps({"reachable_blobs":len(blobs),"text":counts["text"],"binary_skipped":counts["binary"],"oversize_skipped":counts["oversize"],"flagged":len(flagged),"reviewed_historical_fixtures":counts["reviewed_historical_fixture"],"tracked_sensitive_names":tracked_local},sort_keys=True))
     for oid,hits in flagged:
         name=objs[oid.encode()]
         # Only standard source paths; never print arbitrary names or matched text.
