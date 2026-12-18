@@ -13,3 +13,9 @@
 .qs-report-dialog a{color:#075b91}
 .qs-report-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .qs-report-verification:empty{display:none}
+
+.qs-revision-history{font-size:.875rem;margin:0 0 12px;color:#536577;overflow-wrap:anywhere}
+.qs-revision-history summary{cursor:pointer;padding:4px 0;color:#075b91;font-weight:600}
+.qs-revision-history ul{margin:4px 0 8px;padding-left:20px}
+.qs-revision-meta{display:block;color:#203345}
+.qs-revision-detail{margin-bottom:6px}

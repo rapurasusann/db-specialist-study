@@ -81,6 +81,42 @@ try{
   assert.match(await page.locator('#mastery').textContent(),/取得不可/);
   assert.equal(await page.locator('#feedback').textContent(),'正解です。');
   assert.equal(await page.evaluate(()=>localStorage.getItem('qualification-study:toeic-lr:progress:v1')),'{');
+
+  // Synthetic revisions are served only to this isolated browser, never shipped in the catalog.
+  await page.route('**/src/qualifications/toeic/revisions.mjs',route=>route.fulfill({contentType:'text/javascript',body:`import {createRevisionIndex} from '../../core/revisions.mjs';
+   const ref=id=>({qualificationId:'toeic-lr',materialId:'vocabulary',questionId:id});
+   export const revisions=createRevisionIndex([{questionRef:ref('v-0001'),version:'v2',date:'2026-12-18',category:'answer',summary:'TEST ONLY important',important:true},{questionRef:ref('v-0002'),version:'v2',date:'2026-12-18',category:'explanation',summary:'TEST ONLY minor',important:false}]);`}));
+  const fixtureData=JSON.parse(await readFile(path.join(root,'data/qualifications/toeic/vocabulary.json'),'utf8'));
+  fixtureData.questions[0].version='v2';fixtureData.questions[1].version='v2';
+  await page.route('**/data/qualifications/toeic/vocabulary.json',route=>route.fulfill({json:fixtureData}));
+  const seeded=Array.from({length:16},(_,i)=>({id:'seed-'+i,presentationId:'seed-p-'+i,questionRef:{qualificationId:'toeic-lr',materialId:'vocabulary',questionId:i<8?'v-0001':'v-0002'},materialVersion:'v1',at:new Date().toISOString(),correct:true,answerSeen:false}));
+  await page.evaluate(events=>{localStorage.clear();localStorage.setItem('qualification-study:toeic-lr:progress:v1',JSON.stringify({version:1,events}));},seeded);
+  await page.reload();await page.locator('#study').waitFor({state:'visible'});
+  await page.locator('#masteryFilter').selectOption('review');
+  assert.equal(await currentId(),'v-0001');
+  assert.match(await page.locator('#mastery').innerText(),/94.2%（習得済み） ・ 重要改訂：要復習/);
+  const revisions=page.locator('#word + .qs-report-button + .qs-revision-history');
+  await revisions.locator('summary').click();
+  assert.match(await revisions.innerText(),/TEST ONLY important（重要改訂）/);
+  await checkReport(page,report,'v-0001','英単語・熟語',{version:'v2',baseline:false});
+  await page.locator('#reveal').click();
+  assert.match(await page.locator('#mastery').innerText(),/要復習/);
+  assert.deepEqual(await history(),seeded);
+  await page.locator('#retry').click();
+  await page.locator('input[value='+fixtureData.questions[0].correctOptionId+']').check();await page.locator('#grade').click();
+  assert.doesNotMatch(await page.locator('#mastery').innerText(),/要復習/);
+  const afterRevision=await history();
+  assert.deepEqual(afterRevision.slice(0,16),seeded);
+  assert.equal(afterRevision.at(-1).materialVersion,'v2');
+  await page.locator('#masteryFilter').selectOption('all');await page.locator('#masteryFilter').selectOption('review');
+  assert.equal(await page.locator('#questions button[data-question-id="v-0001"]').count(),0);
+  assert.equal(await page.locator('#questions button[data-question-id="v-0002"]').count(),0);
+  await page.locator('#masteryFilter').selectOption('all');await page.locator('#questions button[data-question-id="v-0002"]').click();
+  assert.equal(await revisions.getAttribute('open'),null);
+  assert.doesNotMatch(await page.locator('#mastery').innerText(),/要復習/);
+  await revisions.locator('summary').click();assert.match(await revisions.innerText(),/TEST ONLY minor/);
+  assert.doesNotMatch(await revisions.innerText(),/重要改訂/);
+  console.log('PASS important revision browser '+width);
   assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
   await page.close();console.log('PASS vocabulary browser '+width);
  }

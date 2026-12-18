@@ -82,3 +82,30 @@ test('screen filters, recommendation cohorts and challenge weights use same hist
  const overview=getOverview(storage);assert.equal(overview.actions[0].params.studyMode,'review');assert.equal(overview.actions[0].sessionSize,20);assert.equal(overview.actions[1].params.studyMode,'initial');assert.equal(overview.actions[1].sessionSize,10);
  const invalid=masterySnapshot({getItem:()=>'{'});assert.equal(invalid.available,false);assert.equal(questionWeight(invalid,'vocabulary','v-0001'),1);assert.deepEqual(modeQuestions(rows,'vocabulary','all','review',invalid),[]);assert.deepEqual(modeQuestions(rows,'vocabulary','all','all',invalid),rows);
 });
+
+import {createRevisionIndex} from '../src/core/revisions.mjs';
+import {revisedKeysFor} from '../src/qualifications/toeic/learning-ui.mjs';
+test('important revisions prioritize learned questions without resetting history',()=>{
+ const a=ref(),b=ref('vocabulary','v-0002'),c=ref('vocabulary','v-0003'),g=ref('grammar','g-0001');
+ const revision=(questionRef,version,important)=>({questionRef,version,date:'2026-12-18',category:'explanation',summary:'Fixture only',important});
+ const index=createRevisionIndex([revision(a,'v2',true),revision(b,'v2',false),revision(c,'v2',true),revision(g,'v2',true)]);
+ const events=[...Array.from({length:8},(_,i)=>event('a'+i,true,a)),...Array.from({length:8},(_,i)=>event('b'+i,true,b)),event('g',true,g)];
+ const storage={getItem:k=>k===PROGRESS_KEY?JSON.stringify({version:1,events}):null};
+ const snapshot=masterySnapshot(storage),score=snapshot.states.get(questionKey(a)).score,rows=[a,b,c].map(r=>({questionId:r.questionId,category:'office',version:'v2'}));
+ const now=Date.parse(events[0].at);
+ assert.ok(score>=90);assert.deepEqual([...revisedKeysFor([a,b,c],snapshot,index)],[questionKey(a)]);
+ assert.match(masteryText(snapshot,'vocabulary',a.questionId,index),/重要改訂：要復習/);
+ assert.doesNotMatch(masteryText(snapshot,'vocabulary',b.questionId,index),/要復習/);
+ assert.doesNotMatch(masteryText(snapshot,'vocabulary',c.questionId,index),/要復習/);
+ assert.deepEqual(modeQuestions(rows,'vocabulary','all','review',snapshot,{now,revisionIndex:index}).map(q=>q.questionId),[a.questionId,c.questionId]);
+ assert.equal(questionWeight(snapshot,'vocabulary',a.questionId,index),125);
+ assert.match(getOverview(storage,{revisionIndex:index}).actions[0].reason,/重要改訂 1問/);
+ assert.equal(snapshot.states.get(questionKey(a)).score,score);
+ assert.deepEqual(reviewCandidates([b,a],new Map([[questionKey(a),{score:99}],[questionKey(b),{score:0}]]),{revisedKeys:new Set([questionKey(a)]),now,limit:1})[0].ref,a);
+ events.push({...event('after',true,a),materialVersion:'v2'});
+ const refreshed=masterySnapshot(storage);
+ assert.equal(revisedKeysFor([a],refreshed,index).size,0);
+ assert.ok(refreshed.states.get(questionKey(a)).score>score);
+ assert.doesNotMatch(masteryText(refreshed,'vocabulary',a.questionId,index),/要復習/);
+ assert.ok(!modeQuestions(rows,'vocabulary','all','review',refreshed,{now,revisionIndex:index}).some(q=>q.questionId===a.questionId));
+});

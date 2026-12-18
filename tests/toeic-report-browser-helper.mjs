@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict';
-export async function checkReport(page,button,id,material,{draft=false,empty=false}={}){
+export async function checkReport(page,button,id,material,{draft=false,empty=false,version='v1',baseline=true}={}){
+ const history=button.locator('xpath=following-sibling::details[1]');
+ assert.equal(await history.locator('summary').textContent(),'教材改訂履歴（'+version+'）');
+ if(baseline){
+  await history.locator('summary').click();
+  assert.match(await history.innerText(),/初期版/);
+  await history.locator('summary').click();
+ }
  const before=await page.evaluate(()=>JSON.stringify(localStorage));
  await button.click();
  const dialog=page.locator('dialog[open]');
@@ -7,7 +14,7 @@ export async function checkReport(page,button,id,material,{draft=false,empty=fal
  assert.equal(await dialog.getAttribute('aria-labelledby'),'qs-report-title');
  const target=await dialog.locator('.qs-report-target').innerText();
  assert.ok(target.includes(material+' / '+id+'：'),target);
- assert.ok(target.endsWith('（v1）'),target);
+ assert.ok(target.endsWith('（'+version+'）'),target);
  assert.equal(await dialog.locator('.qs-report-status').getAttribute('data-state'),'unavailable');
  assert.equal(await dialog.getByRole('button',{name:'送信'}).isDisabled(),true);
  assert.equal(await dialog.locator('select option').count(),8);

@@ -40,18 +40,18 @@ export function summarizeMastery(progress,materials){
  });
 }
 
-export function priorityWeight(state){
+export function priorityWeight(state,{importantRevision=false}={}){
  const score=state?.score??0;
  if(!Number.isFinite(score)||score<0||score>MASTERY_CAP)throw new TypeError('Invalid score');
- return (1+99*(1-score/100)**2)*(state?1:1.25);
+ return importantRevision?125:(1+99*(1-score/100)**2)*(state?1:1.25);
 }
-export function selectPriority(refs,states,count,{exclude=new Set(),random=Math.random}={}){
+export function selectPriority(refs,states,count,{exclude=new Set(),random=Math.random,revisedKeys=new Set()}={}){
  if(!Number.isSafeInteger(count)||count<0)throw new TypeError('Invalid count');
  const unique=new Map();
  for(const ref of refs){
   if(ref.qualificationId!=='toeic-lr')throw new TypeError('Foreign qualification');
   const key=questionKey(ref);
-  if(!exclude.has(key)&&!unique.has(key))unique.set(key,{ref,weight:priorityWeight(states.get(key))});
+  if(!exclude.has(key)&&!unique.has(key))unique.set(key,{ref,weight:priorityWeight(states.get(key),{importantRevision:revisedKeys.has(key)})});
  }
  const pool=[...unique.values()],selected=[];
  while(pool.length&&selected.length<count){
@@ -77,7 +77,7 @@ export function reviewReason(state,{now=Date.now(),importantRevision=false}={}){
 }
 export function reviewCandidates(refs,states,{now=Date.now(),revisedKeys=new Set(),limit=20}={}){
  if(!Number.isSafeInteger(limit)||limit<0)throw new TypeError('Invalid limit');
- const rank={revision:0,weak:0,unanswered:1,learning:2,'retention-check':3};
+ const rank={revision:-1,weak:0,unanswered:1,learning:2,'retention-check':3};
  const seen=new Set(),items=[];
  for(const ref of refs){
   if(ref.qualificationId!=='toeic-lr')throw new TypeError('Foreign qualification');
