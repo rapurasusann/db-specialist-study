@@ -301,4 +301,5 @@
 
 ### R2-06 学習履歴・再開・資格切替・バックアップ（2026-12-18 JST）
 - R2-06-01 隔離実装・単体試験完了。history.mjs、toeic-history.test.mjs、既存TOEIC CIを追加・更新。試験対象 3b4cfe867a5927bd87caee9c915a48e37dcb21c8、[run 50205784435](https://github.com/rapurasusann/db-specialist-study/actions/runs/50205784435) success（履歴8単体試験を含むNode試験step、既存TOEIC 3ブラウザ試験step成功）。TOEIC専用キー、重複防止、破損保護、保存失敗判定。画面接続・厳密な複数タブ排他・DB全体回帰・本番公開は未実施。
-- 次はR2-06-02 回答履歴の画面接続。後続：03再開、04資格切替、05バックアップ、06回帰・受入。R2-06全体は未完了。
+- R2-06-02 回答履歴の画面接続・試験完了。通常学習3画面と30問チャレンジの採点時保存、未回答・解説のみ除外、保存失敗警告。試験対象 89d7b6387418ef74b3d1fc66ec47ac180bfe15f2、[run 50207384746](https://github.com/rapurasusann/db-specialist-study/actions/runs/50207384746) success（Node単体試験step、3ブラウザ試験step、各1440/390幅）。旧仕様の保存なし判定を新仕様へ更新。厳密な複数タブ排他・DB全体回帰・本番公開は未実施。
+- 次はR2-06-03 学習位置の再開。後続：04資格切替、05バックアップ、06回帰・受入。R2-06全体は未完了。
