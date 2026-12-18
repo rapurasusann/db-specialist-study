@@ -62,7 +62,7 @@ try{
    assert.equal(await page.locator('#solution').isHidden(),true);
    assert.equal(await page.locator('#study .levels').isHidden(),true);
    assert.match(await page.locator('#automaticMastery').innerText(),/習熟度：\d+\.\d%/);
-   assert.equal(await page.locator('#study .answer>.bottom').evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight+1),true);
+   assert.equal(await page.locator('#study .studyAnswerScroll>.bottom').evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight+1),true);
   }
   await page.locator('#viewTerms').click();
   await check('#termPrompt');

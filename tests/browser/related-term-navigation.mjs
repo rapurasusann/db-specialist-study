@@ -22,7 +22,8 @@ try{
   await page.reload();await verify();assert.match(await page.locator('#termPosition').innerText(),/1 \/ 6/);
   await page.getByRole('button',{name:'通常の単語学習へ',exact:true}).click();assert.equal(new URL(page.url()).searchParams.has('termGroup'),false);
   await page.locator('#viewDashboard').click();assert.equal(await page.locator('#termPractice').isVisible(),false);assert.equal(await page.locator('#dashboard').isVisible(),true);
-  await page.locator('#viewStudy').click();await page.locator('#year').selectOption('2025');await page.locator('#courses .course').filter({hasText:'午前Ⅱ'}).click();await page.locator('#questions .qbtn').filter({hasText:/^8$/}).click();
+  const openList=async()=>{if(width===390&&await page.locator('#studyListToggle').getAttribute('aria-expanded')==='false'){await page.locator('#studyListToggle').click();assert.equal(await page.locator('#studyListToggle').getAttribute('aria-expanded'),'true')}};
+  await page.locator('#viewStudy').click();await openList();await page.locator('#year').selectOption('2025');await page.locator('#courses .course').filter({hasText:'午前Ⅱ'}).click();await page.locator('#questions .qbtn[data-year="2025"]').filter({hasText:/^8$/}).click();
   const links=page.locator('#relatedTermStudyLinks a');await links.first().waitFor();assert.equal(await links.count(),2);
   const popupPromise=page.waitForEvent('popup');await links.filter({hasText:'制約の遅延検査'}).click();const popup=await popupPromise;await popup.waitForLoadState('domcontentloaded');await popup.locator('#termPractice').waitFor({state:'visible'});assert.equal(await popup.locator('#dashboard').isVisible(),false);assert.equal(await popup.locator('#termItems button').count(),6);
   await popup.close();
