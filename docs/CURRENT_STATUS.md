@@ -352,3 +352,5 @@
 ## R2-08 問題報告・改訂連携（2026-12-18 JST）
 - R2-08-01 受付許可生成・隔離受付試験、02 通常3教材/30問チャレンジ報告UI、03 公開改訂表示・重要改訂復習接続、04 隔離結合・既存DB回帰受入。順次実施、R2-09最終試験およびR2-10本番反映は別工程。
 - R2-08-01 実装：既定のDB350件生成を資格スコープに限定し、明示 --toeic-candidate でTOEIC750件（500/100/150、固定ID・版一致・構造検証付き）のみ生成。既存報告・他資格許可行を変更しない。初版v1の改訂indexを追加、未知改訂を作らない。SQLite隔離試験追加。本番受付設定・Worker・D1・registry未変更、試験結果未取得。
+
+- R2-08-01 CLOSED（2026-12-18 JST）：実装SHA 1bffa577fc446883e68f9fdd55e9123143670301、[Report intake run 50306617196](https://github.com/rapurasusann/db-specialist-study/actions/runs/50306617196) job 155173911359 6/6 PASS（候補未追加時拒否、明示生成750行、既存350行と報告不変、合計1100行、旧版/未知ID拒否・3教材受付、再送重複防止、DB再生成時TOEIC有効維持）。TOEIC learning run 50306617190/job 155173911782、Qualification portal run 50306617169/job 155173911163 全step SUCCESS。R2-08 1/4（25%）、R2全体7/10（70%）。次はR2-08-02 報告UI。SQLite隔離のみ、本番Worker/D1/受付許可・registry変更なし、DevProgress同期未確認。
