@@ -1,3 +1,4 @@
+import {attachReportControl} from './report-ui.mjs';
 import {masterySnapshot,masteryText,questionWeight} from './learning-ui.mjs';
 import {recordAnswer,showSaveWarning} from './history-ui.mjs';
 import {validatePart5} from './part5.mjs';
@@ -26,6 +27,7 @@ try{
   text('position',(session.position+1)+' / '+session.count);
   text('mastery','習熟度：'+masteryText(snapshot(),'part5',q.questionId));
   text('word','第'+(session.position+1)+'問');text('example',q.prompt);
+  attachReportControl($('word'),'part5',q);
   text('overlap',session.overlap?('教材数の都合により前回の問題を'+session.overlap+'問含みます。'):(session.count<30?'収録数に合わせ'+session.count+'問で出題しています。':''));
   const nav=$('questions');nav.replaceChildren();
   session.list().forEach((item,i)=>{const b=node('button',String(i+1));b.type='button';b.dataset.questionId=item.questionId;b.addEventListener('click',()=>{if(session.move(i))render();});nav.append(b);});
@@ -55,7 +57,7 @@ try{
    const prompt=node('p',q.prompt);prompt.lang='en';
    const completed=node('p',q.explanation.completedSentence);completed.lang='en';
    const wrong=document.createElement('ul');wrong.append(...q.options.filter(o=>o.optionId!==q.correctOptionId).map(o=>node('li',o.text+'：'+q.explanation.incorrect[o.optionId])));
-   detail.append(summary,node('p','習熟度：'+masteryText(state,'part5',q.questionId)),prompt,node('p','回答：'+selected),node('p','正答：'+correct),completed,node('p',q.explanation.translation),node('p',q.explanation.correct),wrong);list.append(detail);
+   detail.append(summary,node('p','習熟度：'+masteryText(state,'part5',q.questionId)),prompt,node('p','回答：'+selected),node('p','正答：'+correct),completed,node('p',q.explanation.translation),node('p',q.explanation.correct),wrong);attachReportControl(prompt,'part5',q);list.append(detail);
   }
   $('results').scrollIntoView({block:'start'});
  }

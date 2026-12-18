@@ -1,3 +1,4 @@
+import {checkReport} from './toeic-report-browser-helper.mjs';
 import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
@@ -22,11 +23,18 @@ try{
  for(const width of [1440,390]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const external=[];await page.route('https://**/*',route=>{external.push(route.request().url());return route.abort();});
   await page.goto('http://127.0.0.1:'+server.address().port+'/qualifications/toeic/index.html');
   await page.locator('#study').waitFor({state:'visible'});
   assert.equal(await page.locator('#questions button').count(),500);
   assert.equal(await page.locator('#word').textContent(),'agenda');
   assert.equal(await page.locator('#details').isVisible(),false);
+  const report=page.locator('#word + .qs-report-button');
+  const currentId=()=>page.locator('#questions button[aria-current=true]').getAttribute('data-question-id');
+  await checkReport(page,report,await currentId(),'英単語・熟語',{draft:true});
+  await page.locator('#next').click();
+  await checkReport(page,report,await currentId(),'英単語・熟語',{empty:true});
+  await page.locator('#prev').click();
   assert.equal(await page.locator('#grade').isDisabled(),true);
   await page.locator('input[value=o1]').check();await page.locator('#grade').click();
   assert.equal(await page.locator('#feedback').textContent(),'正解です。');
@@ -65,7 +73,7 @@ try{
   await page.locator('#masteryFilter').selectOption('review');
   assert.equal(await page.locator('#questions button').count(),20);
   assert.equal(await page.locator('#questions button').first().getAttribute('data-question-id'),events.find(e=>!e.correct).questionRef.questionId);
-  await page.locator('#masteryFilter').selectOption('mastered');assert.equal(await page.locator('#questions button').count(),0);assert.equal(await page.locator('#grade').isDisabled(),true);
+  await page.locator('#masteryFilter').selectOption('mastered');assert.equal(await page.locator('#questions button').count(),0);assert.equal(await page.locator('#grade').isDisabled(),true);assert.equal(await report.isHidden(),true);
   await page.locator('#masteryFilter').selectOption('all');
   await page.evaluate(()=>localStorage.setItem('qualification-study:toeic-lr:progress:v1','{'));
   await page.locator('#category').selectOption('all');await page.locator('input[value=o1]').check();await page.locator('#grade').click();
@@ -73,7 +81,7 @@ try{
   assert.match(await page.locator('#mastery').textContent(),/取得不可/);
   assert.equal(await page.locator('#feedback').textContent(),'正解です。');
   assert.equal(await page.evaluate(()=>localStorage.getItem('qualification-study:toeic-lr:progress:v1')),'{');
-  assert.deepEqual(errors,[]);
+  assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
   await page.close();console.log('PASS vocabulary browser '+width);
  }
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

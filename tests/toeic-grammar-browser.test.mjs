@@ -1,3 +1,4 @@
+import {checkReport} from './toeic-report-browser-helper.mjs';
 import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
@@ -22,6 +23,7 @@ try{
  for(const width of [1440,390]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const external=[];await page.route('https://**/*',route=>{external.push(route.request().url());return route.abort();});
 
   await page.goto('http://127.0.0.1:'+server.address().port+'/qualifications/toeic/index.html');
   await page.getByRole('link',{name:'英文法',exact:true}).click();
@@ -29,6 +31,12 @@ try{
   assert.equal(await page.locator('#questions button').count(),100);
   assert.equal(await page.locator('#word').textContent(),'第1問');
   assert.equal(await page.locator('#details').isVisible(),false);
+  const report=page.locator('#word + .qs-report-button');
+  const currentId=()=>page.locator('#questions button[aria-current=true]').getAttribute('data-question-id');
+  await checkReport(page,report,await currentId(),'英文法',{draft:true});
+  await page.locator('#next').click();
+  await checkReport(page,report,await currentId(),'英文法',{empty:true});
+  await page.locator('#prev').click();
   assert.equal(await page.locator('#grade').isDisabled(),true);
   await page.getByRole('radio',{name:'politely',exact:true}).check();
   await page.locator('#grade').click();
@@ -71,7 +79,7 @@ try{
   await page.getByRole('link',{name:'英単語・熟語',exact:true}).click();
   await page.locator('#study').waitFor({state:'visible'});
   assert.equal(await page.locator('#questions button').count(),500);
-  assert.deepEqual(errors,[]);
+  assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
   await page.close();console.log('PASS grammar browser '+width);
  }
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

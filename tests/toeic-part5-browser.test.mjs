@@ -1,3 +1,4 @@
+import {checkReport} from './toeic-report-browser-helper.mjs';
 import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
@@ -22,6 +23,7 @@ try{
  for(const width of [1440,390]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const external=[];await page.route('https://**/*',route=>{external.push(route.request().url());return route.abort();});
 
 
   const material=JSON.parse(await readFile(path.join(root,'data/qualifications/toeic/part5.json'),'utf8'));
@@ -31,6 +33,12 @@ try{
   await page.locator('#study').waitFor({state:'visible'});
   assert.equal(await page.locator('#questions button').count(),150);
   assert.equal(await page.locator('#details').isVisible(),false);
+  const report=page.locator('#word + .qs-report-button');
+  const currentId=()=>page.locator('#questions button[aria-current=true]').getAttribute('data-question-id');
+  await checkReport(page,report,await currentId(),'Part 5',{draft:true});
+  await page.locator('#next').click();
+  await checkReport(page,report,await currentId(),'Part 5',{empty:true});
+  await page.locator('#prev').click();
   await page.locator('input[value='+material.questions[0].correctOptionId+']').check();
   await page.locator('#grade').click();
   assert.equal(await page.locator('#feedback').textContent(),'正解です。');
@@ -46,6 +54,10 @@ try{
   const getIds=()=>page.locator('#questions button').evaluateAll(bs=>bs.map(b=>b.dataset.questionId));
   const first=await getIds();assert.equal(first.length,30);assert.equal(new Set(first).size,30);
   assert.equal(await page.locator('#results').isVisible(),false);
+  await checkReport(page,report,first[0],'Part 5',{draft:true});
+  await page.locator('#next').click();
+  await checkReport(page,report,first[1],'Part 5',{empty:true});
+  await page.locator('#prev').click();
   assert.match(await page.locator('#weightStatus').textContent(),/優先/);
   await page.locator('input[value='+byId.get(first[0]).options.find(o=>o.optionId!==byId.get(first[0]).correctOptionId).optionId+']').check();
   await page.locator('#next').click();assert.equal(await page.locator('#word').textContent(),'第2問');
@@ -72,6 +84,7 @@ try{
   assert.equal(await page.locator('#resultList details[data-status=unanswered]').count(),1);
   await page.locator('#resultList details[data-status=incorrect] summary').click();
   assert.equal(await page.locator('#resultList details[data-status=incorrect] ul li').count(),3);
+  await checkReport(page,page.locator('#resultList details[data-status=incorrect] .qs-report-button'),first[0],'Part 5',{empty:true});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.locator('#retryMissed').click();
   const retry=await getIds();assert.deepEqual(retry,first.slice(0,2));assert.match(await page.locator('#count').textContent(),/^0 \/ 2/);
@@ -95,7 +108,7 @@ try{
   assert.deepEqual(await history(),events);
   await page.getByRole('link',{name:'通常学習',exact:true}).click();
   await page.locator('#study').waitFor({state:'visible'});assert.equal(await page.locator('#questions button').count(),50);assert.equal(await page.locator('#category').inputValue(),'grammar');
-  assert.deepEqual(errors,[]);
+  assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
   await page.close();console.log('PASS Part 5/challenge browser '+width);
  }
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

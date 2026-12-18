@@ -1,3 +1,4 @@
+import {attachReportControl} from './report-ui.mjs';
 import {masterySnapshot,masteryText,modeQuestions,modeLabels} from './learning-ui.mjs';
 import {readResume,savePosition,restorePosition} from './resume.mjs';
 import {recordAnswer,showSaveWarning} from './history-ui.mjs';
@@ -52,6 +53,7 @@ try{
    b.addEventListener('click',()=>{if(session.move(i))render();});$('questions').append(b);
   });
   text('word',q?'第'+(session.position+1)+'問':'対象なし');text('example',q?.prompt??'');text('prompt',q?'空欄に入る最も適切な語句を選んでください。':'');
+  attachReportControl($('word'),materialId,q);
   const field=$('options');field.replaceChildren(node('legend','選択肢'));
   if(q)for(const option of q.options){
    const label=document.createElement('label');label.className='option';const input=document.createElement('input');input.type='radio';input.name='answer';input.value=option.optionId;input.checked=option.optionId===session.selected;input.disabled=session.graded||session.revealed;
