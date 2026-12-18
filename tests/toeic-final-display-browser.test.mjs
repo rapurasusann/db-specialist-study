@@ -43,6 +43,7 @@ try{
   const card=page.locator('.qualificationCard').filter({hasText:'TOEIC®'});
   assert.equal(await card.count(),1);
   assert.match(await card.innerText(),/TOEIC® Listening & Reading Test 対策/);
+  assert.ok(await card.locator('span').last().evaluate(e=>{const t=e.firstChild;const i=t.textContent.lastIndexOf('対策');if(i<0)return false;const a=document.createRange(),b=document.createRange();a.setStart(t,i);a.setEnd(t,i+1);b.setStart(t,i+1);b.setEnd(t,i+2);return Math.abs(a.getBoundingClientRect().top-b.getBoundingClientRect().top)<0.5;}),width+' split Japanese qualification label');
   await notice('portal');await shot('portal');
   await page.goto(root+'portal/toeic.html');
   await page.locator('#summary p').last().waitFor();

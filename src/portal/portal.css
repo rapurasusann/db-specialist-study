@@ -3,3 +3,5 @@
 
 .trademark-notice{margin:24px 0 0;padding:12px 0;border-top:1px solid #dbe4eb;color:#536577;font-size:.875rem;line-height:1.6;overflow-wrap:anywhere}.trademark-notice p{margin:0 0 6px}.trademark-notice p:last-child{margin-bottom:0}
 body[data-qualification="toeic-lr"] > .trademark-notice{max-width:900px;margin:0 auto;padding:12px 20px 20px}@media(max-width:480px){body[data-qualification="toeic-lr"] > .trademark-notice{padding:12px}}
+
+.qualificationCard > span:last-child{word-break:keep-all;overflow-wrap:anywhere}
