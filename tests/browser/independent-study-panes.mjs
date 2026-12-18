@@ -32,6 +32,9 @@ try{
    assert.equal(await top(list),listBefore);assert.equal(await top(question),0);assert.equal(await top(answer),0);
    assert.equal(await page.evaluate(()=>scrollY),bodyBefore);assert.ok(Math.abs((await question.boundingBox()).y-bounds.y)<2);
    await page.locator('#reveal').click();
+   // A short real question need not overflow. Add a test-only long-content fixture.
+   await question.evaluate(el=>{const fixture=document.createElement('div');fixture.dataset.testOverflow='true';fixture.style.height='1600px';el.append(fixture)});
+   assert.ok(await question.evaluate(el=>el.scrollHeight>el.clientHeight),'question fixture must overflow');
    await scroll(question,1000);const qTop=await top(question);assert.ok(qTop>0);
    assert.equal(await top(list),listBefore);assert.equal(await top(answer),0);
    const header=page.locator('#study .questionpane .pdfbar'),bar=page.locator('#study .answer .bottom');
@@ -39,6 +42,7 @@ try{
    const grade=await page.locator('#grade').boundingBox(),navBefore=await bar.boundingBox();
    assert.ok(navBefore.y-grade.y<220,'navigation must be close to grading');await scroll(answer,1000);
    const after=await bar.boundingBox(),pane=await answer.boundingBox();assert.ok(after.y>=pane.y-2&&after.y<pane.y+pane.height);assert.equal(await top(question),qTop);
+   await question.locator('[data-test-overflow]').evaluate(el=>el.remove());
    await page.locator('#next').click();assert.match(await page.locator('#currentTitle').innerText(),/2017年度 午前Ⅱ・問2$/);
    assert.equal(await top(question),0);assert.equal(await top(answer),0);assert.equal(await top(list),listBefore);
    await page.locator('#choices input[value="ア"]').check();await page.locator('#grade').click();
