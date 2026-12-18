@@ -7,7 +7,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,3 +20,18 @@ jobs:
           python3 -m http.server 8766 --bind 127.0.0.1 &
           node tests/portal-browser.test.mjs
       - run: node tests/browser/learning-assistance-toggle.mjs
+
+      - name: UX-R2-04 regression
+        run: |
+          node --test tests/qualification-core.test.mjs
+          for test in study-menu study-visual-spacing study-progress-display study-resume cross-year-navigation all-year-filter year-list-collapse related-term-navigation afternoon-pause; do
+            node "tests/browser/$test.mjs"
+          done
+      - name: Learning history and reporting
+        run: |
+          python3 -m http.server 8767 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8767/index.html >/dev/null && break; sleep 1; done
+          TEST_ROOT=http://127.0.0.1:8767/ node tests/mastery-browser.test.mjs
+          TEST_ROOT=http://127.0.0.1:8767/ node tests/learning-report-browser.test.mjs
