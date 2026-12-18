@@ -118,7 +118,7 @@ test('resume validates past ranges, term groups and stopped materials',()=>{
 import {exportBackup,planRestore,restoreBackup,rawRetreat,PORTAL_KEY,RESUME_MAP} from '../src/core/history/backup.mjs';
 const memory=initial=>{const data=new Map(Object.entries(initial));return {getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k),data};};
 test('backup excludes credentials and preserves other qualifications',()=>{
- const m=memory({'db-study-progress-v1':'{"2025:am2:1":{"attempts":1,"unknown":2}}','db-study-learning-assistance-v1':'off','db-study-cloud-session-v1':'secret','qualification-study:toeic-lr:progress:v1':'{}',[PORTAL_KEY]:'{"lastQualificationId":"db-specialist"}'});
+ const m=memory({'db-study-progress-v1':'{"2025:am2:1":{"attempts":1,"unknown":2}}','db-study-learning-assistance-v1':'off','db-study-cloud-session-v1':'secret','qualification-study:toeic-lr:progress:v1':'{"version":1,"events":[]}',[PORTAL_KEY]:'{"lastQualificationId":"db-specialist"}'});
  const b=exportBackup(m,'all');
  assert.equal(b.qualifications['db-specialist']['db-study-learning-assistance-v1'],'off');
  assert.equal(JSON.stringify(b).includes('secret'),false);
@@ -126,7 +126,7 @@ test('backup excludes credentials and preserves other qualifications',()=>{
  const target=memory({'qualification-study:toeic-lr:progress:v1':'untouched'});
  assert.equal(restoreBackup(target,b).status,'ok');
  assert.equal(target.getItem('db-study-learning-assistance-v1'),'off');
- assert.equal(target.getItem('qualification-study:toeic-lr:progress:v1'),'untouched');
+ assert.equal(target.getItem('qualification-study:toeic-lr:progress:v1'),'{"version":1,"events":[]}');
  assert.equal(JSON.parse(target.getItem('db-study-progress-v1'))['2025:am2:1'].unknown,2);
 });
 test('legacy restore affects only progress and years; rejects invalid data before writing',()=>{
@@ -169,4 +169,40 @@ test('recommendation cards and sessions share disjoint candidate sets',()=>{
  assert.deepEqual(recommendationCandidates(rows,'due').map(x=>x.questionRef.questionId),['due']);
  for(const action of getLearningActions(rows))assert.equal(action.count,recommendationCandidates(rows,action.action).length);
  assert.match(getLearningActions(rows)[0].reason,/重要改訂/);
+});
+
+import {PROGRESS_KEY} from '../src/qualifications/toeic/history.mjs';
+import {RESUME_KEY} from '../src/qualifications/toeic/resume.mjs';
+const ref={qualificationId:'toeic-lr',materialId:'vocabulary',questionId:'v-0001'};
+const event={id:'e1',presentationId:'p1',questionRef:ref,materialVersion:'1',at:'2026-12-18T00:00:00Z',correct:true,answerSeen:false};
+const position={questionRef:ref,mode:'normal',filter:'all',at:event.at};
+const toeicData={[PROGRESS_KEY]:JSON.stringify({version:1,events:[event]}),[RESUME_KEY]:JSON.stringify({version:1,last:position,byMaterial:{vocabulary:position}})};
+test('TOEIC round trip and qualification scope preserve unrelated data',()=>{
+ const source=memory({...toeicData,'db-study-progress-v1':'{}',[PORTAL_KEY]:'{"lastQualificationId":"toeic-lr"}'});
+ const single=exportBackup(source,'qualification','toeic-lr');
+ assert.deepEqual(Object.keys(single.qualifications),['toeic-lr']);assert.equal(single.portal,undefined);
+ const target=memory({'db-study-progress-v1':'{"x":{"correct":true}}'});
+ assert.equal(restoreBackup(target,single).status,'ok');
+ for(const [k,v] of Object.entries(toeicData))assert.equal(target.getItem(k),v);
+ assert.equal(target.getItem('db-study-progress-v1'),'{"x":{"correct":true}}');
+ const all=exportBackup(source);assert.equal(restoreBackup(target,all).status,'ok');
+ assert.equal(target.getItem(PORTAL_KEY),'{"lastQualificationId":"toeic-lr"}');
+});
+test('old backup preserves TOEIC; invalid and cross-qualified keys rejected before write',()=>{
+ const m=memory(toeicData);
+ assert.equal(restoreBackup(m,{format:'db-study-backup-v1',progress:{},years:{}}).status,'ok');
+ assert.equal(restoreBackup(m,{format:'qualification-study-backup-v1',scope:'all',qualifications:{'db-specialist':{'db-study-progress-v1':{}}}}).status,'ok');
+ for(const [k,v] of Object.entries(toeicData))assert.equal(m.getItem(k),v);
+ const before=[...m.data];
+ for(const qualifications of [{'db-specialist':{[PROGRESS_KEY]:{version:1,events:[]}}},{'toeic-lr':{[PROGRESS_KEY]:{version:1,events:[event,event]}}},{'toeic-lr':{[RESUME_KEY]:{}}},{'unknown':{}}])assert.throws(()=>restoreBackup(m,{format:'qualification-study-backup-v1',scope:'all',qualifications}));
+ assert.deepEqual([...m.data],before);
+});
+test('TOEIC partial write rollback and recovery',()=>{
+ const m=memory({[PROGRESS_KEY]:'{"version":1,"events":[]}'});
+ const backup=exportBackup(memory(toeicData),'qualification','toeic-lr');
+ const retreat=rawRetreat(m,backup),original=m.setItem;let fail=true;
+ m.setItem=(k,v)=>{if(k===RESUME_KEY&&fail){fail=false;throw Error('quota');}original(k,v);};
+ assert.equal(restoreBackup(m,backup).status,'rolled-back');assert.equal(m.getItem(RESUME_KEY),null);
+ assert.equal(m.getItem(PROGRESS_KEY),'{"version":1,"events":[]}');
+ assert.equal(restoreBackup(m,backup).status,'ok');assert.equal(restoreBackup(m,retreat).status,'ok');assert.equal(m.getItem(RESUME_KEY),null);
 });
