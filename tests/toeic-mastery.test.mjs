@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {nextMastery,displayMastery,buildMastery,masteryLevel} from '../src/qualifications/toeic/mastery.mjs';
+import {nextMastery,displayMastery,buildMastery,masteryLevel,summarizeMastery} from '../src/qualifications/toeic/mastery.mjs';
 import {questionKey} from '../src/core/question-ref.mjs';
 const ref=(materialId='vocabulary',questionId='v-0001')=>({qualificationId:'toeic-lr',materialId,questionId});
 const event=(id,correct,questionRef=ref())=>({id,presentationId:'p'+id,questionRef,correct,answerSeen:false,materialVersion:'v1',at:'2026-12-18T00:00:00Z'});
@@ -22,4 +22,13 @@ test('invalid, duplicate, revealed and foreign history rejected',()=>{
 });
 test('classification distinguishes unanswered and zero score',()=>{
  assert.equal(masteryLevel(undefined),'unanswered');assert.equal(masteryLevel({score:0}),'weak');assert.equal(masteryLevel({score:49.9}),'weak');assert.equal(masteryLevel({score:50}),'learning');assert.equal(masteryLevel({score:90}),'mastered');
+});
+
+test('summary includes unanswered units and excludes out-of-catalog IDs',()=>{
+ const materials=[{materialId:'vocabulary',label:'Vocabulary',total:2},{materialId:'grammar',label:'Grammar',total:1}];
+ const progress={status:'ok',value:{version:1,events:[event('1',true),event('2',true,ref('vocabulary','v-9999'))]}};
+ const [v,g]=summarizeMastery(progress,materials);
+ assert.equal(v.answered,1);assert.equal(v.coverage,50);assert.equal(v.retention,15);assert.equal(g.retention,0);
+ assert.equal(summarizeMastery({status:'invalid'},materials)[0].retention,null);
+ assert.equal(summarizeMastery({status:'missing'},materials)[0].coverage,0);
 });

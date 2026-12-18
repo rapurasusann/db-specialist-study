@@ -306,3 +306,6 @@
 - R2-06-04 資格選択・復元、DB/TOEICアダプター、共通ホーム接続を実装。隔離ブラウザで公開フラグのみ一時変更し切替試験、既存ポータル回帰CI成功。[run 50209377293](https://github.com/rapurasusann/db-specialist-study/actions/runs/50209377293)、対象 16a7bd2ece0d06d909cbf5c379e0a2df3b616d3b。正式公開フラグは無効維持。
 - R2-06-05 完了：資格別・全資格バックアップ、TOEIC回答履歴・通常学習位置、旧形式互換、許可キー検証、ロールバック、画面接続。単体・隔離ブラウザ・既存回帰CI成功 [run 50211158476](https://github.com/rapurasusann/db-specialist-study/actions/runs/50211158476) 対象 cf0ac2b7f3200503bb93e9f6f11dc814df5df083。設定キー未実装、習熟度はR2-07。先行失敗ログ未精査。
 - R2-06-06 総合回帰・受入完了：対象 666c7cab3a451498241ad0d54abfc6c802333711、[run 50212288966](https://github.com/rapurasusann/db-specialist-study/actions/runs/50212288966) / job 154859504040 success。TOEIC・共通単体、DB対象回帰、TOEICブラウザ、portal・backupブラウザ全step success。初回 run 50211612787 はDB試験fixtureのmasteryPresentations未定義で失敗、製品コード不変でfixture修正・記録検証追加。R2-06 CLOSED（6/6）。厳密な複数タブ排他、チャレンジ途中復元、ブラウザ完全終了後の復元、設定キー、本番公開、DevProgress同期は未確認または未実装。R2-09最終受入は別途。次はR2-07 習熟度・優先出題・復習。
+
+### R2-07 習熟度・優先出題・復習
+- R2-07-01 完了：ce0066a6555b1cf9a6eca820f01affd52ba3a704、TOEIC run 50212979184、portal run 50212979155 success。履歴登録順から計算、追加保存なし、単体5件。R2-07-02 集計実装・試験待ち。全体6/10維持。本番未反映。

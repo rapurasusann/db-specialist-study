@@ -25,3 +25,17 @@ export function masteryLevel(state){
  if(!state)return 'unanswered';
  return state.score<50?'weak':state.score>=90?'mastered':'learning';
 }
+
+export function summarizeMastery(progress,materials){
+ const available=['ok','missing'].includes(progress.status);
+ const states=available?buildMastery(progress.value??{version:1,events:[]}):new Map();
+ const prefixes={vocabulary:'v',grammar:'g',part5:'p5'};
+ return materials.map(({materialId,label,total})=>{
+  let answered=0,sum=0,mastered=0;
+  for(let i=1;i<=total;i++){
+   const state=states.get(questionKey({qualificationId:'toeic-lr',materialId,questionId:prefixes[materialId]+'-'+String(i).padStart(4,'0')}));
+   if(state){answered++;sum+=state.score;if(state.score>=90)mastered++;}
+  }
+  return {materialId,label,total,answered:available?answered:null,mastered:available?mastered:null,coverage:available&&total?Math.round(answered/total*1000)/10:null,retention:available&&total?displayMastery(Math.min(MASTERY_CAP,sum/total)):null};
+ });
+}
