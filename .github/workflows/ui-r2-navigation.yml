@@ -21,28 +21,26 @@ jobs:
           node tests/portal-browser.test.mjs
       - run: node tests/browser/learning-assistance-toggle.mjs
 
-      - name: Compare visual spacing against unchanged baseline
-        run: |
-          git fetch --no-tags --depth=1 origin 44d58552e833677c5c7a2dcef9161782ba9e6760
-          git worktree add --detach "$RUNNER_TEMP/ui-baseline" 44d58552e833677c5c7a2dcef9161782ba9e6760
-          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/ui-baseline/node_modules"
-          cd "$RUNNER_TEMP/ui-baseline"
-          set +e
-          node tests/browser/study-visual-spacing.mjs
-          result=$?
-          echo "BASELINE_VISUAL_EXIT=$result"
-          exit 0
       - name: UX-R2-04 regression
         run: |
-          node --test tests/qualification-core.test.mjs
+          status=0
+          node --test tests/qualification-core.test.mjs || status=1
           for test in study-menu study-visual-spacing study-progress-display study-resume cross-year-navigation all-year-filter year-list-collapse related-term-navigation afternoon-pause; do
-            node "tests/browser/$test.mjs"
+            echo "=== $test ==="
+            if ! node "tests/browser/$test.mjs"; then
+              echo "::error::Regression failed: $test"
+              status=1
+            fi
           done
+          exit "$status"
       - name: Learning history and reporting
+        if: ${{ !cancelled() }}
         run: |
           python3 -m http.server 8767 --bind 127.0.0.1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8767/index.html >/dev/null && break; sleep 1; done
-          TEST_ROOT=http://127.0.0.1:8767/ node tests/mastery-browser.test.mjs
-          TEST_ROOT=http://127.0.0.1:8767/ node tests/learning-report-browser.test.mjs
+          status=0
+          TEST_ROOT=http://127.0.0.1:8767/ node tests/mastery-browser.test.mjs || status=1
+          TEST_ROOT=http://127.0.0.1:8767/ node tests/learning-report-browser.test.mjs || status=1
+          exit "$status"
