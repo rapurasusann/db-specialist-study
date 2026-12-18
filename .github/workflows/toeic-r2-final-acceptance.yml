@@ -1,0 +1,46 @@
+name: TOEIC R2-09 final acceptance
+on:
+  push:
+    branches: ['feat/r2-toeic-vocabulary-20261218']
+    paths:
+      - '.github/workflows/toeic-r2-final-acceptance.yml'
+      - 'tests/toeic-final-display-browser.test.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact candidate and unit regression
+        run: |
+          git rev-parse HEAD
+          node --test tests/toeic-vocabulary.test.mjs tests/toeic-grammar.test.mjs tests/toeic-part5.test.mjs tests/toeic-history.test.mjs tests/toeic-resume.test.mjs tests/toeic-mastery.test.mjs tests/qualification-core.test.mjs tests/am2-archive-grading.test.mjs tests/am2-q8-auto-grade-navigation.test.js tests/term-understanding.test.mjs tests/am2-25-standalone-ui.test.mjs report-worker/intake.test.mjs report-admin/admin.test.mjs
+      - run: npm install --no-save --package-lock=false playwright@1.57.0
+      - run: npx playwright install --with-deps chromium
+      - name: Isolated browser regression
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 >/tmp/r2-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8766/index.html >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8766/index.html >/dev/null
+          failures=0
+          for suite in tests/toeic-vocabulary-browser.test.mjs tests/toeic-grammar-browser.test.mjs tests/toeic-part5-browser.test.mjs tests/toeic-r2-07-browser.test.mjs tests/portal-browser.test.mjs tests/qualification-switch-browser.test.mjs tests/learning-report-browser.test.mjs tests/mastery-browser.test.mjs report-admin/admin.browser.mjs tests/toeic-final-display-browser.test.mjs; do
+            if node "$suite"; then echo "SUITE_PASS $suite"; else echo "SUITE_FAIL $suite"; failures=$((failures+1)); fi
+          done
+          echo "BROWSER_SUITE_FAILURES=$failures"
+          test "$failures" -eq 0
+      - name: Display evidence (one day)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: r2-final-display
+          path: test-artifacts/r2-final-display/
+          retention-days: 1
+          if-no-files-found: ignore
