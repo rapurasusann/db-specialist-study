@@ -1,5 +1,5 @@
 # QS-P08 / R2-02 TOEIC初回設計
-2026-12-18 JST。要件正本 [REQUIREMENTS.md](REQUIREMENTS.md#r2-01-toeic初回公開要求2026-12-18-jst-ユーザー承認)、共通設計 [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md)。調査基準 c93b448775020b2d602829b14827d98db68ace2e。設計案の作成のみ、教材・コード・本番変更なし。
+2026-12-18 JST。要件正本 [REQUIREMENTS.md](REQUIREMENTS.md#r2-01-toeic初回公開要求2026-12-18-jst-ユーザー承認)、共通設計 [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md)。調査基準 c93b448775020b2d602829b14827d98db68ace2e。2026-12-18ユーザー承認済み。設計時点の教材・コード・本番変更なし。
 
 ## 1. 実装境界
 - 既存 portal/ を資格共通入口、旧 index.html をDB入口のまま維持。qualifications/toeic/index.html を専用学習入口、src/qualifications/toeic/ を教材アダプター・学習画面・保存の責務、data/qualifications/toeic/ を静的教材の置き場とする。既存フレームワーク、無料Pages、停止中の同期/午後維持。TOEICはR2-10公開まで registry の published=false。途中のブラウザ試験は隔離ブランチ/試験配信で行う。
@@ -41,4 +41,4 @@ TOEIC専用 localStorage: qualification-study:toeic-lr:progress:v1（version=1, 
 | R2-08 | 報告/改訂UI・許可生成・隔離受付/管理結合試験 |
 | R2-09 | 全件構造/内容校正記録・単体/既存回帰/PC1440px・スマホ390pxブラウザ試験、必要に応じ小画面、セキュリティ/公開条件点検 |
 | R2-10 | QS-P09 GO判定、少なくとも教材範囲/件数/権利/無料枠/受付版一致、main統合・公開配信・本番自動試験、切戻し条件 |
-R2-02は設計レビュー待ち。今回確認したソースはregistry、question-ref、portal、history/read/backup、DB adapter/learning/mastery engine/storage/summary/identity/migration、report-worker intake/README。コード・教材・試験は未実施。本番変更・正式公開なし。作成者が選定した詳細（英→日四択、内部難易度、キー/ID、学習画面、共通化境界）はレビュー対象。承認後R2-03から順次実装する。
+R2-02は2026-12-18ユーザー承認によりCLOSED。今回確認したソースはregistry、question-ref、portal、history/read/backup、DB adapter/learning/mastery engine/storage/summary/identity/migration、report-worker intake/README。コード・教材・試験は未実施。本番変更・正式公開なし。作成者が選定した詳細（英→日四択、内部難易度、キー/ID、学習画面、共通化境界）は2026-12-18ユーザー承認済み。R2-03から順次実装する。
