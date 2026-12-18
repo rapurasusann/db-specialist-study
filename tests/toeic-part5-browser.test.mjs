@@ -46,6 +46,7 @@ try{
   const getIds=()=>page.locator('#questions button').evaluateAll(bs=>bs.map(b=>b.dataset.questionId));
   const first=await getIds();assert.equal(first.length,30);assert.equal(new Set(first).size,30);
   assert.equal(await page.locator('#results').isVisible(),false);
+  assert.match(await page.locator('#weightStatus').textContent(),/優先/);
   await page.locator('input[value='+byId.get(first[0]).options.find(o=>o.optionId!==byId.get(first[0]).correctOptionId).optionId+']').check();
   await page.locator('#next').click();assert.equal(await page.locator('#word').textContent(),'第2問');
   await page.locator('input[value='+byId.get(first[1]).correctOptionId+']').check();
@@ -62,6 +63,7 @@ try{
   const roundEvents=await page.evaluate(()=>JSON.parse(localStorage.getItem('qualification-study:toeic-lr:progress:v1')).events);
   assert.equal(roundEvents.length,30);assert.deepEqual(roundEvents.slice(1).map(e=>e.questionRef.questionId),first.filter((_,i)=>i!==1));
   assert.equal(await page.locator('#rate').textContent(),'93.3%');
+  assert.equal(await page.locator('#resultList details').first().locator('p').first().textContent(),'習熟度：'+(first[0]===material.questions[0].questionId?'15':'0')+'%（苦手）');
   assert.equal(await page.locator('#correctCount').textContent(),'28 / 30');
   assert.equal(await page.locator('#incorrectCount').textContent(),'1');
   assert.equal(await page.locator('#unansweredCount').textContent(),'1');

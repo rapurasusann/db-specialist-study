@@ -41,6 +41,7 @@ try{
   await page.getByRole('radio',{name:'polite',exact:true}).check();
   await page.locator('#grade').click();
   assert.equal(await page.locator('#feedback').textContent(),'不正解です。');
+  assert.match(await page.locator('#mastery').textContent(),/15%（苦手）/);
   await page.locator('#next').click();
   assert.equal(await page.locator('#word').textContent(),'第2問');
   await page.locator('#reveal').click();
@@ -64,6 +65,9 @@ try{
   await page.reload();await page.locator('#study').waitFor({state:'visible'});
   assert.equal(await page.locator('#position').textContent(),before);assert.equal(await page.locator('#category').inputValue(),filter);
   assert.deepEqual(await history(),events);
+  await page.locator('#category').selectOption('all');
+  await page.locator('#masteryFilter').selectOption('weak');assert.equal(await page.locator('#questions button').count(),1);
+  await page.locator('#masteryFilter').selectOption('unanswered');assert.equal(await page.locator('#questions button').count(),99);
   await page.getByRole('link',{name:'英単語・熟語',exact:true}).click();
   await page.locator('#study').waitFor({state:'visible'});
   assert.equal(await page.locator('#questions button').count(),500);

@@ -1,5 +1,6 @@
 import {readProgress} from './history.mjs';
-import {summarizeMastery} from './mastery.mjs';
+import {refFor,masterySnapshot} from './learning-ui.mjs';
+import {summarizeMastery,reviewCandidates} from './mastery.mjs';
 import {readResume} from './resume.mjs';
 export const methods=Object.freeze([
  Object.freeze({action:'vocabulary',label:'英単語・熟語',materialId:'vocabulary',total:500}),
@@ -10,6 +11,14 @@ export const methods=Object.freeze([
 export function getOverview(storage){
  const progress=readProgress(storage),resume=readResume(storage);
  const summary=summarizeMastery(progress,methods.filter(m=>m.materialId));
+ const snapshot=masterySnapshot(storage),prefix={vocabulary:'v',grammar:'g',part5:'p5'};
+ const actions=[];
+ if(snapshot.available)for(const s of summary){
+  const refs=Array.from({length:s.total},(_,i)=>refFor(s.materialId,prefix[s.materialId]+'-'+String(i+1).padStart(4,'0')));
+  if(s.answered===0){actions.push({action:s.materialId,label:s.label+'：初回学習',count:s.total,sessionSize:Math.min(10,s.total),reason:'未学習から開始',params:{studyMode:'initial'}});continue;}
+  const candidates=reviewCandidates(refs,snapshot.states,{limit:s.total});
+  if(candidates.length)actions.push({action:s.materialId,label:s.label+'：復習',count:candidates.length,sessionSize:Math.min(20,candidates.length),reason:'苦手・未学習・定着確認',params:{studyMode:'review'}});
+ }
  const describe=p=>p?{...p,action:p.questionRef.materialId,label:methods.find(m=>m.materialId===p.questionRef.materialId).label+'：'+p.questionRef.questionId}:null;
- return {status:progress.status==='missing'?'ok':progress.status,resumeStatus:resume.status,resume:describe(resume.value?.last),materialResumes:Object.values(resume.value?.byMaterial??{}).map(describe),summary,actions:[]};
+ return {status:progress.status==='missing'?'ok':progress.status,resumeStatus:resume.status,resume:describe(resume.value?.last),materialResumes:Object.values(resume.value?.byMaterial??{}).map(describe),summary,actions};
 }

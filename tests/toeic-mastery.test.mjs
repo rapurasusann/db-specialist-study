@@ -62,3 +62,23 @@ test('review candidates are ordered, unique, limited and omit recently mastered'
  assert.deepEqual(reviewCandidates([...refs,refs[1]],states,{now}).map(x=>x.reason),['weak','unanswered','learning','retention-check']);
  assert.equal(reviewCandidates(refs,states,{now,limit:2}).length,2);
 });
+
+import {masterySnapshot,masteryText,modeQuestions,questionWeight} from '../src/qualifications/toeic/learning-ui.mjs';
+import {getOverview} from '../src/qualifications/toeic/adapter.mjs';
+import {PROGRESS_KEY} from '../src/qualifications/toeic/history.mjs';
+test('screen filters, recommendation cohorts and challenge weights use same history',()=>{
+ const rows=Array.from({length:30},(_,i)=>({questionId:'v-'+String(i+1).padStart(4,'0'),category:i<15?'office':'finance'}));
+ const storage={getItem:k=>k===PROGRESS_KEY?JSON.stringify({version:1,events:[event('1',true),event('2',false,ref('vocabulary','v-0002'))]}):null};
+ const snapshot=masterySnapshot(storage);
+ assert.equal(masteryText(snapshot,'vocabulary','v-0001'),'30%（苦手）');
+ assert.equal(masteryText(snapshot,'vocabulary','v-0002'),'0%（苦手）');
+ assert.equal(masteryText(snapshot,'vocabulary','v-0003'),'0%（未学習）');
+ assert.deepEqual(modeQuestions(rows,'vocabulary','office','weak',snapshot),rows.slice(0,2));
+ const initial=modeQuestions(rows,'vocabulary','office','initial',snapshot,{random:()=>0});
+ assert.deepEqual(initial,rows.slice(2,12));
+ const review=modeQuestions(rows,'vocabulary','all','review',snapshot);
+ assert.equal(review.length,20);assert.deepEqual(review.slice(0,2),[rows[1],rows[0]]);
+ assert.ok(questionWeight(snapshot,'vocabulary','v-0003')>questionWeight(snapshot,'vocabulary','v-0001'));
+ const overview=getOverview(storage);assert.equal(overview.actions[0].params.studyMode,'review');assert.equal(overview.actions[0].sessionSize,20);assert.equal(overview.actions[1].params.studyMode,'initial');assert.equal(overview.actions[1].sessionSize,10);
+ const invalid=masterySnapshot({getItem:()=>'{'});assert.equal(invalid.available,false);assert.equal(questionWeight(invalid,'vocabulary','v-0001'),1);assert.deepEqual(modeQuestions(rows,'vocabulary','all','review',invalid),[]);assert.deepEqual(modeQuestions(rows,'vocabulary','all','all',invalid),rows);
+});

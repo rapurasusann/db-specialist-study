@@ -1,3 +1,4 @@
+import {masterySnapshot,masteryText,modeQuestions,modeLabels} from './learning-ui.mjs';
 import {readResume,savePosition,restorePosition} from './resume.mjs';
 import {recordAnswer,showSaveWarning} from './history-ui.mjs';
 import {categories,validateVocabulary,createSession} from './vocabulary.mjs';
@@ -10,7 +11,16 @@ try{
  if(!response.ok)throw Error('教材取得失敗');
  const data=await response.json(),errors=validateVocabulary(data);
  if(errors.length||!data.questions.length)throw Error('教材形式不正');
- const session=createSession(data.questions);
+ const session=createSession(data.questions),materialId='vocabulary';
+ const snapshot=()=>masterySnapshot({getItem:key=>globalThis.localStorage.getItem(key)});
+ const mode=$('masteryFilter');
+ for(const [value,label] of Object.entries(modeLabels)){const o=node('option',label);o.value=value;mode.append(o);}
+ const requested=new URL(location.href).searchParams.get('studyMode');
+ if(['initial','review','priority'].includes(requested))mode.value=requested;
+ function applyFilter(){
+  if(mode.value==='all')session.filter($('category').value);
+  else session.replaceRows(modeQuestions(data.questions,materialId,$('category').value,mode.value,snapshot()));
+ }
  for(const [value,label] of [['all','すべて'],...Object.entries(categories).filter(([key])=>data.questions.some(q=>q.category===key))]){
   const o=node('option',label);o.value=value;$('category').append(o);
  }
@@ -27,15 +37,18 @@ try{
   }else if(stored.status!=='missing')resumeFailed=true;
  }catch{resumeFailed=true;}
  if(resumeFailed)resumeWarning();
+ if(mode.value!=='all'){$('category').value='all';applyFilter();}
  function render(){
-  const q=session.current;
-  if(q&&!resumeFailed){
+  const q=session.current,state=snapshot();
+  text('mastery',q?'習熟度：'+masteryText(state,materialId,q.questionId):'');
+  text('masteryStatus',state.available?'': '学習履歴を読み取れません。すべての問題は利用できます。');
+  if(q&&!resumeFailed&&mode.value==='all'){
    try{const result=savePosition(globalThis.localStorage,{questionRef:{qualificationId:'toeic-lr',materialId:'vocabulary',questionId:q.questionId},mode:'normal',filter:$('category').value,at:new Date().toISOString()});if(result.status!=='saved')resumeWarning();}
    catch{resumeWarning();}
   }
   text('count',session.count+'語');text('position',q?(session.position+1)+' / '+session.count+' ・ '+categories[q.category]+' ・ '+q.difficulty:'対象なし');
   $('questions').replaceChildren();session.list().forEach((item,i)=>{
-   const b=node('button',(i+1)+'. '+item.headword);b.type='button';b.setAttribute('aria-current',i===session.position?'true':'false');
+   const b=node('button',(i+1)+'. '+item.headword);b.type='button';b.dataset.questionId=item.questionId;b.append(node('small',masteryText(state,materialId,item.questionId)));b.setAttribute('aria-current',i===session.position?'true':'false');
    b.addEventListener('click',()=>{if(session.move(i))render();});$('questions').append(b);
   });
   text('word',q?.headword??'対象なし');$('word').lang='en';text('pos',q?.partOfSpeech??'');text('example',q?.example??'');text('prompt',q?.prompt??'');
@@ -52,7 +65,8 @@ try{
   $('details').hidden=!shown;$('waiting').hidden=shown;text('feedback',session.graded?(session.selected===q.correctOptionId?'正解です。':'不正解です。'):session.revealed?'解説のみ表示（評価対象外）':'');
   if(shown){text('meaning',q.meaning);text('translation',q.exampleTranslation);text('reason',q.explanation.correct);$('wrongReasons').replaceChildren(...q.options.filter(o=>o.optionId!==q.correctOptionId).map(o=>node('li',q.explanation.incorrect[o.optionId])));}
  }
- $('category').addEventListener('change',()=>{session.filter($('category').value);render();});
+ $('category').addEventListener('change',()=>{applyFilter();render();});
+ mode.addEventListener('change',()=>{applyFilter();render();});
  $('prev').addEventListener('click',()=>{if(session.move(session.position-1))render();});$('next').addEventListener('click',()=>{if(session.move(session.position+1))render();});
  $('grade').addEventListener('click',()=>{const correct=session.grade();if(correct!==null){const saved=recordAnswer('vocabulary',session.current,correct);render();if(saved.status!=='saved'&&saved.status!=='duplicate')showSaveWarning(study,true);}});$('reveal').addEventListener('click',()=>{if(session.reveal())render();});$('retry').addEventListener('click',()=>{session.retry();render();});
  status.hidden=true;study.hidden=false;render();

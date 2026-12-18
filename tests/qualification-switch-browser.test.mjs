@@ -17,6 +17,10 @@ try{
   await page.locator('.qualificationCard').filter({hasText:'TOEIC'}).click();
   await page.locator('#methods a').filter({hasText:'30問チャレンジ'}).waitFor();
   assert.match(await page.locator('#summary').innerText(),/500問/);
+  await page.locator('#recommendations a').filter({hasText:'英単語・熟語'}).click();
+  await page.locator('#study').waitFor({state:'visible'});
+  assert.equal(await page.locator('#masteryFilter').inputValue(),'initial');assert.equal(await page.locator('#questions button').count(),10);
+  await page.goto('http://127.0.0.1:8766/portal/toeic.html');
   await page.reload();await page.locator('#methods a').filter({hasText:'30問チャレンジ'}).waitFor();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('qualification-study-portal-v1')).lastQualificationId),'toeic-lr');
   await page.locator('#methods a').filter({hasText:'英単語・熟語'}).click();
