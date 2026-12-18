@@ -8,6 +8,7 @@
 | [プロジェクト憲章・スコープ](PROJECT_CHARTER.md) | 総合資格化の目的・範囲・工程・管理方針 |
 | [現行状態](CURRENT_STATUS.md) | 全体判定・進捗・再開入口 |
 | [システム設計](SYSTEM_DESIGN.md) | QS-P05設計工程・技術・モジュール・データ・画面（段階更新） |
+| [TOEIC R2設計](TOEIC_R2_DESIGN.md) | QS-P08/R2-02 TOEIC初回専用設計・工程受入 |
 | [共通・資格別要求仕様](REQUIREMENTS.md) | QS-P04承認済み要件・受入条件・段階公開 |
 | [共通化分析](COMMONIZATION_ANALYSIS.md) | QS-P03分類・既存コード根拠・リスク |
 | [共通UI設計基準](UI_DESIGN_STANDARD.md) | UI設計原則・デザイントークン・監査・受入方針 |
