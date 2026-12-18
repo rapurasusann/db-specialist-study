@@ -107,10 +107,18 @@ function am1Target(delta){for(let n=number+delta;n>=1&&n<=course().count;n+=delt
 navigate=function(delta){if(courseId!=='am1')return baseNavigate(delta);const n=am1Target(delta);if(n===null)return;gradeCurrentAnswer();number=n;showAnswer=false;renderStudy();};
 window.DBStudyCanNavigate=delta=>courseId==='am1'?am1Target(delta)!==null:baseCanNavigate(delta);
 const baseMetrics=renderMetrics;
-renderMetrics=function(){const result=baseMetrics.apply(this,arguments);const r=storageCall(readMasteryLedger);if(r.status!=='ok')return result;
- const ids=activeCourses(year).filter(c=>['am1','am2'].includes(c.id)).flatMap(c=>Array.from({length:c.count},(_,i)=>year+':'+c.id+':'+(i+1)));
- if(!ids.length)return result;
- const rows=ids.map(id=>masteryState(r.value.events,id)),seen=rows.filter(x=>x.seen).length,attempts=rows.reduce((a,x)=>a+x.attempts,0);
+renderMetrics=function(){const result=baseMetrics.apply(this,arguments);const r=storageCall(readMasteryLedger);
+ const courses=activeCourses(year),bars=Array.from($('coursebars').children);
+ if(r.status!=='ok'){
+  for(const id of ['studied','mastered','mastery','accuracy'])$(id).textContent='—';
+  for(const row of bars){row.querySelector('.progress > div').style.width='0%';row.querySelector('strong').textContent='—';}
+  return result;
+ }
+ const byCourse=courses.map(c=>['am1','am2'].includes(c.id)?Array.from({length:c.count},(_,i)=>masteryState(r.value.events,year+':'+c.id+':'+(i+1))):null);
+ const rows=byCourse.flatMap(xs=>xs||[]);
+ if(!rows.length)return result;
+ byCourse.forEach((xs,i)=>{if(!xs?.length||!bars[i])return;const average=xs.reduce((sum,x)=>sum+x.score,0)/xs.length;bars[i].querySelector('.progress > div').style.width=average+'%';bars[i].querySelector('strong').textContent=average.toFixed(1)+'%';});
+ const seen=rows.filter(x=>x.seen).length,attempts=rows.reduce((a,x)=>a+x.attempts,0);
  $('studied').textContent=seen+' / '+rows.length;$('mastered').textContent=String(rows.filter(x=>x.mastered).length);$('mastery').textContent=(rows.reduce((a,x)=>a+x.score,0)/rows.length).toFixed(1)+'%';$('accuracy').textContent=attempts?(100*rows.reduce((a,x)=>a+x.correctCount,0)/attempts).toFixed(1)+'%':'—';return result;
 };
 renderMetrics();

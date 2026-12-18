@@ -24,17 +24,18 @@ try {
   assert.equal(await page.locator('#viewStepUp').isDisabled(),true);
   assert.equal(await page.locator('#stepUpPractice').count(),0);
   assert.equal(await page.evaluate(()=>window.DBStudyOpenStep('sample-paused-id')),false);
-  assert.deepEqual(await page.locator('#randomGroups input').evaluateAll(xs=>xs.map(x=>x.value)),['am2','term']);
-  assert.equal(await page.locator('#coverageRows > div').count(),2);
-  assert.match(await page.locator('#coverageRows').innerText(),/全250問/);
+  assert.deepEqual(await page.locator('#randomGroups input').evaluateAll(xs=>xs.map(x=>x.value)),['am1','am2','term']);
+  assert.equal(await page.locator('#coverageRows > div').count(),3);
+  assert.match(await page.locator('#coverageRows').innerText(),/全224問/);
   assert.match(await page.locator('#coverageRows').innerText(),/全70問/);
   assert.doesNotMatch(await page.locator('#coursebars').innerText(),/午後/);
   await page.locator('#year').selectOption('2025');
   assert.match(await page.locator('#studied').innerText(),/1\s*\/\s*55/);
-  await page.locator('#viewStudy').click();
+  const openList=async()=>{if(width===390&&await page.locator('#studyListToggle').getAttribute('aria-expanded')==='false'){await page.locator('#studyListToggle').click();assert.equal(await page.locator('#studyListToggle').getAttribute('aria-expanded'),'true')}};
+  await page.locator('#viewStudy').click();await openList();
   assert.doesNotMatch(await page.locator('#courses').innerText(),/午後/);
   await page.locator('#courses .course').filter({hasText:'午前Ⅱ'}).click();
-  await page.locator('#questions .qbtn').filter({hasText:/^8$/}).click();
+  await page.locator('#questions .qbtn[data-year="2025"]').filter({hasText:/^8$/}).click();
   assert.match(await page.locator('#currentTitle').innerText(),/午前Ⅱ/);
   assert.equal(await page.locator('#study').isVisible(),true);
   await page.locator('#viewTerms').click();
@@ -48,7 +49,7 @@ try {
   await page.locator('#randomCount').selectOption('10');
   await page.locator('#randomStart').click();
   for(let i=0;i<10;i++){
-   assert.match(await page.locator('#randomTarget').innerText(),/午前Ⅱ|用語：/);
+   assert.match(await page.locator('#randomTarget').innerText(),/午前Ⅰ|午前Ⅱ|用語：/);
    assert.equal(await page.locator('#stepUpPractice').count(),0);
    if(i<9)await page.locator('#randomNext').click();
   }

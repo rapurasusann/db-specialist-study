@@ -13,6 +13,11 @@ try{
   const grade=async(correct)=>{await page.evaluate(correct=>{const a=course().answers[number-1];sessionSelected=correct?a:['ア','イ','ウ','エ'].find(x=>x!==a);gradeCurrentAnswer(true);},correct);};
   const score=async(v)=>assert.match(await page.locator('#automaticMastery').innerText(),new RegExp('習熟度：'+v.replace('.','\\.')+'%'));
   await open(2025,2);await score('0.0');await grade(true);await score('30.0');
+  assert.equal(await page.locator('#coursebars .barline').filter({hasText:'午前Ⅱ'}).locator('strong').textContent(),'1.2%');
+  assert.equal(await page.locator('#coursebars .barline').filter({hasText:'午前Ⅰ'}).locator('strong').textContent(),'0.0%');
+  assert.equal(await page.locator('#mastery').textContent(),'0.5%');
+  assert.match(await page.locator('#mastery').evaluate(e=>e.previousElementSibling.textContent),/自動判定/);
+  assert.doesNotMatch(await page.locator('#dashboard').textContent(),/自分で理解度を評価|未学習0／要復習25/);
   await grade(false);await grade(true);await score('30.0');
   await open(2023,3);await score('30.0');await grade(true);await score('51.0');
   await open(2025,2);await page.evaluate(()=>document.getElementById('reveal').click());await grade(true);await score('51.0');

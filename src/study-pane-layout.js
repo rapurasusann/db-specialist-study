@@ -6,6 +6,8 @@
  const scroll=document.createElement('div');scroll.className='studyAnswerScroll';
  for(const child of [...answer.childNodes])if(child!==nav)scroll.append(child);
  answer.insertBefore(scroll,nav);
+ // Keep the existing navigation controls next to grading, before long explanations.
+ scroll.insertBefore(nav,scroll.querySelector('#solution'));
  const toggle=document.createElement('button');toggle.type='button';toggle.id='studyListToggle';toggle.setAttribute('aria-controls','studyQuestionList');
  list.id='studyQuestionList';aside.prepend(toggle);
  function setList(open){aside.dataset.listCollapsed=String(!open);toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'問題一覧を閉じる ▲':'問題一覧を開く ▼'}

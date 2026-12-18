@@ -22,12 +22,25 @@ try{
   await page.reload();await verify();assert.match(await page.locator('#termPosition').innerText(),/1 \/ 6/);
   await page.getByRole('button',{name:'通常の単語学習へ',exact:true}).click();assert.equal(new URL(page.url()).searchParams.has('termGroup'),false);
   await page.locator('#viewDashboard').click();assert.equal(await page.locator('#termPractice').isVisible(),false);assert.equal(await page.locator('#dashboard').isVisible(),true);
-  await page.locator('#viewStudy').click();await page.locator('#year').selectOption('2025');await page.locator('#courses .course').filter({hasText:'午前Ⅱ'}).click();await page.locator('#questions .qbtn').filter({hasText:/^8$/}).click();
+  const openList=async()=>{if(width===390&&await page.locator('#studyListToggle').getAttribute('aria-expanded')==='false'){await page.locator('#studyListToggle').click();assert.equal(await page.locator('#studyListToggle').getAttribute('aria-expanded'),'true')}};
+  await page.locator('#viewStudy').click();await openList();await page.locator('#year').selectOption('2025');await page.locator('#courses .course').filter({hasText:'午前Ⅱ'}).click();await page.locator('#questions .qbtn[data-year="2025"]').filter({hasText:/^8$/}).click();
   const links=page.locator('#relatedTermStudyLinks a');await links.first().waitFor();assert.equal(await links.count(),2);
   const popupPromise=page.waitForEvent('popup');await links.filter({hasText:'制約の遅延検査'}).click();const popup=await popupPromise;await popup.waitForLoadState('domcontentloaded');await popup.locator('#termPractice').waitFor({state:'visible'});assert.equal(await popup.locator('#dashboard').isVisible(),false);assert.equal(await popup.locator('#termItems button').count(),6);
   await popup.close();
   // Deterministically select Q8 in the real challenge without modifying production code.
-  await page.evaluate(()=>{let n=0;Math.random=()=>{const i=n++;return i===232?0.999999:0.5}});
+  await page.evaluate(async()=>{
+   const {eligibleQuestions}=await import('/src/am2-25-challenge-engine.mjs?v=20261125q1');
+   const {itemIdentity}=await import('/src/qualifications/db/mastery-sampling.mjs');
+   const groups=new Map();
+   for(const q of eligibleQuestions(years,transcribed)){const id=itemIdentity(q);if(!groups.has(id))groups.set(id,[]);groups.get(id).push(q)}
+   const target='2025:am2:8',entries=[...groups.values()];
+   const group=entries.findIndex(items=>items.some(q=>q.id===target));
+   if(group<0)throw Error('Q8 absent from eligible pool');
+   const index=entries[group].findIndex(q=>q.id===target),choose=(index+0.5)/entries[group].length;
+   // The current sampler consumes two draws per identity: representative, then priority.
+   const original=Math.random;let n=0;
+   Math.random=()=>{const i=n++;if(i===2*entries.length){Math.random=original;return original()}return i===2*group?choose:i===2*group+1?0.999999:0.5};
+  });
   await page.locator('#viewQuiz25').click();
   const target=page.locator('#quiz25Jump button[title="2025年度・問8"]');
   await target.waitFor({state:'visible'});await target.click();

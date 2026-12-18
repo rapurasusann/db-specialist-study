@@ -13,39 +13,24 @@ try{
  for(const width of [1440,390]){
   const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
   await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
-  const seed={'2025:am2:1':{level:'mastered',attempts:2,correct:true},'2025:am2:2':{level:'review',attempts:1,correct:false},'2024:am2:8':{level:'learning',attempts:1,correct:true},'2024:am2:9':{level:'learning',attempts:2,correct:true,streak:2}};
-  await ctx.addInitScript(seed=>{if(!sessionStorage.getItem('seeded')){localStorage.setItem('db-study-progress-v1',JSON.stringify(seed));sessionStorage.setItem('seeded','1')}},seed);
   const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(origin+'/');await page.locator('#coverageRows').waitFor({state:'visible'});
-  const dashboard=await page.locator('#coverageRows > div').first().innerText();
-  assert.match(dashboard,/1\.6%/);assert.match(dashboard,/0\.8%/);
+  const card=page.locator('.coverage-card').filter({has:page.locator('.coverage-title').filter({hasText:'午前Ⅱ'})});
+  const rate=async name=>Number(await card.getByRole('progressbar',{name:'午前Ⅱ '+name,exact:true}).getAttribute('aria-valuenow'));
+  assert.match(await card.innerText(),/全224問/);
+  assert.equal(await rate('網羅率'),0);assert.equal(await rate('学習定着率'),0);
   await page.locator('#viewStudy').click();
-  const text=id=>page.locator('#'+id).innerText();
-  assert.match(await text('am2Position'),/1 \/ 250問/);
-  assert.match(await text('am2ProgressSummary'),/網羅率 1\.6%.*定着率 0\.8%/);
-  await page.locator('#am2ProgressSummary').click();
-  assert.match(await text('am2ProgressRates'),/学習済み 4 \/ 250問.*習得済み 2 \/ 250問/);
-  assert.match(await text('am2StateCounts'),/未学習 246問.*要復習 1問.*学習中 1問.*習得済み 2問/);
-  assert.match(await page.locator('details[data-year="2025"] .am2YearProgress').innerText(),/2 \/ 25問/);
-  await page.locator('#year').selectOption('2024');
-  await page.locator('#questions .qbtn[data-year="2024"]').filter({hasText:/^8$/}).click();
-  assert.match(await text('am2Position'),/33 \/ 250問/);
-  await page.locator('#am2StudyScope').selectOption('year');
-  assert.match(await text('am2FilteredPosition'),/8 \/ 25問/);
-  await page.locator('#filter').selectOption('review');
-  assert.match(await text('am2FilteredPosition'),/条件外（該当 0問）/);
-  await page.locator('#am2StudyScope').selectOption('all');
-  assert.match(await text('am2Position'),/2 \/ 250問/);
-  assert.match(await text('am2FilteredPosition'),/1 \/ 1問/);
-  await page.locator('#filter').selectOption('all');
-  await page.locator('#questions .qbtn[data-year="2025"]').filter({hasText:/^3$/}).click();
-  const correct=await page.evaluate(()=>course().answers[2]);
-  if(width===390){await page.locator('[data-mobile-choice="'+correct+'"]').click();await page.locator('#mobileStudyGrade').click()}else{await page.locator('#choices input[value="'+correct+'"]').check();await page.locator('#grade').click()}
-  assert.match(await text('am2ProgressSummary'),/網羅率 2%.*定着率 0\.8%/);
-  assert.match(await text('am2ProgressRates'),/学習済み 5 \/ 250問/);
-  assert.match(await page.locator('details[data-year="2025"] .am2YearProgress').innerText(),/3 \/ 25問/);
-  await page.locator('#courses .course').filter({hasText:'午前Ⅰ'}).click();assert.equal(await page.locator('#am2StudyProgress').isVisible(),false);
-  await page.locator('#viewTerms').click();assert.equal(await page.locator('#termPractice').count(),1);
+  assert.equal(await page.locator('#am2StudyProgress').count(),0);
+  await page.evaluate(()=>{year=2025;courseId='am2';number=2;showAnswer=false;renderStudy();sessionSelected=course().answers[number-1];gradeCurrentAnswer(true)});
+  await page.locator('#viewDashboard').click();
+  assert.equal(await rate('網羅率'),Math.round(1000/224)/10);
+  assert.equal(await rate('学習定着率'),Math.round(300/224)/10);
+  assert.match(await card.innerText(),/学習済み 1問／習得済み 0問／未学習 223問/);
+  await page.locator('#viewStudy').click();
+  assert.match(await page.locator('details[data-year="2025"] .am2YearProgress').innerText(),/1 \/ \d+問/);
+  await page.reload();await page.locator('#viewDashboard').click();
+  assert.equal(await rate('網羅率'),Math.round(1000/224)/10);
+  assert.equal(await rate('学習定着率'),Math.round(300/224)/10);
   assert.deepEqual(errors,[]);console.log('STUDY_PROGRESS_PASS width='+width);await ctx.close();
  }
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}

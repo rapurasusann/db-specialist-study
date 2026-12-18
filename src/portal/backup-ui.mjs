@@ -3,7 +3,7 @@ import {exportBackup,planRestore,restoreBackup,rawRetreat,PORTAL_KEY} from '../c
 const $=id=>document.getElementById(id), storage={getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v),removeItem:k=>localStorage.removeItem(k)};
 function download(name,value){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 const status=s=>{$('backupStatus').textContent=s;};
-for(const [id,scope] of [['exportDb','qualification'],['exportAll','all']])$(id).addEventListener('click',()=>{try{if(scope==='qualification'&&!getQualification($('qualification').value)?.published)throw Error('未公開資格');download('qualification-study-'+scope+'.json',exportBackup(storage,scope,scope==='qualification'?$('qualification').value:'db-specialist'));status('バックアップを作成しました。');}catch{status('バックアップに失敗しました。保存データは変更していません。');}});
+for(const [id,scope] of [['exportDb','qualification'],['exportAll','all']])$(id).addEventListener('click',()=>{try{if(!getQualification(document.body.dataset.qualification)?.published)throw Error('未公開資格');download('qualification-study-'+scope+'.json',exportBackup(storage,scope,scope==='qualification'?document.body.dataset.qualification:'db-specialist'));status('バックアップを作成しました。');}catch{status('バックアップに失敗しました。保存データは変更していません。');}});
 let pending=null,readGeneration=0;
 $('backupFile').addEventListener('change',async()=>{
  const ticket=++readGeneration;pending=null;$('applyBackup').disabled=true;$('retreatBackup').disabled=true;
