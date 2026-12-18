@@ -103,7 +103,11 @@ def history_audit():
     tracked_local=sum(1 for p in current if local_names.search(p))
     print("HISTORY_SCAN",json.dumps({"reachable_blobs":len(blobs),"text":counts["text"],"binary_skipped":counts["binary"],"oversize_skipped":counts["oversize"],"flagged":len(flagged),"tracked_sensitive_names":tracked_local},sort_keys=True))
     for oid,hits in flagged:
-        print("REVIEW_OBJECT",oid,",".join(hits))
+        name=objs[oid.encode()]
+        # Only standard source paths; never print arbitrary names or matched text.
+        safe_name=name.decode("ascii") if re.fullmatch(rb"[A-Za-z0-9_./-]{1,180}",name) and not findings(name) else "(withheld)"
+        introductions=git("log","--all","--find-object="+oid,"--format=%H","--no-patch").splitlines()
+        print("REVIEW_OBJECT",oid,",".join(hits),"path",safe_name,"commits",",".join(x.decode() for x in introductions[:5]))
     if tracked_local:
         print("REVIEW_TRACKED_LOCAL_FILE_NAMES",tracked_local)
     if flagged or tracked_local:
