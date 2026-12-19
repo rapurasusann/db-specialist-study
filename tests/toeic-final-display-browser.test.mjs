@@ -42,6 +42,7 @@ try{
   assert.ok(await card.locator('span').last().evaluate(e=>{const t=e.firstChild;const i=t.textContent.lastIndexOf('対策');if(i<0)return false;const a=document.createRange(),b=document.createRange();a.setStart(t,i);a.setEnd(t,i+1);b.setStart(t,i+1);b.setEnd(t,i+2);return Math.abs(a.getBoundingClientRect().top-b.getBoundingClientRect().top)<0.5;}),width+' split Japanese qualification label');
   await notice('portal');await shot('portal');
   await page.goto(root+'portal/toeic.html');
+   assert.equal(await page.title(),'TOEIC® Listening & Reading Test 無料対策750問 | クオスタディ');
   await page.locator('#summary p').last().waitFor();
   assert.match(await page.locator('#summary').innerText(),/500問/);
   assert.match(await page.locator('#summary').innerText(),/150問/);
@@ -56,7 +57,7 @@ try{
     const b=button.getBoundingClientRect(),s=score.getBoundingClientRect();
     return s.top>=b.top&&s.bottom<=b.bottom+0.5&&s.left>=b.left&&s.right<=b.right+0.5;
    })),width+' '+label+' mastery label overflows question button');
-   assert.match(await page.title(),/クオスタディ \| TOEIC® テスト対策/);
+   assert.equal(await page.title(),{vocabulary:'TOEIC® テスト対策・英単語・熟語500問 | クオスタディ',grammar:'TOEIC® テスト対策・英文法100問 | クオスタディ',part5:'TOEIC® テスト対策・Part 5練習問題150問 | クオスタディ'}[label]);
    assert.match(await page.locator('header').innerText(),/TOEIC® テスト対策/);
    await closeStudyPanel(page);
    await notice(label);await shot(label);
@@ -73,7 +74,7 @@ try{
   await page.goto(root+'qualifications/toeic/part5-challenge.html');
   await page.locator('#challenge').waitFor({state:'visible'});
   for(const selector of ['#word','#options .option','#next','#finish'])await reach(selector);
-  assert.match(await page.title(),/クオスタディ \| TOEIC® テスト対策/);
+  assert.equal(await page.title(),'TOEIC® テスト対策・Part 5 30問チャレンジ | クオスタディ');
   assert.match(await page.locator('header').innerText(),/TOEIC® テスト対策/);
   await notice('challenge');await shot('challenge');
   await page.locator('#finish').click();

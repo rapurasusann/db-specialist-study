@@ -396,3 +396,13 @@
 - R2-09-04-05 統合最終回帰（2026-12-19 JST）：Windows/Node v24.18.0で初回100件中91件PASS、9件FAIL。原因は試験コードのURL pathnameによるWindowsパス変換8件、CRLF非対応のJSON抽出1件。試験3ファイルをfileURLToPathおよび改行正規化で恒久修正。製品コード・試験項目・判定条件変更なし。全13ファイル100件再試験PASS、失敗0、skip0、中断0、1704.9751ms。Linux修正後確認とブラウザ統合回帰は未完了。NO-GO維持、本番変更なし。
 
 - R2-09-04 最新候補監査証跡（2026-12-19 JST）：候補SHA d68b1a987aedeeef41d9c537c4be7486408ddfea。PC・スマホ学習UI改善後、単体100/100・ブラウザ12/12 PASS、最終受入CI run 50466856068 SUCCESS。依存監査 run 50468429967 / job 155723710091 SUCCESS、Playwright 1.57.0/1.66.1とも既知npm脆弱性0件。静的監査5ページ・21モジュール、履歴2799 blob、テキスト2688、バイナリ除外111、既知fixture3、未解決0、機密ファイル名0。D1既存350件・TOEIC未登録、暗号化backup・復号整合性・ACL強化・Time Travel取得・TOEIC限定750件SQL検証PASS。GitHub Pagesはmain自動配信。公開承認・実認証・配信SHA照合・権利残件・公開用必須CIは未完了。R2-09-04 IN PROGRESS、R2-09 3/4（75%）、R2 8/10（80%）、NO-GO。本番変更なし、DevProgress同期未実施。
+
+
+### R2-SEO-20261219 初回リリース向けSEO対応
+- 対象9ページのtitle、description、canonical、OGPテキストを設定。主要3ページにMicrodata形式の構造化データを追加。
+- sitemap.xmlを3件から9件に拡張。ホスト直下robots.txtは404、プロジェクト配下は200。既存Search Console登録を利用する方針。
+- 静的適合試験9/9 PASS。既存CSP維持、セキュリティ監査PASS。
+- ブラウザ回帰試験23件中22件PASS。旧タイトル期待値を修正し、失敗1件を5画面サイズで再試験してPASS。累計23/23 PASS。
+- OGP画像は画像生成利用制限のため、2026-12-19利用者承認により公開後の運営改善へ延期。
+- 構造化データの外部検証、公開後のインデックス確認、OGP画像追加は後続作業。
+- 初回公開向けSEOローカル検証完了。コミット、CI、本番反映、DevProgress同期は未完了。既存R2公開判定NO-GOは維持。
