@@ -1,3 +1,4 @@
+import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
@@ -9,7 +10,7 @@ const body={questionRef:{qualificationId:'db-specialist',materialId:'am2',questi
 function fixture(){
  const sql=new DatabaseSync(':memory:');
  sql.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
- sql.exec(execFileSync(process.execPath,[new URL('./generate-allowlist.mjs',import.meta.url).pathname],{encoding:'utf8'}));
+ sql.exec(execFileSync(process.execPath,[fileURLToPath(new URL('./generate-allowlist.mjs',import.meta.url))],{encoding:'utf8'}));
  const DB={prepare(query){return {bind(...args){return {first:async()=>sql.prepare(query).get(...args),run:async()=>({meta:{changes:Number(sql.prepare(query).run(...args).changes)}})}}}}};
  const env={DB,LEARNING_ORIGIN:origin,REPORT_ID_SECRET:'test-secret-not-production-32-characters',TURNSTILE_SECRET:'test-only',TURNSTILE_HOSTNAME:'rapurasusann.github.io',REPORT_LIMITER:{limit:async()=>({success:true})}};
  const send=(b=body,options={},verifyToken=async()=>true)=>handle(new Request('https://example.test/api/reports',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1'},body:JSON.stringify(b),...options}),env,{verifyToken});
@@ -59,7 +60,7 @@ test('anonymous ID pseudonym, stable retries, secret and validation',async()=>{
  env.REPORT_ID_SECRET='';assert.equal((await send()).status,503);
 });
 
-const generate=(...args)=>execFileSync(process.execPath,[new URL('./generate-allowlist.mjs',import.meta.url).pathname,...args],{encoding:'utf8'});
+const generate=(...args)=>execFileSync(process.execPath,[fileURLToPath(new URL('./generate-allowlist.mjs',import.meta.url)),...args],{encoding:'utf8'});
 test('TOEIC candidate is explicit, versioned and scoped; DB rows and reports unchanged',async()=>{
  const {sql,send}=fixture();
  const toeic=(materialId,questionId,version='v1')=>({...body,request_id:crypto.randomUUID(),questionRef:{qualificationId:'toeic-lr',materialId,questionId},material_version:version});

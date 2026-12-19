@@ -52,7 +52,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {catalog,builtInYears} from '../src/qualifications/db/catalog.mjs';
 import {deriveState,validateResume,buildStates,summarize,candidates,recommendationCandidates,getLearningActions,getDbOverview} from '../src/qualifications/db/learning.mjs';
-const source=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const source=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8').replace(/\r\n/g,'\n');
 test('catalog matches actual built-in question sources and term/group IDs',async()=>{
  const html=source('index.html'), start=html.indexOf('const initial='), end=html.indexOf('const AFTERNOON_LEARNING_ENABLED',start);
  assert.ok(start>=0&&end>start);

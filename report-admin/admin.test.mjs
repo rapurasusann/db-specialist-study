@@ -1,3 +1,4 @@
+import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
@@ -160,7 +161,7 @@ import {execFileSync} from 'node:child_process';
 test('R1 integrated intake to admin: retry, independent receipts, dedup, split and audit',async()=>{
  const {sql,env,send}=fixture();
  sql.exec('DELETE FROM reports;');
- sql.exec(execFileSync(process.execPath,[new URL('../report-worker/generate-allowlist.mjs',import.meta.url).pathname],{encoding:'utf8'}));
+ sql.exec(execFileSync(process.execPath,[fileURLToPath(new URL('../report-worker/generate-allowlist.mjs',import.meta.url))],{encoding:'utf8'}));
  const publicOrigin='https://rapurasusann.github.io';
  const intakeEnv={...env,DB:{prepare(q){return {bind(...args){return {first:async()=>sql.prepare(q).get(...args),run:async()=>({meta:{changes:Number(sql.prepare(q).run(...args).changes)}})}}}}},LEARNING_ORIGIN:publicOrigin,TURNSTILE_SECRET:'fixture',TURNSTILE_HOSTNAME:'rapurasusann.github.io',REPORT_ID_SECRET:'fixture-secret-not-production-32-characters',REPORT_LIMITER:{limit:async()=>({success:true})}};
  const ref={qualificationId:'db-specialist',materialId:'am2',questionId:'2025:am2:1'};
@@ -200,7 +201,7 @@ test('literal search across pages preserves counts and filters',async()=>{
 import {sendReport} from '../src/core/report-client.mjs';
 test('R2 integrated client, intake and admin: qualification isolation, version-aware dedup, revision audit',async()=>{
  const {sql,env,send}=fixture();
- const generate=(...args)=>execFileSync(process.execPath,[new URL('../report-worker/generate-allowlist.mjs',import.meta.url).pathname,...args],{encoding:'utf8'});
+ const generate=(...args)=>execFileSync(process.execPath,[fileURLToPath(new URL('../report-worker/generate-allowlist.mjs',import.meta.url)),...args],{encoding:'utf8'});
  sql.exec(generate());sql.exec(generate('--toeic-candidate'));
  const publicOrigin='https://rapurasusann.github.io',endpoint='https://receipt.example.test/api/reports';
  const intakeEnv={...env,DB:{prepare(q){return {bind(...args){return {first:async()=>sql.prepare(q).get(...args),run:async()=>({meta:{changes:Number(sql.prepare(q).run(...args).changes)}})}}}}},LEARNING_ORIGIN:publicOrigin,TURNSTILE_SECRET:'fixture',TURNSTILE_HOSTNAME:'rapurasusann.github.io',REPORT_ID_SECRET:'fixture-secret-not-production-32-characters',REPORT_LIMITER:{limit:async()=>({success:true})}};

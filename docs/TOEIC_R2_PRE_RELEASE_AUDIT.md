@@ -79,3 +79,6 @@ R2-09-04: 受入証拠と公開条件の照合・R2-10の段階公開/切戻し�
 - CF-05 PASS：既存基盤共用、TOEIC750件追加後の受付対象1100件、追加固定費0円見込み。Workers 100000 requests/day、D1 5000000 read rows/day・100000 write rows/day・5GBの無料枠を維持。70%で原因調査、80%継続で最適化・制限検討を運用基準案とする。有料化は別承認。
 - 残件：実配信Workerとsource SHAの厳密な対応、実Turnstile認証、認証済み管理操作、統合最終回帰、権利条件残件、公開直前backup/bookmark取得。設定監査PASSは公開承認を意味しない。
 - CF-01からCF-05まで設定監査完了。R2-09-04 IN PROGRESS、R2-09 3/4、R2全体8/10（80%）、NO-GO維持。本番設定・D1・Worker・registry・課金変更なし。DevProgress同期保留。
+
+### 統合最終回帰・試験互換性修正
+- R2-09-04-05 統合最終回帰（2026-12-19 JST）：Windows/Node v24.18.0で初回100件中91件PASS、9件FAIL。原因は試験コードのURL pathnameによるWindowsパス変換8件、CRLF非対応のJSON抽出1件。試験3ファイルをfileURLToPathおよび改行正規化で恒久修正。製品コード・試験項目・判定条件変更なし。全13ファイル100件再試験PASS、失敗0、skip0、中断0、1704.9751ms。Linux修正後確認とブラウザ統合回帰は未完了。NO-GO維持、本番変更なし。
