@@ -52,7 +52,7 @@ test('navigation commits a selected answer once, skips unanswered and preserves 
  const $=id=>({addEventListener:(event,fn)=>{handlers[id]=fn}});
  const learnedVersion=()=> 'v1';
  const masteryPresentations=new Map(),masteryRecords=[],localStorage={};
- const newPresentation=()=>({});
+ const newPresentation=()=> 'presentation-'+(masteryPresentations.size+1);
  const recordIndependentAnswer=(storage,id,presentation,correct,seen)=>masteryRecords.push({storage,id,presentation,correct,seen});
  const save=()=>saves++,renderMetrics=()=>{},renderQuestion=()=>renders++,finish=()=>{finished=true;complete=true};
  `+ui.slice(start,end)+'\n'+nav.join('\n')+`
@@ -72,5 +72,6 @@ test('navigation commits a selected answer once, skips unanswered and preserves 
  assert.equal(h.state().saves,2);
  assert.deepEqual(h.masteryRecords.map(r=>[r.id,r.correct,r.seen]),[['a',true,false],['c',false,false]]);
  assert.notEqual(h.masteryRecords[0].presentation,h.masteryRecords[1].presentation);
+ assert.deepEqual(h.masteryRecords.map(r=>r.presentation),['presentation-1','presentation-2']);
  assert.ok(h.masteryRecords.every(r=>r.storage===h.localStorage));
 });

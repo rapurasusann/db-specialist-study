@@ -1,7 +1,7 @@
 import {anonymousId,CATEGORIES,reportPayload,sendReport} from './report-client.mjs';
 
 // Verification is supplied by the host only when real configuration is available.
-export function createReportDialog({document:doc=globalThis.document,storage,endpoint,verify,send=sendReport,random=()=>crypto.randomUUID()}={}){
+export function createReportDialog({document:doc=globalThis.document,storage,endpoint,verify,privacyUrl=new URL('privacy.html',doc.baseURI).href,send=sendReport,random=()=>crypto.randomUUID()}={}){
  const dialog=doc.createElement('dialog');
  dialog.className='qs-report-dialog';
  const form=doc.createElement('form');
@@ -12,7 +12,7 @@ export function createReportDialog({document:doc=globalThis.document,storage,end
  const detail=doc.createElement('textarea');detail.required=true;detail.maxLength=2000;detail.rows=5;
  const label=(name,field)=>{const el=doc.createElement('label');el.append(doc.createTextNode(name+' '),field);return el;};
  const note=doc.createElement('p');note.className='qs-report-note';note.textContent='個人情報は入力しないでください。匿名利用者IDと問題・報告内容を送信します。';
- const privacy=doc.createElement('a');privacy.href=new URL('privacy.html',doc.baseURI).href;privacy.target='_blank';privacy.rel='noopener noreferrer';privacy.textContent='プライバシー通知（別タブ）';note.append(doc.createTextNode(' '),privacy);
+ const privacy=doc.createElement('a');privacy.href=privacyUrl;privacy.target='_blank';privacy.rel='noopener noreferrer';privacy.textContent='プライバシー通知（別タブ）';note.append(doc.createTextNode(' '),privacy);
  const verification=doc.createElement('div');verification.className='qs-report-verification';
  const status=doc.createElement('p');status.className='qs-report-status';status.setAttribute('role','status');
  const submit=doc.createElement('button');submit.type='submit';submit.textContent='送信';

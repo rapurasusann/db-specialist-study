@@ -1,8 +1,10 @@
 import {isRecord} from './read.mjs';
+import {PROGRESS_KEY,validProgress} from '../../qualifications/toeic/history.mjs';
+import {RESUME_KEY,validResume} from '../../qualifications/toeic/resume.mjs';
 import {MASTERY_KEY,validMasteryLedger} from '../../qualifications/db/mastery-storage.mjs';
 export const PORTAL_KEY='qualification-study-portal-v1';
 export const RESUME_MAP='qualification-study:db-specialist:resume-by-material:v1';
-const DB='db-specialist';
+const DB='db-specialist',TOEIC='toeic-lr';
 const recordMap=x=>isRecord(x)&&Object.values(x).every(isRecord);
 const filters=['all','available','unseen','review','learning','mastered'];
 const pos=x=>isRecord(x)&&x.qualification===DB&&filters.includes(x.filter)&&((x.kind==='term'&&typeof x.id==='string'&&x.id.length>0&&x.filter!=='available'&&(x.groupId==null||typeof x.groupId==='string'))||(x.kind==='past'&&['am1','am2'].includes(x.courseId)&&Number.isInteger(x.year)&&x.year>=2000&&x.year<=2100&&Number.isInteger(x.number)&&x.number>=1&&x.number<=100&&['all','year'].includes(x.scope)));
@@ -15,20 +17,27 @@ const specs=Object.freeze({
  'db-study-step-up-v1':recordMap,
  [RESUME_MAP]:x=>isRecord(x)&&Object.entries(x).every(([k,v])=>['am1','am2','term'].includes(k)&&pos(v)&&k===(v.kind==='term'?'term':v.courseId))
 });
-const portalValid=x=>isRecord(x)&&x.lastQualificationId===DB;
+const toeicSpecs=Object.freeze({[PROGRESS_KEY]:validProgress,[RESUME_KEY]:validResume});
+const qualificationSpecs=Object.freeze({[DB]:specs,[TOEIC]:toeicSpecs});
+const allSpecs=Object.freeze({...specs,...toeicSpecs});
+const portalValid=x=>isRecord(x)&&[DB,TOEIC].includes(x.lastQualificationId);
 function decode(key,raw){
  if(typeof raw!=='string')throw Error('保存値が不正です: '+key);
  const value=key==='db-study-learning-assistance-v1'?raw:JSON.parse(raw);
- const validator=key===PORTAL_KEY?portalValid:specs[key];
+ const validator=key===PORTAL_KEY?portalValid:Object.hasOwn(allSpecs,key)?allSpecs[key]:null;
  if(!validator||!validator(value))throw Error('保存形式が不正です: '+key);
  return value;
 }
 function encode(key,value){const raw=key==='db-study-learning-assistance-v1'?value:JSON.stringify(value);decode(key,raw);return raw;}
-export function exportBackup(storage,scope='all'){
+export function exportBackup(storage,scope='all',qualificationId=DB){
  if(!['all','qualification'].includes(scope))throw Error('範囲が不正です');
- const values={};
- for(const key of Object.keys(specs)){const raw=storage.getItem(key);if(raw!==null)values[key]=decode(key,raw);}
- const result={format:'qualification-study-backup-v1',exportedAt:new Date().toISOString(),scope,qualifications:{[DB]:values}};
+ if(!Object.hasOwn(qualificationSpecs,qualificationId))throw Error('未対応の資格です');
+ const qualifications={};
+ for(const id of scope==='all'?[DB,TOEIC]:[qualificationId]){
+  const values={};for(const key of Object.keys(qualificationSpecs[id])){const raw=storage.getItem(key);if(raw!==null)values[key]=decode(key,raw);}
+  if(id===DB||scope==='qualification'||Object.keys(values).length)qualifications[id]=values;
+ }
+ const result={format:'qualification-study-backup-v1',exportedAt:new Date().toISOString(),scope,qualifications};
  if(scope==='all'){const raw=storage.getItem(PORTAL_KEY);if(raw!==null)result.portal=decode(PORTAL_KEY,raw);}
  return result;
 }
@@ -37,15 +46,18 @@ export function planRestore(input){
  const writes=new Map();
  if(input.format==='qualification-study-local-recovery-v1'){
   if(!isRecord(input.values))throw Error('退避形式が不正です');
-  for(const [key,raw] of Object.entries(input.values)){if((key!==PORTAL_KEY&&!Object.hasOwn(specs,key))||(raw!==null&&typeof raw!=='string'))throw Error('退避対象が不正です');if(raw!==null)decode(key,raw);writes.set(key,raw);}
+  for(const [key,raw] of Object.entries(input.values)){if((key!==PORTAL_KEY&&!Object.hasOwn(allSpecs,key))||(raw!==null&&typeof raw!=='string'))throw Error('退避対象が不正です');if(raw!==null)decode(key,raw);writes.set(key,raw);}
  }else if(input.format==='db-study-backup-v1'){
   writes.set('db-study-progress-v1',encode('db-study-progress-v1',input.progress));
   writes.set('db-study-years-v1',encode('db-study-years-v1',input.years??{}));
  }else if(input.format==='qualification-study-backup-v1'){
-  if(!['all','qualification'].includes(input.scope)||!isRecord(input.qualifications)||Object.keys(input.qualifications).length!==1||!Object.hasOwn(input.qualifications,DB)||!isRecord(input.qualifications[DB]))throw Error('未対応の資格または範囲です');
-  for(const [key,value] of Object.entries(input.qualifications[DB])){
-   if(!Object.hasOwn(specs,key))throw Error('未対応の保存キーです');
-   writes.set(key,encode(key,value));
+  if(!['all','qualification'].includes(input.scope)||!isRecord(input.qualifications)||Object.keys(input.qualifications).length===0||(input.scope==='qualification'&&Object.keys(input.qualifications).length!==1))throw Error('未対応の資格または範囲です');
+  for(const [id,values] of Object.entries(input.qualifications)){
+   if(!Object.hasOwn(qualificationSpecs,id)||!isRecord(values))throw Error('未対応の資格です');
+   for(const [key,value] of Object.entries(values)){
+    if(!Object.hasOwn(qualificationSpecs[id],key))throw Error('未対応の保存キーです');
+    writes.set(key,encode(key,value));
+   }
   }
   if(Object.hasOwn(input,'portal')){if(input.scope!=='all')throw Error('資格別バックアップに共通設定は含めません');writes.set(PORTAL_KEY,encode(PORTAL_KEY,input.portal));}
  }else throw Error('未対応のバックアップ形式です');

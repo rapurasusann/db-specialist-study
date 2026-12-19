@@ -1,5 +1,12 @@
 name: Report intake
 on:
+  push:
+    branches: ['feat/r2-toeic-vocabulary-20261218']
+    paths:
+      - 'report-worker/**'
+      - 'data/qualifications/toeic/**'
+      - 'src/qualifications/toeic/revisions.mjs'
+      - '.github/workflows/report-intake.yml'
   pull_request:
     paths:
       - 'report-worker/**'

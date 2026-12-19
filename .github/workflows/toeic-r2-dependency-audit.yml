@@ -1,0 +1,23 @@
+name: TOEIC R2 dependency audit
+on:
+  push:
+    branches: ['feat/r2-toeic-vocabulary-20261218']
+    paths:
+      - '.github/workflows/toeic-r2-dependency-audit.yml'
+      - 'tests/toeic-ci-dependency-audit.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  npm-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, resolved in previous accepted run
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4, resolved in previous accepted run
+        with:
+          node-version: '22'
+      - name: Reproducible dependency inventory and npm audit
+        run: node tests/toeic-ci-dependency-audit.mjs

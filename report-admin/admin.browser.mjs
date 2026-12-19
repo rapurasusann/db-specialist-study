@@ -4,6 +4,10 @@ import {createServer} from 'node:http';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import {handle} from './admin.mjs';
+import {handle as intake} from '../report-worker/intake.mjs';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
 const sql=new DatabaseSync(':memory:');
 sql.exec(readFileSync(new URL('../report-worker/schema.sql',import.meta.url),'utf8'));
 const ids=[1,2].map(n=>'a0000000-0000-4000-8000-00000000000'+n);
@@ -114,5 +118,101 @@ try{
  assert.deepEqual(errors,[]);
  await page.close();
  console.log('PASS browser '+width);
+ }
+
+ // R2: serve candidate learning pages at a fully intercepted HTTPS origin.
+ // No real GitHub Pages, Cloudflare, D1, or other external request is permitted.
+ sql.exec(execFileSync(process.execPath,[fileURLToPath(new URL('../report-worker/generate-allowlist.mjs',import.meta.url)),'--toeic-candidate'],{encoding:'utf8'}));
+ const root=fileURLToPath(new URL('../',import.meta.url)),learning='https://rapurasusann.github.io',receipt='https://certification-study-report.certification-study.workers.dev';
+ const intakeEnv={DB:{prepare(q){return {bind(...args){return {first:async()=>sql.prepare(q).get(...args),run:async()=>({meta:{changes:Number(sql.prepare(q).run(...args).changes)}})}}}}},LEARNING_ORIGIN:learning,TURNSTILE_SECRET:'fixture',TURNSTILE_HOSTNAME:'rapurasusann.github.io',REPORT_ID_SECRET:'fixture-secret-not-production-32-characters',REPORT_LIMITER:{limit:async()=>({success:true})}};
+ for(const width of [1440,390]){
+  const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
+  let published=false;
+  const blocked=[],externalPosts=[],errors=[];
+  await context.addInitScript(()=>{Math.random=()=>0;});
+  await context.route('**/*',async route=>{
+   const req=route.request(),url=new URL(req.url());
+   try{
+    if(url.origin===origin)return route.continue();
+    if(url.origin===learning){
+     if(url.pathname==='/favicon.ico')return route.fulfill({status:404,body:''});
+     const file=path.resolve(root,'.'+url.pathname);
+     if(!file.startsWith(root)||req.method()!=='GET')throw Error('invalid fixture path');
+     const type={'.html':'text/html','.mjs':'text/javascript','.css':'text/css','.json':'application/json'}[path.extname(file)];
+     if(!type)throw Error('unexpected asset');
+     let body=readFileSync(file,'utf8');
+     if(url.pathname==='/data/qualifications/toeic/vocabulary.json'){
+      const fixture=JSON.parse(body);fixture.questions[0].example+=' <img src=x onerror="window.__r2Xss=1">';body=JSON.stringify(fixture);
+     }
+     if(!published&&url.pathname==='/src/core/registry.mjs'){
+      assert.ok(body.includes("published:true,entry:'qualifications/toeic/index.html'"));
+      body=body.replace("published:true,entry:'qualifications/toeic/index.html'","published:false,entry:'qualifications/toeic/index.html'");
+     }
+     return route.fulfill({status:200,contentType:type+'; charset=utf-8',body});
+    }
+    if(url.origin==='https://challenges.cloudflare.com'&&url.pathname==='/turnstile/v0/api.js')return route.fulfill({contentType:'text/javascript',body:"window.turnstile={render(c,o){queueMicrotask(()=>o.callback('fixture-token'));return 1;},remove(){}};"});
+    if(url.origin===receipt&&url.pathname==='/api/reports'){
+     const method=req.method(),headers={...req.headers(),'CF-Connecting-IP':'192.0.2.1'};
+     if(method==='POST')externalPosts.push(JSON.parse(req.postData()));
+     const result=await intake(new Request(url.href,{method,headers,...(method==='POST'?{body:req.postData()}:{})}),intakeEnv,{verifyToken:async t=>t==='fixture-token'});
+     return route.fulfill({status:result.status,headers:Object.fromEntries(result.headers),body:Buffer.from(await result.arrayBuffer())});
+    }
+    blocked.push(url.href);return route.abort();
+   }catch(e){blocked.push(url.href+' '+e.message);return route.abort();}
+  });
+  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+  const base=learning+'/qualifications/toeic/';
+  const button=page.locator('#word + .qs-report-button'),dialog=page.locator('dialog[open]');
+  await page.goto(base+'index.html');await button.waitFor({state:'visible'});
+  assert.ok((await page.locator('#example').innerText()).includes('<img src=x onerror='));
+  assert.equal(await page.locator('#example img').count(),0);
+  assert.equal(await page.evaluate(()=>window.__r2Xss),undefined);
+  await button.click();
+  assert.equal(await dialog.getByRole('button',{name:'送信'}).isDisabled(),true);
+  await dialog.getByRole('button',{name:'閉じる'}).click();assert.equal(externalPosts.length,0);
+  published=true;await page.reload();await button.waitFor({state:'visible'});
+  const report=async(control,material,id)=>{
+   await control.click();await dialog.waitFor({state:'visible'});
+   assert.equal(await dialog.getByRole('button',{name:'送信'}).isEnabled(),true);
+   await dialog.locator('select').selectOption('explanation');
+   await dialog.locator('textarea').fill('隔離試験 '+material+' '+width+(material==='part5'?' <img src=x onerror="window.__r2Xss=1">':''));
+   await dialog.getByRole('button',{name:'送信'}).click();
+   await dialog.locator('.qs-report-status[data-state=success]').waitFor();
+   const last=externalPosts.at(-1);
+   assert.deepEqual(last.questionRef,{qualificationId:'toeic-lr',materialId:material,questionId:id});
+   assert.equal(last.material_version,'v1');
+   await dialog.getByRole('button',{name:'閉じる'}).click();
+  };
+  const currentId=()=>page.locator('#questions button[aria-current=true]').getAttribute('data-question-id');
+  await report(button,'vocabulary',await currentId());
+  await page.goto(base+'grammar.html');await button.waitFor({state:'visible'});await report(button,'grammar',await currentId());
+  await page.goto(base+'part5.html');await button.waitFor({state:'visible'});await report(button,'part5',await currentId());
+  const normalId=await currentId();
+  await page.goto(base+'part5-challenge.html');await button.waitFor({state:'visible'});
+  assert.equal(await currentId(),normalId);
+  await page.locator('#finish').click();
+  const item=page.locator('#resultList > details[data-question-id="'+normalId+'"]');
+  await item.locator(':scope > summary').click();
+  await report(item.locator('.qs-report-button'),'part5',normalId);
+  assert.equal(externalPosts.length,4);assert.equal(new Set(externalPosts.map(p=>p.reporter_id)).size,1);
+  assert.equal(new Set(externalPosts.map(p=>p.request_id)).size,4);
+  await page.goto(origin);await page.locator('#reports tr[data-report-id]').first().waitFor();
+  await page.locator('#qualification').selectOption('toeic-lr');
+  const count=width===1440?4:8;
+  await page.waitForFunction(n=>document.querySelectorAll('#reports tr[data-report-id]').length===n,count);
+  const list=await page.locator('#reports').innerText();
+  for(const label of ['TOEIC L&R / 英単語・熟語','TOEIC L&R / 英文法','TOEIC L&R / Part 5'])assert.ok(list.includes(label),label);
+  assert.doesNotMatch(list,/データベーススペシャリスト/);
+  await page.locator('#search').fill('隔離試験 part5 '+width);await page.locator('#searchApply').click();
+  await page.waitForFunction(()=>document.querySelectorAll('#reports tr[data-report-id]').length===2);
+  await page.locator('#reports tr[data-report-id] button').first().click();await page.locator('#detail').waitFor({state:'visible'});
+  assert.match(await page.locator('#original').innerText(),/TOEIC L&R \/ Part 5/);
+  assert.match(await page.locator('#original').innerText(),/隔離試験 part5/);
+  assert.ok((await page.locator('#original').innerText()).includes('<img src=x onerror='));
+  assert.equal(await page.locator('#original img').count(),0);
+  assert.equal(await page.evaluate(()=>window.__r2Xss),undefined);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  assert.deepEqual(blocked,[]);assert.deepEqual(errors,[]);
+  await context.close();console.log('PASS R2 TOEIC report end-to-end '+width);
  }
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));sql.close();}

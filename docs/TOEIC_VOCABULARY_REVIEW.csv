@@ -1,0 +1,501 @@
+questionId,headword,difficulty,reviewStatus,changedFields
+v-0001,agenda,基礎,AI_REVIEWED,unchanged
+v-0002,minutes,基礎,AI_REVIEWED,unchanged
+v-0003,deadline,基礎,AI_REVIEWED,unchanged
+v-0004,quotation,標準,AI_REVIEWED,unchanged
+v-0005,invoice,基礎,AI_REVIEWED,unchanged
+v-0006,receipt,基礎,AI_REVIEWED,unchanged
+v-0007,refund,基礎,AI_REVIEWED,unchanged
+v-0008,deposit,標準,AI_REVIEWED,unchanged
+v-0009,applicant,基礎,AI_REVIEWED,options;explanation
+v-0010,supervisor,標準,AI_REVIEWED,meaning;exampleTranslation;options
+v-0011,colleague,基礎,AI_REVIEWED,options;explanation
+v-0012,recipient,標準,AI_REVIEWED,options;explanation
+v-0013,shipment,基礎,AI_REVIEWED,unchanged
+v-0014,inventory,標準,AI_REVIEWED,unchanged
+v-0015,warehouse,基礎,AI_REVIEWED,unchanged
+v-0016,supplier,基礎,AI_REVIEWED,unchanged
+v-0017,reservation,基礎,AI_REVIEWED,unchanged
+v-0018,itinerary,標準,AI_REVIEWED,unchanged
+v-0019,fare,基礎,AI_REVIEWED,unchanged
+v-0020,accommodation,標準,AI_REVIEWED,unchanged
+v-0021,postpone,基礎,AI_REVIEWED,unchanged
+v-0022,approve,標準,AI_REVIEWED,unchanged
+v-0023,notify,標準,AI_REVIEWED,unchanged
+v-0024,arrange,基礎,AI_REVIEWED,unchanged
+v-0025,replace,基礎,AI_REVIEWED,unchanged
+v-0026,process,標準,AI_REVIEWED,unchanged
+v-0027,confirm,基礎,AI_REVIEWED,unchanged
+v-0028,resolve,標準,AI_REVIEWED,unchanged
+v-0029,available,基礎,AI_REVIEWED,unchanged
+v-0030,eligible,標準,AI_REVIEWED,unchanged
+v-0031,defective,標準,AI_REVIEWED,unchanged
+v-0032,annual,基礎,AI_REVIEWED,unchanged
+v-0033,promptly,基礎,AI_REVIEWED,unchanged
+v-0034,approximately,標準,AI_REVIEWED,unchanged
+v-0035,previously,基礎,AI_REVIEWED,unchanged
+v-0036,automatically,標準,AI_REVIEWED,unchanged
+v-0037,in advance,基礎,AI_REVIEWED,unchanged
+v-0038,on behalf of,標準,AI_REVIEWED,unchanged
+v-0039,in accordance with,標準,AI_REVIEWED,unchanged
+v-0040,due to,基礎,AI_REVIEWED,unchanged
+v-0041,attachment,標準,AI_REVIEWED,options;explanation
+v-0042,notice,基礎,AI_REVIEWED,unchanged
+v-0043,draft,標準,AI_REVIEWED,unchanged
+v-0044,form,基礎,AI_REVIEWED,options;explanation
+v-0045,procedure,標準,AI_REVIEWED,unchanged
+v-0046,policy,基礎,AI_REVIEWED,unchanged
+v-0047,schedule,標準,AI_REVIEWED,unchanged
+v-0048,venue,標準,AI_REVIEWED,unchanged
+v-0049,document,基礎,AI_REVIEWED,options;explanation
+v-0050,brochure,標準,AI_REVIEWED,options;explanation
+v-0051,summary,標準,AI_REVIEWED,options;explanation
+v-0052,statement,標準,AI_REVIEWED,options;explanation
+v-0053,budget,基礎,AI_REVIEWED,unchanged
+v-0054,revenue,標準,AI_REVIEWED,unchanged
+v-0055,expense,基礎,AI_REVIEWED,unchanged
+v-0056,profit,基礎,AI_REVIEWED,unchanged
+v-0057,balance,標準,AI_REVIEWED,unchanged
+v-0058,fee,基礎,AI_REVIEWED,unchanged
+v-0059,discount,標準,AI_REVIEWED,unchanged
+v-0060,installment,標準,AI_REVIEWED,unchanged
+v-0061,audit,標準,AI_REVIEWED,unchanged
+v-0062,transaction,標準,AI_REVIEWED,unchanged
+v-0063,estimate,標準,AI_REVIEWED,unchanged
+v-0064,reimbursement,標準,AI_REVIEWED,unchanged
+v-0065,recruit,標準,AI_REVIEWED,unchanged
+v-0066,train,基礎,AI_REVIEWED,unchanged
+v-0067,promote,標準,AI_REVIEWED,unchanged
+v-0068,resign,標準,AI_REVIEWED,unchanged
+v-0069,salary,基礎,AI_REVIEWED,options;explanation
+v-0070,benefit,標準,AI_REVIEWED,options;explanation
+v-0071,vacancy,標準,AI_REVIEWED,options;explanation
+v-0072,qualification,標準,AI_REVIEWED,meaning;exampleTranslation;options
+v-0073,attend,標準,AI_REVIEWED,unchanged
+v-0074,assign,標準,AI_REVIEWED,unchanged
+v-0075,evaluate,標準,AI_REVIEWED,unchanged
+v-0076,transfer,標準,AI_REVIEWED,unchanged
+v-0077,dispatch,標準,AI_REVIEWED,options;explanation
+v-0078,deliver,基礎,AI_REVIEWED,options;explanation
+v-0079,inspect,標準,AI_REVIEWED,unchanged
+v-0080,store,基礎,AI_REVIEWED,unchanged
+v-0081,quantity,基礎,AI_REVIEWED,unchanged
+v-0082,container,標準,AI_REVIEWED,unchanged
+v-0083,manufacturer,標準,AI_REVIEWED,unchanged
+v-0084,distributor,標準,AI_REVIEWED,unchanged
+v-0085,stock,基礎,AI_REVIEWED,options;explanation
+v-0086,defect,標準,AI_REVIEWED,unchanged
+v-0087,goods,標準,AI_REVIEWED,options;explanation
+v-0088,freight,標準,AI_REVIEWED,options;explanation
+v-0089,departure,基礎,AI_REVIEWED,unchanged
+v-0090,arrival,基礎,AI_REVIEWED,unchanged
+v-0091,destination,標準,AI_REVIEWED,unchanged
+v-0092,delay,基礎,AI_REVIEWED,unchanged
+v-0093,board,基礎,AI_REVIEWED,unchanged
+v-0094,cancel,標準,AI_REVIEWED,unchanged
+v-0095,extend,標準,AI_REVIEWED,unchanged
+v-0096,reserve,基礎,AI_REVIEWED,unchanged
+v-0097,submit,基礎,AI_REVIEWED,options;explanation
+v-0098,review,標準,AI_REVIEWED,meaning;options;explanation
+v-0099,revise,標準,AI_REVIEWED,options;explanation
+v-0100,distribute,標準,AI_REVIEWED,options;explanation
+v-0101,complete,基礎,AI_REVIEWED,options;explanation
+v-0102,maintain,標準,AI_REVIEWED,options;explanation
+v-0103,implement,標準,AI_REVIEWED,options;explanation
+v-0104,monitor,標準,AI_REVIEWED,options;explanation
+v-0105,request,基礎,AI_REVIEWED,unchanged
+v-0106,authorize,標準,AI_REVIEWED,unchanged
+v-0107,comply,標準,AI_REVIEWED,unchanged
+v-0108,coordinate,標準,AI_REVIEWED,unchanged
+v-0109,inquiry,基礎,AI_REVIEWED,unchanged
+v-0110,complaint,基礎,AI_REVIEWED,unchanged
+v-0111,warranty,標準,AI_REVIEWED,unchanged
+v-0112,feedback,標準,AI_REVIEWED,unchanged
+v-0113,assist,標準,AI_REVIEWED,unchanged
+v-0114,respond,標準,AI_REVIEWED,unchanged
+v-0115,recommend,基礎,AI_REVIEWED,unchanged
+v-0116,apologize,標準,AI_REVIEWED,unchanged
+v-0117,convenient,基礎,AI_REVIEWED,unchanged
+v-0118,reliable,標準,AI_REVIEWED,explanation
+v-0119,affordable,標準,AI_REVIEWED,unchanged
+v-0120,durable,標準,AI_REVIEWED,unchanged
+v-0121,temporary,基礎,AI_REVIEWED,options;explanation
+v-0122,permanent,標準,AI_REVIEWED,meaning;exampleTranslation;options;explanation
+v-0123,mandatory,標準,AI_REVIEWED,options;explanation
+v-0124,optional,標準,AI_REVIEWED,options;explanation
+v-0125,recently,基礎,AI_REVIEWED,unchanged
+v-0126,frequently,標準,AI_REVIEWED,unchanged
+v-0127,occasionally,標準,AI_REVIEWED,unchanged
+v-0128,immediately,基礎,AI_REVIEWED,unchanged
+v-0129,accurately,標準,AI_REVIEWED,unchanged
+v-0130,efficiently,標準,AI_REVIEWED,unchanged
+v-0131,separately,標準,AI_REVIEWED,unchanged
+v-0132,gradually,標準,AI_REVIEWED,unchanged
+v-0133,at least,基礎,AI_REVIEWED,unchanged
+v-0134,no later than,標準,AI_REVIEWED,unchanged
+v-0135,as soon as,標準,AI_REVIEWED,unchanged
+v-0136,in the meantime,標準,AI_REVIEWED,unchanged
+v-0137,in charge of,標準,AI_REVIEWED,unchanged
+v-0138,in addition to,標準,AI_REVIEWED,unchanged
+v-0139,instead of,標準,AI_REVIEWED,unchanged
+v-0140,regardless of,標準,AI_REVIEWED,unchanged
+v-0141,calendar,基礎,AI_REVIEWED,options;explanation
+v-0142,appointment,標準,AI_REVIEWED,options;explanation
+v-0143,reminder,標準,AI_REVIEWED,meaning;exampleTranslation;options
+v-0144,invitation,基礎,AI_REVIEWED,options;explanation
+v-0145,conference,基礎,AI_REVIEWED,options;explanation
+v-0146,workshop,標準,AI_REVIEWED,options;explanation
+v-0147,exhibition,標準,AI_REVIEWED,unchanged
+v-0148,briefing,標準,AI_REVIEWED,options;explanation
+v-0149,printer,基礎,AI_REVIEWED,unchanged
+v-0150,stationery,標準,AI_REVIEWED,unchanged
+v-0151,directory,標準,AI_REVIEWED,unchanged
+v-0152,archive,標準,AI_REVIEWED,unchanged
+v-0153,payment,基礎,AI_REVIEWED,options;explanation
+v-0154,charge,標準,AI_REVIEWED,options;explanation
+v-0155,tax,標準,AI_REVIEWED,unchanged
+v-0156,commission,標準,AI_REVIEWED,unchanged
+v-0157,asset,標準,AI_REVIEWED,options;explanation
+v-0158,liability,標準,AI_REVIEWED,options;explanation
+v-0159,capital,標準,AI_REVIEWED,options;explanation
+v-0160,loan,標準,AI_REVIEWED,options;explanation
+v-0161,profitable,標準,AI_REVIEWED,unchanged
+v-0162,outstanding,標準,AI_REVIEWED,unchanged
+v-0163,financial,標準,AI_REVIEWED,unchanged
+v-0164,annualized,標準,AI_REVIEWED,exampleTranslation
+v-0165,employer,基礎,AI_REVIEWED,unchanged
+v-0166,employee,基礎,AI_REVIEWED,unchanged
+v-0167,trainee,標準,AI_REVIEWED,unchanged
+v-0168,contractor,標準,AI_REVIEWED,unchanged
+v-0169,interview,標準,AI_REVIEWED,unchanged
+v-0170,résumé,標準,AI_REVIEWED,unchanged
+v-0171,reference,標準,AI_REVIEWED,unchanged
+v-0172,orientation,標準,AI_REVIEWED,unchanged
+v-0173,retire,標準,AI_REVIEWED,unchanged
+v-0174,hire,標準,AI_REVIEWED,unchanged
+v-0175,mentor,標準,AI_REVIEWED,unchanged
+v-0176,enroll,標準,AI_REVIEWED,unchanged
+v-0177,order,基礎,AI_REVIEWED,unchanged
+v-0178,pallet,標準,AI_REVIEWED,unchanged
+v-0179,label,標準,AI_REVIEWED,unchanged
+v-0180,package,基礎,AI_REVIEWED,unchanged
+v-0181,assemble,標準,AI_REVIEWED,unchanged
+v-0182,pack,基礎,AI_REVIEWED,unchanged
+v-0183,load,標準,AI_REVIEWED,unchanged
+v-0184,track,標準,AI_REVIEWED,unchanged
+v-0185,backlog,標準,AI_REVIEWED,unchanged
+v-0186,shortage,基礎,AI_REVIEWED,unchanged
+v-0187,surplus,標準,AI_REVIEWED,unchanged
+v-0188,capacity,標準,AI_REVIEWED,exampleTranslation
+v-0189,passenger,基礎,AI_REVIEWED,options;explanation
+v-0190,commuter,標準,AI_REVIEWED,options;explanation
+v-0191,pedestrian,標準,AI_REVIEWED,unchanged
+v-0192,guest,基礎,AI_REVIEWED,options;explanation
+v-0193,luggage,基礎,AI_REVIEWED,unchanged
+v-0194,platform,基礎,AI_REVIEWED,unchanged
+v-0195,terminal,標準,AI_REVIEWED,unchanged
+v-0196,route,標準,AI_REVIEWED,unchanged
+v-0197,check in,基礎,AI_REVIEWED,unchanged
+v-0198,check out,基礎,AI_REVIEWED,unchanged
+v-0199,pick up,基礎,AI_REVIEWED,unchanged
+v-0200,drop off,標準,AI_REVIEWED,unchanged
+v-0201,develop,標準,AI_REVIEWED,options;explanation
+v-0202,establish,標準,AI_REVIEWED,options;explanation
+v-0203,expand,標準,AI_REVIEWED,unchanged
+v-0204,reduce,標準,AI_REVIEWED,unchanged
+v-0205,identify,標準,AI_REVIEWED,options;explanation
+v-0206,estimate,標準,AI_REVIEWED,unchanged
+v-0207,measure,標準,AI_REVIEWED,options;explanation
+v-0208,compare,標準,AI_REVIEWED,unchanged
+v-0209,improve,標準,AI_REVIEWED,unchanged
+v-0210,prevent,標準,AI_REVIEWED,unchanged
+v-0211,achieve,標準,AI_REVIEWED,unchanged
+v-0212,update,標準,AI_REVIEWED,unchanged
+v-0213,customer,基礎,AI_REVIEWED,options;explanation
+v-0214,client,標準,AI_REVIEWED,options;explanation
+v-0215,member,標準,AI_REVIEWED,options;explanation
+v-0216,subscriber,標準,AI_REVIEWED,options;explanation
+v-0217,ensure,標準,AI_REVIEWED,exampleTranslation;options;explanation
+v-0218,handle,標準,AI_REVIEWED,meaning;options;explanation
+v-0219,offer,基礎,AI_REVIEWED,options;explanation
+v-0220,accommodate,標準,AI_REVIEWED,meaning;exampleTranslation;options;explanation
+v-0221,satisfaction,標準,AI_REVIEWED,unchanged
+v-0222,reputation,標準,AI_REVIEWED,exampleTranslation
+v-0223,priority,標準,AI_REVIEWED,unchanged
+v-0224,guarantee,標準,AI_REVIEWED,unchanged
+v-0225,accurate,標準,AI_REVIEWED,options;explanation
+v-0226,appropriate,標準,AI_REVIEWED,options;explanation
+v-0227,specific,標準,AI_REVIEWED,unchanged
+v-0228,confidential,標準,AI_REVIEWED,unchanged
+v-0229,additional,標準,AI_REVIEWED,unchanged
+v-0230,sufficient,標準,AI_REVIEWED,options;explanation
+v-0231,limited,標準,AI_REVIEWED,unchanged
+v-0232,substantial,標準,AI_REVIEWED,options;explanation
+v-0233,regular,基礎,AI_REVIEWED,unchanged
+v-0234,urgent,標準,AI_REVIEWED,unchanged
+v-0235,flexible,標準,AI_REVIEWED,unchanged
+v-0236,competitive,標準,AI_REVIEWED,unchanged
+v-0237,currently,基礎,AI_REVIEWED,unchanged
+v-0238,temporarily,標準,AI_REVIEWED,unchanged
+v-0239,permanently,標準,AI_REVIEWED,unchanged
+v-0240,eventually,基礎,AI_REVIEWED,unchanged
+v-0241,primarily,標準,AI_REVIEWED,options;explanation
+v-0242,specifically,標準,AI_REVIEWED,unchanged
+v-0243,generally,標準,AI_REVIEWED,options;explanation
+v-0244,entirely,標準,AI_REVIEWED,unchanged
+v-0245,considerably,標準,AI_REVIEWED,options;explanation
+v-0246,slightly,標準,AI_REVIEWED,unchanged
+v-0247,particularly,標準,AI_REVIEWED,options;explanation
+v-0248,relatively,標準,AI_REVIEWED,options;explanation
+v-0249,be responsible for,標準,AI_REVIEWED,options;explanation
+v-0250,be familiar with,標準,AI_REVIEWED,options;explanation
+v-0251,be suitable for,標準,AI_REVIEWED,options;explanation
+v-0252,be subject to,標準,AI_REVIEWED,meaning;options;explanation
+v-0253,look forward to,基礎,AI_REVIEWED,unchanged
+v-0254,take part in,標準,AI_REVIEWED,unchanged
+v-0255,take place,標準,AI_REVIEWED,unchanged
+v-0256,take advantage of,標準,AI_REVIEWED,unchanged
+v-0257,in response to,標準,AI_REVIEWED,options;explanation
+v-0258,in case of,標準,AI_REVIEWED,meaning;options;explanation
+v-0259,prior to,標準,AI_REVIEWED,options;explanation
+v-0260,according to,標準,AI_REVIEWED,options;explanation
+v-0261,desk,基礎,AI_REVIEWED,unchanged
+v-0262,reception,基礎,AI_REVIEWED,unchanged
+v-0263,branch,基礎,AI_REVIEWED,unchanged
+v-0264,headquarters,標準,AI_REVIEWED,unchanged
+v-0265,file,基礎,AI_REVIEWED,unchanged
+v-0266,folder,標準,AI_REVIEWED,unchanged
+v-0267,template,標準,AI_REVIEWED,unchanged
+v-0268,database,標準,AI_REVIEWED,unchanged
+v-0269,announcement,基礎,AI_REVIEWED,options;explanation
+v-0270,message,基礎,AI_REVIEWED,options;explanation
+v-0271,memo,標準,AI_REVIEWED,options;explanation
+v-0272,correspondence,標準,AI_REVIEWED,options;explanation
+v-0273,cost,基礎,AI_REVIEWED,options;explanation
+v-0274,expenditure,標準,AI_REVIEWED,options;explanation
+v-0275,earnings,標準,AI_REVIEWED,meaning;exampleTranslation;options;explanation
+v-0276,cash flow,標準,AI_REVIEWED,options;explanation
+v-0277,pay,基礎,AI_REVIEWED,unchanged
+v-0278,charge,標準,AI_REVIEWED,unchanged
+v-0279,deduct,標準,AI_REVIEWED,unchanged
+v-0280,reimburse,標準,AI_REVIEWED,unchanged
+v-0281,investment,標準,AI_REVIEWED,unchanged
+v-0282,insurance,標準,AI_REVIEWED,unchanged
+v-0283,incentive,標準,AI_REVIEWED,unchanged
+v-0284,savings,標準,AI_REVIEWED,unchanged
+v-0285,staff,基礎,AI_REVIEWED,options;explanation
+v-0286,manager,基礎,AI_REVIEWED,options;explanation
+v-0287,executive,標準,AI_REVIEWED,options;explanation
+v-0288,representative,標準,AI_REVIEWED,options;explanation
+v-0289,leave,基礎,AI_REVIEWED,options;explanation
+v-0290,shift,標準,AI_REVIEWED,unchanged
+v-0291,overtime,標準,AI_REVIEWED,unchanged
+v-0292,absence,標準,AI_REVIEWED,options;explanation
+v-0293,experience,標準,AI_REVIEWED,options;explanation
+v-0294,expertise,標準,AI_REVIEWED,options;explanation
+v-0295,responsibility,標準,AI_REVIEWED,unchanged
+v-0296,achievement,標準,AI_REVIEWED,unchanged
+v-0297,box,基礎,AI_REVIEWED,options;explanation
+v-0298,carton,標準,AI_REVIEWED,meaning;options;explanation
+v-0299,envelope,標準,AI_REVIEWED,options;explanation
+v-0300,crate,標準,AI_REVIEWED,options;explanation
+v-0301,material,基礎,AI_REVIEWED,options;explanation
+v-0302,component,標準,AI_REVIEWED,options;explanation
+v-0303,equipment,標準,AI_REVIEWED,options;explanation
+v-0304,merchandise,標準,AI_REVIEWED,unchanged
+v-0305,ship,標準,AI_REVIEWED,unchanged
+v-0306,return,標準,AI_REVIEWED,unchanged
+v-0307,receive,標準,AI_REVIEWED,unchanged
+v-0308,unload,標準,AI_REVIEWED,unchanged
+v-0309,ticket,基礎,AI_REVIEWED,unchanged
+v-0310,passport,標準,AI_REVIEWED,unchanged
+v-0311,visa,標準,AI_REVIEWED,unchanged
+v-0312,map,基礎,AI_REVIEWED,unchanged
+v-0313,receptionist,基礎,AI_REVIEWED,options;explanation
+v-0314,attendant,標準,AI_REVIEWED,options;explanation
+v-0315,guide,標準,AI_REVIEWED,unchanged
+v-0316,driver,基礎,AI_REVIEWED,unchanged
+v-0317,connect,標準,AI_REVIEWED,meaning;options
+v-0318,commute,標準,AI_REVIEWED,options;explanation
+v-0319,depart,基礎,AI_REVIEWED,options;explanation
+v-0320,arrive,基礎,AI_REVIEWED,options;explanation
+v-0321,plan,基礎,AI_REVIEWED,exampleTranslation;options;explanation
+v-0322,execute,標準,AI_REVIEWED,unchanged
+v-0323,manage,標準,AI_REVIEWED,options;explanation
+v-0324,organize,標準,AI_REVIEWED,options;explanation
+v-0325,analyze,標準,AI_REVIEWED,unchanged
+v-0326,verify,標準,AI_REVIEWED,unchanged
+v-0327,determine,標準,AI_REVIEWED,exampleTranslation
+v-0328,predict,標準,AI_REVIEWED,unchanged
+v-0329,propose,標準,AI_REVIEWED,unchanged
+v-0330,negotiate,標準,AI_REVIEWED,unchanged
+v-0331,accept,標準,AI_REVIEWED,unchanged
+v-0332,reject,標準,AI_REVIEWED,unchanged
+v-0333,service,基礎,AI_REVIEWED,options;explanation
+v-0334,support,基礎,AI_REVIEWED,options;explanation
+v-0335,assistance,標準,AI_REVIEWED,options;explanation
+v-0336,advice,標準,AI_REVIEWED,options;explanation
+v-0337,answer,標準,AI_REVIEWED,options;explanation
+v-0338,explain,標準,AI_REVIEWED,options;explanation
+v-0339,demonstrate,標準,AI_REVIEWED,options;explanation
+v-0340,suggest,標準,AI_REVIEWED,unchanged
+v-0341,complimentary,標準,AI_REVIEWED,unchanged
+v-0342,courteous,標準,AI_REVIEWED,unchanged
+v-0343,satisfactory,標準,AI_REVIEWED,example;exampleTranslation
+v-0344,unavailable,標準,AI_REVIEWED,unchanged
+v-0345,ready,基礎,AI_REVIEWED,options;explanation
+v-0346,aware,標準,AI_REVIEWED,options;explanation
+v-0347,capable,標準,AI_REVIEWED,options;explanation
+v-0348,willing,標準,AI_REVIEWED,meaning;options;explanation
+v-0349,local,基礎,AI_REVIEWED,options;explanation
+v-0350,regional,標準,AI_REVIEWED,options;explanation
+v-0351,domestic,標準,AI_REVIEWED,options;explanation
+v-0352,international,基礎,AI_REVIEWED,unchanged
+v-0353,advanced,標準,AI_REVIEWED,unchanged
+v-0354,essential,標準,AI_REVIEWED,unchanged
+v-0355,existing,標準,AI_REVIEWED,unchanged
+v-0356,potential,標準,AI_REVIEWED,unchanged
+v-0357,together,基礎,AI_REVIEWED,unchanged
+v-0358,individually,標準,AI_REVIEWED,unchanged
+v-0359,directly,基礎,AI_REVIEWED,unchanged
+v-0360,remotely,標準,AI_REVIEWED,unchanged
+v-0361,regularly,標準,AI_REVIEWED,options;explanation
+v-0362,annually,標準,AI_REVIEWED,options;explanation
+v-0363,quarterly,標準,AI_REVIEWED,options;explanation
+v-0364,weekly,基礎,AI_REVIEWED,options;explanation
+v-0365,successfully,標準,AI_REVIEWED,options;explanation
+v-0366,carefully,標準,AI_REVIEWED,options;explanation
+v-0367,properly,標準,AI_REVIEWED,options;explanation
+v-0368,safely,標準,AI_REVIEWED,options;explanation
+v-0369,keep track of,標準,AI_REVIEWED,options;explanation
+v-0370,get in touch with,標準,AI_REVIEWED,unchanged
+v-0371,follow up on,標準,AI_REVIEWED,options;explanation
+v-0372,deal with,標準,AI_REVIEWED,unchanged
+v-0373,fill out,基礎,AI_REVIEWED,unchanged
+v-0374,turn off,基礎,AI_REVIEWED,unchanged
+v-0375,set up,標準,AI_REVIEWED,unchanged
+v-0376,carry out,標準,AI_REVIEWED,unchanged
+v-0377,as a result of,標準,AI_REVIEWED,options;explanation
+v-0378,for the purpose of,標準,AI_REVIEWED,unchanged
+v-0379,with regard to,標準,AI_REVIEWED,options;explanation
+v-0380,in terms of,標準,AI_REVIEWED,exampleTranslation;options;explanation
+v-0381,department,基礎,AI_REVIEWED,options;explanation
+v-0382,division,標準,AI_REVIEWED,options;explanation
+v-0383,facility,標準,AI_REVIEWED,options;explanation
+v-0384,premises,標準,AI_REVIEWED,options;explanation
+v-0385,contract,標準,AI_REVIEWED,options;explanation
+v-0386,agreement,標準,AI_REVIEWED,options;explanation
+v-0387,license,標準,AI_REVIEWED,options;explanation
+v-0388,permit,標準,AI_REVIEWED,options;explanation
+v-0389,sign,基礎,AI_REVIEWED,unchanged
+v-0390,print,標準,AI_REVIEWED,unchanged
+v-0391,scan,標準,AI_REVIEWED,unchanged
+v-0392,attach,標準,AI_REVIEWED,unchanged
+v-0393,price,基礎,AI_REVIEWED,example;exampleTranslation;options;explanation
+v-0394,rate,標準,AI_REVIEWED,meaning;example;exampleTranslation;options;explanation
+v-0395,total,標準,AI_REVIEWED,options;explanation
+v-0396,amount,標準,AI_REVIEWED,options;explanation
+v-0397,credit,標準,AI_REVIEWED,unchanged
+v-0398,debt,標準,AI_REVIEWED,unchanged
+v-0399,interest,標準,AI_REVIEWED,unchanged
+v-0400,penalty,標準,AI_REVIEWED,exampleTranslation
+v-0401,calculation,標準,AI_REVIEWED,unchanged
+v-0402,forecast,標準,AI_REVIEWED,unchanged
+v-0403,record,標準,AI_REVIEWED,unchanged
+v-0404,deficit,標準,AI_REVIEWED,exampleTranslation
+v-0405,team,基礎,AI_REVIEWED,options;explanation
+v-0406,audience,基礎,AI_REVIEWED,unchanged
+v-0407,committee,標準,AI_REVIEWED,options;explanation
+v-0408,panel,標準,AI_REVIEWED,options;explanation
+v-0409,skill,基礎,AI_REVIEWED,options;explanation
+v-0410,performance,標準,AI_REVIEWED,meaning;exampleTranslation;options;explanation
+v-0411,promotion,標準,AI_REVIEWED,options;explanation
+v-0412,recognition,標準,AI_REVIEWED,options;explanation
+v-0413,employment,標準,AI_REVIEWED,unchanged
+v-0414,attendance,標準,AI_REVIEWED,unchanged
+v-0415,retirement,標準,AI_REVIEWED,unchanged
+v-0416,recruitment,標準,AI_REVIEWED,unchanged
+v-0417,machine,基礎,AI_REVIEWED,options;explanation
+v-0418,tool,標準,AI_REVIEWED,options;explanation
+v-0419,device,標準,AI_REVIEWED,options;explanation
+v-0420,vehicle,標準,AI_REVIEWED,unchanged
+v-0421,transportation,標準,AI_REVIEWED,unchanged
+v-0422,storage,標準,AI_REVIEWED,unchanged
+v-0423,production,標準,AI_REVIEWED,unchanged
+v-0424,maintenance,標準,AI_REVIEWED,unchanged
+v-0425,damaged,標準,AI_REVIEWED,options;explanation
+v-0426,fragile,標準,AI_REVIEWED,options;explanation
+v-0427,oversized,標準,AI_REVIEWED,unchanged
+v-0428,perishable,標準,AI_REVIEWED,options;explanation
+v-0429,airport,基礎,AI_REVIEWED,unchanged
+v-0430,station,標準,AI_REVIEWED,unchanged
+v-0431,intersection,標準,AI_REVIEWED,unchanged
+v-0432,parking lot,標準,AI_REVIEWED,unchanged
+v-0433,shuttle,標準,AI_REVIEWED,options;explanation
+v-0434,flight,標準,AI_REVIEWED,options;explanation
+v-0435,journey,標準,AI_REVIEWED,meaning;options;explanation
+v-0436,trip,標準,AI_REVIEWED,options;explanation
+v-0437,sightseeing,標準,AI_REVIEWED,example;exampleTranslation;options;explanation
+v-0438,admission,標準,AI_REVIEWED,options;explanation
+v-0439,attraction,標準,AI_REVIEWED,options;explanation
+v-0440,accompaniment,標準,AI_REVIEWED,meaning;example;exampleTranslation;options;explanation
+v-0441,increase,標準,AI_REVIEWED,options;explanation
+v-0442,adjust,標準,AI_REVIEWED,options;explanation
+v-0443,restore,標準,AI_REVIEWED,unchanged
+v-0444,modify,標準,AI_REVIEWED,options;explanation
+v-0445,allocate,標準,AI_REVIEWED,options;explanation
+v-0446,participate,標準,AI_REVIEWED,unchanged
+v-0447,collaborate,標準,AI_REVIEWED,options;explanation
+v-0448,consult,標準,AI_REVIEWED,unchanged
+v-0449,obtain,標準,AI_REVIEWED,options;explanation
+v-0450,conduct,標準,AI_REVIEWED,options;explanation
+v-0451,report,標準,AI_REVIEWED,options;explanation
+v-0452,launch,標準,AI_REVIEWED,meaning;options;explanation
+v-0453,provide,標準,AI_REVIEWED,options;explanation
+v-0454,supply,標準,AI_REVIEWED,options;explanation
+v-0455,compensate,標準,AI_REVIEWED,exampleTranslation
+v-0456,repair,標準,AI_REVIEWED,unchanged
+v-0457,replacement,標準,AI_REVIEWED,unchanged
+v-0458,access,標準,AI_REVIEWED,unchanged
+v-0459,service desk,標準,AI_REVIEWED,unchanged
+v-0460,instruction,標準,AI_REVIEWED,unchanged
+v-0461,loyalty,標準,AI_REVIEWED,meaning;exampleTranslation;options;explanation
+v-0462,preference,標準,AI_REVIEWED,options;explanation
+v-0463,expectation,標準,AI_REVIEWED,options;explanation
+v-0464,demand,標準,AI_REVIEWED,options;explanation
+v-0465,recent,基礎,AI_REVIEWED,unchanged
+v-0466,preliminary,標準,AI_REVIEWED,unchanged
+v-0467,final,標準,AI_REVIEWED,unchanged
+v-0468,current,標準,AI_REVIEWED,unchanged
+v-0469,effective,標準,AI_REVIEWED,options;explanation
+v-0470,efficient,標準,AI_REVIEWED,options;explanation
+v-0471,practical,標準,AI_REVIEWED,options;explanation
+v-0472,innovative,標準,AI_REVIEWED,unchanged
+v-0473,comprehensive,標準,AI_REVIEWED,options;explanation
+v-0474,detailed,標準,AI_REVIEWED,options;explanation
+v-0475,brief,標準,AI_REVIEWED,unchanged
+v-0476,consistent,標準,AI_REVIEWED,unchanged
+v-0477,conveniently,標準,AI_REVIEWED,meaning;options
+v-0478,strictly,標準,AI_REVIEWED,options;explanation
+v-0479,closely,標準,AI_REVIEWED,options;explanation
+v-0480,firmly,標準,AI_REVIEWED,options;explanation
+v-0481,fully,標準,AI_REVIEWED,unchanged
+v-0482,partially,標準,AI_REVIEWED,unchanged
+v-0483,significantly,標準,AI_REVIEWED,unchanged
+v-0484,marginally,標準,AI_REVIEWED,unchanged
+v-0485,therefore,標準,AI_REVIEWED,unchanged
+v-0486,however,標準,AI_REVIEWED,unchanged
+v-0487,moreover,標準,AI_REVIEWED,unchanged
+v-0488,otherwise,標準,AI_REVIEWED,unchanged
+v-0489,on time,基礎,AI_REVIEWED,explanation
+v-0490,in time,標準,AI_REVIEWED,explanation
+v-0491,ahead of schedule,標準,AI_REVIEWED,unchanged
+v-0492,behind schedule,標準,AI_REVIEWED,unchanged
+v-0493,apply for,標準,AI_REVIEWED,unchanged
+v-0494,refer to,標準,AI_REVIEWED,unchanged
+v-0495,rely on,標準,AI_REVIEWED,unchanged
+v-0496,account for,標準,AI_REVIEWED,unchanged
+v-0497,on request,標準,AI_REVIEWED,unchanged
+v-0498,at no cost,標準,AI_REVIEWED,unchanged
+v-0499,for a limited time,標準,AI_REVIEWED,unchanged
+v-0500,in stock,標準,AI_REVIEWED,unchanged

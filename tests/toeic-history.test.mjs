@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {PROGRESS_KEY,readProgress,appendAnswer,validProgress} from '../src/qualifications/toeic/history.mjs';
+const store=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}};
+const event=(over={})=>({id:'e1',presentationId:'p1',questionRef:{qualificationId:'toeic-lr',materialId:'part5',questionId:'p5-0001'},materialVersion:'v1',at:'2026-12-18T00:00:00Z',correct:true,answerSeen:false,...over});
+test('missing and saved history',()=>{const s=store();assert.equal(readProgress(s).status,'missing');assert.equal(appendAnswer(s,event()).status,'saved');assert.deepEqual(readProgress(s).value,{version:1,events:[event()]});});
+test('duplicate and conflict',()=>{const s=store();appendAnswer(s,event());assert.equal(appendAnswer(s,event()).status,'duplicate');assert.equal(appendAnswer(s,event({id:'e2'})).status,'conflict');assert.equal(appendAnswer(s,event({correct:false})).status,'conflict');assert.equal(readProgress(s).value.events.length,1);});
+test('retry is a separate event',()=>{const s=store();appendAnswer(s,event());assert.equal(appendAnswer(s,event({id:'e2',presentationId:'p2',correct:false})).status,'saved');assert.equal(readProgress(s).value.events.length,2);});
+test('reject revealed and invalid answers',()=>{const s=store();for(const e of [event({answerSeen:true}),event({correct:null}),event({at:'invalid'}),event({questionRef:{qualificationId:'db-specialist',materialId:'part5',questionId:'p5-0001'}})])assert.equal(appendAnswer(s,e).status,'invalid-event');assert.equal(readProgress(s).status,'missing');});
+test('preserve malformed storage',()=>{const s=store();for(const raw of ['{','{"version":2,"events":[]}',JSON.stringify({version:1,events:[event(),event()]})]){s.setItem(PROGRESS_KEY,raw);assert.equal(appendAnswer(s,event()).status,'invalid');assert.equal(s.getItem(PROGRESS_KEY),raw);}});
+test('storage errors',()=>{assert.equal(appendAnswer({getItem(){throw Error()}},event()).status,'unavailable');assert.equal(appendAnswer({getItem(){return null},setItem(){throw Error()}},event()).status,'write-failed');});
+test('other storage keys remain untouched',()=>{const s=store();s.setItem('db-study-history','original');appendAnswer(s,event());assert.equal(s.getItem('db-study-history'),'original');});
+test('invalid material or question ID',()=>{for(const materialId of ['unknown','constructor','grammar'])assert.equal(validProgress({version:1,events:[event({questionRef:{qualificationId:'toeic-lr',materialId,questionId:'p5-0001'}})]}),false);});

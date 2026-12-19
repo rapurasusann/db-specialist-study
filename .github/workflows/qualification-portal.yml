@@ -1,5 +1,7 @@
 name: Qualification portal
 on:
+  push:
+    branches: ['feat/r2-toeic-vocabulary-20261218']
   pull_request:
     paths:
       - 'portal/**'
@@ -31,6 +33,7 @@ jobs:
           python3 -m http.server 8766 --bind 127.0.0.1 &
           node --test tests/qualification-core.test.mjs
           node tests/portal-browser.test.mjs
+          node tests/qualification-switch-browser.test.mjs
           node tests/learning-report-browser.test.mjs
       - name: Independent mastery browser test
         if: ${{ !cancelled() }}
