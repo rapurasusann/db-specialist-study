@@ -13,7 +13,7 @@ test('150 fixed IDs, categories, answer positions, material validation',()=>{
  assert.equal(qs.length,150);assert.deepEqual(ids(qs),Array.from({length:150},(_,i)=>'p5-'+String(i+1).padStart(4,'0')));
  for(const c of Object.keys(categories))assert.equal(qs.filter(q=>q.category===c).length,50);
  assert.deepEqual([0,1,2,3].map(i=>qs.filter(q=>q.options[i].optionId===q.correctOptionId).length),[38,38,37,37]);
- assert.deepEqual(validatePart5(data),[]);assert.equal(data.published,false);
+ assert.deepEqual(validatePart5(data),[]);assert.equal(data.published,true);
  assert.deepEqual(part5Ref(qs[0]),{qualificationId:'toeic-lr',materialId:'part5',questionId:'p5-0001'});
 });
 test('invalid IDs, duplicates, category, blank count, options, correct answer and explanations rejected',()=>{

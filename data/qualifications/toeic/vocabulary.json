@@ -2,7 +2,7 @@
   "qualificationId": "toeic-lr",
   "materialId": "vocabulary",
   "version": "v1",
-  "published": false,
+  "published": true,
   "questions": [
     {
       "questionId": "v-0001",

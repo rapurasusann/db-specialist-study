@@ -2,7 +2,7 @@
   "qualificationId": "toeic-lr",
   "materialId": "grammar",
   "version": "v1",
-  "published": false,
+  "published": true,
   "questions": [
     {
       "questionId": "g-0001",

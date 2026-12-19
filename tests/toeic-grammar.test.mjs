@@ -11,7 +11,7 @@ test('100 fixed IDs, ten categories, balanced display positions and valid materi
  for(const category of Object.keys(categories))assert.equal(data.questions.filter(q=>q.category===category).length,10);
  assert.deepEqual([0,1,2,3].map(i=>data.questions.filter(q=>q.options[i].optionId===q.correctOptionId).length),[25,25,25,25]);
  assert.deepEqual(validateGrammar(data),[]);
- assert.equal(data.published,false);
+ assert.equal(data.published,true);
  assert.deepEqual(grammarRef(data.questions[0]),{qualificationId:'toeic-lr',materialId:'grammar',questionId:'g-0001'});
 });
 test('invalid schema, IDs, categories, duplicates and blanks rejected',()=>{

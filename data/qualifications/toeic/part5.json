@@ -2,7 +2,7 @@
   "qualificationId": "toeic-lr",
   "materialId": "part5",
   "version": "v1",
-  "published": false,
+  "published": true,
   "questions": [
     {
       "questionId": "p5-0001",

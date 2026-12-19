@@ -12,11 +12,11 @@ test('structured identity separates qualifications and materials',()=>{
  assert.deepEqual(JSON.parse(questionKey(a)),['db-specialist','am2','2025:am2:15']);
  assert.throws(()=>questionRef('','am2','x')); assert.throws(()=>questionRef('db-specialist','am2','\n'));
 });
-test('registry blocks unpublished and unknown qualifications/actions',async()=>{
- assert.equal(listQualifications().length,2); assert.equal(getQualification('toeic-lr').published,false);
+test('registry permits published qualifications and blocks unknown qualifications/actions',async()=>{
+ assert.equal(listQualifications().length,2); assert.equal(getQualification('toeic-lr').published,true);
  assert.equal(canStart('toeic-lr','start'),false); assert.equal(canStart('unknown','start'),false);
  assert.equal(canStart('db-specialist','resume'),true); assert.equal(canStart('db-specialist','https://evil.example'),false);
- assert.equal(await loadQualification('toeic-lr'),null); assert.equal(typeof (await loadQualification('db-specialist')).readDbHistory,'function');
+ assert.ok(await loadQualification('toeic-lr')); for(const action of ['vocabulary','grammar','part5','challenge'])assert.equal(canStart('toeic-lr',action),true); assert.equal(typeof (await loadQualification('db-specialist')).readDbHistory,'function');
 });
 test('route remains within registered site root',()=>{
  const root='https://example.github.io/db-specialist-study/';
@@ -217,4 +217,23 @@ test('report identity and local credentials never enter backup or restore plans'
   assert.throws(()=>restoreBackup(m,input));
   assert.equal(m.getItem(p),secret);
  }
+});
+
+
+test('unpublished TOEIC registry blocks valid actions and adapter loading',async()=>{
+ const original=source('src/core/registry.mjs');
+ const flag="published:true,entry:'qualifications/toeic/index.html'";
+ assert.equal(original.split(flag).length,2);
+ const isolated=original.replace(flag,"published:false,entry:'qualifications/toeic/index.html'");
+ const registry=await import('data:text/javascript;base64,'+Buffer.from(isolated).toString('base64'));
+ assert.equal(registry.getQualification('toeic-lr').published,false);
+ for(const action of ['vocabulary','grammar','part5','challenge']){
+  assert.equal(registry.canStart('toeic-lr',action),false);
+  assert.equal(registry.resolveAction('toeic-lr',action,'https://example.test/study/'),null);
+ }
+ assert.equal(await registry.loadQualification('toeic-lr'),null);
+});
+test('published TOEIC actions resolve to registered routes',()=>{
+ const root='https://example.test/study/';
+ for(const [action,file] of Object.entries({vocabulary:'index.html',grammar:'grammar.html',part5:'part5.html',challenge:'part5-challenge.html'}))assert.equal(resolveAction('toeic-lr',action,root),root+'qualifications/toeic/'+file);
 });

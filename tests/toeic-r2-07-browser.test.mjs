@@ -8,11 +8,6 @@ const browser=await chromium.launch({headless:true});
 try{
  for(const width of [1440,390]){
   const context=await browser.newContext({viewport:{width,height:900}});
-  await context.route('**/src/core/registry.mjs',async route=>{
-   const response=await route.fetch(),source=await response.text();
-   assert.ok(source.includes("published:false,entry:'qualifications/toeic/index.html'"));
-   await route.fulfill({response,body:source.replace("published:false,entry:'qualifications/toeic/index.html'","published:true,entry:'qualifications/toeic/index.html'")});
-  });
   await context.addInitScript(()=>{Math.random=()=>Number(sessionStorage.getItem('r20706-random')??'0');});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   const base=root+'qualifications/toeic/';

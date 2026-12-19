@@ -10,11 +10,6 @@ try{
  for(const [width,height] of [[1440,900],[1024,768],[768,1024],[390,844],[320,640]]){
   const context=await browser.newContext({viewport:{width,height}});
   await context.route('https://**/*',route=>route.abort());
-  await context.route('**/src/core/registry.mjs',async route=>{
-   const response=await route.fetch(),source=await response.text();
-   assert.ok(source.includes("published:false,entry:'qualifications/toeic/index.html'"));
-   await route.fulfill({response,body:source.replace("published:false,entry:'qualifications/toeic/index.html'","published:true,entry:'qualifications/toeic/index.html'")});
-  });
   const page=await context.newPage(),errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   const noOverflow=async label=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' '+label+' horizontal overflow');

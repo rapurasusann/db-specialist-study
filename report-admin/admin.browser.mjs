@@ -144,9 +144,9 @@ try{
      if(url.pathname==='/data/qualifications/toeic/vocabulary.json'){
       const fixture=JSON.parse(body);fixture.questions[0].example+=' <img src=x onerror="window.__r2Xss=1">';body=JSON.stringify(fixture);
      }
-     if(published&&url.pathname==='/src/core/registry.mjs'){
-      assert.ok(body.includes("published:false,entry:'qualifications/toeic/index.html'"));
-      body=body.replace("published:false,entry:'qualifications/toeic/index.html'","published:true,entry:'qualifications/toeic/index.html'");
+     if(!published&&url.pathname==='/src/core/registry.mjs'){
+      assert.ok(body.includes("published:true,entry:'qualifications/toeic/index.html'"));
+      body=body.replace("published:true,entry:'qualifications/toeic/index.html'","published:false,entry:'qualifications/toeic/index.html'");
      }
      return route.fulfill({status:200,contentType:type+'; charset=utf-8',body});
     }

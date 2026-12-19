@@ -4,11 +4,6 @@ const browser=await chromium.launch();
 try{
  for(const width of [1440,390]){
   const context=await browser.newContext({viewport:{width,height:900}});
-  await context.route('**/src/core/registry.mjs',async route=>{
-   const response=await route.fetch();const original=await response.text();
-   assert.ok(original.includes("published:false,entry:'qualifications/toeic/index.html'"));
-   await route.fulfill({response,body:original.replace("published:false,entry:'qualifications/toeic/index.html'","published:true,entry:'qualifications/toeic/index.html'")});
-  });
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:8766/portal/');
   await page.locator('.qualificationCard').first().waitFor();
