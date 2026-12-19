@@ -24,3 +24,61 @@
 #study #questions{grid-auto-rows:max-content;align-content:start}
 
 .trademark-notice{margin:24px 0 0;padding:12px 0;border-top:1px solid #dbe4eb;color:#536577;font-size:.875rem;line-height:1.6;overflow-wrap:anywhere}.trademark-notice p{margin:0 0 6px}.trademark-notice p:last-child{margin-bottom:0}
+
+/* Mobile question panel */
+.mobile-study-toggle{width:100%;text-align:left;font-weight:600;color:#075b91;background:#fff}
+@media(max-width:640px){#studyQuestionPanel{max-height:min(340px,55dvh);overflow:auto}}
+
+/* Mobile study spacing */
+@media(max-width:640px){
+ header{padding:8px 10px;gap:4px 10px;font-size:.875rem;line-height:1.5}
+ main{padding:10px}
+ main>h1{font-size:1.35rem;margin:0 0 4px}
+ main>.notice{margin-bottom:8px;line-height:1.5}
+ .layout,.challenge-layout{gap:8px}
+ .question,.explanation,#challenge>section{padding:10px}
+ #studyQuestionPanel{padding:10px}
+ .mastery{margin:2px 0 4px}
+ #word{font-size:1.5rem;margin:0 0 6px}
+ #pos,#prompt{margin:4px 0}
+ #example{padding:8px;margin:6px 0;font-size:1.1rem}
+ fieldset{margin:8px 0}
+ .option{padding:8px 10px;margin:5px 0;min-height:48px}
+ #feedback{margin:6px 0}
+ #feedback:empty{display:none}
+ .qs-report-button{margin-bottom:4px}
+ .qs-revision-history{margin-bottom:6px}
+ .mobile-study-toggle{padding:8px 10px;min-height:44px}
+}
+
+/* Mobile study navigation */
+@media(max-width:640px){
+ .question .actions{display:flex;gap:6px}
+ .question .actions button{flex:1 1 100px;min-height:44px;padding:8px}
+ .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+ .pager button{width:100%;min-height:44px;padding:8px}
+ .question,.challenge-layout>section{scroll-margin-top:8px}
+ .finish-actions{margin-top:12px}
+}
+
+/* Desktop study ergonomics */
+@media(min-width:641px){
+ header{padding:10px 20px;gap:12px}
+ main{padding:14px 18px}
+ main>.notice{margin-bottom:8px}
+ #study>.question,#challenge>section{padding:12px 16px}
+ #study>.question .mastery,#challenge>section .mastery{margin:2px 0 4px}
+ #study>.question #word,#challenge>section #word{margin-bottom:6px}
+ #study>.question #pos,#study>.question #prompt{margin:4px 0}
+ #study>.question #example,#challenge>section #example{margin:6px 0;padding:8px 12px}
+ #study>.question fieldset,#challenge>section fieldset{margin:8px 0}
+ #study>.question .option,#challenge>section .option{margin:5px 0;padding:8px 12px;min-height:48px}
+ #study>.question #feedback{margin:6px 0}
+ #study>.question #feedback:empty{display:none}
+ #study>.question .qs-report-button{margin-bottom:4px}
+ #study>.question .qs-revision-history{margin-bottom:6px}
+ #study>.question .actions{gap:8px;justify-content:flex-start}
+ #study>.question .pager,#challenge>section .pager{justify-content:flex-start;gap:8px;margin-top:8px}
+ #study>.question .pager button,#challenge>section .pager button{min-width:112px;min-height:44px}
+ #challenge>section .finish-actions{margin-top:12px}
+}

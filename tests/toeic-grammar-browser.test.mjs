@@ -1,3 +1,4 @@
+import {ensureStudyPanelOpen} from './helpers/toeic-study-panel.mjs';
 import {checkReport} from './toeic-report-browser-helper.mjs';
 import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
@@ -54,10 +55,10 @@ try{
   assert.equal(await page.locator('#word').textContent(),'第2問');
   await page.locator('#reveal').click();
   assert.match(await page.locator('#feedback').textContent(),/評価対象外/);
-  await page.locator('#questions button').last().click();
+  await ensureStudyPanelOpen(page);await page.locator('#questions button').last().click();
   assert.equal(await page.locator('#word').textContent(),'第100問');
   assert.equal(await page.locator('#next').isDisabled(),true);
-  await page.locator('#category').selectOption('tense');
+  await ensureStudyPanelOpen(page);await page.locator('#category').selectOption('tense');
   assert.equal(await page.locator('#questions button').count(),10);
   assert.match(await page.locator('#example').textContent(),/every morning/);
   await page.locator('#next').click();
@@ -73,9 +74,9 @@ try{
   await page.reload();await page.locator('#study').waitFor({state:'visible'});
   assert.equal(await page.locator('#position').textContent(),before);assert.equal(await page.locator('#category').inputValue(),filter);
   assert.deepEqual(await history(),events);
-  await page.locator('#category').selectOption('all');
-  await page.locator('#masteryFilter').selectOption('weak');assert.equal(await page.locator('#questions button').count(),1);
-  await page.locator('#masteryFilter').selectOption('unanswered');assert.equal(await page.locator('#questions button').count(),99);
+  await ensureStudyPanelOpen(page);await page.locator('#category').selectOption('all');
+  await ensureStudyPanelOpen(page);await page.locator('#masteryFilter').selectOption('weak');assert.equal(await page.locator('#questions button').count(),1);
+  await ensureStudyPanelOpen(page);await page.locator('#masteryFilter').selectOption('unanswered');assert.equal(await page.locator('#questions button').count(),99);
   await page.getByRole('link',{name:'英単語・熟語',exact:true}).click();
   await page.locator('#study').waitFor({state:'visible'});
   assert.equal(await page.locator('#questions button').count(),500);

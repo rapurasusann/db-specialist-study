@@ -1,3 +1,4 @@
+import {ensureStudyPanelOpen} from './helpers/toeic-study-panel.mjs';
 import {checkReport} from './toeic-report-browser-helper.mjs';
 import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
@@ -46,8 +47,8 @@ try{
   await page.locator('#retry').click();assert.equal(await page.locator('#details').isVisible(),false);
   await page.locator('#next').click();await page.locator('#reveal').click();
   assert.match(await page.locator('#feedback').textContent(),/評価対象外/);
-  await page.locator('#questions button').last().click();assert.equal(await page.locator('#word').textContent(),'第150問');
-  await page.locator('#category').selectOption('grammar');assert.equal(await page.locator('#questions button').count(),50);
+  await ensureStudyPanelOpen(page);await page.locator('#questions button').last().click();assert.equal(await page.locator('#word').textContent(),'第150問');
+  await ensureStudyPanelOpen(page);await page.locator('#category').selectOption('grammar');assert.equal(await page.locator('#questions button').count(),50);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.getByRole('link',{name:'30問チャレンジ',exact:true}).click();
   await page.locator('#challenge').waitFor({state:'visible'});

@@ -1,3 +1,4 @@
+import {ensureStudyPanelOpen,closeStudyPanel} from './helpers/toeic-study-panel.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
@@ -54,6 +55,7 @@ try{
    await page.goto(root+'qualifications/toeic/'+file);
    await page.locator('#study').waitFor({state:'visible'});
    for(const selector of ['#word','#options .option','#next','#prev','#grade','#word + .qs-report-button'])await reach(selector);
+   await ensureStudyPanelOpen(page);
    assert.ok(await page.locator('#questions button').evaluateAll(buttons=>buttons.length>0&&buttons.every(button=>{
     const score=button.querySelector('small');if(!score)return false;
     const b=button.getBoundingClientRect(),s=score.getBoundingClientRect();
@@ -61,6 +63,7 @@ try{
    })),width+' '+label+' mastery label overflows question button');
    assert.match(await page.title(),/クオスタディ \| TOEIC® テスト対策/);
    assert.match(await page.locator('header').innerText(),/TOEIC® テスト対策/);
+   await closeStudyPanel(page);
    await notice(label);await shot(label);
    if(label==='part5'){
     await page.locator('#word + .qs-report-button').click();

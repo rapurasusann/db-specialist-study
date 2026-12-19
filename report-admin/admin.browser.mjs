@@ -122,7 +122,7 @@ try{
 
  // R2: serve candidate learning pages at a fully intercepted HTTPS origin.
  // No real GitHub Pages, Cloudflare, D1, or other external request is permitted.
- sql.exec(execFileSync(process.execPath,[new URL('../report-worker/generate-allowlist.mjs',import.meta.url).pathname,'--toeic-candidate'],{encoding:'utf8'}));
+ sql.exec(execFileSync(process.execPath,[fileURLToPath(new URL('../report-worker/generate-allowlist.mjs',import.meta.url)),'--toeic-candidate'],{encoding:'utf8'}));
  const root=fileURLToPath(new URL('../',import.meta.url)),learning='https://rapurasusann.github.io',receipt='https://certification-study-report.certification-study.workers.dev';
  const intakeEnv={DB:{prepare(q){return {bind(...args){return {first:async()=>sql.prepare(q).get(...args),run:async()=>({meta:{changes:Number(sql.prepare(q).run(...args).changes)}})}}}}},LEARNING_ORIGIN:learning,TURNSTILE_SECRET:'fixture',TURNSTILE_HOSTNAME:'rapurasusann.github.io',REPORT_ID_SECRET:'fixture-secret-not-production-32-characters',REPORT_LIMITER:{limit:async()=>({success:true})}};
  for(const width of [1440,390]){

@@ -1,3 +1,4 @@
+import {initMobileStudyPanel} from './mobile-study-panel.mjs';
 import {attachReportControl} from './report-ui.mjs';
 import {masterySnapshot,masteryText,questionWeight} from './learning-ui.mjs';
 import {recordAnswer,showSaveWarning} from './history-ui.mjs';
@@ -6,6 +7,7 @@ import {createChallenge} from './part5-challenge.mjs';
 const $=id=>document.getElementById(id);
 const text=(id,value)=>{$(id).textContent=value;};
 const node=(tag,value)=>{const el=document.createElement(tag);el.textContent=value;return el;};
+initMobileStudyPanel();
 try{
  const response=await fetch(new URL('../../../data/qualifications/toeic/part5.json',import.meta.url));
  if(!response.ok)throw Error('教材取得失敗');

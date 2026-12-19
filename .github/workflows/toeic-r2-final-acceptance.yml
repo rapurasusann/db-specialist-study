@@ -1,10 +1,17 @@
 name: TOEIC R2-09 final acceptance
 on:
   push:
-    branches: ['feat/r2-toeic-vocabulary-20261218']
+    branches: ['feat/r2-toeic-vocabulary-20261218', 'feat/r2-toeic-release-candidate-20261219']
     paths:
       - '.github/workflows/toeic-r2-final-acceptance.yml'
-      - 'tests/toeic-final-display-browser.test.mjs'
+      - 'tests/**'
+      - 'src/**'
+      - 'report-admin/**'
+      - 'report-worker/**'
+      - '*.html'
+      - '*.css'
+      - '*.js'
+      - 'package*.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,13 +32,14 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Isolated browser regression
         run: |
-          python3 -m http.server 8766 --bind 127.0.0.1 >/tmp/r2-http.log 2>&1 &
+          python3 tests/helpers/local-http-server.py --port 8766 >/tmp/r2-http.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8766/index.html >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:8766/index.html >/dev/null
+          export TEST_ROOT=http://127.0.0.1:8766/
           failures=0
-          for suite in tests/toeic-vocabulary-browser.test.mjs tests/toeic-grammar-browser.test.mjs tests/toeic-part5-browser.test.mjs tests/toeic-r2-07-browser.test.mjs tests/portal-browser.test.mjs tests/qualification-switch-browser.test.mjs tests/learning-report-browser.test.mjs tests/mastery-browser.test.mjs report-admin/admin.browser.mjs tests/toeic-final-display-browser.test.mjs; do
+          for suite in tests/toeic-vocabulary-browser.test.mjs tests/toeic-grammar-browser.test.mjs tests/toeic-part5-browser.test.mjs tests/toeic-r2-07-browser.test.mjs tests/portal-browser.test.mjs tests/qualification-switch-browser.test.mjs tests/learning-report-browser.test.mjs tests/mastery-browser.test.mjs report-admin/admin.browser.mjs tests/toeic-final-display-browser.test.mjs tests/toeic-mobile-study-browser.test.mjs tests/toeic-desktop-study-browser.test.mjs; do
             if node "$suite"; then echo "SUITE_PASS $suite"; else echo "SUITE_FAIL $suite"; failures=$((failures+1)); fi
           done
           echo "BROWSER_SUITE_FAILURES=$failures"

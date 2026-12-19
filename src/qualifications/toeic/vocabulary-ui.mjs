@@ -1,3 +1,4 @@
+import {initMobileStudyPanel} from './mobile-study-panel.mjs';
 import {attachReportControl} from './report-ui.mjs';
 import {masterySnapshot,masteryText,modeQuestions,modeLabels} from './learning-ui.mjs';
 import {readResume,savePosition,restorePosition} from './resume.mjs';
@@ -7,6 +8,7 @@ const $=id=>document.getElementById(id);
 const status=$('loadStatus'),study=$('study');
 function text(id,value){$(id).textContent=value;}
 function node(tag,value){const el=document.createElement(tag);el.textContent=value;return el;}
+initMobileStudyPanel();
 try{
  const response=await fetch(new URL('../../../data/qualifications/toeic/vocabulary.json',import.meta.url));
  if(!response.ok)throw Error('教材取得失敗');
