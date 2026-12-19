@@ -64,3 +64,9 @@ R2-09-04: 受入証拠と公開条件の照合・R2-10の段階公開/切戻し�
 
 ### GitHub実設定一次読取
 - R2-09-04 GitHub実設定一次読取（2026-12-18 JST、所有者PowerShell GET出力）：対象repo public、default main、main SHA d298d73a222324ac1c3ec8d92502067e3eccaab0（既知基準一致）。Secret scanning enabled、Push Protection enabled。非provider patternとvalidity check disabled、Dependabot自動セキュリティ更新disabled（現在のnpm監査PASSと区別）。main protected=true、適用中Ruleset types deletion / non_fast_forward / pull_request を確認（https://docs.github.com/en/rest/repos/rules#get-rules-for-a-branch）。classic branch protection GETはBranch not protected HTTP404、Rulesetが有効であることと矛盾しない。Rulesetの適用条件・bypass詳細は未取得。MFA APIはnullで有効/無効不明（https://docs.github.com/en/rest/users/users#get-the-authenticated-user）、権限を無断追加せず本人設定画面による確認を予定。PowerShellのNativeCommandErrorで後続Secret scanning open alert有無確認は未実行、別コマンドで読取予定。実設定変更なし、判定NO-GO・R2-09-04 IN PROGRESS・R2-09 3/4・R2 8/10維持。
+
+### GitHub監査引継ぎ・権利方針（2026-12-19 JST）
+- 最新main統合 b9234cd4587d835c40779badc8fcc2e630221b33、対象回帰4/4 PASS。GitHub監査はCURRENT_STATUS.mdの2026-12-19記録を採用。統合後の全体回帰は未実施。
+- ユーザー承認により独自権利管理・非OSS方針を採用。正本はREQUIREMENTS.md。TOEIC教材750件のoriginal区分・未公開状態を確認。既存IPA素材の権利は別管理。独立権利調査・ETS商標利用条件の残件確認は未完了。NO-GO維持。
+
+- 2026-12-19 JST ユーザー決定：ETSへの個別問い合わせは実施しない。一般的な個人開発レベルの法令遵守を基準とし、商標・非公式・非提携表示と独自教材方針を維持する。個別承認未取得、URLパス利用条件・独立権利調査は未確認。明確な禁止・許諾必須条件が判明した場合は公開を保留し対応する。商用化時は再評価する。
