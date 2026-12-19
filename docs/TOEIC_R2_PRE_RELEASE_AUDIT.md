@@ -82,3 +82,10 @@ R2-09-04: 受入証拠と公開条件の照合・R2-10の段階公開/切戻し�
 
 ### 統合最終回帰・試験互換性修正
 - R2-09-04-05 統合最終回帰（2026-12-19 JST）：Windows/Node v24.18.0で初回100件中91件PASS、9件FAIL。原因は試験コードのURL pathnameによるWindowsパス変換8件、CRLF非対応のJSON抽出1件。試験3ファイルをfileURLToPathおよび改行正規化で恒久修正。製品コード・試験項目・判定条件変更なし。全13ファイル100件再試験PASS、失敗0、skip0、中断0、1704.9751ms。Linux修正後確認とブラウザ統合回帰は未完了。NO-GO維持、本番変更なし。
+
+### R2-09-04 最新候補監査証跡（2026-12-19 JST）
+- R2-09-04 最新候補監査証跡（2026-12-19 JST）：候補SHA d68b1a987aedeeef41d9c537c4be7486408ddfea。PC・スマホ学習UI改善後、単体100/100・ブラウザ12/12 PASS、最終受入CI run 50466856068 SUCCESS。依存監査 run 50468429967 / job 155723710091 SUCCESS、Playwright 1.57.0/1.66.1とも既知npm脆弱性0件。静的監査5ページ・21モジュール、履歴2799 blob、テキスト2688、バイナリ除外111、既知fixture3、未解決0、機密ファイル名0。D1既存350件・TOEIC未登録、暗号化backup・復号整合性・ACL強化・Time Travel取得・TOEIC限定750件SQL検証PASS。GitHub Pagesはmain自動配信。公開承認・実認証・配信SHA照合・権利残件・公開用必須CIは未完了。R2-09-04 IN PROGRESS、R2-09 3/4（75%）、R2 8/10（80%）、NO-GO。本番変更なし、DevProgress同期未実施。
+- SQL検証：v1 vocabulary500/grammar100/part5 150、対象toeic-lr限定、751文。SHA256 6442E8B694F34E0F8951C9636D6B713CE2711738D444FDCA9D50B416E754237D。本番未投入。
+- 監査限界：既知パターン・npmアドバイザリに限定。バイナリ・未知形式・Actions本体・OS・Chromiumの全脆弱性を保証しない。
+- 保守候補：Windows npm起動互換性、Python実行環境・UTF-8明示、Actions非推奨警告、依存固定、backup出力前ACL制限。
+- 復旧証跡の機密情報は公開repoに保存しない。公開直前に対象version・容量・復旧ポイントを再照合する。
