@@ -70,3 +70,12 @@ R2-09-04: 受入証拠と公開条件の照合・R2-10の段階公開/切戻し�
 - ユーザー承認により独自権利管理・非OSS方針を採用。正本はREQUIREMENTS.md。TOEIC教材750件のoriginal区分・未公開状態を確認。既存IPA素材の権利は別管理。独立権利調査・ETS商標利用条件の残件確認は未完了。NO-GO維持。
 
 - 2026-12-19 JST ユーザー決定：ETSへの個別問い合わせは実施しない。一般的な個人開発レベルの法令遵守を基準とし、商標・非公式・非提携表示と独自教材方針を維持する。個別承認未取得、URLパス利用条件・独立権利調査は未確認。明確な禁止・許諾必須条件が判明した場合は公開を保留し対応する。商用化時は再評価する。
+
+### Cloudflare本番設定監査（2026-12-19 JST）
+- CF-01 PASS：既存report/admin WorkerとD1 certification-study-reportsを確認。D1 UUID 39792379-11d0-4ab4-a321-6b33900bb3df。受付version 635ed59b-1219-48d6-ab12-ff2038bcc9d2、管理version 2bca558b-7db1-47d2-a2c9-dcc71037367a。
+- CF-02 PASS：Free契約、Workers 3/100、D1 1/10、Turnstile 1/20、D1容量114688 bytes。確認時の日次使用量は無料枠内。
+- CF-03 PASS：業務テーブル5、index12（明示5、自動7）、DB既存v1受付有効350件（30/250/70）、TOEIC未登録0件。Time Travel bookmark取得成功、復元未実施。ソース比較上、schema/index/受付Worker変更不要、管理UIのTOEIC教材名追加は反映予定。
+- CF-04 PASS：Access管理者限定、個別MFA、24時間session、未認証GET8経路とPOST1経路の認証redirect 9/9 PASS。Turnstile Managed、許可hostname rapurasusann.github.io、公開sitekey一致、必要secret2件登録済み。success/hostname/action検証とrate limit処理をソース確認。
+- CF-05 PASS：既存基盤共用、TOEIC750件追加後の受付対象1100件、追加固定費0円見込み。Workers 100000 requests/day、D1 5000000 read rows/day・100000 write rows/day・5GBの無料枠を維持。70%で原因調査、80%継続で最適化・制限検討を運用基準案とする。有料化は別承認。
+- 残件：実配信Workerとsource SHAの厳密な対応、実Turnstile認証、認証済み管理操作、統合最終回帰、権利条件残件、公開直前backup/bookmark取得。設定監査PASSは公開承認を意味しない。
+- CF-01からCF-05まで設定監査完了。R2-09-04 IN PROGRESS、R2-09 3/4、R2全体8/10（80%）、NO-GO維持。本番設定・D1・Worker・registry・課金変更なし。DevProgress同期保留。
