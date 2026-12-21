@@ -27,3 +27,19 @@ test('edited explanations match official answer keys and distinguish incorrect o
   }
  }
 });
+
+
+test("2023 Q24 enhanced explanation and revision",async()=>{
+ const q=archives[2023].questions["am2:24"];
+ assert.equal(q.answer,"エ");
+ assert.equal(q.answer,archives[2023].courses[0].answers[23]);
+ for(const word of ["正解はエ","DOA","ERモデル","顧客","注文明細","DFD","多態性","ア：誤り","イ：誤り","ウ：誤り","エ：正しい"])assert.ok(q.explanation.includes(word),word);
+ const data=JSON.parse(readFileSync(new URL("../data/am2-2023-reviewed-partial.json",import.meta.url),"utf8"));
+ assert.equal(data.questions["am2:24"].explanation,q.explanation);
+ const {revisions}=await import("../src/qualifications/db/revisions.mjs");
+ const ref={qualificationId:"db-specialist",materialId:"am2",questionId:"2023:am2:24"};
+ assert.equal(revisions.version(ref),"v2");
+ assert.equal(revisions.history(ref)[0].category,"explanation");
+ assert.equal(revisions.needsReview(ref,"v1"),false);
+ assert.equal(revisions.version({...ref,questionId:"2023:am2:25"}),"v1");
+});
