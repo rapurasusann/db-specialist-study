@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: "22"
       - name: Core and DB regression
-        run: node --test tests/qualification-core.test.mjs tests/learning-report.test.mjs tests/am2-25-challenge.test.mjs tests/am2-25-challenge-skips.test.mjs tests/mastery-engine.test.mjs tests/mastery-migration.test.mjs tests/mastery-storage.test.mjs tests/mastery-sampling.test.mjs tests/mastery-session.test.mjs tests/mastery-summary.test.mjs tests/am2-archive-grading.test.mjs tests/am2-q8-auto-grade-navigation.test.js tests/term-understanding.test.mjs tests/am2-25-standalone-ui.test.mjs
+        run: node --test tests/qualification-core.test.mjs tests/learning-report.test.mjs tests/am2-25-challenge.test.mjs tests/am2-25-challenge-skips.test.mjs tests/mastery-engine.test.mjs tests/mastery-migration.test.mjs tests/mastery-storage.test.mjs tests/mastery-sampling.test.mjs tests/mastery-session.test.mjs tests/mastery-summary.test.mjs tests/am2-archive-grading.test.mjs tests/am2-q8-auto-grade-navigation.test.js tests/term-understanding.test.mjs tests/am2-25-standalone-ui.test.mjs tests/glossary-first-occurrence.test.mjs
       - name: Report regression
         run: node --test report-worker/intake.test.mjs report-admin/admin.test.mjs
       - name: Install browser dependencies
@@ -46,5 +46,7 @@ jobs:
           for test in independent-study-panes learning-assistance-toggle study-menu study-visual-spacing study-progress-display study-resume cross-year-navigation all-year-filter year-list-collapse related-term-navigation afternoon-pause; do
             node "tests/browser/$test.mjs"
           done
+      - name: AM2 full browser display audit
+        run: node tests/browser/am2-display-audit.mjs
       - name: Report admin browser regression
         run: node report-admin/admin.browser.mjs
