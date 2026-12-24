@@ -78,7 +78,10 @@ try{
    }
   }
   const visited=new Set();
-  for(let batch=0;batch<100&&visited.size<250;batch++){
+  // Mastery sampling groups equivalent questions; a random representative may
+  // require additional rounds to cover every original question ID.
+  // Keep the strict 250-ID gate and a finite retry budget.
+  for(let batch=0;batch<200&&visited.size<250;batch++){
    await page.locator('#viewQuiz25').click();
    const buttons=page.locator('#quiz25Jump button');
    if(await buttons.count()!==25)throw Error('unexpected batch size');
