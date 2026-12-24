@@ -16,7 +16,7 @@ const origin='http://127.0.0.1:'+server.address().port;
 const results=[],errors=[],coverage=[];
 let browser;
 try{
- browser=await chromium.launch({channel:'msedge',headless:true});
+ browser=await chromium.launch({...(process.env.CI?{}:{channel:'msedge'}),headless:true});
  for(const width of [1440,768,390]){
   const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
   await context.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
@@ -28,10 +28,16 @@ try{
   await page.waitForFunction(()=>!document.getElementById('viewQuiz25').disabled&&Array.from(document.getElementById('year').options).filter(o=>!o.disabled).length>=10);
   async function inspect(mode,id,selector){
    current=mode+':'+id;
-   const metrics=await page.locator(selector).evaluate(el=>{
+   const metrics=await page.locator(selector).evaluate((el,{mode,id})=>{
     const svgs=[...el.querySelectorAll('svg')];
     const figures=[...el.querySelectorAll('figure')];
     const issues=[];
+    if(mode==='normal'){
+     const ids=[...el.querySelectorAll('.glossary-term')].map(t=>t.dataset.glossaryId);
+     if(ids.some(id=>!id)||new Set(ids).size!==ids.length)issues.push('Invalid or duplicate glossary ID');
+     if(id==='2021:17'&&(!ids.includes('w3c')||!ids.includes('indexed-database-api')))issues.push('Missing Q17 glossary');
+     if(id==='2024:19'&&!ids.includes('common-log'))issues.push('Missing logarithm glossary');
+    }
     for(const svg of svgs){
      if(svg.hasAttribute('data-unresolved-association-label'))issues.push('Unresolved association label placement');
      const box=svg.getBoundingClientRect();
@@ -52,31 +58,43 @@ try{
     });
     for(const k of new Set(keys))if(keys.filter(x=>x===k).length>1)issues.push('possible duplicate figure: '+k.slice(0,100));
     return {figures:figures.length,svgs:svgs.length,issues};
-   });
+   },{mode,id});
    results.push({width,mode,id,...metrics});
   }
   await page.locator('#viewStudy').click();
+  async function openList(){const t=page.locator('#studyListToggle');if(await t.isVisible()&&await t.getAttribute('aria-expanded')==='false')await t.click();}
   for(let y=2016;y<=2025;y++){
+   await openList();
    await page.locator('#year').selectOption(String(y));
-   await page.locator('#courses .course').filter({hasText:'午前Ⅱ'}).click();
+   await openList();
+   const course=page.locator('#courses .course').filter({hasText:'午前Ⅱ'});
+   if(!(await course.getAttribute('class')).split(' ').includes('active'))await course.click();
+   await openList();
+   await page.locator('#am2StudyScope').selectOption('year');
    for(let n=1;n<=25;n++){
+    await openList();
     await page.locator('#questions .qbtn').filter({hasText:new RegExp('^'+n+'$')}).click();
     await inspect('normal',y+':'+n,'#questionText');
    }
   }
   const visited=new Set();
-  for(let batch=0;batch<10;batch++){
+  // Mastery sampling groups equivalent questions; a random representative may
+  // require additional rounds to cover every original question ID.
+  // Keep the strict 250-ID gate and a finite retry budget.
+  for(let batch=0;batch<200&&visited.size<250;batch++){
    await page.locator('#viewQuiz25').click();
    const buttons=page.locator('#quiz25Jump button');
    if(await buttons.count()!==25)throw Error('unexpected batch size');
    for(let n=0;n<25;n++){
     const id=await buttons.nth(n).getAttribute('title');
+    if(visited.has(id))continue;
     await buttons.nth(n).click();
     await inspect('challenge',id,'#quiz25Screen .questionText');
     visited.add(id);
    }
    await page.locator('#quiz25Exit').click();
   }
+  console.log('AM2_WIDTH_COMPLETE '+width+' normal='+results.filter(r=>r.width===width&&r.mode==='normal').length+' challenge='+visited.size);
   coverage.push({width,normal:results.filter(r=>r.width===width&&r.mode==='normal').length,challengeUnique:visited.size});
   await context.close();
  }
