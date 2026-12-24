@@ -65,6 +65,7 @@ try{
   for(let y=2016;y<=2025;y++){
    await page.locator('#year').selectOption(String(y));
    await page.locator('#courses .course').filter({hasText:'午前Ⅱ'}).click();
+   await page.locator('#am2StudyScope').selectOption('year');
    for(let n=1;n<=25;n++){
     await page.locator('#questions .qbtn').filter({hasText:new RegExp('^'+n+'$')}).click();
     await inspect('normal',y+':'+n,'#questionText');
