@@ -78,12 +78,13 @@ try{
    }
   }
   const visited=new Set();
-  for(let batch=0;batch<10;batch++){
+  for(let batch=0;batch<100&&visited.size<250;batch++){
    await page.locator('#viewQuiz25').click();
    const buttons=page.locator('#quiz25Jump button');
    if(await buttons.count()!==25)throw Error('unexpected batch size');
    for(let n=0;n<25;n++){
     const id=await buttons.nth(n).getAttribute('title');
+    if(visited.has(id))continue;
     await buttons.nth(n).click();
     await inspect('challenge',id,'#quiz25Screen .questionText');
     visited.add(id);
