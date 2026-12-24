@@ -343,3 +343,5 @@
 - 本記録は既存正本への文書反映のみ。次は失敗ログの限定調査と必要な修正・対象回帰、DevProgress既存工程との照合、最終公開判定、本番反映・確認。必須CI成功まで公開NO-GO。main統合・本番変更・DevProgress更新なし。過去の別系統の判定は変更しない。
 
 - 追記（2026-12-24 JST）：試験修正SHA `3dadda708096fa660e11c3e392460db314458dfd` で抽出上限を100→200回に変更（製品・合格条件変更なし）。[portal CI](https://github.com/rapurasusann/db-specialist-study/actions/runs/51479394251) と [必須CI](https://github.com/rapurasusann/db-specialist-study/actions/runs/51479394142) はSUCCESS、AM2全問表示監査ステップもSUCCESS。DevProgress実更新・公開判定・本番反映は未実施。
+
+- 最終公開候補判定（2026-12-24 JST）：文書込みSHA `041383e699d2f40fac2ce5a85a71da161fcd6cf7` の portal CI 51480374409・必須CI 51480373893 はSUCCESS。PR #226 はdraft、競合なし。利用者承認によりDevProgress照合・実更新は保留し、公開判定GO（統合時の必須CI成功を条件とする）。本番配信・動作確認は未実施。7工程中5完了、残りはDevProgressと本番反映・確認。
