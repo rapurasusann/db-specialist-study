@@ -143,7 +143,7 @@
       while (pos < text.length) {
         let best = null, at = text.length;
         for (const item of applicable) {
-          if (used.has(item.id || item.phrase)) continue;
+          
           let ix = text.indexOf(item.phrase, pos);
           // Do not match ASCII terms inside longer identifiers (IN inside JOIN, etc.).
           while (ix >= 0 && ((/^[A-Za-z0-9_]/.test(item.phrase) && /[A-Za-z0-9_]/.test(text[ix-1] || '')) || (/[A-Za-z0-9_]$/.test(item.phrase) && /[A-Za-z0-9_]/.test(text[ix+item.phrase.length] || '')))) ix = text.indexOf(item.phrase, ix+1);
@@ -153,6 +153,11 @@
         }
         if (!best || at === text.length) break;
         if (at > pos) fragment.append(document.createTextNode(text.slice(pos, at)));
+        if (used.has(best.id || best.phrase)) {
+          fragment.append(document.createTextNode(best.phrase));
+          pos = at + best.phrase.length;
+          continue;
+        }
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'glossary-term';
@@ -216,13 +221,18 @@
     while (pos < text.length) {
       let best = null, at = text.length;
       for (const item of applicable) {
-        if (used.has(item.id || item.phrase)) continue;
+        
         let ix = text.indexOf(item.phrase, pos);
         while (ix >= 0 && ((/^[A-Za-z0-9_]/.test(item.phrase) && /[A-Za-z0-9_]/.test(text[ix-1] || '')) || (/[A-Za-z0-9_]$/.test(item.phrase) && /[A-Za-z0-9_]/.test(text[ix+item.phrase.length] || '')))) ix = text.indexOf(item.phrase, ix+1);
         if (ix >= 0 && (ix < at || (ix === at && best && item.phrase.length > best.phrase.length))) { at = ix; best = item; }
       }
       if (!best) break;
       if (at > pos) target.append(document.createTextNode(text.slice(pos, at)));
+      if (used.has(best.id || best.phrase)) {
+        target.append(document.createTextNode(best.phrase));
+        pos = at + best.phrase.length;
+        continue;
+      }
       const token = document.createElement('button');
       token.type = 'button'; token.className = 'glossary-term';
       token.textContent = best.phrase;
