@@ -17,7 +17,7 @@ window.DBStudyGlossaryTerms = Object.freeze([
   Object.freeze({"id":"platform-development","term":"プラットフォーム開発","definition":"複数の製品で共通利用するソフトウェア基盤や部品を開発する手法。"}),
   Object.freeze({"id":"raid50","term":"RAID5+0","definition":"複数のRAID5グループをRAID0で分散配置する構成。各グループの冗長性と並列アクセスを組み合わせる。","aliases":["RAID50"]}),
   Object.freeze({"id":"elliptic-curve","term":"楕円曲線暗号","definition":"楕円曲線上の数学的性質を利用する公開鍵暗号技術。"}),
-  Object.freeze({"id":"common-log","term":"常用対数","definition":"底が10の対数。10を何乗すると対象の数になるかを表す。"}),
+  Object.freeze({"id":"common-log","term":"常用対数","definition":"底が10の対数。10を何乗すると対象の数になるかを表す。","aliases":["log₁₀","log10"]}),
   Object.freeze({"id":"metadata","term":"メタデータ","definition":"データの意味、形式、作成元など、データ自体を説明する情報。"}),
   Object.freeze({"id":"hash-table","term":"ハッシュテーブル","definition":"キーのハッシュ値を利用してデータの格納位置を決め、検索を効率化するデータ構造。"}),
   Object.freeze({"id":"decision-table","term":"デシジョンテーブル","definition":"条件の組合せと、それぞれに対応する処理を表形式で整理したもの。"}),
