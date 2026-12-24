@@ -1,5 +1,18 @@
 /* Shared glossary dictionary. */
 window.DBStudyGlossaryTerms = Object.freeze([
+  Object.freeze({"id":"superclass","term":"スーパークラス","definition":"他のクラスから継承される側のクラス。"}),
+  Object.freeze({"id":"subclass","term":"サブクラス","definition":"他のクラスを継承して定義されるクラス。"}),
+  Object.freeze({"id":"xor","term":"排他的論理和","definition":"二つの論理値が異なる場合に真、同じ場合に偽となる演算。","aliases":["XOR"]}),
+  Object.freeze({"id":"instruction-cache","term":"命令キャッシュ","definition":"CPUが実行する命令を一時的に保持し、命令取得を高速化する記憶領域。"}),
+  Object.freeze({"id":"second-preimage","term":"第二原像計算困難性","definition":"与えられた入力と同じハッシュ値を持つ別の入力を見つけることが計算上困難である性質。"}),
+  Object.freeze({"id":"forward-secrecy","term":"前方秘匿性","definition":"長期秘密鍵が後から漏えいしても、過去の通信のセッション鍵が保護される性質。"}),
+  Object.freeze({"id":"smishing","term":"スミッシング","definition":"SMSを利用して偽サイトなどへ誘導し、情報をだまし取るフィッシングの一種。"}),
+  Object.freeze({"id":"side-channel","term":"サイドチャネル攻撃","definition":"処理時間や消費電力など、装置の副次的な情報から秘密情報を推定する攻撃。"}),
+  Object.freeze({"id":"nonclustered-index","term":"非クラスタ化インデックス","definition":"データ行の格納構造とは別にキーと行の参照情報を管理する索引。"}),
+  Object.freeze({"id":"deferrable","term":"DEFERRABLE","definition":"SQLの制約について検査時期を遅延可能にする指定。"}),
+  Object.freeze({"id":"immediate","term":"IMMEDIATE","definition":"SQLの制約検査を原則として各文の終了時に行う指定。"}),
+  Object.freeze({"id":"deferred","term":"DEFERRED","definition":"SQLの遅延可能な制約について、検査をトランザクション終了時まで遅らせる指定。"}),
+  Object.freeze({"id":"triple","term":"トリプル","definition":"RDFなどで情報を主語、述語、目的語の三つ組として表現するデータ単位。"}),
   Object.freeze({"id":"platform-development","term":"プラットフォーム開発","definition":"複数の製品で共通利用するソフトウェア基盤や部品を開発する手法。"}),
   Object.freeze({"id":"raid50","term":"RAID5+0","definition":"複数のRAID5グループをRAID0で分散配置する構成。各グループの冗長性と並列アクセスを組み合わせる。","aliases":["RAID50"]}),
   Object.freeze({"id":"elliptic-curve","term":"楕円曲線暗号","definition":"楕円曲線上の数学的性質を利用する公開鍵暗号技術。"}),
