@@ -1,5 +1,7 @@
 /* Shared glossary dictionary. */
 window.DBStudyGlossaryTerms = Object.freeze([
+  Object.freeze({"id":"w3c","term":"W3C","definition":"World Wide Web Consortiumの略。HTMLやCSSなど、Web技術の共通仕様を策定する国際的な標準化団体。異なるブラウザや機器でWeb技術を利用できるよう、標準化を進める。"}),
+  Object.freeze({"id":"indexed-database-api","term":"Indexed Database API","definition":"IndexedDBとも呼ばれる、Webブラウザ内に構造化データを保存・検索するAPI。オブジェクトストア、索引、トランザクションを利用できる。例えばオフライン時の学習履歴の保存に使える。サーバ上のDBへの直接接続とは異なる。","aliases":["IndexedDB","Indexed DB"]}),
   Object.freeze({"id":"graph-data-model","term":"グラフデータモデル","definition":"データを「ノード（対象）」と「エッジ（対象間のつながり）」で表すデータモデル。人間関係・経路・関連商品のように、要素同士の関係を扱う場面に適しています。"}),
   Object.freeze({"id":"property-graph","term":"プロパティグラフ","definition":"グラフデータモデルの一種。ノードとリレーションシップ（エッジ）の両方に、名称や日時などの属性（プロパティ）を持たせられます。関係そのものにもプロパティを付けられる点が重要です。"}),
   Object.freeze({"id":"conceptual-data-model","term":"概念データモデル","definition":"現実の業務や対象世界にある情報・関係を、特定のDBMSや実装方式に依存せず抽象的に表すモデル。エンティティ、属性、関連などを整理する。"}),
