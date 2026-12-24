@@ -21,23 +21,23 @@
 | QS-P06-06 | QS-P06 | CM-21報告受付・D1 | CLOSED | 共通基盤実装 | 02。独立試験環境、無料枠確認、ID検証・再送・迷惑送信対策 |  | docs/SYSTEM_DESIGN.md、CURRENT_STATUS.md QS-P06正式受入8/8 | 依存ID正規化は後続 |
 | QS-P06-07 | QS-P06 | CM-21管理者画面 | CLOSED | 共通基盤実装 | 06。認可・原文・集計・統合分離・状態履歴 |  | docs/SYSTEM_DESIGN.md、CURRENT_STATUS.md QS-P06正式受入8/8 | 依存ID正規化は後続 |
 | QS-P06-08 | QS-P06 | CM-21学習画面接続・統合 | CLOSED | 共通基盤実装 | 04/06/07。全公開モード報告、学習状態維持、障害分離 |  | docs/SYSTEM_DESIGN.md、CURRENT_STATUS.md QS-P06正式受入8/8 | 依存ID正規化は後続 |
-| ADM-01 |  | 共通レイアウト | CLOSED | 管理者UI改善 | 共通レイアウトの既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md ADM-08完了判定 | 詳細条件転記・親工程整理は後続 |
-| ADM-02 |  | ダッシュボード | CLOSED | 管理者UI改善 | ダッシュボードの既存受入条件を満たす（CURRENT_STATUS.md参照） | ADM-01 | docs/CURRENT_STATUS.md ADM-08完了判定 | 詳細条件転記・親工程整理は後続 |
-| ADM-03 |  | 一覧詳細2ペイン | CLOSED | 管理者UI改善 | 一覧詳細2ペインの既存受入条件を満たす（CURRENT_STATUS.md参照） | ADM-02 | docs/CURRENT_STATUS.md ADM-08完了判定 | 詳細条件転記・親工程整理は後続 |
-| ADM-04 |  | 全件検索・絞込 | CLOSED | 管理者UI改善 | 全件検索・絞込の既存受入条件を満たす（CURRENT_STATUS.md参照） | ADM-03 | docs/CURRENT_STATUS.md ADM-08完了判定 | 詳細条件転記・親工程整理は後続 |
-| ADM-05 |  | 対応操作簡略化 | CLOSED | 管理者UI改善 | 対応操作簡略化の既存受入条件を満たす（CURRENT_STATUS.md参照） | ADM-04 | docs/CURRENT_STATUS.md ADM-08完了判定 | 詳細条件転記・親工程整理は後続 |
-| ADM-06 |  | 改訂・保存期間管理 | CLOSED | 管理者UI改善 | 改訂・保存期間管理の既存受入条件を満たす（CURRENT_STATUS.md参照） | ADM-05 | docs/CURRENT_STATUS.md ADM-08完了判定 | 詳細条件転記・親工程整理は後続 |
-| ADM-07 |  | スマホ対応 | CLOSED | 管理者UI改善 | スマホ対応の既存受入条件を満たす（CURRENT_STATUS.md参照） | ADM-06 | docs/CURRENT_STATUS.md ADM-08完了判定 | 詳細条件転記・親工程整理は後続 |
-| ADM-08 |  | 差分試験・本番反映 | CLOSED | 管理者UI改善 | 差分試験・本番反映の既存受入条件を満たす（CURRENT_STATUS.md参照） | ADM-07 | docs/CURRENT_STATUS.md ADM-08完了判定 | 詳細条件転記・親工程整理は後続 |
-| MASTERY-01 |  | 現行調査 | CLOSED | 自動習熟度管理 | 現行調査の既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 詳細条件転記・親工程整理は後続 |
-| MASTERY-02 |  | 問題ID照合 | CLOSED | 自動習熟度管理 | 問題ID照合の既存受入条件を満たす（CURRENT_STATUS.md参照） | MASTERY-01 | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 詳細条件転記・親工程整理は後続 |
-| MASTERY-03 |  | 計算機能 | CLOSED | 自動習熟度管理 | 計算機能の既存受入条件を満たす（CURRENT_STATUS.md参照） | MASTERY-02 | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 詳細条件転記・親工程整理は後続 |
-| MASTERY-04 |  | 既存記録移行 | CLOSED | 自動習熟度管理 | 既存記録移行の既存受入条件を満たす（CURRENT_STATUS.md参照） | MASTERY-03 | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 詳細条件転記・親工程整理は後続 |
-| MASTERY-05 |  | 自動判定 | CLOSED | 自動習熟度管理 | 自動判定の既存受入条件を満たす（CURRENT_STATUS.md参照） | MASTERY-04 | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 詳細条件転記・親工程整理は後続 |
-| MASTERY-06 |  | 優先出題 | CLOSED | 自動習熟度管理 | 優先出題の既存受入条件を満たす（CURRENT_STATUS.md参照） | MASTERY-05 | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 詳細条件転記・親工程整理は後続 |
-| MASTERY-07 |  | 記録共有 | CLOSED | 自動習熟度管理 | 記録共有の既存受入条件を満たす（CURRENT_STATUS.md参照） | MASTERY-06 | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 詳細条件転記・親工程整理は後続 |
-| MASTERY-08 |  | 習熟度集計 | CLOSED | 自動習熟度管理 | 習熟度集計の既存受入条件を満たす（CURRENT_STATUS.md参照） | MASTERY-07 | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 詳細条件転記・親工程整理は後続 |
-| MASTERY-09 |  | 差分試験・本番反映 | CLOSED | 自動習熟度管理 | 差分試験・本番反映の既存受入条件を満たす（CURRENT_STATUS.md参照） | MASTERY-08 | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 詳細条件転記・親工程整理は後続 |
+| ADM-01 |  | 共通レイアウト | CLOSED | 管理者UI改善 | 共通レイアウトの既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md ADM-08完了判定 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| ADM-02 |  | ダッシュボード | CLOSED | 管理者UI改善 | ダッシュボードの既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md ADM-08完了判定 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| ADM-03 |  | 一覧詳細2ペイン | CLOSED | 管理者UI改善 | 一覧詳細2ペインの既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md ADM-08完了判定 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| ADM-04 |  | 全件検索・絞込 | CLOSED | 管理者UI改善 | 全件検索・絞込の既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md ADM-08完了判定 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| ADM-05 |  | 対応操作簡略化 | CLOSED | 管理者UI改善 | 対応操作簡略化の既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md ADM-08完了判定 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| ADM-06 |  | 改訂・保存期間管理 | CLOSED | 管理者UI改善 | 改訂・保存期間管理の既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md ADM-08完了判定 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| ADM-07 |  | スマホ対応 | CLOSED | 管理者UI改善 | スマホ対応の既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md ADM-08完了判定 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| ADM-08 |  | 差分試験・本番反映 | CLOSED | 管理者UI改善 | 差分試験・本番反映の既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md ADM-08完了判定 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| MASTERY-01 |  | 現行調査 | CLOSED | 自動習熟度管理 | 現行調査の既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| MASTERY-02 |  | 問題ID照合 | CLOSED | 自動習熟度管理 | 問題ID照合の既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| MASTERY-03 |  | 計算機能 | CLOSED | 自動習熟度管理 | 計算機能の既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| MASTERY-04 |  | 既存記録移行 | CLOSED | 自動習熟度管理 | 既存記録移行の既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| MASTERY-05 |  | 自動判定 | CLOSED | 自動習熟度管理 | 自動判定の既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| MASTERY-06 |  | 優先出題 | CLOSED | 自動習熟度管理 | 優先出題の既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| MASTERY-07 |  | 記録共有 | CLOSED | 自動習熟度管理 | 記録共有の既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| MASTERY-08 |  | 習熟度集計 | CLOSED | 自動習熟度管理 | 習熟度集計の既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 既存受入記録を参照。必須依存・親IDは未確定 |
+| MASTERY-09 |  | 差分試験・本番反映 | CLOSED | 自動習熟度管理 | 差分試験・本番反映の既存受入条件を満たす（CURRENT_STATUS.md参照） |  | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 既存受入記録を参照。必須依存・親IDは未確定 |
 | QS-P05-01 | QS-P05 | 技術選定・システム構成 | CLOSED | 設計 | 完了。2026-12-14ユーザー承認済み |  | docs/SYSTEM_DESIGN.md QS-P05-01 | 依存整理待ち |
 | QS-P05-02 | QS-P05 | 共通基盤・資格別モジュール | CLOSED | 設計 | 完了。2026-12-14ユーザー承認済み |  | docs/SYSTEM_DESIGN.md QS-P05-02 | 依存整理待ち |
 | QS-P05-03 | QS-P05 | 教材・学習履歴データ | CLOSED | 設計 | 完了。2026-12-14ユーザー承認済み |  | docs/SYSTEM_DESIGN.md QS-P05-03 | 依存整理待ち |
