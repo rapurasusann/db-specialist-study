@@ -38,3 +38,46 @@
 | MASTERY-07 |  | 記録共有 | CLOSED | 自動習熟度管理 | 記録共有の既存受入条件を満たす（CURRENT_STATUS.md参照） | MASTERY-06 | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 詳細条件転記・親工程整理は後続 |
 | MASTERY-08 |  | 習熟度集計 | CLOSED | 自動習熟度管理 | 習熟度集計の既存受入条件を満たす（CURRENT_STATUS.md参照） | MASTERY-07 | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 詳細条件転記・親工程整理は後続 |
 | MASTERY-09 |  | 差分試験・本番反映 | CLOSED | 自動習熟度管理 | 差分試験・本番反映の既存受入条件を満たす（CURRENT_STATUS.md参照） | MASTERY-08 | docs/CURRENT_STATUS.md MASTERY-09最終受入・本番完了 | 詳細条件転記・親工程整理は後続 |
+| QS-P05-01 | QS-P05 | 技術選定・システム構成 | CLOSED | 設計 | 完了。2026-12-14ユーザー承認済み |  | docs/SYSTEM_DESIGN.md QS-P05-01 | 依存整理待ち |
+| QS-P05-02 | QS-P05 | 共通基盤・資格別モジュール | CLOSED | 設計 | 完了。2026-12-14ユーザー承認済み |  | docs/SYSTEM_DESIGN.md QS-P05-02 | 依存整理待ち |
+| QS-P05-03 | QS-P05 | 教材・学習履歴データ | CLOSED | 設計 | 完了。2026-12-14ユーザー承認済み |  | docs/SYSTEM_DESIGN.md QS-P05-03 | 依存整理待ち |
+| QS-P05-04 | QS-P05 | 画面構成・遷移 | CLOSED | 設計 | 完了。2026-12-14ユーザー承認済み |  | docs/SYSTEM_DESIGN.md QS-P05-04 | 依存整理待ち |
+| QS-P05-05 | QS-P05 | 開始・再開・推奨 | CLOSED | 設計 | 完了。2026-12-14ユーザー承認済み |  | docs/SYSTEM_DESIGN.md QS-P05-05 | 依存整理待ち |
+| QS-P05-06 | QS-P05 | 共通学習エンジン | CLOSED | 設計 | 完了。2026-12-14ユーザー承認済み |  | docs/SYSTEM_DESIGN.md QS-P05-06 | 依存整理待ち |
+| QS-P05-07 | QS-P05 | 既存機能・データ移行 | CLOSED | 設計 | 設計完了。2026-12-14ユーザー承認済み。棚卸し残は実装前条件 |  | docs/SYSTEM_DESIGN.md QS-P05-07 | 依存整理待ち |
+| QS-P05-08 | QS-P05 | 設計全体整合確認 | CLOSED | 設計 | 完了。2026-12-14ユーザー承認済み |  | docs/SYSTEM_DESIGN.md QS-P05-08 | 依存整理待ち |
+| R1-F01 | QS-P07 | 公開通知・問い合わせ | OPEN | 公開通知・問い合わせ | 既存正本のR1-F01受入条件を満たす |  | docs/CURRENT_STATUS.md R1-F01 | 正式完了証拠の確定待ち |
+| R1-F02 | QS-P07 | セキュリティ文書 | OPEN | セキュリティ文書 | 既存正本のR1-F02受入条件を満たす |  | docs/CURRENT_STATUS.md R1-F02 | 正式完了証拠の確定待ち |
+| R1-F03 | QS-P07 | 管理者MFA | CLOSED | 管理者MFA | 既存正本のR1-F03受入条件を満たす |  | docs/CURRENT_STATUS.md R1-F03 | 詳細条件・依存整理待ち |
+| R1-F04 | QS-P07 | 復旧・切戻し | OPEN | 復旧・切戻し | 既存正本のR1-F04受入条件を満たす |  | docs/CURRENT_STATUS.md R1-F04 | 正式完了証拠の確定待ち |
+| R1-F05 | QS-P07 | 最終公開判定 | OPEN | 最終公開判定 | 既存正本のR1-F05受入条件を満たす |  | docs/CURRENT_STATUS.md R1-F05 | 正式完了証拠の確定待ち |
+| UX-ADM-01 |  | 共通デザイン | CLOSED | 共通デザイン | 既存正本のUX-ADM-01受入条件を満たす |  | docs/CURRENT_STATUS.md UX-ADM-01 | 詳細条件・依存整理待ち |
+| UX-ADM-02 |  | 一覧表・状態表示 | CLOSED | 一覧表・状態表示 | 既存正本のUX-ADM-02受入条件を満たす |  | docs/CURRENT_STATUS.md UX-ADM-02 | 詳細条件・依存整理待ち |
+| UX-ADM-03 |  | 詳細タブ | CLOSED | 詳細タブ | 既存正本のUX-ADM-03受入条件を満たす |  | docs/CURRENT_STATUS.md UX-ADM-03 | 詳細条件・依存整理待ち |
+| UX-ADM-04 |  | 検索・絞込・スクロール | CLOSED | 検索・絞込・スクロール | 既存正本のUX-ADM-04受入条件を満たす |  | docs/CURRENT_STATUS.md UX-ADM-04 | 詳細条件・依存整理待ち |
+| UX-ADM-05 |  | 日本語・JST | CLOSED | 日本語・JST | 既存正本のUX-ADM-05受入条件を満たす |  | docs/CURRENT_STATUS.md UX-ADM-05 | 詳細条件・依存整理待ち |
+| UX-ADM-06 |  | レスポンシブ仕上げ | CLOSED | レスポンシブ仕上げ | 既存正本のUX-ADM-06受入条件を満たす |  | docs/CURRENT_STATUS.md UX-ADM-06 | 詳細条件・依存整理待ち |
+| UX-ADM-07 |  | 差分試験・本番反映 | OPEN | 差分試験・本番反映 | 既存正本のUX-ADM-07受入条件を満たす |  | docs/CURRENT_STATUS.md UX-ADM-07 | 本番目視保留 |
+| UX-STU-01 |  | 共通デザイン・レイアウト | CLOSED | 共通デザイン・レイアウト | 既存正本のUX-STU-01受入条件を満たす |  | docs/CURRENT_STATUS.md UX-STU-01 | 詳細条件・依存整理待ち |
+| UX-STU-02 |  | 学習状況 | CLOSED | 学習状況 | 既存正本のUX-STU-02受入条件を満たす |  | docs/CURRENT_STATUS.md UX-STU-02 | 詳細条件・依存整理待ち |
+| UX-STU-03 |  | 過去問一覧 | CLOSED | 過去問一覧 | 既存正本のUX-STU-03受入条件を満たす |  | docs/CURRENT_STATUS.md UX-STU-03 | 詳細条件・依存整理待ち |
+| UX-STU-04 |  | 問題文・図・解答 | CLOSED | 問題文・図・解答 | 既存正本のUX-STU-04受入条件を満たす |  | docs/CURRENT_STATUS.md UX-STU-04 | 詳細条件・依存整理待ち |
+| UX-STU-05 |  | 25問チャレンジ | CLOSED | 25問チャレンジ | 既存正本のUX-STU-05受入条件を満たす |  | docs/CURRENT_STATUS.md UX-STU-05 | 詳細条件・依存整理待ち |
+| UX-STU-06 |  | 単語理解 | CLOSED | 単語理解 | 既存正本のUX-STU-06受入条件を満たす |  | docs/CURRENT_STATUS.md UX-STU-06 | 詳細条件・依存整理待ち |
+| UX-STU-07 |  | 問題報告・教材改訂 | CLOSED | 問題報告・教材改訂 | 既存正本のUX-STU-07受入条件を満たす |  | docs/CURRENT_STATUS.md UX-STU-07 | 詳細条件・依存整理待ち |
+| UX-STU-08 |  | レスポンシブ | CLOSED | レスポンシブ | 既存正本のUX-STU-08受入条件を満たす |  | docs/CURRENT_STATUS.md UX-STU-08 | 詳細条件・依存整理待ち |
+| UX-STU-09 |  | 差分試験・本番反映 | OPEN | 差分試験・本番反映 | 既存正本のUX-STU-09受入条件を満たす |  | docs/CURRENT_STATUS.md UX-STU-09 | 本番目視保留 |
+| R2-01 | QS-P08 | 要件確定 | CLOSED | 要件確定 | 既存正本のR2-01受入条件を満たす |  | docs/TOEIC_R2_DESIGN.md、専用候補ブランチCURRENT_STATUS.md R2-01 | 詳細条件・依存整理待ち |
+| R2-02 | QS-P08 | 設計 | CLOSED | 設計 | 既存正本のR2-02受入条件を満たす |  | docs/TOEIC_R2_DESIGN.md、専用候補ブランチCURRENT_STATUS.md R2-02 | 詳細条件・依存整理待ち |
+| R2-03 | QS-P08 | 語彙500件 | CLOSED | 語彙500件 | 既存正本のR2-03受入条件を満たす |  | docs/TOEIC_R2_DESIGN.md、専用候補ブランチCURRENT_STATUS.md R2-03 | 詳細条件・依存整理待ち |
+| R2-04 | QS-P08 | 文法100問 | CLOSED | 文法100問 | 既存正本のR2-04受入条件を満たす |  | docs/TOEIC_R2_DESIGN.md、専用候補ブランチCURRENT_STATUS.md R2-04 | 詳細条件・依存整理待ち |
+| R2-05 | QS-P08 | Part 5 150問 | CLOSED | Part 5 150問 | 既存正本のR2-05受入条件を満たす |  | docs/TOEIC_R2_DESIGN.md、専用候補ブランチCURRENT_STATUS.md R2-05 | 詳細条件・依存整理待ち |
+| R2-06 | QS-P08 | 履歴・再開 | CLOSED | 履歴・再開 | 既存正本のR2-06受入条件を満たす |  | docs/TOEIC_R2_DESIGN.md、専用候補ブランチCURRENT_STATUS.md R2-06 | 詳細条件・依存整理待ち |
+| R2-07 | QS-P08 | 自動習熟度・復習 | CLOSED | 自動習熟度・復習 | 既存正本のR2-07受入条件を満たす |  | docs/TOEIC_R2_DESIGN.md、専用候補ブランチCURRENT_STATUS.md R2-07 | 詳細条件・依存整理待ち |
+| R2-08 | QS-P08 | 報告・改訂 | CLOSED | 報告・改訂 | 既存正本のR2-08受入条件を満たす |  | docs/TOEIC_R2_DESIGN.md、専用候補ブランチCURRENT_STATUS.md R2-08 | 詳細条件・依存整理待ち |
+| R2-09 | QS-P08 | 最終品質・セキュリティ | OPEN | 最終品質・セキュリティ | 既存正本のR2-09受入条件を満たす |  | docs/TOEIC_R2_DESIGN.md、専用候補ブランチCURRENT_STATUS.md R2-09 | 公開NO-GO・未完了条件あり |
+| R2-10 | QS-P08 | 公開・本番受入 | OPEN | 公開・本番受入 | 既存正本のR2-10受入条件を満たす |  | docs/TOEIC_R2_DESIGN.md、専用候補ブランチCURRENT_STATUS.md R2-10 | 公開NO-GO・未完了条件あり |
+| UX-R2-01 |  | 前後移動配置 | CLOSED | 前後移動配置 | 既存正本のUX-R2-01受入条件を満たす |  | docs/CURRENT_STATUS.md UX-R2-01 | 詳細条件・依存整理待ち |
+| UX-R2-02 |  | 資格ホーム・ダッシュボード | CLOSED | 資格ホーム・ダッシュボード | 既存正本のUX-R2-02受入条件を満たす |  | docs/CURRENT_STATUS.md UX-R2-02 | 詳細条件・依存整理待ち |
+| UX-R2-03 |  | 用語解説初期ON | CLOSED | 用語解説初期ON | 既存正本のUX-R2-03受入条件を満たす |  | docs/CURRENT_STATUS.md UX-R2-03 | 詳細条件・依存整理待ち |
+| UX-R2-04 |  | 差分回帰・公開 | CLOSED | 差分回帰・公開 | 既存正本のUX-R2-04受入条件を満たす |  | docs/CURRENT_STATUS.md UX-R2-04 | 詳細条件・依存整理待ち |
