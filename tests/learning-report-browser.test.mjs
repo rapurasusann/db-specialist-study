@@ -46,7 +46,7 @@ try{
   if(width===390&&await page.locator('#studyListToggle').getAttribute('aria-expanded')==='true')await page.locator('#studyListToggle').click();
   const choices=page.locator('#questionText .optionText[data-choice]');
   await choices.first().waitFor({state:'visible'});
-  await choices.first().click();
+  await choices.first().click({position:{x:3,y:3}});
   assert.equal(await choices.first().getAttribute('aria-pressed'),'true');
   await choices.first().press('Enter');
   assert.equal(await choices.first().getAttribute('aria-pressed'),'false');
