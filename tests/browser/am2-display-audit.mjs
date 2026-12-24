@@ -16,7 +16,7 @@ const origin='http://127.0.0.1:'+server.address().port;
 const results=[],errors=[],coverage=[];
 let browser;
 try{
- browser=await chromium.launch({channel:'msedge',headless:true});
+ browser=await chromium.launch({...(process.env.CI?{}:{channel:'msedge'}),headless:true});
  for(const width of [1440,768,390]){
   const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
   await context.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
@@ -28,10 +28,16 @@ try{
   await page.waitForFunction(()=>!document.getElementById('viewQuiz25').disabled&&Array.from(document.getElementById('year').options).filter(o=>!o.disabled).length>=10);
   async function inspect(mode,id,selector){
    current=mode+':'+id;
-   const metrics=await page.locator(selector).evaluate(el=>{
+   const metrics=await page.locator(selector).evaluate((el,{mode,id})=>{
     const svgs=[...el.querySelectorAll('svg')];
     const figures=[...el.querySelectorAll('figure')];
     const issues=[];
+    if(mode==='normal'){
+     const ids=[...el.querySelectorAll('.glossary-term')].map(t=>t.dataset.glossaryId);
+     if(ids.some(id=>!id)||new Set(ids).size!==ids.length)issues.push('Invalid or duplicate glossary ID');
+     if(id==='2021:17'&&(!ids.includes('w3c')||!ids.includes('indexed-database-api')))issues.push('Missing Q17 glossary');
+     if(id==='2024:19'&&!ids.includes('common-log'))issues.push('Missing logarithm glossary');
+    }
     for(const svg of svgs){
      if(svg.hasAttribute('data-unresolved-association-label'))issues.push('Unresolved association label placement');
      const box=svg.getBoundingClientRect();
@@ -52,7 +58,7 @@ try{
     });
     for(const k of new Set(keys))if(keys.filter(x=>x===k).length>1)issues.push('possible duplicate figure: '+k.slice(0,100));
     return {figures:figures.length,svgs:svgs.length,issues};
-   });
+   },{mode,id});
    results.push({width,mode,id,...metrics});
   }
   await page.locator('#viewStudy').click();
