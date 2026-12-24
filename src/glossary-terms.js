@@ -1,5 +1,6 @@
 /* Shared glossary dictionary. */
 window.DBStudyGlossaryTerms = Object.freeze([
+  Object.freeze({"id":"relational-algebra-system","term":"関係代数","definition":"関係を入力として関係を返す演算を組み合わせ、問い合わせを表現する形式的な体系。選択、射影、直積、差などの関係演算を用いる。"}),
   Object.freeze({"id":"superclass","term":"スーパークラス","definition":"他のクラスから継承される側のクラス。"}),
   Object.freeze({"id":"subclass","term":"サブクラス","definition":"他のクラスを継承して定義されるクラス。"}),
   Object.freeze({"id":"xor","term":"排他的論理和","definition":"二つの論理値が異なる場合に真、同じ場合に偽となる演算。","aliases":["XOR"]}),
@@ -159,7 +160,7 @@ window.DBStudyGlossaryTerms = Object.freeze([
   Object.freeze({"id":"third-normal-form","term":"第3正規形","definition":"第2正規形であり、非キー属性が候補キーに推移的に関数従属することによる冗長性を取り除いた正規形。厳密には、全ての非自明な関数従属X→AについてXがスーパーキーかAが主属性であること。","aliases":["第三正規形","3NF"]}),
   Object.freeze({"id":"normalization","term":"正規化","definition":"表の属性間の依存関係を整理し、データの重複や更新・追加・削除時の不整合を減らすため、表を適切に分割すること。"}),
   Object.freeze({"id":"three-valued-logic","term":"3値論理","definition":"真（TRUE）・偽（FALSE）に加え、不明（UNKNOWN）を扱う論理。SQLではNULLを含む比較結果などに現れる。例えばTRUE AND UNKNOWNはUNKNOWNになる。"}),
-  Object.freeze({"id":"relational-algebra","term":"関係演算","definition":"関係モデルの表（関係）から別の表を得る操作。選択・射影・結合・和・差・直積・商などがあり、SQLの問い合わせを理解する土台となる。","aliases":["関係代数"]}),
+  Object.freeze({"id":"relational-algebra","term":"関係演算","definition":"関係モデルの表（関係）から別の表を得る操作。選択・射影・結合・和・差・直積・商などがあり、SQLの問い合わせを理解する土台となる。"}),
   Object.freeze({"id":"relational-division","term":"商演算","definition":"関係代数の除算。『指定した集合の要素すべてに対応するもの』を求める演算。例えば、指定された全科目を履修した学生を求める場合に使える。"}),
   Object.freeze({"id":"referential-constraint","term":"参照制約定義","definition":"外部キーが参照する先に対応する行があることなどを保証し、表同士の参照整合性を保つための制約定義。親行の削除・更新時の動作も指定できる。"}),
   Object.freeze({"id":"delete-rule","term":"削除規則","definition":"外部キーが参照する親行を削除するとき、子行をどう扱うかを決める規則。ON DELETE CASCADEなら関連する子行も削除し、RESTRICTなら削除を拒否する。"}),
