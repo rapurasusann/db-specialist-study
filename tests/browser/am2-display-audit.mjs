@@ -62,11 +62,17 @@ try{
    results.push({width,mode,id,...metrics});
   }
   await page.locator('#viewStudy').click();
+  async function openList(){const t=page.locator('#studyListToggle');if(await t.isVisible()&&await t.getAttribute('aria-expanded')==='false')await t.click();}
   for(let y=2016;y<=2025;y++){
+   await openList();
    await page.locator('#year').selectOption(String(y));
-   await page.locator('#courses .course').filter({hasText:'午前Ⅱ'}).click();
+   await openList();
+   const course=page.locator('#courses .course').filter({hasText:'午前Ⅱ'});
+   if(!(await course.getAttribute('class')).split(' ').includes('active'))await course.click();
+   await openList();
    await page.locator('#am2StudyScope').selectOption('year');
    for(let n=1;n<=25;n++){
+    await openList();
     await page.locator('#questions .qbtn').filter({hasText:new RegExp('^'+n+'$')}).click();
     await inspect('normal',y+':'+n,'#questionText');
    }
@@ -84,6 +90,7 @@ try{
    }
    await page.locator('#quiz25Exit').click();
   }
+  console.log('AM2_WIDTH_COMPLETE '+width+' normal='+results.filter(r=>r.width===width&&r.mode==='normal').length+' challenge='+visited.size);
   coverage.push({width,normal:results.filter(r=>r.width===width&&r.mode==='normal').length,challengeUnique:visited.size});
   await context.close();
  }
