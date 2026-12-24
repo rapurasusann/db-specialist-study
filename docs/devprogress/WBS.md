@@ -81,3 +81,12 @@
 | UX-R2-02 |  | 資格ホーム・ダッシュボード | CLOSED | 資格ホーム・ダッシュボード | 既存正本のUX-R2-02受入条件を満たす |  | docs/CURRENT_STATUS.md UX-R2-02 | 詳細条件・依存整理待ち |
 | UX-R2-03 |  | 用語解説初期ON | CLOSED | 用語解説初期ON | 既存正本のUX-R2-03受入条件を満たす |  | docs/CURRENT_STATUS.md UX-R2-03 | 詳細条件・依存整理待ち |
 | UX-R2-04 |  | 差分回帰・公開 | CLOSED | 差分回帰・公開 | 既存正本のUX-R2-04受入条件を満たす |  | docs/CURRENT_STATUS.md UX-R2-04 | 詳細条件・依存整理待ち |
+
+## 未収録の登録候補（同期対象外）
+
+- アクセス分析：正式ID・最新受入証拠未照合。未確定。
+- 午前Ⅱ用語解説強化：PR #226、main 7dd4837020d86e89742a0e9bdd6dd987f7d1099d。CURRENT_STATUS.md の7工程中5完了記録。DevProgress照合・本番確認未完了。個別ID未確定。
+- IPA新制度対応：feat/qs-ipa-curriculum-20261224、8570f14d7cfa5ebdea84d94bbae9bd47ba53ecab の SYSTEM_DESIGN.md。設計承認、実装・試験・登録未完了。個別ID未確定。
+- GitHubセキュリティ・CI：CURRENT_STATUS.md 2026-12-19記録。最小CI完了、高度化延期。個別ID未確定。
+
+既存IDの照合と新規ID承認までは上記を工程行・集計に含めない。77行の名称・依存・完了条件は暫定であり、正式パーサー受入前の同期は禁止。
