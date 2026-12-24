@@ -341,3 +341,5 @@
 - 専用ブランチ feat/qs-am2-2021-q17-glossary-20261224、確認基準SHA `b67c169b7118bda187cb8645205aca9960e3dc52`。[PR #226](https://github.com/rapurasusann/db-specialist-study/pull/226) はdraft・未統合。辞書・初出表示処理・回帰試験・CI・学習機能仕様を変更。index.htmlの辞書/表示JSのキャッシュ識別を `20261224am2audit1` に更新済み。
 - 引継ぎ報告では用語拡充・全問題回帰・キャッシュ更新の3工程完了。ただし全問回帰の個別証跡は独立確認未了。最新SHAの[portal CI](https://github.com/rapurasusann/db-specialist-study/actions/runs/51478305336) はSUCCESS、[必須CI](https://github.com/rapurasusann/db-specialist-study/actions/runs/51478305196) はFAIL（AM2 full browser display audit）。最新回帰受入は未達。原因・製品不具合の有無は未確定。
 - 本記録は既存正本への文書反映のみ。次は失敗ログの限定調査と必要な修正・対象回帰、DevProgress既存工程との照合、最終公開判定、本番反映・確認。必須CI成功まで公開NO-GO。main統合・本番変更・DevProgress更新なし。過去の別系統の判定は変更しない。
+
+- 追記（2026-12-24 JST）：試験修正SHA `3dadda708096fa660e11c3e392460db314458dfd` で抽出上限を100→200回に変更（製品・合格条件変更なし）。[portal CI](https://github.com/rapurasusann/db-specialist-study/actions/runs/51479394251) と [必須CI](https://github.com/rapurasusann/db-specialist-study/actions/runs/51479394142) はSUCCESS、AM2全問表示監査ステップもSUCCESS。DevProgress実更新・公開判定・本番反映は未実施。
