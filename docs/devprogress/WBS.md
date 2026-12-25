@@ -1,7 +1,7 @@
 # DevProgress WBS V1
 
 | ID | 親ID | 工程名 | 状態 | 概要 | 完了条件 | 依存 | 証拠 | 保留理由 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | QS-P01 |  | 現行機能確認・午後停止・UI改善 | CLOSED | 憲章の既存上位工程；補足：詳細工程・依存の転記は後続；台帳管理注記：暫定候補・正式同期禁止。詳細工程未収録。状態正本は既存文書。基準SHA 7dd4837020d86e89742a0e9bdd6dd987f7d1099d。；未収録の登録候補（同期対象外）；アクセス分析：正式ID・最新受入証拠未照合。未確定。；午前Ⅱ用語解説強化：PR #226、main 7dd4837020d86e89742a0e9bdd6dd987f7d1099d。CURRENT_STATUS.md の7工程中5完了記録。DevProgress照合・本番確認未完了。個別ID未確定。；IPA新制度対応：feat/qs-ipa-curriculum-20261224、8570f14d7cfa5ebdea84d94bbae9bd47ba53ecab の SYSTEM_DESIGN.md。設計承認、実装・試験・登録未完了。個別ID未確定。；GitHubセキュリティ・CI：CURRENT_STATUS.md 2026-12-19記録。最小CI完了、高度化延期。個別ID未確定。；既存IDの照合と新規ID承認までは上記を工程行・集計に含めない。77行の名称・依存・完了条件は暫定であり、正式パーサー受入前の同期は禁止。 | 既存受入記録を参照。完了 |  | docs/PROJECT_CHARTER.md、docs/CURRENT_STATUS.md（基準SHA） |  |
 | QS-P02 |  | 憲章・スコープ・管理方法 | CLOSED | 憲章の既存上位工程；補足：詳細工程・依存の転記は後続 | 本書承認、正本・索引・工程の固定 |  | docs/PROJECT_CHARTER.md、docs/CURRENT_STATUS.md（基準SHA） |  |
 | QS-P03 |  | 共通化分析 | CLOSED | 憲章の既存上位工程；補足：詳細工程・依存の転記は後続 | 既存ソースと資格別要件の照合、共通/固有/保留の分類 |  | docs/PROJECT_CHARTER.md、docs/CURRENT_STATUS.md（基準SHA） |  |
